@@ -83,5 +83,55 @@
         "#sql"
       ]
     ]
+  },
+  {
+    "id": "personal-finance",
+    "status": "live",
+    "code": "GBC0004",
+    "title": "Personal Finance",
+    "short": "Personal Finance",
+    "prefix": "pfl-",
+    "accent": [
+      "#8FD694",
+      "#F5B83D"
+    ],
+    "blurb": "Financial planning, balance sheets and ratios, time value of money, Malaysian income tax (YA2025), stocks, bonds and unit trusts, with 3D labs, calculators that use your own numbers, a Problem Gym of generated calculations and a 120-question test drill.",
+    "chapters": [
+      "Introduction & the Financial Planning Process",
+      "Measuring Financial Wealth & Making a Plan",
+      "Time Value of Money",
+      "Tax Planning",
+      "Investing in Stocks and Bonds",
+      "Investment in Unit Trusts"
+    ],
+    "extra": "Problem Gym",
+    "drill": true,
+    "vendor": [
+      "three"
+    ],
+    "css": [
+      "subject.css"
+    ],
+    "scripts": [
+      "viz.js",
+      "labs.js",
+      "labs2.js",
+      "gym.js"
+    ],
+    "description": "Interactive revision for GBC0004 Personal Finance: the planning process, balance sheet and income statement, financial ratios, Belanjawanku, time value of money, annuities and loans, Malaysian income tax YA2025 with reliefs and a full tax calculator, stocks, bonds and unit trusts. 3D labs, a Problem Gym, flashcards, quizzes, a test drill and timed exams. Works offline.",
+    "shortcuts": [
+      [
+        "Problem Gym",
+        "#gym"
+      ],
+      [
+        "Personal Finance test drill",
+        "#drill"
+      ],
+      [
+        "Tax calculator",
+        "#tx-calc"
+      ]
+    ]
   }
 ]

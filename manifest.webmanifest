@@ -37,12 +37,13 @@
       "url": "./data-viz/"
     },
     {
-      "name": "Big Data flashcards",
-      "url": "./big-data/#glossary"
+      "name": "Personal Finance",
+      "short_name": "Personal Finance",
+      "url": "./personal-finance/"
     },
     {
-      "name": "Excel lab",
-      "url": "./data-viz/#excel"
+      "name": "Big Data flashcards",
+      "url": "./big-data/#glossary"
     }
   ]
 }

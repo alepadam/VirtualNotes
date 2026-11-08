@@ -1,0 +1,891 @@
+<main id="main">
+  <section class="hero" data-view="home" id="home">
+    <div class="eyebrow">GBC0004 Personal Finance · Revision companion · Midterm: Lectures 1–6</div>
+    <h1>Make every ringgit <em>do a job</em></h1>
+    <p class="lede">Six lectures, every slide point kept, turned into tools you can use with your own numbers. Build a balance sheet and watch your ratios move. Drag a slider and watch RM100 compound for 40 years in 3D. Run Mr Samad's tax return line by line. Price a bond, value a share, and see how fees eat a unit trust. Then drill the calculations until they're automatic.</p>
+    <div class="meta"><span><b>6</b> chapters</span><span><b>64</b> topics</span><span><b>60+</b> calculators, games &amp; visuals</span><span><b>4</b> 3D labs</span><span><b>∞</b> calculation problems</span><span><b>150</b> quiz questions</span><span><b>120</b> drill MCQs</span></div>
+    <div class="resume" id="resume" hidden></div>
+    <div class="toc" id="home-toc"></div>
+    <div class="howto" aria-label="How to revise with this site">
+      <div><b>See the money move</b><p>Every formula has a tool beside it. Change one number and watch the result, so you know <i>why</i> the answer is what it is, not just how to plug it in.</p><span class="why">dual coding · worked examples</span></div>
+      <div><b>Do the sums yourself</b><p>The midterm will have calculations: TVM, ratios, tax, stock and fund returns. The Problem Gym makes a fresh question every time, checks your answer and shows every step.</p><span class="why">practice testing · high utility</span></div>
+      <div><b>Space it out</b><p>Flashcards, chapter quizzes and the test drill (with negative marking) a little each day. Cards you get right come back later; the ones you miss come back sooner.</p><span class="why">distributed practice · high utility</span></div>
+    </div>
+    <p class="sources">Based on Dunlosky et al. (2013), which rated practice testing and distributed practice the most effective of ten common study techniques. <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">Read the paper</a></p>
+    <div class="pf-formula-strip" id="pf-strip"></div>
+    <div class="cmap-wrap">
+      <h2 class="cmap-h">How the chapters connect</h2>
+      <p class="sub">Personal finance is one system: the plan (Ch 1) needs a measurement (Ch 2), every saving and loan decision uses time value of money (Ch 3), tax changes what you keep (Ch 4), and investing (Ch 5–6) is where the savings go. Tap a box to see its links.</p>
+      <div class="cmap-scroll"><div class="cmap" id="cmap"></div></div>
+      <div class="panel cmap-info" id="cmap-info"></div>
+    </div>
+    <div class="chips"><span class="chip on">Every calculator uses your own numbers</span><span class="chip on">Drag a 3D scene to rotate</span><span class="chip on">Step through worked examples</span><span class="chip t">"Exam tip" boxes highlight likely questions</span><span class="chip">"Slide note" flags gaps or errors in the PDFs</span><span class="chip">"Extra" marks material beyond the slides</span></div>
+  </section>
+
+  <!-- ===================== CHAPTER 1 ===================== -->
+  <section class="chapter" id="ch1" data-view="ch1" data-ch="1" data-name="Planning" data-title="Introduction to Personal Finance & the Financial Planning Process" data-sub="Why plan, bankruptcy causes, six-step process, SMART goals, risk tolerance, 50/30/20, life cycle, income, ten principles, regulation">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">01</span>
+      <span class="eyebrow">Chapter 1 · Lecture 1</span>
+      <h2>Introduction to Personal Finance &amp; the Financial Planning Process</h2>
+      <p>Learning objectives: (1) explain the importance of personal financial planning; (2) describe the six basic steps of personal financial planning; (3) set your financial goals; (4) explain how career management and education can determine your income level; (5) list ten principles of personal finance.</p>
+    </div>
+
+    <article class="topic" id="pf-what">
+      <div class="topic-head"><span class="tnum">1.1</span><h3>What personal finance is, and why plan</h3></div>
+      <p class="sub">"It is always easier to spend than to save. Avoiding financial planning just creates more financial problems. A plan helps you achieve financial and lifestyle goals." (The slide quotes a Berita Harian headline: <i>Siswa miskin ikat perut</i>, students going hungry to make ends meet.)</p>
+      <div class="def"><b>Personal finance</b> is the process of developing strategies in managing financial affairs, to have enough financial resources to achieve personal life goals. It involves planning and managing personal financial activities such as <b>income generation, spending, saving, investing, protection and distribution</b>.</div>
+      <div class="def"><b>Personal financial planning</b> is an <b>ongoing process</b>: it changes as your financial situation and position in life change.</div>
+      <p class="sub">Importance of personal financial planning (slide 4): four benefits, each with what it lets you do. Tap a card.</p>
+      <div class="pf-flip4" id="pf-imp"></div>
+      <div class="pf-flow" id="pf-activities" aria-label="The six personal financial activities"></div>
+    </article>
+
+    <article class="topic" id="pf-bankrupt">
+      <div class="topic-head"><span class="tnum">1.2</span><h3>What happens without a plan: bankruptcy in Malaysia, 2019 – April 2023</h3></div>
+      <p class="sub">Slides 5–6, Malaysian Department of Insolvency. 34,043 people were declared bankrupt in just over four years. Switch the view and the year. Which debt sends the most people to bankruptcy, and at what age?</p>
+      <div class="controls"><div class="seg" role="group" aria-label="View" id="bk-view"><button type="button" data-m="cause" aria-pressed="true">By cause</button><button type="button" data-m="age" aria-pressed="false">By age</button><button type="button" data-m="gender" aria-pressed="false">By gender</button><button type="button" data-m="trend" aria-pressed="false">Trend by year</button></div><label class="inl">Year <select id="bk-year"><option value="5">All (2019–Apr 2023)</option><option value="0">2019</option><option value="1">2020</option><option value="2">2021</option><option value="3">2022</option><option value="4">Jan–Apr 2023</option></select></label></div>
+      <div class="lab2"><div class="vz" id="bk-chart" style="min-height:340px"></div><aside class="panel" id="bk-p"></aside></div>
+      <p class="tip">Two numbers worth remembering: <b>personal loans cause about half (49.22%) of bankruptcies</b>, and the <b>35–44 age group is the largest (38.40%)</b>. Both point at the same lesson: borrowing to spend, during the years when commitments (house, car, children) pile up.</p>
+      <p class="note">Slide 5 also breaks bankruptcies down by ethnicity (Melayu 58.14%, Cina 25.04%, India 7.95%, others 8.67%). That table mostly reflects population shares, so it says little about financial behaviour; it's summarised here only for completeness.</p>
+    </article>
+
+    <article class="topic" id="pf-process">
+      <div class="topic-head"><span class="tnum">1.3</span><h3>The personal financial planning process: six steps</h3></div>
+      <p class="sub">Slide 7 draws the process as a wheel, from a financial planner's point of view (outer labels) and from yours (inner labels). It is a loop: step 6 feeds back into step 1. Tap a step, or press Play.</p>
+      <div class="lab2"><div class="vz pf-wheel" id="pf-wheel"></div><aside class="panel" id="pf-wheel-p"></aside></div>
+      <div class="controls"><button class="btn primary" type="button" id="pf-wheel-play">Play the cycle</button><button class="btn ghost" type="button" id="pf-wheel-view">Show the planner's view</button></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Step</th><th>You do (slides 8–13)</th><th>A planner does (slide 7)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>Evaluate your financial health</b>: how much you make, how much you have, how much you spend and on what. Prepare a personal balance sheet and income statement; use ratios; careful record keeping.</td><td>Establish and define the relationship with the client</td></tr>
+          <tr><td>2</td><td><b>Define your financial goals</b>: write them down, attach a cost to each, decide when you need the money, analyse and revise. Use the SMART model.</td><td>Collect the client's information</td></tr>
+          <tr><td>3</td><td><b>Identify your risk tolerance</b>: the level of risk exposure you are comfortable with; acceptable consequences of a loss; aggressive, moderate or conservative investment; acceptable asset allocation.</td><td>Analyse and assess the client's financial status</td></tr>
+          <tr><td>4</td><td><b>Develop your action plans</b>: flexibility, liquidity, protection, minimisation of taxes. Create a budget (e.g. 50/30/20).</td><td>Develop the recommendations and present them to the client</td></tr>
+          <tr><td>5</td><td><b>Implement your plans</b>: stick to it; use the plan as a road map; keep goals in mind. "Just do it."</td><td>Implement the client's financial planning recommendations</td></tr>
+          <tr><td>6</td><td><b>Review, re-evaluate and revise</b>: review progress, revise for changes in your life, be prepared to make a different plan.</td><td>Review the client's situation</td></tr>
+        </tbody></table></div>
+      <p class="tip">The order is examinable: <b>Evaluate → Goals → Risk tolerance → Action plan → Implement → Review</b>. A memory hook: "<b>E</b>very <b>G</b>ood <b>R</b>ich <b>A</b>untie <b>I</b>s <b>R</b>eady".</p>
+    </article>
+
+    <article class="topic" id="pf-smart">
+      <div class="topic-head"><span class="tnum">1.4</span><h3>Step 2 in practice: SMART goals and goal horizons</h3></div>
+      <div class="pf-smart" id="pf-smart-row"></div>
+      <p class="sub">Slide 14 sorts goals by when you need the money: <b>short-term (within 1 year)</b>, <b>intermediate-term (1 to 10 years)</b> and <b>long-term (more than 10 years)</b>. Drag each goal into its bucket (or tap a goal, then a bucket), then check.</p>
+      <div class="pf-sort" id="pf-goalsort"></div>
+      <div class="pf-subhead">Goal builder: turn a wish into a SMART goal</div>
+      <div class="pf-goal" id="pf-goal"></div>
+      <p class="note">Slide 15 shows a "Personal Financial Goals Worksheet" (priority level, desired achievement date, anticipated cost for each short-, intermediate- and long-term goal). The builder above fills the same columns.</p>
+    </article>
+
+    <article class="topic" id="pf-risk">
+      <div class="topic-head"><span class="tnum">1.5</span><h3>Step 3 in practice: what is your risk tolerance?</h3></div>
+      <div class="def"><b>Risk tolerance</b> is the level of risk exposure with which an individual is comfortable. It decides whether you can accept an aggressive, moderate or conservative investment, and so your acceptable <b>asset allocation</b> (your investment strategy).</div>
+      <p class="sub">Five everyday situations, adapted from the BC Securities Commission's InvestRight quiz your lecturer linked. Answer honestly; the profile and a sample allocation appear at the end.</p>
+      <div class="pf-quiz" id="pf-riskq"></div>
+      <p class="note extra">InvestRight's own page didn't publish its scoring, so the points and bands here are this site's: answers that avoid loss score low, answers that accept a calculated risk score in the middle, and answers that chase gains (or borrow to invest) score high. The sample allocations are typical illustrations, not advice. The slides link a different calculator (economictimes.indiatimes.com risk-tolerance calculator).</p>
+      <div class="pf-links" data-links="investright,et-risk"></div>
+    </article>
+
+    <article class="topic" id="pf-action">
+      <div class="topic-head"><span class="tnum">1.6</span><h3>Step 4 in practice: action plans and the 50/30/20 budget rule</h3></div>
+      <div class="pf-4c">
+        <div class="mini"><span class="kicker">Flexibility</span><p>Plan for life changes and the unexpected.</p></div>
+        <div class="mini"><span class="kicker">Liquidity</span><p>Immediate use of cash by quickly and easily converting an asset.</p></div>
+        <div class="mini"><span class="kicker">Protection</span><p>Prepare for the unexpected with insurance/takaful.</p></div>
+        <div class="mini"><span class="kicker">Minimisation of taxes</span><p>Keep more of what you earn.</p></div>
+      </div>
+      <p class="sub">"How much cash to keep?" The <b>50/30/20 budget rule</b>: 50% of take-home pay for <b>fixed costs</b> (needs), 30% for <b>discretionary money</b> (wants), 20% for <b>financial goals</b> (savings, investing, extra debt payments). Enter a take-home pay, then drag your actual spending and see which bucket overflows.</p>
+      <div class="pf-503020" id="pf-503020"></div>
+    </article>
+
+    <article class="topic" id="pf-lifecycle">
+      <div class="topic-head"><span class="tnum">1.7</span><h3>Financial planning across the life cycle</h3></div>
+      <p class="sub">Slide 16's curve: wealth builds through Stage 1, peaks around retirement, and is drawn down after. Change when you start saving, how much, the return and when you retire, then rotate the 3D view: each ribbon is one start age, so you can see how much wealth an early start buys.</p>
+      <div class="controls pf-ctl">
+        <label class="inl">Monthly saving (RM) <input type="range" id="lc-pmt" min="100" max="3000" step="50" value="500"><b id="lc-pmt-v" class="mono">500</b></label>
+        <label class="inl">Return / yr <input type="range" id="lc-r" min="0" max="12" step="0.5" value="6"><b id="lc-r-v" class="mono">6%</b></label>
+        <label class="inl">Retire at <input type="range" id="lc-ret" min="50" max="70" step="1" value="60"><b id="lc-ret-v" class="mono">60</b></label>
+        <label class="inl">Spend in retirement (RM/month) <input type="range" id="lc-spend" min="500" max="8000" step="100" value="5000"><b id="lc-spend-v" class="mono">5,000</b></label>
+      </div>
+      <div class="lab">
+        <div class="stage" id="st-life" style="height:420px"><span class="hint">Drag to rotate · each ribbon is a start age</span></div>
+        <aside class="panel" id="lc-p"></aside>
+      </div>
+      <div class="pf-stages">
+        <div class="mini"><span class="kicker">Stage 1 · the early years: wealth accumulation</span><ul><li>Prior to age 54.</li><li>Develop a regular savings pattern: How much can I save? Is that enough? Where should I invest those savings (RMs)?</li><li>Cost of acquiring transport, home, marriage, raising children, etc.</li></ul></div>
+        <div class="mini"><span class="kicker">Stage 2 · approaching retirement: the golden years</span><ul><li>Transition years between ages 55 and 64.</li><li>Depends on preparation for retirement.</li><li>Reassess financial goals and decisions: retirement, insurance protection and estate planning.</li></ul></div>
+        <div class="mini"><span class="kicker">Stage 3 · the retirement years</span><ul><li>After age 65, live off savings. Retirement age depends on savings.</li><li>Less risky investment strategy.</li><li>Consider extended nursing home protection.</li><li>Estate planning decisions and documents are critical.</li></ul></div>
+      </div>
+      <p class="sub">The goals placed along the curve on slide 16: initial goal setting, home purchase, insurance planning, saving for goals ("pay yourself first"), family formation, tax and estate planning, and reassessment of retirement goals. <b>Complications</b>: marriage, dependants, economic outlook, employment, age, health.</p>
+      <div class="pf-subhead">What raising a child costs (slide 17)</div>
+      <div class="pf-kids" id="pf-kids"></div>
+    </article>
+
+    <article class="topic" id="pf-income">
+      <div class="topic-head"><span class="tnum">1.8</span><h3>What determines your income?</h3></div>
+      <p class="sub">Slide 20: <b>skills, education, inherited wealth, jobs</b>. "Money isn't everything: money doesn't necessarily bring happiness, but not having money can bring anxiety." Slide 21 shows the Department of Statistics Malaysia (DOSM) Salaries &amp; Wages Survey 2020. Bars are 2020; the faint marker is 2019. Switch the breakdown.</p>
+      <div class="controls"><div class="seg" role="group" aria-label="Breakdown" id="inc-view"><button type="button" data-m="edu" aria-pressed="true">Education</button><button type="button" data-m="age" aria-pressed="false">Age</button><button type="button" data-m="sector" aria-pressed="false">Sector</button></div><div class="seg" role="group" aria-label="Measure" id="inc-m"><button type="button" data-m="med" aria-pressed="true">Median</button><button type="button" data-m="mean" aria-pressed="false">Mean</button></div></div>
+      <div class="vz pf-card" id="inc-chart" style="min-height:300px"></div>
+      <p class="steptext" id="inc-msg"></p>
+      <p class="tip">The slide's takeaway: "The more educated you are, the more you will earn." Tertiary-educated workers earned a median RM3,499 a month in 2020, about 2.1× the secondary-educated median (RM1,630). Also notice every figure fell from 2019 to 2020 (the pandemic year), and the mean is always above the median because a few high earners pull the average up.</p>
+    </article>
+
+    <article class="topic" id="pf-principles">
+      <div class="topic-head"><span class="tnum">1.9</span><h3>The ten principles of personal finance</h3></div>
+      <p class="sub">Slides 22–31. Learn the names in order, then test yourself: each scenario below breaks one principle. Pick which.</p>
+      <div class="pf-principles" id="pf-prin"></div>
+      <div class="pf-subhead">Principle 3 &amp; 10 in numbers: start early (slide 24, Table 1.4)</div>
+      <p class="sub">Monthly saving needed to have $1 million by age 68. The slide's table is in the left columns; slide the start age and rate to see the same calculation live.</p>
+      <div class="lab2"><div class="vz" id="t14-chart" style="min-height:280px"></div><aside class="panel" id="t14-p"></aside></div>
+      <p class="tip">Table 1.4's lesson for an essay question: start at 20 and you need $300 a month at 6% (or just $33 at 12%); wait until 40 and it's $1,151 (or $366). Time and the interest rate both multiply your money.</p>
+    </article>
+
+    <article class="topic" id="pf-reg">
+      <div class="topic-head"><span class="tnum">1.10</span><h3>The Malaysian financial planning regulatory environment</h3></div>
+      <div class="pf-reg" id="pf-regmap"></div>
+      <ul class="facts">
+        <li>Regulated and governed by the <b>Capital Markets and Services Act 2007</b> (the slide writes "Securities"). Because planners manage other people's financial matters, they need a <b>Capital Markets Services Representative's Licence (CMSRL)</b>: above 21 years old, fit and proper, adequate qualifications and experience, passed the relevant licensing exams. This covers dealings in securities and derivatives.</li>
+        <li>For dealings in insurance and takaful, a <b>Financial Adviser's Representative</b> licence under the <b>Financial Services Act (FSA) 2013</b> and the <b>Islamic Financial Services Act (IFSA) 2013</b>.</li>
+        <li>Professional body: the <b>Financial Planning Association of Malaysia (FPAM)</b>, which offers professional certificates in financial planning (acknowledged when applying for the CMSRL).</li>
+      </ul>
+      <p class="note">The slide says "Capital Markets and Securities Act 2007"; the Act's actual name is the Capital Markets and Services Act 2007 (CMSA). Same Act, wrong word.</p>
+    </article>
+
+    <article class="topic" id="pf-take1">
+      <div class="topic-head"><span class="tnum">1.11</span><h3>Takeaways and common misconceptions</h3></div>
+      <ul class="facts"><li>Personal financial planning allows you to manage your finances and achieve lifecycle financial goals.</li><li>There are six basic steps to personal financial planning.</li><li>Set your financial goals in order to achieve them with a financial plan.</li><li>The more educated you are, the more you will earn.</li><li>An emergency fund can help protect yourself in the event of an economic downturn.</li><li>There are ten basic principles on which personal financial planning is built.</li></ul>
+      <div class="myths">
+        <details class="myth"><summary><span class="mx">Myth</span><span>A financial plan is something you write once.</span></summary><p><b>Actually:</b> It's an ongoing process. Step 6 (review, re-evaluate, revise) loops back to step 1 whenever your life changes: a new job, marriage, a child, a loan.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Save whatever is left at the end of the month.</span></summary><p><b>Actually:</b> Principle 10: pay yourself first. Save at the start of the month, then spend what's left. "Spend what is left after saving" (quote on L02, slide 3).</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>An emergency fund is money doing nothing.</span></summary><p><b>Actually:</b> Principle 5 (liquidity): 3 to 6 months of living expenses in liquid funds stops an emergency from turning into a personal loan, the top cause of bankruptcy.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Insurance is for small, frequent costs.</span></summary><p><b>Actually:</b> Principle 7: focus insurance/takaful on major catastrophes that could be financially devastating. Small costs are what your emergency fund is for.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Higher risk guarantees a higher return.</span></summary><p><b>Actually:</b> Principle 8: investors <i>demand</i> a higher return for added risk, so riskier investments are priced to offer more on average. Any one of them can still lose. Diversification reduces risk.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>I've already lost money on this, so I should keep going until it recovers.</span></summary><p><b>Actually:</b> That's the sunk cost effect (Principle 9): pouring good money after bad. Decide on what's best from here, ignoring money already gone.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== CHAPTER 2 ===================== -->
+  <section class="chapter" id="ch2" data-view="ch2" data-ch="2" data-name="Financial health" data-title="Measuring Financial Wealth & Making a Plan" data-sub="Balance sheet, net worth, income statement, Belanjawanku, ratios, record keeping, cash budget, financial planners">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">02</span>
+      <span class="eyebrow">Chapter 2 · Lecture 2</span>
+      <h2>Measuring Financial Wealth &amp; Making a Plan</h2>
+      <p>Learning objectives: (1) calculate your net worth using a balance sheet; (2) analyse where your money comes from and goes using an income statement; (3) use ratios to identify financial strengths and weaknesses; (4) set up a record-keeping system; (5) implement a financial plan or budget that provides the savings needed for your goals; (6) decide if a professional financial planner will play a role in your financial affairs.</p>
+    </div>
+
+    <article class="topic" id="ms-intro">
+      <div class="topic-head"><span class="tnum">2.1</span><h3>Where does all your money go?</h3></div>
+      <p class="sub">Planning and budgeting require control: evaluate your financial health, then develop a plan of action. Two quotes on slide 3: <b>"Spend what is left after saving"</b> (Warren Buffett) and <b>"It's not your salary that makes you rich; it's your spending habits"</b> (Charles A. Jaffe). Slide 4 repeats the six-step budgeting and planning process from Chapter 1; this chapter is <b>Step 1, Evaluate your financial health</b>, in detail.</p>
+      <div class="pf-two" id="ms-twin"></div>
+    </article>
+
+    <article class="topic" id="ms-bs">
+      <div class="topic-head"><span class="tnum">2.2</span><h3>The balance sheet: a snapshot of your wealth</h3></div>
+      <div class="def">A <b>personal balance sheet</b> is a snapshot of your financial status at a particular time: the <b>assets</b> you own, the <b>debts or liabilities</b> you owe, and your <b>net worth</b> (or equity).</div>
+      <div class="pf-formula">Net worth = Total assets − Total debt</div>
+      <p class="sub">Loaded with the slide's example (Figure 2.3, Louise and Larry Tate, 31 December 2014, in US$). Edit any line, or type in your own figures (in RM: the ratios work the same in any currency), and watch the balance tip. Switch to 3D to see assets and debts as stacked blocks.</p>
+      <div class="lab">
+        <div class="stage" id="st-bs" style="height:430px"><span class="hint">Drag to rotate · tap a block</span></div>
+        <aside class="panel pf-bsform" id="bs-form"></aside>
+      </div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Assets: what you own</span><ul><li>Assets are your possessions <b>even if you owe money on them</b>.</li><li>List assets at <b>fair market value</b>; all values must be current.</li><li><b>Monetary assets</b>: cash or liquid assets (cash, bank account).</li><li><b>Investments</b> (mutual funds, stocks and bonds, investment real estate, cash value of life insurance).</li><li><b>Retirement plans</b> (EPF in Malaysia; the Tates' 401(k), company pension, IRA).</li><li><b>Tangible assets</b>: physical assets (house, vehicles, furniture, jewellery, collectibles).</li></ul></div>
+        <div class="mini"><span class="kicker">Liabilities: what you owe</span><ul><li>A liability is debt that must be repaid in the future.</li><li><b>Current liabilities</b> must be paid off within the next year; <b>long-term liabilities</b> come due beyond a year.</li><li><b>List only the unpaid balances.</b></li><li>Current bills: utility bills, insurance premiums, credit card balances.</li><li>Long-term: home, car or student loans.</li><li>Other loans: other instalment loans, bank loans, insurance policy loans.</li></ul></div>
+      </div>
+      <ul class="facts"><li>If liabilities &gt; assets: <b>negative net worth, insolvent</b>. If liabilities &lt; assets: positive net worth.</li><li>A "good" level of net worth depends on your goals and your place in the financial life cycle.</li><li>The Tates: total assets $300,190 − total debt $175,500 = <b>net worth $124,690</b>, "If the Tates sold off all their assets and paid off all their debts, they would have $124,690 in cash."</li></ul>
+      <p class="tip">Classic traps: a car you're still paying for is still an <b>asset</b> at market value (and the loan balance is a separate liability); list only the <b>unpaid</b> balance, not the original loan; use <b>market</b> value, not what you paid.</p>
+    </article>
+
+    <article class="topic" id="ms-sort">
+      <div class="topic-head"><span class="tnum">2.3</span><h3>Sorting game: asset or liability, current or long-term?</h3></div>
+      <p class="sub">Put each item where it belongs on a balance sheet. Some items are expenses, which belong on the income statement instead.</p>
+      <div class="pf-sort" id="ms-sortgame"></div>
+    </article>
+
+    <article class="topic" id="ms-is">
+      <div class="topic-head"><span class="tnum">2.4</span><h3>The income statement: a motion picture of your money</h3></div>
+      <div class="def">The <b>income statement</b> (income and expenditure, or net income statement) is a financial <b>motion picture</b>: where your money came from and where it went <b>over a period of time</b>. It is on a <b>cash basis</b> (actual cash flows): <b>Income − Expenses</b>.</div>
+      <p class="sub">Figure 2.6, the Tates' income statement, drawn as a flow. Width = dollars. Edit a line on the right; the flow and line M (income available for savings) update.</p>
+      <div class="lab2 pf-sankeylab"><div class="vz" id="is-sankey" style="min-height:380px"></div><aside class="panel pf-isform" id="is-form"></aside></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Income: where your money comes from</span><ul><li>Wages, salary, bonuses, tips, commissions.</li><li>Other sources: family income, government payments, investment income.</li><li>Subtract taxes and social security (in Malaysia: income tax/PCB, EPF, SOCSO, EIS) to get <b>take-home pay</b>.</li></ul></div>
+        <div class="mini"><span class="kicker">Expenditure: where it goes</span><ul><li>Cash transactions may not leave a paper trail.</li><li>Expenditures are <b>variable or fixed</b>.</li><li>You have more <b>control</b> over some expenditures than others.</li><li>Line L = total living expenditures (D–K); line M = C − L, income available for savings and investment.</li></ul></div>
+      </div>
+      <p class="tip">Balance sheet vs income statement in one line: <b>balance sheet = stock at a point in time (snapshot); income statement = flow over a period (motion picture)</b>. The savings from the income statement are what increase net worth on the next balance sheet.</p>
+      <p class="note">The slide's income items mention "federal, state, social security taxes" and "veterans benefits, welfare": US terms from the textbook. In Malaysia the deductions from pay are income tax (PCB/MTD), EPF, SOCSO and EIS.</p>
+    </article>
+
+    <article class="topic" id="ms-belanja">
+      <div class="topic-head"><span class="tnum">2.5</span><h3>What does it cost to live in Malaysia? Belanjawanku 2022/2023</h3></div>
+      <p class="sub">Slides 14–16: estimated minimum monthly budgets, prepared by Universiti Malaya's Social Wellbeing Research Centre (SWRC) for the EPF. Pick a city and household; compare with your own take-home pay.</p>
+      <div class="controls"><label class="inl">City <select id="bj-city"></select></label><label class="inl">Household <select id="bj-hh"></select></label><label class="inl">Your take-home pay (RM/month) <input type="number" id="bj-pay" value="3000" min="0" step="100"></label></div>
+      <div class="lab2"><div class="vz" id="bj-chart" style="min-height:300px"></div><aside class="panel" id="bj-p"></aside></div>
+      <p class="note">Belanjawanku's line-by-line breakdown (food, housing, transport and so on) is on the slide only for a single person in the Klang Valley. For the other households the site shows the total only.</p>
+    </article>
+
+    <article class="topic" id="ms-ratios">
+      <div class="topic-head"><span class="tnum">2.6</span><h3>Financial ratios: your financial thermometers</h3></div>
+      <p class="sub">"Financial ratios allow you to analyse raw data in the balance sheet or income statement, then compare it to targets." Each thermometer below reads the balance sheet (2.2) and income statement (2.4) above. Change those, and these move.</p>
+      <div class="pf-thermo" id="ms-thermo"></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Question</th><th>Ratio</th><th>Formula</th><th>Target (slides)</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2">1. Do I have enough liquidity to meet emergencies?</td><td>Current ratio</td><td>Monetary assets ÷ current liabilities</td><td>&gt; 1.0; aim for above 2.0</td></tr>
+          <tr><td>Month's living expenses covered ratio</td><td>Monetary assets ÷ (annual living expenditures ÷ 12)</td><td>3 to 6 months; less if enough credit and insurance</td></tr>
+          <tr><td rowspan="2">2. Can I meet my debt obligations?</td><td>Debt ratio</td><td>Total debt (liabilities) ÷ total assets</td><td>Should decrease as you get older</td></tr>
+          <tr><td>Long-term debt coverage ratio</td><td>Total income available for living expenses ÷ total long-term debt payments</td><td>Less than 2.5 is a red flag</td></tr>
+          <tr><td>3. Am I saving as much as I think I am?</td><td>Savings ratio</td><td>Income available for savings and investment ÷ income available for living expenditures</td><td>Higher is better; pay yourself first</td></tr>
+        </tbody></table></div>
+      <p class="tip">For the Tates: current ratio = 3,590 ÷ (350 + 1,150) = <b>2.39</b> (good); months covered = 3,590 ÷ (52,234 ÷ 12) = <b>0.82 months</b> (far below 3); debt ratio = 175,500 ÷ 300,190 = <b>0.58</b>; long-term debt coverage = 56,510 ÷ (19,656 + 2,588 + 1,600) = <b>2.37</b> (below 2.5: red flag); savings ratio = 4,276 ÷ 56,510 = <b>7.6%</b>. A good exam answer computes the ratio <i>and</i> judges it against the target.</p>
+      <p class="note extra">The slides don't say which payments count as "long-term debt payments". Here they are the mortgage ($19,656), car loan ($2,588) and college loan ($1,600) payments from Figure 2.6, the usual textbook reading.</p>
+    </article>
+
+    <article class="topic" id="ms-budget">
+      <div class="topic-head"><span class="tnum">2.7</span><h3>Record keeping, and putting it together in a cash budget</h3></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Why keep records</span><ul><li>Without records it's difficult to prepare taxes.</li><li>You track expenses and know how much and where you are spending.</li><li>It's easier for someone to step in during an emergency and understand your financial situation.</li></ul><span class="kicker">Record-keeping steps</span><ol><li>Track your financial dealings. Card expenditures are easy to track; cash expenditures are more difficult.</li><li>File and store your financial records so they are readily accessible.</li></ol></div>
+        <div class="mini"><span class="kicker">Putting it all together: budgeting</span><ul><li>Evaluate your financial health using the balance sheet and income statement, to set and to achieve financial goals.</li><li>Develop a plan of action and a cash budget using the income statement.</li><li>Monitor your progress using the balance sheet and income statement.</li></ul></div>
+      </div>
+      <div class="def">A <b>cash budget</b> is a plan for controlling cash inflows and outflows: it allocates amounts to different spending categories.</div>
+      <div class="pf-steps3"><div><b>1</b><span>Estimate anticipated after-tax income (take-home pay) from your most recent annual personal income statement.</span></div><div><b>2</b><span>Estimate living expenses, fixed and variable.</span></div><div><b>3</b><span>Income available for saving and investing = anticipated take-home pay − anticipated living expenditures.</span></div></div>
+      <p class="sub">Implementing it (slide 26): put it in place for a month; at month end compare actual spending in each category with the budget; decide whether to change the estimates or exert self-control; <b>stick to the budget with an envelope system</b>. Try it: set the envelopes, then spend through a simulated month.</p>
+      <div class="pf-envelope" id="ms-env"></div>
+    </article>
+
+    <article class="topic" id="ms-pro">
+      <div class="topic-head"><span class="tnum">2.8</span><h3>Hiring a professional financial planner</h3></div>
+      <p class="sub">More unique financial situations need professional help. Planners give advice and propose plans, but <b>you still need to know the basics and still bear ultimate responsibility</b>.</p>
+      <div class="pf-3c">
+        <div class="mini"><span class="kicker">Three ways to work with one</span><ol><li>Have your plan checked by a professional.</li><li>Work with a professional to develop a plan.</li><li>Leave it all in the hands of a pro.</li></ol></div>
+        <div class="mini"><span class="kicker">How planners are paid</span><ul><li><b>Fee-only</b>: you pay a fee; no commissions.</li><li><b>Fee-and-commission</b>: a fee plus commission on products sold.</li><li><b>Fee-offset</b>: commissions earned reduce the fee.</li><li><b>Commission-based</b>: paid only through commissions on products you buy.</li></ul></div>
+        <div class="mini"><span class="kicker">Choosing one</span><ul><li>Check accreditations: Personal Financial Specialist (PFS); Certified Financial Planner (CFP), FPAM; Chartered Financial Consultant (ChFC); Registered Financial Planner (RFP), MFPC; Shariah Registered Financial Planner (Shariah RFP), MFPC.</li><li>Check experience.</li><li>Referrals.</li></ul></div>
+      </div>
+      <div class="pf-conflict" id="ms-conflict"></div>
+      <p class="note">Slide 29 lists the Shariah accreditation as "Syariah Financial Planner (RFP)"; MFPC's designation is the Shariah Registered Financial Planner. The fee-model descriptions above are standard definitions; the slide only names them.</p>
+    </article>
+
+    <article class="topic" id="ms-take">
+      <div class="topic-head"><span class="tnum">2.9</span><h3>Takeaways and common misconceptions</h3></div>
+      <ul class="facts"><li>Use a balance sheet to determine the level of wealth accumulated on a given date.</li><li>Use an income statement to understand where money comes from and goes, to save enough to meet goals.</li><li>Use financial ratios as targets or standards in managing financial resources.</li><li>A sound record-keeping system makes tax preparation and tracking of spending easier.</li><li>Use a budget to plan and evaluate spending and saving.</li><li>Professional financial planners can help in validating or developing a plan.</li></ul>
+      <div class="myths">
+        <details class="myth"><summary><span class="mx">Myth</span><span>My car isn't an asset because I still owe on it.</span></summary><p><b>Actually:</b> Assets are your possessions even if you owe money on them. List the car at market value as an asset and the unpaid loan balance as a liability.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>A high income means high net worth.</span></summary><p><b>Actually:</b> Income is a flow (income statement); net worth is a stock (balance sheet). High earners who spend everything can have zero or negative net worth.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Net worth should be compared with other people's.</span></summary><p><b>Actually:</b> A good level of net worth depends on your own goals and your place in the life cycle. Compare it with your own previous balance sheets to gauge progress.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>A current ratio above 1 means I'm prepared for emergencies.</span></summary><p><b>Actually:</b> It only means you can pay this year's bills. Emergencies need 3–6 months of living expenses (months-covered ratio). The Tates have a current ratio of 2.39 but cover less than one month.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Hiring a planner means I don't need to understand my finances.</span></summary><p><b>Actually:</b> You still need to know the basics and bear ultimate responsibility. Know how your planner is paid, because commissions can bias recommendations.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== CHAPTER 3 ===================== -->
+  <section class="chapter" id="ch3" data-view="ch3" data-ch="3" data-name="Time value" data-title="Application of Time Value of Money in Personal Finance" data-sub="Compound interest, FV, rule of 72, compounding frequency, PV, annuities, amortised loans, perpetuities">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">03</span>
+      <span class="eyebrow">Chapter 3 · Lecture 3</span>
+      <h2>Application of Time Value of Money in Personal Finance</h2>
+      <p>Learning objectives: (1) explain the mechanics of compounding; (2) understand the power of time and the importance of the interest rate in compounding; (3) calculate the present value of money to be received in the future; (4) define an annuity and calculate its compound or future value.</p>
+    </div>
+
+    <article class="topic" id="tv-agt">
+      <div class="topic-head"><span class="tnum">3.1</span><h3>Real case: is the $1,000,000 prize really a million?</h3></div>
+      <p class="sub">America's Got Talent's "$1,000,000" prize "is payable over forty years, or the contestant may choose to receive the present cash value of such annuity." Option 1: $25,000 a year for 40 years (pre-tax). Option 2: a lump sum of about $430,000 (at a fixed 5%). Slide the discount rate: at what rate does the lump sum become the better deal?</p>
+      <div class="lab2"><div class="vz" id="agt-chart" style="min-height:300px"></div><aside class="panel" id="agt-p"></aside></div>
+      <div class="pf-formula">Everything in personal finance involves time value of money. <b>A ringgit received today is worth more than a ringgit received in the future</b>, so always compare money from different time periods at the same point in time.</div>
+    </article>
+
+    <article class="topic" id="tv-compound">
+      <div class="topic-head"><span class="tnum">3.2</span><h3>Compound interest: interest paid on interest</h3></div>
+      <div class="def"><b>Compound interest</b> is interest paid on interest: the reinvestment of interest paid on an investment's <b>principal</b> (the face value of the deposit, debt instrument or investment). The concept applies to any return that is reinvested. <b>Compounding</b> is the process of generating earnings on an asset's reinvested earnings.</div>
+      <p class="sub">Figure 3.1: $100 at 6% for 10 years. Green = the original $100, red = interest on the original $100 (simple interest), blue = <b>interest on interest</b>. Press Play, or switch to simple interest to see what compounding adds.</p>
+      <div class="controls"><label class="inl">Deposit <input type="number" id="ci-pv" value="100" min="1" step="1"></label><label class="inl">Rate % <input type="number" id="ci-r" value="6" min="0" max="50" step="0.5"></label><label class="inl">Years <input type="range" id="ci-n" min="1" max="40" value="10"><b id="ci-n-v" class="mono">10</b></label><div class="seg" role="group" aria-label="Interest type" id="ci-mode"><button type="button" data-m="c" aria-pressed="true">Compound</button><button type="button" data-m="s" aria-pressed="false">Simple</button></div><button class="btn primary" type="button" id="ci-play">Play</button></div>
+      <div class="vz pf-card" id="ci-chart" style="min-height:320px"></div>
+      <p class="steptext" id="ci-msg"></p>
+      <p class="tip">Slide 10's worked line: FV₂ = $100 + $6 + $6 + $0.36 = $112.36. The $0.36 is interest earned in year 2 on year 1's $6 of interest: that's compounding.</p>
+    </article>
+
+    <article class="topic" id="tv-fv">
+      <div class="topic-head"><span class="tnum">3.3</span><h3>Future value, and the future-value interest factor (FVIF)</h3></div>
+      <div class="def"><b>Future value (FV)</b>: the value of an investment at some point in the future. <b>Present value (PV)</b>: the current value, in today's ringgit, of a future sum of money.</div>
+      <div class="pf-formula">FV<sub>n</sub> = PV × (1 + i)<sup>n</sup> &nbsp;&nbsp;·&nbsp;&nbsp; FV<sub>n,i</sub> = PV × FVIF<sub>n,i</sub> &nbsp;&nbsp;·&nbsp;&nbsp; <span class="sub">n = number of years of compounding, i = annual rate</span></div>
+      <p class="sub">The timeline and the table are linked. Change PV, i or n; the arrows show each year's growth and the matching FVIF cell lights up (slide 11: FV<sub>10,5%</sub> = 100 × 1.629 = 162.9).</p>
+      <div class="controls"><label class="inl">PV <input type="number" id="fv-pv" value="100" min="0" step="1"></label><label class="inl">i % <input type="number" id="fv-i" value="5" min="0" max="30" step="1"></label><label class="inl">n <input type="number" id="fv-n" value="10" min="1" max="50" step="1"></label></div>
+      <div class="vz pf-card" id="fv-timeline" style="min-height:150px"></div>
+      <div class="pf-factor" id="fv-table"></div>
+    </article>
+
+    <article class="topic" id="tv-surface">
+      <div class="topic-head"><span class="tnum">3.4</span><h3>The power of time and rate, in 3D</h3></div>
+      <p class="sub">"The interest rate or the number of years that your money is compounded for increase future values." This surface is the FV of RM100 for every rate from 0% to 15% and every year from 0 to 40. Rotate it: the surface rises slowly along each edge but shoots up where <b>both</b> time and rate are high. Flip to 2D for a heat map with exact values.</p>
+      <div class="lab">
+        <div class="stage" id="st-tvm" style="height:440px"><span class="hint">Drag to rotate · tap the surface</span></div>
+        <aside class="panel" id="tvm-p"></aside>
+      </div>
+      <div class="pf-subhead">The rule of 72</div>
+      <div class="pf-formula">Years to double ≈ 72 ÷ annual interest rate (%) &nbsp;&nbsp;·&nbsp;&nbsp; e.g. 9% → 72 / 9 = 8 years</div>
+      <div class="pf-r72" id="tv-r72"></div>
+      <p class="note extra">The rule of 72 is an approximation. The exact doubling time is ln 2 ÷ ln(1 + i). It's very close between about 6% and 10%; at 1% the rule says 72 years but the truth is 69.7; at 24% it says 3 years but the truth is 3.2.</p>
+    </article>
+
+    <article class="topic" id="tv-freq">
+      <div class="topic-head"><span class="tnum">3.5</span><h3>Compounding more often than once a year</h3></div>
+      <div class="pf-formula">FV<sub>mn</sub> = PV × (1 + i/m)<sup>m×n</sup> &nbsp;&nbsp;·&nbsp;&nbsp; <span class="sub">m = compounding periods per year (2 semi-annual, 4 quarterly, 12 monthly, 365 daily)</span></div>
+      <p class="sub">Compounding may be quarterly, monthly, daily, or even continuous. The quoted rate is normally the annual one. <b>Money grows faster as the compounding period becomes shorter.</b> Slide 13's comparison, RM100 at 6% for 3 years:</p>
+      <div class="pf-freq" id="tv-freq-tbl"></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">"The daily double" (slide 14, Table 3.2)</span><p>1 cent at 100% compounded daily: day 1 $0.01, day 8 $1.28, day 15 $163.84, day 20 $5,242.88, day 25 $167,772.16, day 30 $5,368,709.12, day 31 $10,737,418.24. The interest rate plays a critical role in how much an investment grows.</p><div id="tv-daily"></div></div>
+        <div class="mini"><span class="kicker">Effective annual rate</span><p>What the compounding really earns in a year: EAR = (1 + i/m)<sup>m</sup> − 1. At 6%: annual 6.000%, semi-annual 6.090%, quarterly 6.136%, monthly 6.168%, daily 6.183%.</p><p class="sub" style="font-size:.85rem">Extra: the slides don't use the term EAR, but it's the cleanest way to compare deposits quoted with different compounding.</p></div>
+      </div>
+    </article>
+
+    <article class="topic" id="tv-pv">
+      <div class="topic-head"><span class="tnum">3.6</span><h3>Present value: what is future money worth today?</h3></div>
+      <div class="def"><b>Present value</b> strips away inflation to see what future cash flows are worth today. The <b>discount rate</b> is the interest rate used to bring future money back to the present: the inverse of compounding. PV is <b>inversely related</b> to both the number of years until payment and the discount rate.</div>
+      <div class="pf-formula">PV = FV<sub>n</sub> × 1 / (1 + i)<sup>n</sup> &nbsp;&nbsp;·&nbsp;&nbsp; PV<sub>n,i</sub> = FV × PVIF<sub>n,i</sub> &nbsp;&nbsp;·&nbsp;&nbsp; <span class="sub">slide 16: PV<sub>10,6%</sub> = 100 × 0.558 = 55.80</span></div>
+      <div class="pf-subhead">The TVM solver: like your financial calculator</div>
+      <p class="sub">Leave one box empty and press Solve. It shows the formula, the substituted numbers and the answer, the way you'd write it in the exam. Try the slide examples with the buttons.</p>
+      <div class="pf-tvm" id="tv-solver"></div>
+      <p class="note">Slide 18, Example 3 says you "currently only have RM77,520", but its answer table uses PV = RM77,250. With RM77,250 the answer is 11.04 years (as shown); with RM77,520 it's 11.00 years. Slide 17 gives RM55.84 by formula and slide 16 RM55.80 by table: the table's factors are rounded to 3 decimals.</p>
+    </article>
+
+    <article class="topic" id="tv-annuity">
+      <div class="topic-head"><span class="tnum">3.7</span><h3>Annuities: equal payments, every period</h3></div>
+      <div class="def">An <b>annuity</b> is a series of <b>equal</b> payments coming at the <b>end</b> of each period for a specific number of periods. Examples: regular deposits to a savings account, monthly home mortgage payments, monthly insurance payments, pension payments. An annuity offered by an insurance/takaful provider is a contract in which you pay a stream of contributions over time, to protect against outliving your income: a plan that provides regular income upon retirement.</div>
+      <div class="pf-two">
+        <div class="pf-formula">Future value of an annuity (compound annuity):<br>FVA = PMT × [((1 + i)<sup>n</sup> − 1) / i] = PMT × FVIFA<sub>n,i</sub></div>
+        <div class="pf-formula">Present value of an annuity:<br>PVA = (PMT / i) × [1 − 1 / (1 + i)<sup>n</sup>] = PMT × PVIFA<sub>n,i</sub></div>
+      </div>
+      <p class="sub">Table 3.4 and 3.6 animated: RM500 at the end of each of 5 years at 6%. Each payment is carried forward to year 5 (FV) or discounted back to year 0 (PV). Change the inputs and watch the arrows.</p>
+      <div class="controls"><div class="seg" role="group" aria-label="Direction" id="an-mode"><button type="button" data-m="fv" aria-pressed="true">Future value (Table 3.4)</button><button type="button" data-m="pv" aria-pressed="false">Present value (Table 3.6)</button></div><label class="inl">PMT <input type="number" id="an-pmt" value="500" min="1"></label><label class="inl">i % <input type="number" id="an-i" value="6" min="0" max="30" step="0.5"></label><label class="inl">n <input type="number" id="an-n" value="5" min="1" max="12"></label></div>
+      <div class="vz pf-card" id="an-chart" style="min-height:330px"></div>
+      <p class="steptext" id="an-msg"></p>
+      <div class="pf-ex" id="tv-annex"></div>
+      <p class="tip">Know which one to use from the question's wording: "How much will you <b>have</b>…" (accumulate) → FVA; "how much must you <b>put away each year</b> to have…" → solve FVA for PMT (sinking fund); "what is a stream of payments <b>worth today</b>" or "which is better, an annuity or a lump sum" → PVA; "what are the <b>loan payments</b>" → solve PVA for PMT.</p>
+    </article>
+
+    <article class="topic" id="tv-loan">
+      <div class="topic-head"><span class="tnum">3.8</span><h3>Amortised loans: paying off in equal instalments</h3></div>
+      <div class="def">You're not always on the receiving end of an annuity. <b>Amortised loans</b> are paid off in equal instalments: a portion of each instalment covers interest, and the remaining portion goes toward the loan principal.</div>
+      <p class="sub">Slide 27–28: RM16,000 car loan at 8% for 4 years → RM4,830.73 a year, total interest RM3,323. Try the RM350,000 mortgage (6%, 30 years, monthly) to see how long interest dominates.</p>
+      <div class="controls"><label class="inl">Loan <input type="number" id="am-pv" value="16000" min="100" step="100"></label><label class="inl">Rate % <input type="number" id="am-i" value="8" min="0" max="30" step="0.1"></label><label class="inl">Years <input type="number" id="am-n" value="4" min="1" max="40"></label><label class="inl">Payments/yr <select id="am-m"><option value="1" selected>1 (annual)</option><option value="12">12 (monthly)</option></select></label><button class="btn ghost" type="button" id="am-car">Car loan (slide 28 Ex 1)</button><button class="btn ghost" type="button" id="am-house">Mortgage (slide 28 Ex 2)</button></div>
+      <div class="lab2"><div class="vz" id="am-chart" style="min-height:300px"></div><aside class="panel" id="am-p"></aside></div>
+      <details class="pf-sched"><summary>Amortisation schedule</summary><div class="tbl" id="am-tbl"></div></details>
+      <p class="note">Slide 28 writes PMT = 16,000 / 3.32 = RM4,831, but the factor it just quoted is 3.312 (16,000 / 3.312 = RM4,830.92). The calculator answer RM4,830.73 uses the unrounded factor 3.3121.</p>
+    </article>
+
+    <article class="topic" id="tv-perp">
+      <div class="topic-head"><span class="tnum">3.9</span><h3>Perpetuities: an annuity that pays forever</h3></div>
+      <div class="pf-formula">PV of a perpetuity = PP / i &nbsp;&nbsp;·&nbsp;&nbsp; <span class="sub">PP = the constant annual payment; slide 29: $10 ÷ 0.05 = $200</span></div>
+      <p class="sub">Why does "forever" have a finite value? Each later payment is worth less today. Watch the PV of each year's payment shrink and the running total approach PP / i.</p>
+      <div class="controls"><label class="inl">Payment <input type="number" id="pp-pmt" value="10" min="1"></label><label class="inl">i % <input type="number" id="pp-i" value="5" min="0.5" max="30" step="0.5"></label></div>
+      <div class="vz pf-card" id="pp-chart" style="min-height:260px"></div>
+      <p class="tip">Perpetuities return in Chapter 5: a share that pays a constant dividend forever is valued with the same PP / i (the "perpetuity model"), and the constant-growth dividend model is a perpetuity whose payment grows.</p>
+    </article>
+
+    <article class="topic" id="tv-take">
+      <div class="topic-head"><span class="tnum">3.10</span><h3>Takeaways and common misconceptions</h3></div>
+      <ul class="facts"><li>The cornerstone of time value of money is compound interest.</li><li>Future value indicates how much investments will grow over time.</li><li>The interest rate or the number of years that money is compounded increase future values.</li><li>Present value tells you how much money needs to be invested now.</li><li>An annuity is an equal periodic payment of investment earnings or of instalment loans.</li></ul>
+      <div class="myths">
+        <details class="myth"><summary><span class="mx">Myth</span><span>Doubling the rate doubles the final amount.</span></summary><p><b>Actually:</b> It does far more. RM100 for 30 years: at 6% → RM574; at 12% → RM2,996, more than five times as much. Compounding makes the rate act like an exponent.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>6% compounded monthly is the same as 6% a year.</span></summary><p><b>Actually:</b> It earns slightly more (6.17% effective), because interest is added and starts earning sooner. Shorter compounding periods grow money faster.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>$25,000 × 40 years = $1,000,000, so the prize is a million.</span></summary><p><b>Actually:</b> Ringgit at different dates can't be added. At 5% those payments are worth about $429,000 today.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>With an equal-payment loan, I repay the same amount of principal each year.</span></summary><p><b>Actually:</b> The payment is equal, but early payments are mostly interest. The principal share grows each period as the balance falls.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>A higher discount rate makes the future money worth more today.</span></summary><p><b>Actually:</b> The opposite. PV is inversely related to both the discount rate and the number of years.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== CHAPTER 4 ===================== -->
+  <section class="chapter" id="ch4" data-view="ch4" data-ch="4" data-name="Tax" data-title="Tax Planning" data-sub="IRBM/LHDN, income classes, threshold, residency, SAS, Form BE/B, computation, reliefs, rebates, exemptions, Mr Samad">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">04</span>
+      <span class="eyebrow">Chapter 4 · Lecture 4</span>
+      <h2>Tax Planning</h2>
+      <p>Learning objectives: describe the income tax assessment system in Malaysia and the taxpayer's responsibilities; differentiate between annual income earned and chargeable income; give examples of tax reliefs and tax rebates; compute income tax payable by individuals.</p>
+    </div>
+
+    <article class="topic" id="tx-irbm">
+      <div class="topic-head"><span class="tnum">4.1</span><h3>The Malaysian tax system: IRBM (LHDN) and the Income Tax Act 1967</h3></div>
+      <div class="def">The <b>Inland Revenue Board of Malaysia (IRBM)</b>, or <b>Lembaga Hasil Dalam Negeri (LHDN)</b>, is one of the main revenue-collecting agencies of the Ministry of Finance. It was established under the <b>IRBM Act 1995</b> to give it more autonomy in financial and personnel management and to improve the quality and effectiveness of tax administration.</div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Direct taxes IRBM administers, under these Acts</span><ul><li>Income Tax Act 1967 (the <b>basic source of tax law</b>)</li><li>Petroleum (Income Tax) Act 1967</li><li>Real Property Gains Tax Act 1976</li><li>Promotion of Investments Act 1986</li><li>Stamp Act 1949</li><li>Labuan Business Activity Tax Act 1990</li></ul></div>
+        <div class="mini"><span class="kicker">Taxable income: the six classes (ITA 1967)</span><ol><li>Business gains / profits</li><li>Employment income</li><li>Dividends &amp; interest</li><li>Rents, royalties &amp; premiums</li><li>Annuities, pensions, other periodical payments</li><li>Catch-all category (income not classified above)</li></ol></div>
+      </div>
+      <p class="sub">Which class? Tap an income item and pick its class.</p>
+      <div class="pf-sort" id="tx-classgame"></div>
+    </article>
+
+    <article class="topic" id="tx-when">
+      <div class="topic-head"><span class="tnum">4.2</span><h3>When are you taxable? Employment and business income</h3></div>
+      <ul class="facts">
+        <li>Anyone earning annual employment income of <b>more than RM37,333</b> is eligible for <b>Monthly Tax Deduction (MTD)</b>, also called PCB.</li>
+        <li>The non-taxable threshold comes from deducting eligible reliefs and rebates from annual gross income. Basic reliefs cover the individual and dependent relatives, and for married people the husband/wife and children under 18.</li>
+        <li>The individual rebate (RM400) and spouse rebate (RM400, if applicable) apply only if <b>chargeable income is not more than RM35,000</b>.</li>
+      </ul>
+      <p class="sub">Slide 6's table, explained. Pick a household: the bar shows how the reliefs and rebate make income up to the threshold tax-free.</p>
+      <div class="lab2"><div class="vz" id="tx-thr" style="min-height:240px"></div><aside class="panel" id="tx-thr-p"></aside></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Employment income</span><p>Salary, wages, bonuses, director's fees, commission, allowances, gratuity, overtime, tips and other compensation. <b>Benefits in kind</b> from the employer: car, maid, handphone, driver (allowance). Compensation for loss of employment.</p></div>
+        <div class="mini"><span class="kicker">Business gains / profits</span><p>From a <b>sole proprietorship</b> or <b>partnership</b>: retail, direct selling, hawkers, agriculture, online business, writers, acting/singing/product ambassadors, clinics, legal firms and other professional services, commissions (e.g. insurance or unit trust agents). Proper yearly accounts are required: <b>business profit = revenue − expenses</b> (wages, employees' EPF/SOCSO, business insurance, premises rental).</p></div>
+      </div>
+    </article>
+
+    <article class="topic" id="tx-rates">
+      <div class="topic-head"><span class="tnum">4.3</span><h3>Who is taxable, and the progressive tax rate table</h3></div>
+      <ul class="facts"><li>Tax is charged for each year of assessment on income <b>accruing in or derived from Malaysia</b>. Income derived from outside Malaysia and received in Malaysia is tax exempt.</li><li>An individual whose total taxable income exceeds the threshold must register an income tax file.</li><li><b>Resident</b> individuals are taxed at the progressive rates below and can claim reliefs (Sections 45A–49, ITA 1967). <b>Non-residents</b> pay a <b>flat 30%</b> and get no reliefs. The main differences: (i) tax rate, (ii) personal reliefs, (iii) rebates.</li></ul>
+      <p class="sub">Drag the chargeable income. Each step of the staircase fills at its own rate, so only the ringgit <i>inside</i> a band pay that band's rate. Compare the <b>marginal</b> rate (on your next ringgit) with the <b>average</b> rate (tax ÷ income).</p>
+      <div class="controls"><label class="inl">Chargeable income (RM) <input type="range" id="rt-ci" min="0" max="250000" step="500" value="73400"></label><input type="number" id="rt-ci-n" value="73400" min="0" step="100" class="pf-num"><div class="seg" role="group" aria-label="Status" id="rt-res"><button type="button" data-m="r" aria-pressed="true">Resident</button><button type="button" data-m="n" aria-pressed="false">Non-resident</button></div></div>
+      <div class="lab2"><div class="vz" id="rt-chart" style="min-height:300px"></div><aside class="panel" id="rt-p"></aside></div>
+      <div class="tbl"><table class="num" id="rt-table"></table></div>
+      <p class="tip">Use the table in two steps: <b>tax on the first</b> (the band's lower limit, "Tax on the base amount") + <b>rate × the remainder</b>. For RM73,400: tax on the first RM70,000 = RM3,700; 19% × RM3,400 = RM646; total RM4,346.</p>
+    </article>
+
+    <article class="topic" id="tx-res">
+      <div class="topic-head"><span class="tnum">4.4</span><h3>Residency status: four ways to be a tax resident (Section 7, ITA 1967)</h3></div>
+      <p class="sub">Residence for tax is decided by <b>physical presence in Malaysia</b>, not nationality or citizenship. Sometimes the years before and after also count. Fill in the days and the checker tests all four rules.</p>
+      <div class="pf-resid" id="tx-resid"></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Rule</th><th>Resident if…</th></tr></thead>
+        <tbody>
+          <tr><td>7(1)(a)</td><td>In Malaysia for <b>182 days or more</b> in the basis year (not necessarily consecutive). Slide example: Brian, 59 days UK + <b>214 days Malaysia</b> + 92 days UK → resident.</td></tr>
+          <tr><td>7(1)(b)</td><td>Fewer than 182 days in the basis year, but that period is <b>linked to a period of 182 or more consecutive days</b> immediately before or after. Temporary absences don't break the link if they're for service matters (conferences, seminars), ill-health of the individual or immediate family, or social visits <b>not exceeding 14 days in aggregate</b>.</td></tr>
+          <tr><td>7(1)(c)</td><td><b>90 days or more</b> in the basis year, and either resident or in Malaysia for 90+ days in <b>any 3 of the 4 immediately preceding years</b>.</td></tr>
+          <tr><td>7(1)(d)</td><td><b>Not in Malaysia</b> at all in the basis year, but resident in the <b>following</b> year and in each of the <b>three immediately preceding</b> years.</td></tr>
+        </tbody></table></div>
+    </article>
+
+    <article class="topic" id="tx-duty">
+      <div class="topic-head"><span class="tnum">4.5</span><h3>Taxpayer responsibilities, self assessment and e-filing</h3></div>
+      <div class="pf-sas" id="tx-sas"></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Every taxable individual must</span><ul><li>Obtain and forward the Income Tax Return Form (ITRF).</li><li>Declare income and claim expenses.</li><li>Compute income tax payable.</li><li>Keep records for audit purposes: supporting documents for <b>7 years</b>.</li><li>Pay the income tax payable.</li></ul><p><b>Criminal offence</b>: failing to declare income within the stipulated period, or declaring the wrong amount (falsifying) on the return. <b>Civil offence</b>: failing to pay income tax within the stipulated time (30 April every year).</p></div>
+        <div class="mini"><span class="kicker">Documents to keep for audit</span><ul><li>EA form (statement of remuneration from a private employer) and/or EC form (government staff)</li><li>Receipts of insurance/takaful premiums</li><li>Internet bills; receipts for books and computers</li><li>Medical receipts (self, family, own parents)</li><li>Donation receipts</li><li>Zakat receipts (Muslims)</li><li>Other receipts for deductible claims</li><li>Tax computation worksheet</li></ul></div>
+      </div>
+      <div class="tbl"><table><thead><tr><th>Return form</th><th>Who</th><th>Deadline</th></tr></thead><tbody><tr><td><b>BE</b></td><td>Resident with income from <b>non-business</b> sources (e.g. employees)</td><td><b>30 April</b></td></tr><tr><td><b>B</b></td><td>Resident with <b>business</b> income</td><td><b>30 June</b></td></tr></tbody></table></div>
+      <p class="sub">E-filing was introduced by LHDN in 2010; there is now also m-filing (mobile app). Advantages: guaranteed data security, no lost mail, retrieve anywhere anytime, accurate tax calculation, faster refunds, faster and easier. Husband and wife may be assessed jointly.</p>
+    </article>
+
+    <article class="topic" id="tx-form">
+      <div class="topic-head"><span class="tnum">4.6</span><h3>From income to tax payable: the Form BE computation</h3></div>
+      <p class="sub">Slides 21–22 list the lines of the computation. Each line is a step down a waterfall. Tap a step to see what goes in it.</p>
+      <div class="pf-water" id="tx-water"></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Line</th><th>What it is (slides 23–24)</th></tr></thead>
+        <tbody>
+          <tr><td>B1</td><td><b>Employment income</b> (annual, from the EA form): wages, salary, remuneration, leave pay, fees, commission, bonus, gratuity, perquisites, allowances.</td></tr>
+          <tr><td>B2</td><td><b>Rents</b> (houses, shophouses, land, plant, machines, furniture, similar assets); <b>interest</b> from money deposited with financial institutions; <b>discounts</b> (e.g. Treasury bills); <b>royalties</b> for copyrights/patents (taxable above certain limits).</td></tr>
+          <tr><td>B3</td><td><b>Pensions</b> from Malaysia paid at 55 or compulsory retirement age (if more than one, only the highest is exempt); <b>annuities</b>; <b>other periodical payments</b>; <b>other gains or profits</b> (part-time broadcasting, lecturing, writing…).</td></tr>
+          <tr><td>B4 → B6</td><td>Aggregate income; less approved investment under the angel investor tax incentive.</td></tr>
+          <tr><td>B7</td><td>Less current year's business losses and <b>approved donations and gifts</b>: to the government, state government or local authorities; approved institutions; approved sports activities or bodies; projects of national interest approved by the Minister of Finance. Restricted to <b>7% of aggregate income</b> (B4) on the slide.</td></tr>
+          <tr><td>B8 → B10</td><td>Total income (self); plus total income transferred from husband/wife for joint assessment.</td></tr>
+          <tr><td>B11</td><td>Less <b>tax reliefs</b> → <b>chargeable income</b>.</td></tr>
+          <tr><td>B13–B14</td><td>Tax on the first … + tax on the balance at rate % = total income tax.</td></tr>
+          <tr><td>B15–B16</td><td>Less <b>rebates</b> (zakat/fitrah; levy for umrah/religious travel) = total income tax charged.</td></tr>
+          <tr><td>B17–B19</td><td>Less Section 110 (tax deducted at source) and Sections 132 &amp; 133 (double taxation relief) → <b>tax payable</b> (B18) or <b>tax repayable</b> (B19). Then less MTD already deducted → balance to pay, or refund.</td></tr>
+        </tbody></table></div>
+      <p class="note">Slide 24 caps approved donations at 7% of aggregate income. Current LHDN rules (and the mytaxmate checklist your lecturer linked) allow up to 10% of aggregate income. Use the slide's 7% unless told otherwise, and mention the 10% if asked about current rules.</p>
+    </article>
+
+    <article class="topic" id="tx-relief">
+      <div class="topic-head"><span class="tnum">4.7</span><h3>Tax reliefs for YA 2025: the hands-on checklist</h3></div>
+      <div class="def"><b>Tax reliefs</b> are set by LHDN: amounts you can deduct, for money spent in the assessment year, from total income. They reward activities the government encourages and lighten your financial load. <b>Reliefs reduce chargeable (taxable) income.</b> Planned properly, they save a significant amount of tax.</div>
+      <p class="sub">Tick what you spent and how much. Each relief is capped at its maximum, the total flows into chargeable income, and the tax saved is computed at your marginal rate. The slide's caps are the default; switch to the mytaxmate checklist to see where they differ (marked ⚑).</p>
+      <div class="controls"><div class="seg" role="group" aria-label="Relief source" id="rl-src"><button type="button" data-m="slide" aria-pressed="true">Slide list (L04 slides 26–27)</button><button type="button" data-m="mtm" aria-pressed="false">mytaxmate YA2025 checklist</button></div><label class="inl">Total income before reliefs (RM) <input type="number" id="rl-inc" value="60000" min="0" step="1000" class="pf-num"></label></div>
+      <div class="pf-relief" id="rl-list"></div>
+      <div class="pf-relief-sum" id="rl-sum"></div>
+      <div class="pf-links" data-links="mytaxmate,hasil"></div>
+      <p class="note">The slide's YA2025 list and the mytaxmate checklist disagree on several caps: disabled individual (slide RM6,000 vs RM7,000), disabled spouse (RM5,000 vs RM6,000), disabled child (the Samad example uses RM6,000 vs RM8,000), extra sports (RM500 vs RM1,000). The slide list also leaves out spouse relief (RM4,000), parents' medical (RM8,000, though the Samad example uses it), education and medical insurance (RM4,000) and the new first-home loan interest relief. The notes and quizzes follow the slides; ask your lecturer which figures the test will use.</p>
+    </article>
+
+    <article class="topic" id="tx-rrx">
+      <div class="topic-head"><span class="tnum">4.8</span><h3>Relief vs rebate vs exemption</h3></div>
+      <div class="pf-3c">
+        <div class="mini"><span class="kicker">Tax exemption</span><p>Income that is <b>exempted from being taxed</b> at all: e.g. interest from licensed banks, income remitted from outside Malaysia, dividends from government-approved unit trust funds.</p></div>
+        <div class="mini"><span class="kicker">Tax relief</span><p>A <b>deduction from total income</b> to arrive at chargeable income. It reduces the <b>income</b> that is taxed, so it saves (relief × your marginal rate).</p></div>
+        <div class="mini"><span class="kicker">Tax rebate</span><p>A deduction from the <b>tax amount itself</b>: it directly reduces tax payable, ringgit for ringgit. RM400 if chargeable income ≤ RM35,000; RM800 for joint assessment ≤ RM35,000; zakat and fitrah up to the amount of tax payable.</p></div>
+      </div>
+      <p class="sub">Same RM1,000, two treatments: watch how much tax each actually saves at different incomes.</p>
+      <div class="lab2"><div class="vz" id="rrx-chart" style="min-height:260px"></div><aside class="panel" id="rrx-p"></aside></div>
+      <p class="tip">The exam distinction in one line each: <b>exemption</b> = never counted as income; <b>relief</b> = subtracted from income before the rate table; <b>rebate</b> = subtracted from the tax after the rate table. That's why RM1,000 of zakat (a rebate) is worth RM1,000, while RM1,000 of lifestyle relief is worth only RM1,000 × your marginal rate.</p>
+    </article>
+
+    <article class="topic" id="tx-samad">
+      <div class="topic-head"><span class="tnum">4.9</span><h3>Worked example: Mr Samad's tax, line by line</h3></div>
+      <p class="sub">Slide 29: Mr Samad (45) is married to Halimah, a housewife. Children: Sham (15, secondary school) and Sue (20, disabled, diploma in IT at a local university). He paid zakat RM5,000 and his employer deducted RM200 a month MTD. Step through the slide's solution, then compare it with the same case using the slide's own YA2025 rate table.</p>
+      <div class="pf-samad" id="tx-samad-box"></div>
+      <div class="note"><b>Two problems with the slide's solution (worth checking with your lecturer):</b><ol><li><b>It uses an old rate table.</b> Slide 33 computes "tax on the first RM70,000 = RM4,600, balance at 21%". The YA2025 table on slide 11 gives RM3,700 + 19% for RM70,001–100,000. With the slide's own table, tax on RM73,400 = RM3,700 + RM646 = RM4,346. Zakat (RM5,000) then wipes the tax out entirely (a rebate can't exceed tax payable), so the full MTD of RM2,400 is refunded, not RM2,086.</li><li><b>It leaves out reliefs he can claim.</b> Spouse relief (RM4,000, Halimah has no income) and education &amp; medical insurance (he paid RM5,400; cap RM3,000–4,000) aren't claimed. Adding them lowers chargeable income further, but because zakat already covers all the tax, the refund stays RM2,400.</li></ol><p>The step-through shows the slide's version first (the one you may be marked against), then the corrected one.</p></div>
+    </article>
+
+    <article class="topic" id="tx-calc">
+      <div class="topic-head"><span class="tnum">4.10</span><h3>Your own tax return: the full calculator</h3></div>
+      <p class="sub">Every line of Form BE in one place. Fill in your income, reliefs, zakat and MTD; it computes chargeable income, tax, rebates and whether you pay or get a refund, and writes out the working. The joint vs separate comparison is at the bottom.</p>
+      <div class="pf-taxcalc" id="tx-calcbox"></div>
+      <p class="sub">Slide 34: "If your spouse is working and also paying tax, compare your income tax payable under separate assessments or a joint assessment, and choose the one that requires you to pay the least (generally, separate assessments bring more tax savings). You can do so using the e-filing calculators on LHDN's website."</p>
+    </article>
+
+    <article class="topic" id="tx-take">
+      <div class="topic-head"><span class="tnum">4.11</span><h3>Common misconceptions</h3></div>
+      <div class="myths">
+        <details class="myth"><summary><span class="mx">Myth</span><span>If I move into a higher tax bracket, all my income is taxed at the higher rate.</span></summary><p><b>Actually:</b> Malaysia's rates are progressive by band. Only the ringgit above RM70,000 are taxed at 19%; the first RM70,000 still costs RM3,700 in total. A raise never lowers your take-home pay.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Relief and rebate are the same thing.</span></summary><p><b>Actually:</b> A relief reduces chargeable <i>income</i>; a rebate reduces the <i>tax</i>. A RM400 rebate saves RM400; a RM400 relief saves RM400 × your marginal rate (as little as RM4 at 1%).</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Residency depends on citizenship.</span></summary><p><b>Actually:</b> It depends on physical presence (days in Malaysia), Section 7 ITA 1967. A foreigner present 182+ days is a resident; a Malaysian working abroad all year may not be.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>If MTD is deducted from my salary every month, I don't need to file.</span></summary><p><b>Actually:</b> MTD is only an advance payment (the "Pay" in Pay, Self Assess, File). You must still file Form BE by 30 April; that's where reliefs and rebates are claimed and any refund is made.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Zakat more than my tax gives me a refund of the difference.</span></summary><p><b>Actually:</b> The zakat rebate is limited to the tax payable. Excess zakat is not refunded (though MTD already paid is).</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>I only need receipts if LHDN asks this year.</span></summary><p><b>Actually:</b> Keep supporting documents for 7 years. Under self assessment, LHDN can audit later.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== CHAPTER 5 ===================== -->
+  <section class="chapter" id="ch5" data-view="ch5" data-ch="5" data-name="Stocks & bonds" data-title="Investing in Stocks and Bonds" data-sub="Reasons to invest, CDS account, brokerage, share classes, FTSE Bursa indices, P/E, dividend growth, DCF, HPR, DCA, risk, bond features, bond risks, Malaysian bond market">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">05</span>
+      <span class="eyebrow">Chapter 5 · Lecture 5 (+ bond notes, W1 Ch 1)</span>
+      <h2>Investing in Stocks and Bonds</h2>
+      <p>Learning objectives: (1) common reasons individuals invest; (2) classification and valuation of common stocks; (3) stock investment strategies; (4) risks associated with common stock; (5) investments in bonds and their risks; (6) bond valuation. "Investing in the stock market and bonds is all about risk and return. Sometimes, it's all about making a fortune."</p>
+    </div>
+
+    <article class="topic" id="sk-why">
+      <div class="topic-head"><span class="tnum">5.1</span><h3>Why invest, and what you can buy on Bursa Malaysia</h3></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Common reasons individuals invest</span><ul><li><b>Safety</b> needs</li><li><b>Income</b> needs</li><li><b>Growth</b> needs</li><li><b>Tax planning</b></li></ul><span class="kicker">Reasons for investing in stocks</span><ul><li>Flexibility to buy or sell part of your shares at any time</li><li>Diversification</li><li>Keeping pace with inflation</li><li>Considerable tax advantages</li></ul></div>
+        <div class="mini"><span class="kicker">Types of investment products (slide 5)</span><div class="chips" style="margin:4px 0 0"><span class="chip">Ordinary shares</span><span class="chip">Preference shares</span><span class="chip">Warrants</span><span class="chip">Exchange traded funds (ETFs)</span><span class="chip">Exchange traded bonds and sukuk (ETBS)</span><span class="chip">Business trusts</span><span class="chip">Stapled securities</span><span class="chip">Real estate investment trusts (REITs)</span><span class="chip">Commodity, equity and financial derivatives</span></div></div>
+      </div>
+      <p class="sub">Which need does each investor have? Match them.</p>
+      <div class="pf-sort" id="sk-needgame"></div>
+    </article>
+
+    <article class="topic" id="sk-open">
+      <div class="topic-head"><span class="tnum">5.2</span><h3>Getting started: a CDS account and a broker</h3></div>
+      <p class="sub">You must open a <b>Central Depository System (CDS) account</b> with an <b>Authorised Depository Agent (ADA)</b>, which is a stockbroking company. Follow the path from you to your shares.</p>
+      <div class="pf-path" id="sk-path"></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">The broker opens two accounts</span><ol><li><b>CDS account</b> (direct or nominee): records your buying and selling of shares.</li><li><b>Brokerage trading account</b> (conventional or Islamic): lets you trade shares through your broker.</li></ol><span class="kicker">Requirements</span><ul><li>Age 18 and above</li><li>Copy of IC</li><li>Bank slip</li><li>Pay slip or tax statement (if necessary)</li></ul></div>
+        <div class="mini"><span class="kicker">Choosing an online stock broker</span><ul><li>Brokerage fees</li><li>Types of trading accounts offered</li><li>Market access</li><li>Role of the stockbroker (remisier)</li></ul></div>
+      </div>
+      <p class="sub">Brokerage fee comparison (slide 7, fifthperson.com, 1 March 2022). Enter a trade size; the bars show what each broker would charge (the higher of rate × value and the minimum fee).</p>
+      <div class="controls"><label class="inl">Trade value (RM) <input type="range" id="br-v" min="500" max="200000" step="500" value="5000"></label><input type="number" id="br-v-n" value="5000" class="pf-num"></div>
+      <div class="vz pf-card" id="br-chart" style="min-height:520px"></div>
+      <p class="note extra">Only brokerage is shown. A real Bursa trade also pays a clearing fee (0.03%, capped) and stamp duty, which the slide doesn't list. Fees change; check the broker's current rates.</p>
+    </article>
+
+    <article class="topic" id="sk-class">
+      <div class="topic-head"><span class="tnum">5.3</span><h3>Classifying shares: ordinary vs preference, stock types, capitalisation</h3></div>
+      <div class="pf-cmp" id="sk-ordpref"></div>
+      <p class="sub">Ordinary vs preference shares, from the Edwin Lee &amp; Partners (lpplaw.my) guide your lecturer linked. Types of preference share: <b>redeemable</b> (company can buy back after a set period), <b>convertible</b> (convert to ordinary shares), <b>redeemable convertible</b>, <b>irredeemable convertible</b>. The Companies Act 2016 allows shares with different rights, stated in the company constitution or a subscription agreement.</p>
+      <div class="pf-subhead">Table 12.1: stock classifications. Match each company to its class.</div>
+      <div class="pf-sort" id="sk-classgame"></div>
+      <div class="tbl"><table><thead><tr><th>Classification</th><th>Characteristics</th></tr></thead><tbody>
+        <tr><td><b>Blue-chip</b></td><td>Issued by large, nationally known companies with sound financial histories of solid dividend and growth records.</td></tr>
+        <tr><td><b>Growth</b></td><td>Companies with sales and earnings growth well above their industry average; generally smaller, and many pay little dividend.</td></tr>
+        <tr><td><b>Income</b></td><td>Mature firms that pay relatively high dividends, with little increase in earnings.</td></tr>
+        <tr><td><b>Speculative</b></td><td>Carry considerably more risk and variability than a typical stock.</td></tr>
+        <tr><td><b>Cyclical</b></td><td>Earnings tend to move with the economy.</td></tr>
+        <tr><td><b>Defensive</b></td><td>Earnings not affected by swings in the economy; some perform better during downturns.</td></tr>
+        <tr><td><b>Large-, mid-, small-cap</b></td><td>By the size of the issuing firm: its capitalisation, or market value.</td></tr>
+      </tbody></table></div>
+      <div class="pf-links" data-links="lpplaw"></div>
+    </article>
+
+    <article class="topic" id="sk-index">
+      <div class="topic-head"><span class="tnum">5.4</span><h3>FTSE Bursa Malaysia indices, and what moves the KLCI</h3></div>
+      <p class="sub">Slides 11–12. The indices nest inside each other by size. Tap a layer.</p>
+      <div class="lab2"><div class="vz" id="ix-pyr" style="min-height:320px"></div><aside class="panel" id="ix-p"></aside></div>
+      <p class="sub">Slide 10 overlays Brent crude oil futures (USD) with the FBM KLCI: Malaysia's index has historically moved with oil prices, because oil and gas and related firms are a big part of the economy and of government revenue. The slide's point is that the market responds to the economy, not that oil is the only driver.</p>
+    </article>
+
+    <article class="topic" id="sk-value">
+      <div class="topic-head"><span class="tnum">5.5</span><h3>Valuing a share: P/E, dividend growth model, DCF, holding period return</h3></div>
+      <div class="pf-tabsbox" id="sk-val"></div>
+      <p class="tip">Valuation questions in a test usually give you D₀, g, and either rₑ or (r<sub>f</sub>, β, r<sub>m</sub>). Order: (1) CAPM for rₑ; (2) D₁ = D₀(1 + g); (3) P* = D₁ / (rₑ − g); (4) compare P* with the market price: P* above price → undervalued (buy); below → overvalued. The model only works if rₑ &gt; g.</p>
+    </article>
+
+    <article class="topic" id="sk-method">
+      <div class="topic-head"><span class="tnum">5.6</span><h3>Methods of investing: fundamental vs technical, dollar cost averaging, margin, short selling</h3></div>
+      <div class="pf-4c">
+        <div class="mini"><span class="kicker">Fundamental analysis</span><p>Values the company: earnings, dividends, management, industry, the economy. Asks: is this a good price for what the business is worth?</p></div>
+        <div class="mini"><span class="kicker">Technical analysis</span><p>Studies price and volume patterns and trends in charts to time buying and selling, rather than the business itself.</p></div>
+        <div class="mini"><span class="kicker">Margin trading</span><p>Buying shares partly with money borrowed from the broker. Gains <i>and</i> losses are magnified; a fall can trigger a margin call.</p></div>
+        <div class="mini"><span class="kicker">Short selling</span><p>Selling borrowed shares, hoping to buy them back cheaper later. Profits when the price falls; the loss is unlimited if it rises.</p></div>
+      </div>
+      <p class="sub"><b>Dollar cost averaging (DCA)</b>: invest a fixed amount at regular intervals regardless of price. You automatically buy more units when the price is low and fewer when it's high, so your <b>average cost per unit is below the average price</b>. Pick a price path and compare it with investing everything at the start.</p>
+      <div class="controls"><div class="seg" role="group" aria-label="Price path" id="dca-path"><button type="button" data-m="vol" aria-pressed="true">Up and down</button><button type="button" data-m="up" aria-pressed="false">Steady rise</button><button type="button" data-m="dip" aria-pressed="false">Crash then recover</button><button type="button" data-m="rand" aria-pressed="false">Random</button></div><label class="inl">Monthly amount (RM) <input type="number" id="dca-amt" value="500" min="10" step="10" class="pf-num"></label></div>
+      <div class="lab2"><div class="vz" id="dca-chart" style="min-height:300px"></div><aside class="panel" id="dca-p"></aside></div>
+      <div class="pf-subhead">Leverage in one picture: margin trading</div>
+      <div class="lab2"><div class="vz" id="mg-chart" style="min-height:220px"></div><aside class="panel" id="mg-p"></aside></div>
+      <div class="mini"><span class="kicker">As an investor, what should you know? (slide 21)</span><ul><li><b>Value</b>: is this a good price for this stock?</li><li><b>Quality</b>: is this firm in a position to stay profitable into the future?</li><li><b>Strengths and weaknesses</b>: what are they, and are they likely to get better or worse?</li><li><b>Threats and opportunities</b>: what are they, and are they likely to get better or worse?</li></ul></div>
+      <p class="note extra">The descriptions of the four methods and the margin example go beyond the slides, which only name them.</p>
+    </article>
+
+    <article class="topic" id="sk-risk">
+      <div class="topic-head"><span class="tnum">5.7</span><h3>Risks of common stocks: time horizon changes everything</h3></div>
+      <ul class="facts"><li>Short-term investments in stocks are very risky.</li><li>Holding stocks longer reduces the variability of the average annual return.</li><li>Investors can afford more risk as their time horizon increases: they have more opportunities to adjust saving, consumption and work habits.</li></ul>
+      <p class="sub">Simulate it: 400 investors each hold a stock fund whose yearly return averages 9% with a 20% standard deviation. The band shows the range of their <b>average annual</b> return for each holding period. Press Run again for a new sample.</p>
+      <div class="lab2"><div class="vz" id="hz-chart" style="min-height:300px"></div><aside class="panel" id="hz-p"></aside></div>
+      <p class="note extra">The 9% / 20% figures are illustrative assumptions, roughly a broad stock market's long-run history, not a forecast.</p>
+    </article>
+
+    <article class="topic" id="bd-basics">
+      <div class="topic-head"><span class="tnum">5.8</span><h3>Bonds: features, types and terminology</h3></div>
+      <div class="def">A <b>bond</b> is a debt instrument requiring the issuer (debtor, borrower) to repay the lender/investor the amount borrowed plus interest over a specified period. It is an "I owe you" certificate: the issuer will pay back the <b>principal</b> plus the return (<b>coupon</b>) to the bondholder at the <b>maturity date</b>.</div>
+      <p class="sub">Tap each part of the bond certificate (slide 24's terminology, plus the features from the W1 bond notes).</p>
+      <div class="pf-bond" id="bd-cert"></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Types of bonds (L05 slide 23)</span><ul><li><b>Fixed-rate</b>, <b>floating-rate</b> and <b>zero-coupon</b> bonds</li><li>Bonds with <b>redeemable</b> features</li><li><b>Convertible</b> bonds</li><li>Bonds with <b>warrants</b></li></ul></div>
+        <div class="mini"><span class="kicker">Bond features (W1 notes, Fabozzi)</span><ul><li><b>Type of issuer</b>: federal government and its agencies, municipal governments, corporations (domestic and foreign).</li><li><b>Term to maturity</b>: the date the issuer redeems the bond by paying the principal; the indenture may let either side alter it.</li><li><b>Principal and coupon rate</b>: principal (par) value repaid at maturity; coupon rate is the yearly nominal rate; zero-coupon pays all interest at maturity as the gap between par and price; floating-rate coupons reset: reference rate + quoted margin (e.g. LIBOR); linkers are tied to inflation; inverse floaters move opposite to rates.</li><li><b>Amortisation feature</b>: principal repaid at maturity, or over the bond's life on an amortisation schedule (measured by weighted average life).</li><li><b>Embedded options</b>: call provision (issuer may retire early), put provision (holder may sell back at par), convertible (exchange for the issuer's shares), exchangeable (exchange for another company's shares).</li><li><b>Describing an issue</b>: a 9-character CUSIP number (6 issuer + 2 issue + 1 check digit); CINS uses 12 characters for foreign securities.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="topic" id="bd-price">
+      <div class="topic-head"><span class="tnum">5.9</span><h3>Bond valuation: price is the PV of the coupons and the par value</h3></div>
+      <div class="pf-formula">Bond price = C × [1 − 1/(1 + r)<sup>n</sup>] / r + Par / (1 + r)<sup>n</sup> &nbsp;&nbsp;·&nbsp;&nbsp; <span class="sub">C = annual coupon (coupon rate × par), r = market yield, n = years to maturity</span></div>
+      <p class="sub">It's Chapter 3 again: the coupons are an annuity (PVA) and the par value is a lump sum (PV). Move the market yield and watch the see-saw: when market rates rise above the coupon rate, the price falls below par (discount), and vice versa (premium). The 3D surface shows price for every yield and maturity: long bonds swing far more.</p>
+      <div class="controls"><label class="inl">Par (RM) <input type="number" id="bp-par" value="1000" min="100" step="100" class="pf-num"></label><label class="inl">Coupon rate % <input type="range" id="bp-c" min="0" max="12" step="0.25" value="5"><b id="bp-c-v" class="mono">5%</b></label><label class="inl">Market yield % <input type="range" id="bp-y" min="0.5" max="12" step="0.25" value="5"><b id="bp-y-v" class="mono">5%</b></label><label class="inl">Years to maturity <input type="range" id="bp-n" min="1" max="30" step="1" value="10"><b id="bp-n-v" class="mono">10</b></label></div>
+      <div class="pf-seesaw" id="bp-seesaw"></div>
+      <div class="lab">
+        <div class="stage" id="st-bond" style="height:420px"><span class="hint">Drag to rotate · price vs yield vs maturity</span></div>
+        <aside class="panel" id="bp-p"></aside>
+      </div>
+      <p class="note extra">The slides list "bond valuation" as an objective but give no formula; the one above is the standard annual-coupon bond price. Malaysian government bonds actually pay coupons semi-annually: halve the coupon and the yield, and double n.</p>
+    </article>
+
+    <article class="topic" id="bd-risk">
+      <div class="topic-head"><span class="tnum">5.10</span><h3>Risks of investing in bonds</h3></div>
+      <p class="sub">L05 lists four: <b>interest rate risk, credit risk, currency risk, liquidity risk</b>. The W1 bond notes (Fabozzi, ch. 1) list nine. Tap a risk for what it means and a Malaysian example.</p>
+      <div class="pf-riskgrid" id="bd-risks"></div>
+    </article>
+
+    <article class="topic" id="bd-my">
+      <div class="topic-head"><span class="tnum">5.11</span><h3>The Malaysian bond market</h3></div>
+      <ul class="facts"><li>The Malaysian bond market is the <b>third largest in Asia</b>, after Japan and South Korea (W1 notes, World Bank 2020).</li><li>Its development is supported by growth in <b>Islamic bonds (sukuk)</b>.</li><li>It is broadly categorised into <b>government</b> and <b>corporate</b> bonds.</li><li>Information sources: Bond Info Hub (Bank Negara), Asian Bonds Online, and <b>BIX Malaysia</b> (Bond+Sukuk Information Exchange): prices, yields, MARC and RAM ratings, a price/yield calculator, and tutorials showing retail investors can buy bonds and sukuk from as little as RM1,000.</li><li>L05 takeaway: "Malaysia bonds is one of the stable investments, but there are risks of investment in bonds."</li></ul>
+      <div class="pf-links" data-links="bix,wb-bond"></div>
+    </article>
+
+    <article class="topic" id="sk-take">
+      <div class="topic-head"><span class="tnum">5.12</span><h3>Takeaways and common misconceptions</h3></div>
+      <ul class="facts"><li>Common stocks over time outperform all other investments.</li><li>Common stocks can be blue-chip, growth, income, speculative, defensive, large- to small-cap.</li><li>A number of methods can be used to determine the value of a stock.</li><li>Use one or more strategies, such as fundamental vs technical analysis and dollar cost averaging.</li><li>Malaysian bonds are one of the stable investments, but bonds carry risks.</li></ul>
+      <div class="myths">
+        <details class="myth"><summary><span class="mx">Myth</span><span>A low P/E always means a cheap, good stock.</span></summary><p><b>Actually:</b> A low P/E can mean investors see high risk or poor prospects. P/E reflects how much investors will pay per ringgit of earnings; compare it with similar firms and the firm's own history.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Bonds are risk-free.</span></summary><p><b>Actually:</b> If you sell before maturity after rates rise, you take a capital loss (interest rate risk, the major bond risk). There's also credit, inflation, liquidity, call and reinvestment risk.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>When interest rates rise, my bond is worth more.</span></summary><p><b>Actually:</b> Bond prices move opposite to market yields. New bonds pay more, so your lower-coupon bond must sell at a discount.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Preference shares carry the same votes as ordinary shares.</span></summary><p><b>Actually:</b> Preference shareholders usually have no vote, in exchange for a fixed dividend paid first and priority over ordinary shareholders if the company is wound up.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Dollar cost averaging guarantees a profit.</span></summary><p><b>Actually:</b> It lowers your average cost relative to the average price and removes timing stress. In a steadily rising market, a lump sum at the start does better, and in a falling market you still lose.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Stocks are too risky for a young investor.</span></summary><p><b>Actually:</b> Short holding periods are very risky, but the variability of the average annual return falls as the holding period lengthens, and the young have the longest horizons.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== CHAPTER 6 ===================== -->
+  <section class="chapter" id="ch6" data-view="ch6" data-ch="6" data-name="Unit trusts" data-title="Investment in Unit Trusts" data-sub="Pooling, pros and cons, fund types, how you earn, structure, open/closed/ETF, investing methods, fees, NAV, total return, PTR, risks, buying, prospectus">
+    <div class="ch-head">
+      <span class="num" aria-hidden="true">06</span>
+      <span class="eyebrow">Chapter 6 · Lecture 6</span>
+      <h2>Investment in Unit Trusts</h2>
+      <p>Learning objectives: (1) weigh the advantages and disadvantages of investing in mutual funds; (2) differentiate between types of mutual funds; (3) calculate mutual fund returns; (4) classify mutual funds according to objectives; (5) select a mutual fund that's right for you. (Lecture by Adilah A. Wahab (PhD) and Koh Hsieng Yang Eric (PhD), Department of Finance, FBE, UM.)</p>
+    </div>
+
+    <article class="topic" id="ut-what">
+      <div class="topic-head"><span class="tnum">6.1</span><h3>What a unit trust is: everyone's money in one pool</h3></div>
+      <div class="def"><b>Mutual funds</b> or <b>unit trusts</b> are investment schemes that collectively <b>pool money</b> from institutional and retail investors to invest in asset portfolios of equity, bonds and other financial securities. Each investor in a unit trust scheme (UTS) owns <b>units</b>. UTSs are managed by professional <b>fund managers</b> hired by <b>unit trust management companies (UTMCs)</b>. In Malaysia, UTMCs and Institutional Unit Trust Advisers (IUTAs) are governed by the <b>Securities Commission (SC)</b>.</div>
+      <p class="sub">Watch the pool. Add investors; their money becomes units at the current NAV, the manager buys a portfolio, and when the portfolio moves every unit moves with it.</p>
+      <div class="pf-pool" id="ut-pool"></div>
+      <p class="sub">Slide 4: unit trusts are the top capital market product among youth (ages 18–40), according to the SC's Youth Capital Market Survey 2022 (reported by The Edge Markets).</p>
+    </article>
+
+    <article class="topic" id="ut-pros">
+      <div class="topic-head"><span class="tnum">6.2</span><h3>Why invest in unit trusts, and the catch</h3></div>
+      <div class="pf-scale" id="ut-scale"></div>
+      <p class="tip">Exam-ready list: advantages = <b>diversification, professional management, small capital outlay, liquidity, flexibility, service</b>; disadvantages = <b>partial loss of control, fees and charges, investment risks</b>.</p>
+    </article>
+
+    <article class="topic" id="ut-types">
+      <div class="topic-head"><span class="tnum">6.3</span><h3>Types of unit trust funds in Malaysia</h3></div>
+      <p class="sub">Slide 7 lists eight. They sit on a risk–return line. Tap a fund type to see what it holds and who it suits.</p>
+      <div class="lab2"><div class="vz" id="ut-map" style="min-height:330px"></div><aside class="panel" id="ut-map-p"></aside></div>
+    </article>
+
+    <article class="topic" id="ut-earn">
+      <div class="topic-head"><span class="tnum">6.4</span><h3>"Mutual fund-amentals": how a fund works and how you make money</h3></div>
+      <ul class="facts"><li>A mutual fund pools money from investors with similar financial goals: you invest in a diversified, professionally managed portfolio run to set goals.</li><li>Investment objectives are clearly stated (slide 9 links Manulife Investment's list of funds as an example).</li></ul>
+      <div class="pf-3c">
+        <div class="mini"><span class="kicker">1 · Price rises</span><p>As the value of the securities in the fund increases, the value of each unit (NAV) rises.</p></div>
+        <div class="mini"><span class="kicker">2 · Income distributions</span><p>Dividends or interest paid by the companies the fund holds are passed to unitholders.</p></div>
+        <div class="mini"><span class="kicker">3 · Capital gains distributions</span><p>When the fund sells a security for more than it paid, the gain is distributed.</p></div>
+      </div>
+      <p class="sub">Who's who (slide 11): the fund is set up as a corporation or trust; shareholders elect a board of directors; it is run by a <b>management company</b>; each fund hires an <b>investment adviser</b> (fund manager); and it contracts with a <b>custodian</b> (trustee, holds the assets), a <b>transfer agent</b> (keeps unitholder records) and an <b>underwriter</b> (distributes units). Tap a box.</p>
+      <div class="lab2"><div class="vz" id="ut-org" style="min-height:300px"></div><aside class="panel" id="ut-org-p"></aside></div>
+    </article>
+
+    <article class="topic" id="ut-oce">
+      <div class="topic-head"><span class="tnum">6.5</span><h3>Open-end, closed-end and exchange-traded funds</h3></div>
+      <div class="pf-oce" id="ut-oce-box"></div>
+      <p class="note">The slide gives examples only: open-end, ASB and ASM; closed-end, "Companies Act 2016" (closed-end funds in Malaysia are listed companies on Bursa); ETFs tracking the FBM KLCI or the Dow Jones. ASB is a fixed-price fund (RM1 per unit) run by PNB, which makes it unusual among open-end funds. The descriptions are standard definitions.</p>
+    </article>
+
+    <article class="topic" id="ut-how">
+      <div class="topic-head"><span class="tnum">6.6</span><h3>Ways to invest in unit trusts</h3></div>
+      <div class="pf-4c">
+        <div class="mini"><span class="kicker">Lump sum</span><p>One payment, e.g. into ASB or ASM.</p></div>
+        <div class="mini"><span class="kicker">Dollar cost averaging (DCA)</span><p>A fixed amount at regular intervals; see 5.6 for how it lowers your average cost per unit.</p></div>
+        <div class="mini"><span class="kicker">EPF withdrawals</span><p>Use part of your EPF savings through the EPF Members Investment Scheme with approved funds.</p></div>
+        <div class="mini"><span class="kicker">Taking a loan</span><p>Borrow to invest (e.g. ASB financing). Gains and losses are magnified, and the loan must be repaid whatever the fund does.</p></div>
+      </div>
+      <p class="note extra">Only the four headings are on the slide; the explanations are added.</p>
+    </article>
+
+    <article class="topic" id="ut-cost">
+      <div class="topic-head"><span class="tnum">6.7</span><h3>The cost of unit trust investing: watch the fees compound</h3></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Costs (slide 14)</span><ul><li><b>Initial service charge</b> (sales charge), on each purchase</li><li><b>Exit fee</b> (redemption charge)</li><li><b>Annual management fee</b></li><li><b>Trustee fee</b></li><li><b>Switching fee</b></li><li>Other fund expenses: auditors' fees, amendment of the trust deed</li></ul></div>
+        <div class="mini"><span class="kicker">Why they matter</span><p>A sales charge is paid once, but annual fees come off every year, so they compound against you just like returns compound for you. "Be very wary of mutual fund expenses."</p></div>
+      </div>
+      <p class="sub">Two funds earn the same 7% a year before costs. Change the charges and see the gap after 20 years.</p>
+      <div class="controls"><label class="inl">Invest (RM) <input type="number" id="fee-amt" value="10000" min="100" step="100" class="pf-num"></label><label class="inl">Gross return % <input type="number" id="fee-r" value="7" min="0" max="20" step="0.5" class="pf-num"></label><label class="inl">Years <input type="range" id="fee-n" min="1" max="40" value="20"><b id="fee-n-v" class="mono">20</b></label></div>
+      <div class="pf-two pf-feeinputs" id="fee-in"></div>
+      <div class="lab2"><div class="vz" id="fee-chart" style="min-height:300px"></div><aside class="panel" id="fee-p"></aside></div>
+      <p class="note extra">Default charges are typical Malaysian equity fund figures (sales charge up to about 5.5%, management fee about 1.5% a year, trustee fee about 0.08% a year); the slide doesn't give rates. Check each fund's prospectus.</p>
+    </article>
+
+    <article class="topic" id="ut-nav">
+      <div class="topic-head"><span class="tnum">6.8</span><h3>Measuring a fund: NAV, total return and portfolio turnover</h3></div>
+      <div class="pf-formula">NAV per unit = (Value of fund assets − Value of fund liabilities) ÷ Number of units outstanding</div>
+      <div class="pf-formula">Total return = [Dividend + Capital gains distribution + (Ending NAV − Beginning NAV)] ÷ Beginning NAV</div>
+      <div class="pf-formula">Portfolio turnover ratio (PTR) = ½ × (Total fund sales + Total fund purchases) ÷ Average fund size (daily basis)</div>
+      <div class="pf-tabsbox" id="ut-calc"></div>
+      <p class="tip">PTR tells you how actively the manager trades: a PTR of 1.0 means the fund turned over its whole portfolio once in the period. High turnover means more trading costs (which come out of the fund) and suggests an active strategy.</p>
+      <p class="note">Slide 15 also writes NAV per unit = (initial allocation + return) ÷ units outstanding, an alternative way of counting the fund's net assets. Figure 14.4 (slide 24) shows a typical online fund quote: name and ticker, NAV, NAV change, 1-day return, YTD total return and category.</p>
+    </article>
+
+    <article class="topic" id="ut-risk">
+      <div class="topic-head"><span class="tnum">6.9</span><h3>Risks of investing in unit trusts</h3></div>
+      <div class="pf-riskgrid" id="ut-risks"></div>
+    </article>
+
+    <article class="topic" id="ut-buy">
+      <div class="topic-head"><span class="tnum">6.10</span><h3>Buying a fund: four steps, a checklist and the prospectus</h3></div>
+      <div class="pf-steps4" id="ut-steps"></div>
+      <div class="pf-two">
+        <div class="mini"><span class="kicker">Checklist 14.1: before you buy, can you answer these?</span><div class="pf-check" id="ut-check"></div></div>
+        <div class="mini"><span class="kicker">What the UTS prospectus tells you (slides 21–23)</span><ul><li>Name, type of fund and financial year end</li><li>Investment objective</li><li>Investment policy and strategy</li><li>The benchmark index</li><li>Risks of the UTS</li><li>Distribution policy</li><li>Fees and charges</li><li>Information about the management company</li></ul><p class="sub" style="font-size:.85rem">Slide 23's example: the Affin Hwang Aiiman Growth Fund prospectus (an equity Shariah growth fund benchmarked to the FBM EMAS Shariah index, with at least 70% in equities).</p></div>
+      </div>
+      <p class="note">Slide 18 suggests buying through a "mutual fund supermarket such as Fidelity or Charles Schwab", which are US platforms. Malaysian equivalents are fund platforms such as FSMOne, or buying directly from the UTMC or through an IUTA (usually a bank). Table 14.5 (slide 19) lists US fund screeners (WSJ, Yahoo Finance, Morningstar).</p>
+    </article>
+
+    <article class="topic" id="ut-take">
+      <div class="topic-head"><span class="tnum">6.11</span><h3>Takeaways and common misconceptions</h3></div>
+      <ul class="facts"><li>When you buy a mutual fund, you buy a share of a very large portfolio, which goes up and down as the fund's investments go up and down.</li><li>Be very wary of mutual fund expenses and the risks involved.</li><li>Funds are classified according to objective.</li><li>When selecting a fund, determine your goals, find funds that meet your objectives, and evaluate.</li></ul>
+      <div class="myths">
+        <details class="myth"><summary><span class="mx">Myth</span><span>A unit trust is guaranteed because professionals manage it.</span></summary><p><b>Actually:</b> Professional management doesn't remove market risk; there's even management risk (the manager may choose badly). Your units rise and fall with the portfolio.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>A fund with a lower NAV per unit is cheaper and better value.</span></summary><p><b>Actually:</b> NAV per unit just divides the fund's net assets by the units outstanding. RM1,000 buys the same share of the portfolio whatever the unit price; what matters is return after costs.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>A 1.5% management fee is too small to matter.</span></summary><p><b>Actually:</b> It comes off every year and compounds. Over 20 years it can take a quarter or more of your final value (try 6.7).</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Total return is just the change in NAV.</span></summary><p><b>Actually:</b> Total return also counts dividends and capital gains distributions paid out. A fund can pay a big distribution and its NAV drops by the same amount.</p></details>
+        <details class="myth"><summary><span class="mx">Myth</span><span>Past performance tells you which fund will win next.</span></summary><p><b>Actually:</b> The slides say evaluate past performance <i>and</i> scrutinise costs, risk and fit with your objectives. Costs are certain; past returns are not a promise.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== PROBLEM GYM ===================== -->
+  <section class="chapter" id="gym" data-view="gym">
+    <div class="ch-head"><span class="num" aria-hidden="true">Σ</span><span class="eyebrow">Hands-on · calculations</span><h2>Problem Gym</h2><p>The midterm will make you calculate. Every problem here is generated fresh with new numbers, in the style of the lecture examples. Type your answer (to the nearest ringgit or two decimals), check it, and open the full working. Your streak and accuracy per topic are saved in this browser.</p></div>
+    <article class="topic" id="gym-box" data-side="Generated problems" data-n="Σ">
+      <div class="gym-top"><div class="tabs" id="gym-topics" role="tablist" aria-label="Problem topic"></div><div class="gym-stats" id="gym-stats"></div></div>
+      <div class="gym-card" id="gym-card"></div>
+      <p class="note extra">Answers are marked correct within 0.5% (ringgit answers within at least RM1; ratios and rates to the decimals asked), so rounding the factor tables to three decimals still counts. Tax problems use the YA2025 rate table from slide 11 and the slide's relief caps.</p>
+    </article>
+    <article class="topic" id="gym-sheet" data-side="Formula sheet" data-n="ƒ">
+      <div class="topic-head"><h3>Formula sheet: everything you need to calculate, on one page</h3></div>
+      <div class="pf-fsheet" id="gym-fsheet"></div>
+    </article>
+  </section>
+
+  <!-- ===================== PRACTICE ===================== -->
+  <section class="chapter" id="practice" data-view="practice">
+    <div class="ch-head"><span class="num" aria-hidden="true">✓</span><span class="eyebrow">Practice · Midterm (Lectures 1–6)</span><h2>Revise and test yourself</h2><p>Flashcards, a chapter quiz, a timed exam, the test drill with negative marking and written questions, the lecturer's links, and what the slides get wrong. Calculations are in the Problem Gym.</p></div>
+    <div class="phub">
+      <a href="#glossary"><b>Glossary &amp; flashcards</b><small>Every term, searchable, or one card at a time</small></a>
+      <a href="#quiz"><b>Quiz &amp; timed exam</b><small>Pick a chapter or mix them all</small></a>
+      <a href="#drill"><b>Midterm test drill</b><small>120 MCQs with negative marking, 32 written questions with model answers, last-minute facts</small></a>
+      <a href="#gym"><b>Problem Gym</b><small>Unlimited generated calculation problems with full working</small></a>
+      <a href="#links"><b>Course links</b><small>Videos and sites your lecturer shared, by chapter</small></a>
+      <a href="#gaps"><b>Slide gaps</b><small>Errors, outdated figures and unclear points to ask about</small></a>
+    </div>
+  </section>
+
+  <section class="chapter" id="glossary" data-view="practice">
+    <div class="ch-head"><span class="eyebrow">Reference</span><h2>Glossary</h2><p>Every term from all six lectures in one place. Search, filter by chapter, or switch to flashcards.</p></div>
+    <article class="topic">
+      <div class="gloss-bar"><input type="text" id="gloss-q" placeholder="Search a term, e.g. net worth, annuity, rebate, NAV" aria-label="Search glossary"><div class="tabs" id="gloss-f"></div><div class="seg" id="gloss-v" role="group" aria-label="Glossary view"><button type="button" data-v="list" aria-pressed="true">List</button><button type="button" data-v="cards" aria-pressed="false">Flashcards</button></div></div>
+      <div class="fc-wrap" id="fc" hidden>
+        <div class="fc-stats" id="fc-stats"></div>
+        <button type="button" class="fc" id="fc-card" aria-label="Flashcard. Press to flip."><span class="fc-in"><span class="fc-face"><small id="fc-ch"></small><b id="fc-term"></b><em>Tap or press Space to flip</em></span><span class="fc-face back"><span class="fcp" id="fc-def"></span><em id="fc-pos"></em></span></span></button>
+        <div class="controls" id="fc-rate"><button class="btn" type="button" id="fc-again" disabled>Again</button><button class="btn primary" type="button" id="fc-good" disabled>Got it</button><button class="btn ghost" type="button" id="fc-skip">Skip</button></div><div class="fc-done" id="fc-done" hidden></div><label class="recall-tg" for="fc-all"><input type="checkbox" id="fc-all"> Include cards that aren't due yet</label>
+      </div>
+      <dl class="gloss" id="gloss"></dl>
+      <p class="gloss-empty" id="gloss-empty" hidden>No terms match. Try a shorter word.</p>
+    </article>
+  </section>
+
+  <section class="chapter" id="quiz" data-view="practice">
+    <div class="ch-head"><span class="eyebrow">Self-check</span><h2>Quick quiz</h2><p>Each chapter has a bank of 25 questions. Every attempt draws 20 at random from the chapter you pick (or from all of them), shuffles the options, and lists what you missed at the end.</p></div>
+    <div class="tabs" id="quiz-f" style="margin-bottom:4px"></div>
+    <article class="topic quiz" id="quiz-box"></article>
+    <article class="topic exam" id="exam-box"></article>
+  </section>
+
+  <section class="chapter" id="drill" data-view="practice">
+    <div class="ch-head"><span class="eyebrow">Midterm test drill · Lectures 1–6</span><h2>Personal Finance test drill</h2><p>Built from all six lecture decks: 120 multiple-choice questions with negative marking (including calculation questions), 32 written questions with model answers and likely marks, and a last-minute facts sheet.</p></div>
+    <div class="seg dr-tabs" role="group" aria-label="Drill section"><button type="button" data-v="mcq" aria-pressed="true">MCQ practice</button><button type="button" data-v="desc" aria-pressed="false">Written Q&amp;A</button><button type="button" data-v="facts" aria-pressed="false">Last-minute facts</button></div>
+    <article class="topic dr" id="dr-mcq">
+      <div class="dr-bar">
+        <label for="dr-topic">Topic<select id="dr-topic"></select></label>
+        <label for="dr-neg">Wrong answer costs<select id="dr-neg"><option value="0">0 marks</option><option value="0.25" selected>−0.25</option><option value="0.33">−0.33</option><option value="0.5">−0.5</option><option value="1">−1</option></select></label>
+        <label for="dr-order">Order<select id="dr-order"><option value="seq">As in slides</option><option value="rnd">Shuffled</option></select></label>
+        <button class="btn" type="button" id="dr-wrong">Retry my wrong ones</button>
+        <button class="btn ghost" type="button" id="dr-reset">Reset</button>
+      </div>
+      <div class="dr-score"><div><span>Score</span><b id="dr-s-score">0</b></div><div title="Correct ÷ answered. Skipped questions are not counted."><span>Accuracy</span><b id="dr-s-acc">–</b><small id="dr-s-accn">no answers yet</small></div><div><span>Correct</span><b id="dr-s-c">0</b></div><div><span>Wrong</span><b id="dr-s-w">0</b></div><div><span>Skipped</span><b id="dr-s-s">0</b></div><div><span>Left</span><b id="dr-s-l">0</b></div></div>
+      <div class="dr-card" id="dr-card"></div>
+      <div class="dr-dots" id="dr-dots"></div>
+      <p class="sub" style="font-size:.85rem">Keys: A–D to answer, S to skip, → or Enter for next, ← for previous. Skip when you'd only be guessing; that's the habit negative marking rewards.</p>
+    </article>
+    <article class="topic dr" id="dr-desc" hidden>
+      <div class="dr-bar"><label for="dr-dtopic">Topic<select id="dr-dtopic"></select></label><button class="btn" type="button" id="dr-open">Open all</button><button class="btn" type="button" id="dr-close">Close all</button><span id="dr-count" style="font-size:.85rem;color:var(--muted)"></span></div>
+      <div id="dr-list"></div>
+    </article>
+    <article class="topic dr" id="dr-facts" hidden><div class="dr-facts" id="dr-factlist"></div></article>
+  </section>
+
+  <section class="chapter" id="links" data-view="practice">
+    <div class="ch-head"><span class="eyebrow">Course links</span><h2>Videos and sites from your lecturer</h2><p>Every link you were given, filed under the chapter it supports. Spectrum (UM's LMS) pages need you to be logged in.</p></div>
+    <div class="pf-alllinks" id="pf-alllinks"></div>
+  </section>
+
+  <section class="chapter" id="gaps" data-view="practice">
+    <div class="ch-head"><span class="eyebrow">Slide gaps</span><h2>What's wrong, outdated or missing in the PDFs</h2><p>Nothing here has been changed in the notes without saying so. Worth confirming with your lecturer before the midterm, especially the tax items.</p></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Where</th><th>Issue</th></tr></thead>
+      <tbody>
+        <tr><td>L04 slide 33 (Mr Samad)</td><td>Uses an old rate table (RM4,600 on the first RM70,000, then 21%). The YA2025 table on slide 11 gives RM3,700 + 19%: tax RM4,346, zakat wipes it to RM0, refund RM2,400 (slide: payable RM314, refund RM2,086)</td></tr>
+        <tr><td>L04 slide 31 (Mr Samad reliefs)</td><td>Spouse relief (RM4,000) and education &amp; medical insurance (paid RM5,400) not claimed; disabled child RM6,000 (mytaxmate YA2025: RM8,000); slide 30 header says "income in 2021" for a 2025 case</td></tr>
+        <tr><td>L04 slides 26–27 (YA2025 reliefs)</td><td>Differ from the mytaxmate YA2025 checklist: disabled individual RM6,000 vs RM7,000; disabled spouse RM5,000 vs RM6,000; extra sports RM500 vs RM1,000; spouse, parents' medical, education &amp; medical insurance, first-home loan interest not listed</td></tr>
+        <tr><td>L04 slide 24</td><td>Donations capped at 7% of aggregate income; current rules allow 10%</td></tr>
+        <tr><td>L03 slide 18 Ex 3</td><td>Question says RM77,520, answer uses RM77,250 (11.04 years; with RM77,520 it's 11.00)</td></tr>
+        <tr><td>L03 slide 28 Ex 1</td><td>PMT = 16,000 / 3.32 written, but the factor is 3.312</td></tr>
+        <tr><td>L03 slides 16–17</td><td>RM55.80 (table) vs RM55.84 (formula) for the same PV: rounding of table factors</td></tr>
+        <tr><td>L01 slide 32</td><td>"Capital Markets and Securities Act 2007" should be Capital Markets and Services Act 2007</td></tr>
+        <tr><td>L01 slide 21</td><td>Salary statistics are DOSM 2020 (pandemic year); figures fell from 2019</td></tr>
+        <tr><td>L02 throughout</td><td>Textbook examples in US dollars and US terms (federal/state tax, 401(k), IRA, veterans benefits)</td></tr>
+        <tr><td>L02 slide 21</td><td>Doesn't define which payments count as "long-term debt payments"</td></tr>
+        <tr><td>L02 slide 29</td><td>"Syariah Financial Planner (RFP)": MFPC's designation is Shariah Registered Financial Planner</td></tr>
+        <tr><td>L05 slide 7</td><td>Brokerage fees as of March 2022; clearing fee and stamp duty not mentioned</td></tr>
+        <tr><td>L05 slides 20, 24</td><td>Investment methods and bond terms named but not explained; no bond valuation formula despite the objective</td></tr>
+        <tr><td>L05 slide 16</td><td>Non-constant growth and perpetuity models named without formulas</td></tr>
+        <tr><td>L06 slide 14</td><td>"Exit free" should be exit fee; no typical fee rates given</td></tr>
+        <tr><td>L06 slide 18</td><td>"Mutual fund supermarket such as Fidelity or Charles Schwab" are US platforms</td></tr>
+        <tr><td>W1 bond notes</td><td>From a separate fixed-income course (Fabozzi); LIBOR has since been discontinued (2023), replaced by rates such as SOFR</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <footer><span>GBC0004 Personal Finance · Revision companion</span><span>Summarised from the GBC0004 lecture slides L01–L06 (Faculty of Business and Economics, Universiti Malaya) and the W1 bond notes, with the links your lecturer shared. Not official course material, and not financial advice.</span></footer>
+</main>
