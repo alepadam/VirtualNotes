@@ -42,8 +42,9 @@
       "url": "./personal-finance/"
     },
     {
-      "name": "Big Data flashcards",
-      "url": "./big-data/#glossary"
+      "name": "Data Mining and Data Warehousing",
+      "short_name": "Data Mining",
+      "url": "./data-mining/"
     }
   ]
 }

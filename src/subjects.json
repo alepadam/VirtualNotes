@@ -1,137 +1,189 @@
 [
-  {
-    "id": "big-data",
-    "status": "live",
-    "code": "WIH3003",
-    "title": "Big Data Applications and Analytics",
-    "short": "Big Data",
-    "prefix": "bdl-",
-    "accent": [
-      "#F5B83D",
-      "#4FD1C5"
-    ],
-    "blurb": "Big Data concepts, Hadoop (HDFS, MapReduce, YARN) and Hive, with 3D labs, HiveQL practice, a 176-question test drill and timed exams.",
-    "chapters": [
-      "Big Data overview",
-      "Hadoop",
-      "Hive"
-    ],
-    "vendor": [
-      "three"
-    ],
-    "description": "Interactive revision for WIH3003 Big Data Applications and Analytics: Big Data, Hadoop, HDFS, MapReduce, YARN and Hive labs, HiveQL practice, spaced-repetition flashcards, quizzes and timed exams. Works offline.",
-    "shortcuts": [
-      [
-        "Big Data flashcards",
-        "#glossary"
-      ],
-      [
-        "Big Data quiz and exam",
-        "#quiz"
-      ],
-      [
-        "HiveQL practice",
-        "#hql-lab"
-      ]
-    ],
-    "drill": true
-  },
-  {
-    "id": "data-viz",
-    "status": "live",
-    "code": "WIE3010",
-    "title": "Data Visualization",
-    "short": "Data Viz",
-    "prefix": "dvl-",
-    "accent": [
-      "#B79CFF",
-      "#4FD1C5"
-    ],
-    "blurb": "Perception and preattentive attributes, chart fundamentals, colour and colour blindness, dashboard design, with a hands-on SQL → Chart lab and a guided Excel lab (PivotTables, slicers, report connections, dashboard).",
-    "chapters": [
-      "Introduction to Data Visualization",
-      "Fundamentals (Halloween review)",
-      "Use of Color",
-      "Exploratory vs. Explanatory & Dashboards"
-    ],
-    "extra": "SQL & Excel labs",
-    "quiz": 106,
-    "vendor": [
-      "three"
-    ],
-    "css": [
-      "subject.css"
-    ],
-    "scripts": [
-      "dataset.js",
-      "viz.js",
-      "labs.js",
-      "sqllab.js",
-      "excel.js"
-    ],
-    "files": [
-      "practice-workbook.xlsx"
-    ],
-    "description": "Interactive revision for Data Visualization: preattentive attributes, perception, history, chart fundamentals, data-ink, colour and colour vision deficiency, dashboard design and KPIs, plus a SQL-to-chart lab and a guided Excel lab with PivotTables, slicers, report connections and dashboards. Works offline.",
-    "shortcuts": [
-      [
-        "Excel lab",
-        "#excel"
-      ],
-      [
-        "SQL → Chart lab",
-        "#sql"
-      ]
-    ]
-  },
-  {
-    "id": "personal-finance",
-    "status": "live",
-    "code": "GBC0004",
-    "title": "Personal Finance",
-    "short": "Personal Finance",
-    "prefix": "pfl-",
-    "accent": [
-      "#8FD694",
-      "#F5B83D"
-    ],
-    "blurb": "Financial planning, balance sheets and ratios, time value of money, Malaysian income tax (YA2025), stocks, bonds and unit trusts, with 3D labs, calculators that use your own numbers, a Problem Gym of generated calculations and a 120-question test drill.",
-    "chapters": [
-      "Introduction & the Financial Planning Process",
-      "Measuring Financial Wealth & Making a Plan",
-      "Time Value of Money",
-      "Tax Planning",
-      "Investing in Stocks and Bonds",
-      "Investment in Unit Trusts"
-    ],
-    "extra": "Problem Gym",
-    "drill": true,
-    "vendor": [
-      "three"
-    ],
-    "css": [
-      "subject.css"
-    ],
-    "scripts": [
-      "viz.js",
-      "labs.js",
-      "labs2.js",
-      "gym.js"
-    ],
-    "description": "Interactive revision for GBC0004 Personal Finance: the planning process, balance sheet and income statement, financial ratios, Belanjawanku, time value of money, annuities and loans, Malaysian income tax YA2025 with reliefs and a full tax calculator, stocks, bonds and unit trusts. 3D labs, a Problem Gym, flashcards, quizzes, a test drill and timed exams. Works offline.",
-    "shortcuts": [
-      [
-        "Problem Gym",
-        "#gym"
-      ],
-      [
-        "Personal Finance test drill",
-        "#drill"
-      ],
-      [
-        "Tax calculator",
-        "#tx-calc"
-      ]
-    ]
-  }
+ {
+  "id": "big-data",
+  "status": "live",
+  "code": "WIH3003",
+  "title": "Big Data Applications and Analytics",
+  "short": "Big Data",
+  "prefix": "bdl-",
+  "accent": [
+   "#F5B83D",
+   "#4FD1C5"
+  ],
+  "blurb": "Big Data concepts, Hadoop (HDFS, MapReduce, YARN) and Hive, with 3D labs, HiveQL practice, a 176-question test drill and timed exams.",
+  "chapters": [
+   "Big Data overview",
+   "Hadoop",
+   "Hive"
+  ],
+  "vendor": [
+   "three"
+  ],
+  "description": "Interactive revision for WIH3003 Big Data Applications and Analytics: Big Data, Hadoop, HDFS, MapReduce, YARN and Hive labs, HiveQL practice, spaced-repetition flashcards, quizzes and timed exams. Works offline.",
+  "shortcuts": [
+   [
+    "Big Data flashcards",
+    "#glossary"
+   ],
+   [
+    "Big Data quiz and exam",
+    "#quiz"
+   ],
+   [
+    "HiveQL practice",
+    "#hql-lab"
+   ]
+  ],
+  "drill": true
+ },
+ {
+  "id": "data-viz",
+  "status": "live",
+  "code": "WIE3010",
+  "title": "Data Visualization",
+  "short": "Data Viz",
+  "prefix": "dvl-",
+  "accent": [
+   "#B79CFF",
+   "#4FD1C5"
+  ],
+  "blurb": "Perception and preattentive attributes, chart fundamentals, colour and colour blindness, dashboard design, with a hands-on SQL → Chart lab and a guided Excel lab (PivotTables, slicers, report connections, dashboard).",
+  "chapters": [
+   "Introduction to Data Visualization",
+   "Fundamentals (Halloween review)",
+   "Use of Color",
+   "Exploratory vs. Explanatory & Dashboards"
+  ],
+  "extra": "SQL & Excel labs",
+  "quiz": 106,
+  "vendor": [
+   "three"
+  ],
+  "css": [
+   "subject.css"
+  ],
+  "scripts": [
+   "dataset.js",
+   "viz.js",
+   "labs.js",
+   "sqllab.js",
+   "excel.js"
+  ],
+  "files": [
+   "practice-workbook.xlsx"
+  ],
+  "description": "Interactive revision for Data Visualization: preattentive attributes, perception, history, chart fundamentals, data-ink, colour and colour vision deficiency, dashboard design and KPIs, plus a SQL-to-chart lab and a guided Excel lab with PivotTables, slicers, report connections and dashboards. Works offline.",
+  "shortcuts": [
+   [
+    "Excel lab",
+    "#excel"
+   ],
+   [
+    "SQL → Chart lab",
+    "#sql"
+   ]
+  ]
+ },
+ {
+  "id": "personal-finance",
+  "status": "live",
+  "code": "GBC0004",
+  "title": "Personal Finance",
+  "short": "Personal Finance",
+  "prefix": "pfl-",
+  "accent": [
+   "#8FD694",
+   "#F5B83D"
+  ],
+  "blurb": "Financial planning, balance sheets and ratios, time value of money, Malaysian income tax (YA2025), stocks, bonds and unit trusts, with 3D labs, calculators that use your own numbers, a Problem Gym of generated calculations and a 120-question test drill.",
+  "chapters": [
+   "Introduction & the Financial Planning Process",
+   "Measuring Financial Wealth & Making a Plan",
+   "Time Value of Money",
+   "Tax Planning",
+   "Investing in Stocks and Bonds",
+   "Investment in Unit Trusts"
+  ],
+  "extra": "Problem Gym",
+  "drill": true,
+  "vendor": [
+   "three"
+  ],
+  "css": [
+   "subject.css"
+  ],
+  "scripts": [
+   "viz.js",
+   "labs.js",
+   "labs2.js",
+   "gym.js"
+  ],
+  "description": "Interactive revision for GBC0004 Personal Finance: the planning process, balance sheet and income statement, financial ratios, Belanjawanku, time value of money, annuities and loans, Malaysian income tax YA2025 with reliefs and a full tax calculator, stocks, bonds and unit trusts. 3D labs, a Problem Gym, flashcards, quizzes, a test drill and timed exams. Works offline.",
+  "shortcuts": [
+   [
+    "Problem Gym",
+    "#gym"
+   ],
+   [
+    "Personal Finance test drill",
+    "#drill"
+   ],
+   [
+    "Tax calculator",
+    "#tx-calc"
+   ]
+  ]
+ },
+ {
+  "id": "data-mining",
+  "status": "live",
+  "code": "WIE3007",
+  "title": "Data Mining and Data Warehousing",
+  "short": "Data Mining",
+  "prefix": "dmw-",
+  "accent": [
+   "#4FD1C5",
+   "#B79CFF"
+  ],
+  "blurb": "Data warehousing basics, planning and design, cloud architecture and the star schema, data mining and KDD, SEMMA, data quality and missing data, with 3D labs (warehouse layers, star schema, OLAP cube), 40+ interactive labs, situational questions, a Practice Lab of generated calculations and a 120-question midterm drill for Chapters 1–6.",
+  "chapters": [
+   "Introduction to Data Warehousing",
+   "Modern Data Warehouse Planning and Design",
+   "Data Warehouse Architecture and Infrastructure",
+   "Introduction to Data Mining",
+   "The SEMMA Methodology",
+   "Modern Data Quality Management",
+   "Handling Missing Data"
+  ],
+  "extra": "Practice Lab",
+  "drill": true,
+  "vendor": [
+   "three"
+  ],
+  "css": [
+   "subject.css"
+  ],
+  "scripts": [
+   "viz.js",
+   "labs.js",
+   "labs2.js",
+   "gym.js",
+   "scenario.js"
+  ],
+  "description": "Interactive revision for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and history, DW vs database, planning phases, ETL vs ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, sampling, EDA, scaling and encoding, model assessment, data quality dimensions, Great Expectations, SCD, DataOps, governance, and missing-data handling. 3D labs, situational questions, a Practice Lab, flashcards, quizzes, a midterm drill and timed exams. Works offline.",
+  "shortcuts": [
+   [
+    "Midterm drill (Ch 1–6)",
+    "#drill"
+   ],
+   [
+    "Practice Lab",
+    "#gym"
+   ],
+   [
+    "OLAP cube",
+    "#ar-star"
+   ]
+  ]
+ }
 ]
