@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Data Mining and Data Warehousing</title>
-<meta name="description" content="Interactive revision for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and history, DW vs database, planning phases, ETL vs ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, sampling, EDA, scaling and encoding, model assessment, data quality dimensions, Great Expectations, SCD, DataOps, governance, and missing-data handling. 3D labs, situational questions, a Practice Lab, flashcards, quizzes, a midterm drill and timed exams. Works offline.">
+<meta name="description" content="Interactive revision for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and history, DW vs database, planning phases, ETL vs ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, sampling, EDA, scaling and encoding, model assessment, data quality dimensions, Great Expectations, SCD, DataOps, governance, and missing-data handling. 3D labs, situational questions, Google Colab coding demos and fill-in-the-blank code practice, a Practice Lab, flashcards, quizzes, a midterm drill and timed exams. Works offline.">
 <meta name="theme-color" content="#0D131E">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Data Mining and Data Warehousing · notewithliqi">
-<meta property="og:description" content="Interactive revision for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and history, DW vs database, planning phases, ETL vs ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, sampling, EDA, scaling and encoding, model assessment, data quality dimensions, Great Expectations, SCD, DataOps, governance, and missing-data handling. 3D labs, situational questions, a Practice Lab, flashcards, quizzes, a midterm drill and timed exams. Works offline.">
+<meta property="og:description" content="Interactive revision for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and history, DW vs database, planning phases, ETL vs ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, sampling, EDA, scaling and encoding, model assessment, data quality dimensions, Great Expectations, SCD, DataOps, governance, and missing-data handling. 3D labs, situational questions, Google Colab coding demos and fill-in-the-blank code practice, a Practice Lab, flashcards, quizzes, a midterm drill and timed exams. Works offline.">
 <link rel="icon" href="../icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -59,10 +59,11 @@
 </aside>
 <main id="main">
   <section class="hero" data-view="home" id="home">
-    <div class="eyebrow">WIE3007 Data Mining and Data Warehousing · Revision companion · Midterm: Chapters 1–6</div>
+    <div class="eyebrow">WIE3007 Data Mining and Data Warehousing · Revision companion · Midterm: Chapters 1–7</div>
     <h1>From raw rows to <em>trusted insight</em></h1>
     <p class="lede">Seven chapters, every slide point kept, cut into small pieces you can take in one at a time. Each topic opens with a short <b>Remember</b> box, shows the idea as a picture you can play with, and ends with one quick question. Spin a 3D OLAP cube, build a star schema, run KDD on a toy dataset, tune a fraud model's threshold, and catch the dirty records yourself.</p>
-    <div class="meta" id="dm-meta"><span><b>7</b> chapters</span><span><b>0</b> topics</span><span><b>40+</b> labs &amp; games</span><span><b>4</b> 3D labs</span><span><b>∞</b> practice problems</span><span><b>140</b> quiz questions</span><span><b>120</b> midterm MCQs</span></div>
+    <div class="meta" id="dm-meta"><span><b>7</b> chapters</span><span><b>0</b> topics</span><span><b>40+</b> labs &amp; games</span><span><b>4</b> 3D labs</span><span><b>∞</b> practice problems</span><span><b>140</b> quiz questions</span><span><b>140</b> midterm MCQs</span></div>
+    <a class="dm-examcall" href="#code"><b>Midterm · Wed 25 Nov 2026 · 2:00–4:00 pm · DK1</b><span>Chapters 1–7 · Section A MCQ · Section B application questions with code in Google Colab. Bring a charged laptop and log in to Colab first. <u>Open the Colab coding page →</u></span></a>
     <div class="resume" id="resume" hidden></div>
     <div class="toc" id="home-toc"></div>
     <div class="howto" aria-label="How these notes are built">
@@ -675,7 +676,7 @@
   <section class="chapter" id="ch7" data-view="ch7" data-ch="7" data-name="Missing data" data-title="Modern Techniques for Handling Missing Data" data-sub="Representations, MCAR MAR MNAR, IoT examples, Rubin and history, problems, missingno, deletion, mean/median/mode, regression, KNN, MICE, EM, GAIN, evaluation, decision framework (after the midterm)">
     <div class="ch-head">
       <span class="num" aria-hidden="true">07</span>
-      <span class="eyebrow">Chapter 7 · Dr. Fairuz Amalina Narudin · after the midterm</span>
+      <span class="eyebrow">Chapter 7 · Dr. Fairuz Amalina Narudin · in the midterm (Section B code)</span>
       <h2>Modern Techniques for Handling Missing Data</h2>
       <p>Learning objectives: classify MCAR, MAR and MNAR and their implications; trace the theory from Rubin (1976) to deep learning; compare classical and modern imputers; validate with cross-validation, NRMSE and AUC; diagnose missingness with missingno; apply SimpleImputer, KNNImputer and IterativeImputer without leakage; integrate missing-value handling into warehouse ETL. <b>Not in the midterm (Chapters 1–6).</b></p>
     </div>
@@ -719,6 +720,13 @@
   </section>
 
   <!-- ===================== PRACTICE LAB ===================== -->
+  <section class="chapter" id="code" data-view="code">
+    <div class="ch-head"><span class="num" aria-hidden="true">&lt;/&gt;</span><span class="eyebrow">Section B · hands-on</span><h2>Colab coding</h2><p>Learn it in four steps: set up Colab, watch each technique run in a demo notebook, fill in the missing code yourself, then check the common mistakes. Every output shown here came from running the code on the slides' Titanic dataset.</p></div>
+    <article class="topic" id="code-art" data-side="Colab coding" data-n="&lt;/&gt;">
+      <div id="code-app"></div>
+    </article>
+  </section>
+
   <section class="chapter" id="gym" data-view="gym">
     <div class="ch-head"><span class="num" aria-hidden="true">Σ</span><span class="eyebrow">Hands-on · calculations</span><h2>Practice Lab</h2><p>The formulas most likely to appear as short calculations: support, confidence and lift; accuracy, precision, recall and F1; scaling; IQR fences and Z-scores; sample size and stratified allocation; edit distance; imputation error. Every problem is new, checked instantly, with full working. Your streak and accuracy per topic are saved in this browser.</p></div>
     <article class="topic" id="gym-box" data-side="Generated problems" data-n="Σ">
@@ -734,11 +742,12 @@
 
   <!-- ===================== PRACTICE ===================== -->
   <section class="chapter" id="practice" data-view="practice">
-    <div class="ch-head"><span class="num" aria-hidden="true">✓</span><span class="eyebrow">Practice · Midterm (Chapters 1–6)</span><h2>Revise and test yourself</h2><p>Flashcards, a chapter quiz, a timed exam, the midterm drill with negative marking and written questions, situational questions, and what the slides get wrong. Calculations are in the Practice Lab.</p></div>
+    <div class="ch-head"><span class="num" aria-hidden="true">✓</span><span class="eyebrow">Practice · Midterm (Chapters 1–7)</span><h2>Revise and test yourself</h2><p>Flashcards, a chapter quiz, a timed exam, the midterm drill with negative marking and written questions, situational questions, and what the slides get wrong. Calculations are in the Practice Lab.</p></div>
     <div class="phub">
       <a href="#glossary"><b>Glossary &amp; flashcards</b><small>Every term, searchable, or one card at a time</small></a>
       <a href="#quiz"><b>Quiz &amp; timed exam</b><small>Pick a chapter or mix them all</small></a>
-      <a href="#drill"><b>Midterm drill (Ch 1–6)</b><small>120 MCQs with negative marking, written questions with model answers, last-minute facts</small></a>
+      <a href="#code"><b>Colab coding (Section B)</b><small>Set-up, 7 demo notebooks you can step through, 24 fill-in-the-blank coding exercises, exam checklist</small></a>
+      <a href="#drill"><b>Midterm drill (Ch 1–7)</b><small>140 MCQs with negative marking, written questions with model answers, last-minute facts</small></a>
       <a href="#scenario"><b>Situational questions</b><small>35 workplace scenarios with linked questions and exam-style answers</small></a>
       <a href="#gym"><b>Practice Lab</b><small>Generated calculation problems with full working</small></a>
       <a href="#gaps"><b>Slide gaps</b><small>Errors, outdated facts and unclear points to ask about</small></a>
@@ -767,7 +776,7 @@
   </section>
 
   <section class="chapter" id="drill" data-view="practice">
-    <div class="ch-head"><span class="eyebrow">Midterm test drill · Chapters 1–6</span><h2>WIE3007 midterm drill</h2><p>Built from Chapters 1–6 only: 120 multiple-choice questions with negative marking (20 per chapter, including short calculations), written questions with model answers and likely marks, and a last-minute facts sheet.</p></div>
+    <div class="ch-head"><span class="eyebrow">Midterm test drill · Chapters 1–7</span><h2>WIE3007 midterm drill</h2><p>Built from all seven chapters: 140 multiple-choice questions with negative marking (20 per chapter, including short calculations), written questions with model answers and likely marks, and a last-minute facts sheet.</p></div>
     <div class="seg dr-tabs" role="group" aria-label="Drill section"><button type="button" data-v="mcq" aria-pressed="true">MCQ practice</button><button type="button" data-v="desc" aria-pressed="false">Written Q&amp;A</button><button type="button" data-v="facts" aria-pressed="false">Last-minute facts</button></div>
     <article class="topic dr" id="dr-mcq">
       <div class="dr-bar">
@@ -829,6 +838,8 @@
 <script src="labs2.js"></script>
 <script src="gym.js"></script>
 <script src="scenario.js"></script>
+<script src="code-data.js"></script>
+<script src="code.js"></script>
 <script>
 (function(){if(!("serviceWorker" in navigator))return;var h=location.hostname;if(location.protocol!=="https:"&&h!=="localhost"&&h!=="127.0.0.1")return;
  window.addEventListener("load",function(){var first=!navigator.serviceWorker.controller;

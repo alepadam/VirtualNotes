@@ -145,7 +145,7 @@
    "#4FD1C5",
    "#B79CFF"
   ],
-  "blurb": "Data warehousing basics, planning and design, cloud architecture and the star schema, data mining and KDD, SEMMA, data quality and missing data, with 3D labs (warehouse layers, star schema, OLAP cube), 40+ interactive labs, situational questions, a Practice Lab of generated calculations and a 120-question midterm drill for Chapters 1–6.",
+  "blurb": "Data warehousing basics, planning and design, cloud architecture and the star schema, data mining and KDD, SEMMA, data quality and missing data, with 3D labs (warehouse layers, star schema, OLAP cube), 40+ interactive labs, situational questions, a Practice Lab of generated calculations and Colab coding demos and practice, and a 140-question midterm drill for Chapters 1–7.",
   "chapters": [
    "Introduction to Data Warehousing",
    "Modern Data Warehouse Planning and Design",
@@ -168,22 +168,28 @@
    "labs.js",
    "labs2.js",
    "gym.js",
-   "scenario.js"
+   "scenario.js",
+   "code-data.js",
+   "code.js"
   ],
-  "description": "Interactive revision for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and history, DW vs database, planning phases, ETL vs ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, sampling, EDA, scaling and encoding, model assessment, data quality dimensions, Great Expectations, SCD, DataOps, governance, and missing-data handling. 3D labs, situational questions, a Practice Lab, flashcards, quizzes, a midterm drill and timed exams. Works offline.",
+  "description": "Interactive revision for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and history, DW vs database, planning phases, ETL vs ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, sampling, EDA, scaling and encoding, model assessment, data quality dimensions, Great Expectations, SCD, DataOps, governance, and missing-data handling. 3D labs, situational questions, Google Colab coding demos and fill-in-the-blank code practice, a Practice Lab, flashcards, quizzes, a midterm drill and timed exams. Works offline.",
   "shortcuts": [
    [
-    "Midterm drill (Ch 1–6)",
+    "Colab coding",
+    "#code"
+   ],
+   [
+    "Midterm drill (Ch 1–7)",
     "#drill"
    ],
    [
     "Practice Lab",
     "#gym"
-   ],
-   [
-    "OLAP cube",
-    "#ar-star"
    ]
+  ],
+  "files": [
+   "img/t-miss-9-0.png",
+   "img/t-miss-10-0.png"
   ]
  }
 ]

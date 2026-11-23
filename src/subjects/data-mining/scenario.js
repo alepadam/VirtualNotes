@@ -170,17 +170,17 @@ const SC=[
 
 const box=$("#sc-box");if(!box)return;
 const DONE=store.get(K("scen"))||{};let filt="mid",list=[],idx=0,ans={};
-const pool=()=>SC.map((s,i)=>({...s,i})).filter(s=>filt==="all"?true:filt==="mid"?s.c<=6:s.c===+filt);
+const pool=()=>SC.map((s,i)=>({...s,i})).filter(s=>filt==="all"?true:filt==="mid"?s.c<=7:s.c===+filt);
 const prog=()=>{const n=SC.filter((s,i)=>DONE[i]).length;$("#sc-prog").innerHTML=`<b>${n}</b> / ${SC.length} scenarios completed · <b>${SC.filter((s,i)=>DONE[i]&&DONE[i].ok===DONE[i].n).length}</b> fully right`};
 const draw=()=>{list=list.length?list:pool();if(!list.length){box.innerHTML="<p>No scenarios.</p>";return}const s=list[idx],a=ans[s.i]||(ans[s.i]={});const done=s.q.every((_,k)=>a[k]!=null),ok=s.q.filter((q,k)=>a[k]===q[2]).length;
- box.innerHTML=`<div class="sc-top"><span class="kicker">Chapter ${s.c}${s.c>6?" · after the midterm":""} · scenario ${idx+1} of ${list.length}</span><div class="controls"><button class="btn" type="button" data-a="p" ${idx?"":"disabled"}>← Previous</button><button class="btn" type="button" data-a="n" ${idx<list.length-1?"":"disabled"}>Next →</button><button class="btn ghost" type="button" data-a="r">Shuffle</button></div></div>
+ box.innerHTML=`<div class="sc-top"><span class="kicker">Chapter ${s.c} · scenario ${idx+1} of ${list.length}</span><div class="controls"><button class="btn" type="button" data-a="p" ${idx?"":"disabled"}>← Previous</button><button class="btn" type="button" data-a="n" ${idx<list.length-1?"":"disabled"}>Next →</button><button class="btn ghost" type="button" data-a="r">Shuffle</button></div></div>
  <h3 class="sc-t">${esc(s.t)}</h3><div class="sc-story"><span class="kicker">The situation</span><p>${s.s}</p></div>
  ${s.q.map((q,k)=>{const pick=a[k];const ord=a["o"+k]||(a["o"+k]=shuffle(q[1].map((_,j)=>j)));return`<div class="sc-q"><p><b>Q${k+1}.</b> ${esc(q[0])}</p><div class="dm-qco">${ord.map(j=>`<button type="button" data-k="${k}" data-j="${j}" ${pick!=null?"disabled":""} class="${pick!=null?(j===q[2]?"ok":j===pick?"bad":""):""}">${esc(q[1][j])}</button>`).join("")}</div>${pick!=null?`<p class="dm-qce"><b>${pick===q[2]?"Right.":"Not quite."}</b> ${esc(q[3])}</p>`:""}</div>`}).join("")}
  <details class="dm-more sc-model"${done?" open":""}><summary>Exam-style answer${done?` · you got ${ok} of ${s.q.length}`:" (try the questions first)"}</summary><div>${s.m}</div></details>`};
 box.addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b){const s=list[idx],k=+b.dataset.k,a=ans[s.i];if(a[k]!=null)return;a[k]=+b.dataset.j;if(s.q.every((_,q)=>a[q]!=null)){DONE[s.i]={n:s.q.length,ok:s.q.filter((q,x)=>a[x]===q[2]).length};store.set(K("scen"),DONE);prog()}draw();return}
  const c=e.target.closest("[data-a]");if(!c)return;if(c.dataset.a==="p")idx--;else if(c.dataset.a==="n")idx++;else{list=shuffle(pool());idx=0;ans={}}draw();box.scrollIntoView({block:"start",behavior:"smooth"})});
-const f=$("#sc-f");const F=[["mid","Midterm (Ch 1–6)"],["all","All chapters"],...[1,2,3,4,5,6,7].map(n=>[String(n),"Chapter "+n])];
-f.innerHTML=F.map(([v,l])=>`<button class="btn${v===filt?" on":""}" type="button" data-v="${v}">${l} · ${SC.filter(s=>v==="all"||(v==="mid"?s.c<=6:s.c===+v)).length}</button>`).join("");
+const f=$("#sc-f");const F=[["mid","All (midterm Ch 1–7)"],...[1,2,3,4,5,6,7].map(n=>[String(n),"Chapter "+n])];
+f.innerHTML=F.map(([v,l])=>`<button class="btn${v===filt?" on":""}" type="button" data-v="${v}">${l} · ${SC.filter(s=>v==="all"||(v==="mid"?s.c<=7:s.c===+v)).length}</button>`).join("");
 f.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;filt=b.dataset.v;[...f.children].forEach(x=>x.classList.toggle("on",x===b));list=pool();idx=0;ans={};draw()};
 prog();draw();
 })();
