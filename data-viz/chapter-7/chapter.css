@@ -1,0 +1,26 @@
+/* Chapter 7 only. The n- classes come from shared/notes/notes.css. */
+.wide{max-width:68ch}.after{margin-top:1.2em}ul.wide li,ol.wide li{margin:.5em 0}
+.quote{margin:0 0 1.1em;font-family:var(--n-head);font-size:1.25rem;line-height:1.4;color:var(--accent);max-width:44ch;text-wrap:balance}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.three>div>b{display:block;margin-bottom:8px}.three small{display:block;margin-top:8px;font-size:.88rem;line-height:1.5;color:var(--muted)}
+.stages ul{margin:0;padding-left:1.1em;font-size:.95rem;line-height:1.6}.stages li{margin:.55em 0}.stages h3{margin-top:.4em;color:var(--accent)}
+.say{max-width:64ch;margin:14px 0 0;min-height:3.4em}.note{display:block;margin-top:12px;font-size:.88rem;line-height:1.5;color:var(--muted);max-width:66ch}
+.lab{font-weight:600;font-size:.9rem;margin:16px 0 6px}.lab:first-child{margin-top:0}
+.n-pick.col{flex-direction:column;align-items:stretch;gap:11px}.n-pick.col button{text-align:left;padding-block:9px;line-height:1.4}
+.memo{margin-top:14px;min-height:8.6em;max-width:62ch}.memo p,.memo ul{margin:0}.memo li{margin:.2em 0}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;margin-bottom:14px}.ticks label{display:flex;gap:10px;align-items:center;min-height:44px;line-height:1.35;font-size:.95rem;cursor:pointer}.ticks input{width:20px;height:20px;flex:none;accent-color:var(--accent)}.ticks em{font-style:normal;font-weight:600;color:var(--accent);margin-left:auto;font-size:.84rem;white-space:nowrap}
+.fb{max-width:64ch;margin:14px 0 0;min-height:3.4em}
+.brain{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center}
+.build{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px}.opts{display:grid;gap:18px;align-content:start}.slide{background:var(--soft);border-radius:10px;padding:20px 22px}.slide .t{font-family:var(--n-head);font-weight:600;font-size:1.2rem;line-height:1.3;margin:0 0 10px;min-height:2.6em}.slide .end{font-weight:600;margin:10px 0 0}.slide .end.top{margin:0 0 10px;font-weight:400}.slide .ask{margin:10px 0 0}.slide p:empty{display:none}
+.run{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:8px}.run label,.need{font-size:.92rem}.run button{min-width:9.4em}
+#bub{margin-top:16px}
+.ttl{font-family:var(--n-head);font-weight:600;line-height:1.3;font-size:1.08rem;min-height:2.7em;margin:0 0 8px}.n-cmp>div>b.ttl{font-size:1.08rem}
+.plans{max-width:560px;font-variant-numeric:tabular-nums}.plans td{padding-block:6px;font-weight:400}.plans td:first-child{font-weight:600}.plans td b{color:var(--accent)}
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.fair{padding-left:1.3em}
+.myth{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;margin:0 0 8px}.myth dt{font-family:var(--n-head);font-weight:600}.myth dt span{font-family:var(--n-read);font-size:.84rem;color:var(--red);margin-right:.3em}.myth dd{margin:.2em 0 0}
+.prac details{border-bottom:1px solid var(--rule)}.prac summary{padding:10px 0;line-height:1.5}
+.src{font-size:.92rem;color:var(--muted)}
+.twot{font-family:var(--n-head);font-weight:600;font-size:1.15rem;line-height:1.3;min-height:2.6em;margin:0 0 6px;max-width:32em}.twot.q{color:var(--muted)}
+.twoc{max-width:560px;margin-bottom:14px}
+@media(max-width:1080px){.voice,.build{grid-template-columns:1fr}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 24px}.opts .lab{margin-top:0}}
+@media(max-width:700px){.three,.brain,.ticks,.myth{grid-template-columns:1fr}.three{gap:26px}.run{grid-template-columns:1fr 1fr;gap:12px}.run label{grid-column:1/-1;grid-row:1}.run button{min-width:0}.slide{padding:16px 14px}.opts{gap:14px}}

@@ -1,0 +1,43 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Practice page</p><h1>Excel Lab: build a dashboard by clicking</h1><p>A practice copy of Excel in your browser. Follow a track one step at a time. Each step names the exact ribbon path, lets you do it here, and ticks itself when you get it right.</p><p>By the last track you will have PivotTables, charts, a slicer and a number card working together on one sheet.</p></div><div id="open"></div></div>
+<nav id="l-links" aria-label="Sections on this page"></nav>
+<main class="l-main">
+
+<section class="n-sheet l-lab" id="lab" data-name="Practice Excel"><h2>Practice Excel, step by step</h2>
+<div class="xl-top"><div><p class="n-lead">Choose a track. Tracks 3, 4 and 5 can set up their starting point for you, so you can begin anywhere.</p><a class="n-btn l-file" id="xl-dl" href="practice-workbook.xlsx" download>Download the workbook (.xlsx)</a></div><div id="xl-tower"></div></div>
+<div class="xl-bar"><div class="n-pick" id="xl-tracks" role="group" aria-label="Tracks"></div></div>
+<div class="xl-wrap" id="xl-lab"><div class="xl" id="xl" role="region" aria-label="Practice Excel window"></div><aside class="xl-guide" id="xl-guide" aria-label="Steps of this track"></aside></div>
+<p class="l-sub xl-note">The buttons and dialogs follow Microsoft 365 for Windows. On a Mac and in older versions the names are the same, but some buttons sit on other tabs. The PivotTable Analyze tab, for example, was called Analyze in Excel 2016 and Options in Excel 2010. The store and its 364 orders are invented.</p></section>
+
+<section class="n-sheet" id="real" data-name="Do it in real Excel"><h2>The same steps in real Excel</h2>
+<p class="n-lead">Download the workbook, open a track below and repeat it. Doing it once here and once in Excel makes the clicks stick.</p>
+<div class="xl-steps" id="xl-real-steps"></div>
+<div class="n-sum"><h3>Habits that save marks</h3><ul>
+<li>Turn the data into a Table first with Ctrl + T. New rows are then included each time you refresh.</li>
+<li>Refresh after you change the data: Data ▸ Refresh All, or Ctrl + Alt + F5. In PivotTable Options you can also tick “Refresh data when opening the file”.</li>
+<li>Give each PivotTable a name before you connect slicers, so that you can tell them apart in the list. The box is PivotTable Analyze ▸ PivotTable Name.</li>
+<li>A slicer filters only the PivotTables it is connected to. GETPIVOTDATA formulas follow the filter.</li>
+<li>On the dashboard sheet, untick Gridlines and Headings on the View tab, and put the most important number at the top left.</li>
+<li>Shortcuts: Alt + F1 inserts a default chart on the same sheet. F11 puts it on a new chart sheet. Alt, N, V, T inserts a PivotTable.</li></ul>
+<details><summary>Recall: you changed a sale, but the PivotTable still shows the old total. Why?</summary><p>A PivotTable works from a stored copy of the data. The copy is replaced only when you refresh. Newer versions of Excel have an Auto Refresh button that does this for you. If yours has it and it is switched on, the table updates by itself.</p></details></div></section>
+
+<section class="n-sheet" id="charts" data-name="Choose a chart type"><h2>Excel’s chart types, and when to use each</h2>
+<p class="n-lead">Here are 16 kinds. Four of them answer most questions: column, bar, line and scatter.</p>
+<div class="n-pick" id="xl-gf" role="group" aria-label="Show charts for this job"></div>
+<div class="xl-gal" id="xl-gal"></div>
+<div class="n-play"><h3>Which button would you press?</h3><p>You get the question a manager asks. Choose the chart before you scroll back up.</p><div id="q1"></div></div>
+<div class="n-sum"><h3>Summary</h3><ul><li>Compare things: column, or bar when the names are long or there are many.</li><li>Show change over time: line.</li><li>Show parts of a whole: stacked column, or a pie with two or three slices.</li><li>Show how one number moves with another: scatter. It needs raw rows, because a PivotChart can’t be a scatter chart.</li><li>Show how values are spread: histogram, or box and whisker for several groups.</li></ul><details><summary>Recall: why is a combo chart risky?</summary><p>It has two value axes. Stretch either one and the lines seem to move together or apart, although the data has not changed.</p></details></div></section>
+
+<section class="n-sheet" id="mixups" data-name="Easy to mix up"><h2>Pairs that are easy to mix up</h2>
+<p class="n-lead">These names sound alike in Excel’s menus, but they do different jobs.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">Rows and Values</td><td>A field in Rows makes the labels</td><td>A field in Values makes the numbers</td><td>If you would add it up, it goes in Values.</td></tr>
+<tr><td class="name">Sum and Count</td><td>Adds the amounts</td><td>Counts the records</td><td>Excel picks Count when the column has text or blanks. Check the name on the chip.</td></tr>
+<tr><td class="name">Slicer and timeline</td><td>Buttons for any field, such as Region</td><td>A sliding bar for dates only</td><td>Dates get a timeline. Everything else gets a slicer.</td></tr>
+<tr><td class="name">Formula and PivotTable</td><td>Recalculates the moment a cell changes</td><td>Uses a stored copy until it is refreshed</td><td>Change a cell and look. If the number stays the same, press Refresh All.</td></tr>
+<tr><td class="name">PivotChart and normal chart</td><td>Follows its PivotTable, with its filters</td><td>Follows a range of cells</td><td>If a slicer changes it, it is a PivotChart.</td></tr>
+<tr><td class="name">Insert Slicer and Report Connections</td><td>Makes a slicer for one PivotTable</td><td>Links that slicer to more PivotTables</td><td>One slicer, whole dashboard: you need both, in this order.</td></tr>
+</tbody></table>
+<div class="n-sum"><h3>This page in five lines</h3><ul><li>Raw rows go into a Table, the Table feeds PivotTables, and PivotTables feed PivotCharts.</li><li>Drag labels to Rows and Columns, and numbers to Values.</li><li>Clean every chart: a title that says the finding, no heavy gridlines, no extra colour.</li><li>Connect one slicer to every PivotTable, then move the charts and the slicer to one sheet.</li><li>Refresh before you trust, print or submit.</li></ul></div></section>
+{{NEXT}}
+</main></div>

@@ -1,0 +1,181 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 2</p><h1>The fundamentals, learned from one Halloween data set</h1><p>One house counted its trick-or-treaters every Halloween. A class of students then drew the same numbers in dozens of ways. Some charts made the answer obvious and some hid it. Comparing them teaches almost every basic rule of chart design.</p><p>By the end you can make sound choices for time, comparison and part-to-whole charts, improve a chart by comparing good and bad versions, and spot pitfalls in a data set and in the claims made from it.</p></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main class="n-main">
+
+<!-- ============ 2.1 ============ -->
+<section class="n-sheet" id="s1" data-name="The data" data-no="2.1"><h2><span>2.1</span>The data, and the trap inside it</h2>
+<p class="n-lead">The columns are running totals, not visitors per half hour. If you miss that, every chart you draw answers the wrong question.</p>
+<figure class="first"><div id="street"></div><figcaption>One lantern for each Halloween. The height above the street is in proportion to that evening's total number of visitors. 2011 hangs highest and 2013 lowest.</figcaption></figure>
+<div class="n-two"><div class="n-txt">
+<h3>Read the table before you draw it</h3>
+<p>Each row below is one Halloween evening at one house in Cincinnati, USA. Each column is the count at that time.</p>
+<p>Read along any row. The numbers only go up, and the last one is called "Total". That is the sign of a <b>cumulative</b> count, also called a running total. The value 619 at 7:30pm in 2011 means "619 so far tonight", not "619 people came at 7:30pm".</p>
+<p>To find how many arrived in a period, subtract the earlier value from the later one. For 7:00 to 7:30pm in 2011:</p>
+<p class="sum">619 − 367 = <b>252</b></p>
+</div><dl class="n-words"><dt>Cumulative (running) total</dt><dd>Everything so far. It can never go down.</dd><dt>Interval count</dt><dd>What happened within one period.</dd></dl></div>
+
+<div class="n-play" id="hw-data"><h3>Flip the total</h3><p><b>Guess first:</b> which period was busiest in 2011? Look at the running totals below, then choose.</p>
+<div class="n-pick" id="hw-guess" role="group" aria-label="Which period was busiest in 2011?"></div><p class="says" id="hw-gmsg" aria-live="polite">After your guess, the table flips to show the arrivals.</p>
+<div class="bar"><div class="n-pick" role="group" aria-label="Values" id="hw-mode"><button type="button" data-m="cum" aria-pressed="true">As recorded: running total</button><button type="button" data-m="per" aria-pressed="false">Derived: arrivals per half hour</button></div><label>Year <select id="hw-year" class="n-btn"></select></label></div>
+<div class="tablewrap" id="hw-tbl"></div><div id="hw-chart"></div>
+<p class="says" id="hw-msg" aria-live="polite"></p></div>
+
+<h3>Arrivals in each period, every year</h3>
+<p class="t">Here is the whole table after subtracting. The darkest cells are the busiest, and the outlined cell is the busiest period of that evening.</p>
+<figure><div id="heat"></div><figcaption>The visitors already counted by 6pm in 2013, 2015 and 2016 came before the first period. Those rows add up to the total minus the 6pm count. In 2016 two periods tie at 226.</figcaption></figure>
+<div class="n-txt t">
+<p>Now the shape is completely different. The running total climbs all evening. Arrivals rise, peak and fall. "It keeps getting busier" is false. "The busiest half hour is usually around 7:00 to 7:30" is close to true.</p>
+<p>Notice two more things. The last period is only <b>15 minutes</b> long, so a low number there partly reflects a shorter time. And in 2013 the busiest period was the very first one, so "usually" is not "always".</p>
+<p>This trap catches people. Several students plotted the running totals as if they were counts for each half hour, which makes every evening look as if it builds up to the end.</p></div>
+<figure><div class="n-cmp"><div><b>How many so far?</b><div id="f1a"></div><small>Halloween 2011 as a running total. The steepest part is the busiest time.</small></div><div><b>How many just now?</b><div id="f1b"></div><small>The same evening as arrivals. The tallest bar is the busiest time.</small></div></div></figure>
+
+<div class="n-play"><h3>Do the subtraction</h3><p>Three quick rounds. Type the number of children who arrived in that period.</p><form id="subq"></form></div>
+
+<div class="n-sum"><h3>Summary of 2.1</h3><ul><li>Check what each column means before drawing anything.</li><li>Numbers that only rise across a row are probably running totals.</li><li>Subtract neighbours to get the count for each period.</li><li>Look for unequal periods, such as the final 15 minutes.</li></ul><details><summary>Recall: in 2012 the counts were 310 at 7pm and 542 at 7:30pm. How many children arrived in that half hour?</summary><p>542 − 310 = 232.</p></details></div></section>
+
+<!-- ============ 2.2 ============ -->
+<section class="n-sheet" id="s2" data-name="Check the claims" data-no="2.2"><h2><span>2.2</span>A dashboard that recommends, and what to check in it</h2>
+<p class="n-lead">A chart becomes useful when it is paired with what we learned and what to do. Those claims still have to be checked.</p>
+<div class="n-two"><div class="n-txt">
+<p>One student made a planning dashboard with three charts. Under each were two short lines: <b>Knowledge</b>, what the chart shows, and <b>Recommendation</b>, what to do about it. This is an excellent habit, because the reader never has to ask "so what?"</p>
+</div><dl class="n-words"><dt>Actionable</dt><dd>Clear enough that the reader knows what to do next.</dd></dl></div>
+<div class="n-play" id="hw-dash"><h3>Halloween Planning Dashboard</h3><p>Rebuilt with the 2008 to 2011 data. Read the three claims, then use the candy calculator to test the forecast.</p><div id="hpd"></div></div>
+<div class="n-play"><h3>Audit the claim</h3><p>Here are six claims about these charts. Decide whether each one holds up or needs checking again. Then see the calculation.</p><div id="audit"></div></div>
+<h3>What the audit finds</h3>
+<ul class="n-check">
+<li><b>The busiest period holds up.</b> The averages come straight from the interval table.</li>
+<li><b>The candy sum holds up.</b> The yearly changes were +50, +184 and +143, so the largest rise is +184, from 2009 to 2010. Then 869 + 184 = 1,053, a 10% buffer adds about 105, and the total is 1,158, or about 1,160.</li>
+<li><b>"Largest" and "latest" are easy to confuse.</b> The latest rise was +143. Using it by mistake gives 869 + 143 = 1,012, plus 10%, or about 1,113. That is 45 visitors fewer.</li>
+<li><b>The average change is right.</b> (869 − 492) ÷ 3 is about 125.7, close to the +125 shown.</li>
+<li><b>The stock market link is weak.</b> It rests on three points. With three points, almost any two series can appear to move together, and there is no good reason why share prices would bring children to a door. This is a spurious correlation.</li>
+<li><b>The trend broke.</b> The next year's total was 673, not 1,160. Then came 391. Four rising years are not a law.</li></ul>
+<div class="n-two gap"><div class="n-txt"><p>The lesson is not that the dashboard was bad. Its structure is a model to copy. The lesson is that a confident sentence needs the same checking as a chart.</p></div><dl class="n-words"><dt>Spurious correlation</dt><dd>Two things that move together without a real connection.</dd></dl></div>
+<figure><div class="n-cmp"><div><b>What the forecast promised</b><div id="f2a"></div><small>Four rising years, stretched into a fifth. The dashed part had not happened yet.</small></div><div><b>What happened</b><div id="f2b"></div><small>The next Halloween brought 673 visitors, 487 fewer than forecast.</small></div></div></figure>
+<div class="n-play"><h3>The coincidence machine</h3><p>How easily can two unrelated things appear to move together? Each press draws two lists of purely random numbers. Nothing connects them.</p><div class="n-pick"><button type="button" class="n-btn main" id="cm3">Draw 3 random points</button><button type="button" class="n-btn" id="cm30">Draw 30 random points</button></div><div class="cm"><div id="cmc"></div><p class="says" id="cms" aria-live="polite">Start with three points, the same number as the stock market claim. Press it about ten times.</p></div></div>
+<div class="n-sum"><h3>Summary of 2.2</h3><ul><li>Pair every chart with what it shows and what to do.</li><li>Recalculate totals, "largest" and "average" before trusting them.</li><li>A match over three points proves nothing.</li><li>A short trend can end next year.</li></ul><details><summary>Recall: give two reasons to doubt "visitor growth is 2.5 times the growth of the Dow Jones".</summary><p>It is based on only three yearly changes, and there is no plausible reason for one to affect the other.</p></details></div></section>
+
+<!-- ============ 2.3 ============ -->
+<section class="n-sheet" id="s3" data-name="Time on the x-axis" data-no="2.3"><h2><span>2.3</span>Keep time on the x-axis</h2>
+<p class="n-lead">Time runs from left to right. For a time series, a line chart is usually a good option.</p>
+<div class="n-play"><h3>One-second flash</h3><p>A chart appears for one second. Did visitors go <b>up</b> or <b>down</b> in the most recent year? There are four rounds, one for each way of drawing time. The numbers here are random.</p><div id="flash"></div></div>
+<div class="n-two gap"><div class="n-txt">
+<p>Did some rounds feel harder? People who read from left to right expect time to move the same way, with the oldest on the left and the newest on the right. When a chart breaks that habit, the reader has to work out the direction before reading the data.</p>
+<p>So never reverse time. A chart of candy costs drawn from 2012 back to 2008 made spending look as if it was falling, when it had mostly risen.</p>
+</div><dl class="n-words"><dt>Time series</dt><dd>The same thing measured again and again, in order of time.</dd></dl></div>
+<h3>Five numbers, drawn in different ways</h3>
+<p class="t">The yearly totals for 2008 to 2012 were 492, 542, 726, 869 and 673. Students drew them like this:</p>
+<figure class="four"><div><b>Horizontal bars, years down the side</b><div id="v0"></div><small>The trend has to be read from bottom to top, or top to bottom. Growth does not look like growth.</small></div><div><b>Horizontal bars with a curve drawn through them</b><div id="v1"></div><small>The curve tries to add back the direction that the layout removed.</small></div><div><b>Columns, years along the bottom</b><div id="v2"></div><small>The rise and the fall are clear. Good when each year is a separate total.</small></div><div><b>Line, years along the bottom</b><div id="v3"></div><small>The rise and the fall are one shape. Best for showing change.</small></div></figure>
+<div class="n-play" id="time-x"><h3>Turn it round</h3><p>Switch between four versions of the same five totals. Watch how long it takes you to see the drop in 2012.</p><div class="n-pick" role="group" aria-label="Chart form" id="tx-mode"><button type="button" data-m="hbar">Horizontal bars</button><button type="button" data-m="rev">Years reversed</button><button type="button" data-m="col">Columns</button><button type="button" data-m="line">Line</button></div><div class="lab"><div id="tx-chart"></div><div class="side" id="tx-p" aria-live="polite"></div></div></div>
+<h3>Line or column?</h3>
+<p class="t">A <b>line</b> says "these points are connected, and the space between them means something". Use it for change over time. <b>Columns</b> say "these are separate amounts". Use them for a few periods when the size of each matters more than the movement.</p>
+<h3>How many labels?</h3>
+<p class="t">When every point has a number, the reader reads numbers instead of the shape. Label the points that carry the story, here the start (492), the peak (869) and the end (673). The reader can still estimate the others.</p>
+<div class="n-play"><h3>Label diet</h3><p>Press a year, or tap its point, to turn its label on or off. Which labels does this chart need?</p><div class="n-pick" id="ldb" role="group" aria-label="Labels to show"></div><div id="ldc"></div><p class="says" id="lds" aria-live="polite"></p></div>
+<h3>Starting at zero</h3>
+<p class="t">Bars must start at zero, because their length is the message. A line may start higher when small changes matter, as long as the axis is clearly labelled.</p>
+<figure><div class="n-cmp"><div><b>Bars that start at 450</b><div id="f3a"></div><small>2011 looks ten times as tall as 2008. The real ratio is 1.8.</small></div><div><b>Bars that start at zero</b><div id="f3b"></div><small>The lengths now match the numbers, so the comparison is fair.</small></div></div></figure>
+<div class="n-sum"><h3>Summary of 2.3</h3><ul><li>Put time on the x-axis, oldest on the left.</li><li>Use a line for change, and columns for a few separate totals.</li><li>Label the start, the peak and the end, not every point.</li><li>Bars start at zero.</li></ul><details><summary>Recall: why is a horizontal bar chart a poor choice for yearly totals, when it is good for product names?</summary><p>Time has a natural left-to-right direction, which horizontal bars break. Product names have no direction and are often long, so horizontal bars suit them.</p></details></div></section>
+
+<!-- ============ 2.4 ============ -->
+<section class="n-sheet" id="s4" data-name="Remove to improve" data-no="2.4"><h2><span>2.4</span>Do not accept the defaults: remove to improve</h2>
+<p class="n-lead">Software settings are made to work for everybody, so they are ideal for nobody. Remove whatever carries no information.</p>
+<figure class="first"><div class="n-wipe" id="dw"><section id="dwa"></section><div id="dwb"></div><span style="left:10px">Default</span><span style="right:10px">Cleaned</span></div><label for="dwr" class="hint">Drag to compare. Both sides show the same four evenings, as running totals.</label><input type="range" id="dwr" min="0" max="100" value="50"></figure>
+<p class="t">Seven students drew the same four lines (2008 to 2011) with typical default settings. The same problems came back each time.</p>
+<table class="n-stack"><thead><tr><th>Default</th><th>Problem</th><th>Better</th></tr></thead><tbody>
+<tr><td class="name">Heavy gridlines every 25 or 50 units</td><td>They compete with the data and can shimmer</td><td>A few pale lines, or none</td></tr>
+<tr><td class="name">A legend in a box at the side</td><td>The eye travels back and forth</td><td>Write the year at the end of its line</td></tr>
+<tr><td class="name">A different marker on every line</td><td>Clutter at every point</td><td>Lines only</td></tr>
+<tr><td class="name">Four unrelated bright colours</td><td>They suggest four categories, but years have an order</td><td>One hue from light to dark, or grey with one highlight</td></tr>
+<tr><td class="name">Border and coloured background</td><td>Ink with no meaning</td><td>None</td></tr>
+<tr><td class="name">Vertical axis title</td><td>Slow to read, one letter at a time</td><td>Put the unit in the title or subtitle</td></tr>
+<tr><td class="name">Scatter chart with an axis of 1 to 6</td><td>The times of the evening have disappeared</td><td>Real times on the axis</td></tr>
+<tr><td class="name">Titles such as "Cumulative distribution of T/Ts"</td><td>Unknown abbreviation, no message</td><td>"2011 was the busiest Halloween so far"</td></tr></tbody></table>
+<p class="t gap">One version stood out as a relief. It had direct labels, one colour family and quiet gridlines. Nothing had been added to it. Things had been taken away.</p>
+<h3>The data-ink ratio</h3>
+<div class="n-two"><div class="n-txt">
+<p>Edward Tufte gave this idea a name. <b>Data-ink</b> is the ink that shows data. If erasing something would lose information, it is data-ink.</p>
+<p class="sum frac"><span>data-ink ratio =</span><span><i>ink that shows data</i><i>all the ink in the graphic</i></span></p>
+<p>The goal is a higher ratio, within reason. Work through a chart and ask of each element: if this were gone, would the reader lose anything? If not, remove it. The studio Darkhorse Analytics calls this <b>remove to improve</b>.</p>
+<p>"Within reason" matters. Light gridlines help when readers need to estimate values. A baseline helps bars. Removing the units or the source removes meaning. Stop when the next removal would hurt.</p>
+</div><dl class="n-words"><dt>Default</dt><dd>The setting that software chooses when you do not.</dd><dt>Data-ink ratio</dt><dd>The share of a graphic's ink that shows data.</dd><dt>Direct label</dt><dd>A name written beside the mark, in place of a legend.</dd></dl></div>
+<div class="n-play" id="declutter"><h3>Remove to improve</h3><p>Take away one thing at a time and watch the data come forward. Find the moment to stop.</p><div class="lab"><div id="dc-chart"></div><div class="side"><div id="dc-list"></div><div class="n-pick"><button class="n-btn main" type="button" id="dc-next">Remove next</button><button class="n-btn" type="button" id="dc-undo">Undo</button><button class="n-btn" type="button" id="dc-reset">Back to defaults</button></div></div></div>
+<div class="ink"><b>Data-ink ratio</b><div class="meter"><i id="dc-ink"></i></div><p id="dc-ink-t" class="says" aria-live="polite"></p></div><small class="hint">The meter is an estimate. It counts the drawn elements, weighted by how much ink they use. Tufte defined the ratio as an idea, and nobody measures it exactly.</small></div>
+<div class="n-sum"><h3>Summary of 2.4</h3><ul><li>Defaults are a starting point, not a design.</li><li>Remove borders, backgrounds, heavy gridlines, markers and distant legends.</li><li>Label lines directly, and use ordered colours for ordered years.</li><li>Stop before you remove something the reader needs.</li></ul><details><summary>Recall: what is the data-ink ratio, and which four things would you remove to raise it?</summary><p>It is the share of the ink that shows data. For example, remove the border, the background fill, heavy gridlines and repeated markers.</p></details></div></section>
+
+<!-- ============ 2.5 ============ -->
+<section class="n-sheet" id="s5" data-name="Chart clinic" data-no="2.5"><h2><span>2.5</span>Chart clinic: ten charts, ten lessons</h2>
+<p class="n-lead">Most bad charts fail for one of a few reasons: a false cause, the wrong chart type, an unfair scale, or decoration.</p>
+<div class="n-play" id="pitfalls"><h3>Diagnose, then fix</h3><p>Each chart is rebuilt from a student's work. Decide what is wrong before you read the diagnosis. Numbers 6, 8 and 9 already do something well.</p><div class="n-pick nums" id="pf-tabs" role="group" aria-label="Charts"></div><h4 id="pf-name"></h4><div class="lab"><div id="pf-chart"></div><div class="side" id="pf-p"></div></div></div>
+<h3>All ten at a glance</h3>
+<table class="n-stack"><thead><tr><th>Chart</th><th>What gets in the way</th><th>Better</th></tr></thead><tbody id="ten"></tbody></table>
+<h3>The rain chart, improved in three steps</h3>
+<figure><div class="three"><div><b>1. A line</b><div id="r1"></div><small>It suggests rain that slowly rose through 2008 and fell through 2010.</small></div><div><b>2. A lollipop</b><div id="r2"></div><small>A dot on a stem shows four separate evenings.</small></div><div><b>3. One label, no axis</b><div id="r3"></div><small>Only one evening was wet, so only one number is needed.</small></div></div><figcaption>Rain on Halloween in inches, as drawn in the student's chart.</figcaption></figure>
+<h3>Show the range, not only the average</h3>
+<p class="t">The thermometer chart showed one number for each year. The table behind it had three. A band from the coldest to the warmest reading tells the reader much more.</p>
+<figure><div id="f5t"></div>
+<table class="num"><thead><tr><th>Year</th><th>Min °F</th><th>Max °F</th><th>Average °F</th><th>Average °C</th></tr></thead><tbody><tr><td>2008</td><td>30</td><td>72</td><td>50</td><td>10</td></tr><tr><td>2009</td><td>39</td><td>66</td><td>54</td><td>12</td></tr><tr><td>2010</td><td>35</td><td>57</td><td>46</td><td>8</td></tr><tr><td>2011</td><td>39</td><td>60</td><td>49</td><td>9</td></tr><tr><td>2012</td><td>39</td><td>44</td><td>42</td><td>6</td></tr></tbody></table><figcaption>Degrees Celsius are converted from the average in Fahrenheit and rounded.</figcaption></figure>
+<h3>Two more dashboards</h3>
+<p class="t">One dashboard put four charts together with one grey style and a single highlight colour. It looks calm, though a bubble chart of weather and moon fullness hides more than it shows. Another used small tables of bars with a written finding under each part. It is plain, but the words do the work.</p>
+<div class="n-sum"><h3>Summary of 2.5</h3><ul><li>A photo, a title or a second axis can suggest a cause that is not there.</li><li>A line claims that the points are connected. Rain on one night a year is not.</li><li>Two axes let the designer create a match.</li><li>A picture earns its place only when it carries data.</li></ul><details><summary>Recall: why is a lollipop more honest than a line for rain on four separate evenings?</summary><p>A line suggests that rain changed smoothly between years. A lollipop shows separate events, and an empty year stays empty.</p></details></div></section>
+
+<!-- ============ 2.6 ============ -->
+<section class="n-sheet" id="s6" data-name="Choosing a chart" data-no="2.6"><h2><span>2.6</span>Choosing a chart for the question</h2>
+<p class="n-lead">Start from the question, not from the chart menu.</p>
+<table class="n-stack"><thead><tr><th>Your question</th><th>Good choice</th><th>Halloween example</th></tr></thead><tbody>
+<tr><td class="name">How did it change over time?</td><td>Line</td><td>Total visitors, 2008 to 2016</td></tr>
+<tr><td class="name">How do a few periods compare?</td><td>Columns</td><td>Arrivals per half hour in 2011</td></tr>
+<tr><td class="name">How do categories compare?</td><td>Sorted horizontal bars</td><td>Most popular costumes</td></tr>
+<tr><td class="name">How do two measures relate?</td><td>Scatter plot</td><td>Temperature and visitors, with a warning about how few points there are</td></tr>
+<tr><td class="name">What share does each part have?</td><td>100% stacked bar, few parts</td><td>Share of visitors in each half hour</td></tr>
+<tr><td class="name">How do many groups change?</td><td>Small multiples</td><td>One small panel for each year</td></tr>
+<tr><td class="name">What is the range?</td><td>Range bars or a box plot</td><td>Lowest to highest count at each time</td></tr>
+<tr><td class="name">What is likely next?</td><td>Line with a dashed forecast</td><td>2012 forecast in a different line style</td></tr></tbody></table>
+<div class="n-play" id="chooser"><h3>What do you want to show?</h3><p>Pick a data set, then a question. Each answer comes with its reason.</p><div class="n-pick" id="ch-set" role="group" aria-label="Data set"><button type="button" data-m="0">Halloween data</button><button type="button" data-m="1">An office-supplies shop</button></div><div class="n-pick" id="ch-tabs" role="group" aria-label="Question"></div><div class="lab"><div id="ch-chart"></div><div class="side" id="ch-p" aria-live="polite"></div></div><small class="hint" id="ch-src"></small></div>
+<p class="t gap">Always draw a <b>forecast</b> differently from real data. A dashed line or a lighter colour says "this has not happened yet".</p>
+<div class="n-play"><h3>Match the question</h3><p>Now without help. Five questions, one chart each.</p><div id="q6"></div></div>
+<div class="n-sum"><h3>Summary of 2.6</h3><ul><li>Write the question first. The chart type follows.</li><li>Time takes a line, categories take sorted bars, relationships take a scatter plot.</li><li>Make forecasts look different from facts.</li></ul><details><summary>Recall: which chart would you use to show how the evening pattern differed in each of nine years?</summary><p>Small multiples: nine small charts with the same axes, one for each year.</p></details></div></section>
+
+<!-- ============ 2.7 ============ -->
+<section class="n-sheet" id="s7" data-name="Easy to mix up" data-no="2.7"><h2><span>2.7</span>Pairs that are easy to mix up</h2>
+<p class="n-lead">These five pairs look alike but mean different things. Each has a quick test.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">Cumulative or interval</td><td>Everything so far</td><td>Only this period</td><td>Can it go down? Cumulative cannot</td></tr>
+<tr><td class="name">Correlation or cause</td><td>They move together</td><td>One makes the other happen</td><td>Is there a reason and enough data?</td></tr>
+<tr><td class="name">Line or column</td><td>Connected change</td><td>Separate amounts</td><td>Does the space between points mean something?</td></tr>
+<tr><td class="name">Data-ink or non-data-ink</td><td>Shows a value</td><td>Borders, fills, decoration</td><td>Would erasing it lose information?</td></tr>
+<tr><td class="name">Forecast or fact</td><td>Expected</td><td>Measured</td><td>It should be dashed or lighter</td></tr></tbody></table>
+<figure><div id="f7"></div><figcaption>One evening, two measures. The cumulative line never goes down. The interval bars can.</figcaption></figure>
+<h3>Common beliefs that are wrong</h3>
+<p class="t">Say why each one is wrong, then open it to check.</p>
+<div class="myth">
+<details><summary>"If two lines move together, one explains the other."</summary><p>With four or five yearly points, almost anything lines up. The stock market, unemployment, childhood obesity and a president's visit were all placed beside the visitor counts. None of them was shown to be a cause.</p></details>
+<details><summary>"The default chart is a safe choice."</summary><p>Defaults add borders, gridlines, markers and distant legends. Start from the default, then remove what carries no data.</p></details>
+<details><summary>"Any data with years should be a line."</summary><p>Rain on one evening a year is a set of separate events. A line invents a trend between them. Dots or lollipops are honest.</p></details>
+<details><summary>"Clip art makes a chart engaging."</summary><p>A clear message makes it engaging. A picture helps only when it carries data. A photo can even suggest a cause that nobody has shown.</p></details>
+<details><summary>"Column headings tell you what the numbers mean."</summary><p>These headings never said that the counts were running totals. Check how the data was recorded before choosing a chart.</p></details></div>
+<div class="n-play"><h3>Which one is it?</h3><p>Six short cases from this chapter.</p><div id="q7"></div></div>
+<div class="n-sum"><h3>Summary of 2.7</h3><ul><li>Ask whether a number can go down before you call it a total for the period.</li><li>Never claim a cause from a handful of points.</li><li>Every element should be able to answer "what do you show?"</li></ul><details><summary>Recall: a count reads 52, then 229, then 379. What two things could it be, and how do you find out?</summary><p>It could be a running total or a count for each period that happens to be rising. Look at a full row: if it never falls and ends in a "Total", it is a running total. If you can, ask how it was recorded.</p></details></div></section>
+
+<!-- ============ Summary ============ -->
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 2 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>Main idea</th><th>Be able to</th></tr></thead><tbody>
+<tr><td class="name">2.1 The data</td><td>The counts are running totals</td><td>Turn them into arrivals by subtracting</td></tr>
+<tr><td class="name">2.2 The dashboard</td><td>Pair each chart with knowledge and a recommendation, then check both</td><td>Check a forecast such as the candy sum, step by step</td></tr>
+<tr><td class="name">2.3 Time</td><td>Left to right, usually a line</td><td>Repair a chart with years down the side</td></tr>
+<tr><td class="name">2.4 Defaults</td><td>Remove to improve, raise the data-ink ratio</td><td>List what to remove, and when to stop</td></tr>
+<tr><td class="name">2.5 Clinic</td><td>False causes, wrong types, unfair scales, decoration</td><td>Critique a chart and suggest a fix</td></tr>
+<tr><td class="name">2.6 Choosing</td><td>The question decides the chart</td><td>Match a question to a chart type</td></tr>
+<tr><td class="name">2.7 Mix-ups</td><td>Cumulative is not interval, correlation is not cause</td><td>Explain each pair with an example</td></tr></tbody></table>
+<h3>Can you do this?</h3><ul class="n-check"><li>Make sound basic design choices for time, comparison and part-to-whole charts</li><li>Improve a chart by comparing good and bad versions of it</li><li>Spot pitfalls in a data set and in the claims made from it</li></ul>
+<h3>Practice questions</h3>
+<p class="t">Write your own answer first. Then open the guide and compare.</p>
+<div class="myth">
+<details><summary>1. Critique this chart and suggest an improvement.</summary><p>This wording fits any chart. A good structure has three parts: (a) what the chart tries to say, (b) what gets in the way, such as the axis, chart type, colour, clutter or a claim, and (c) a specific fix and why it works.</p></details>
+<details><summary>2. The counts at 7pm and 7:30pm in 2015 were 336 and 523. How many arrived between them, and was it the busiest half hour?</summary><p>523 − 336 = 187. Almost: 6:30 to 7:00 had 188.</p></details>
+<details><summary>3. Define the data-ink ratio and describe three changes that raise it.</summary><p>It is the ink that shows data divided by all the ink in the graphic. Three changes: remove the border and background fill, make heavy gridlines pale or delete them, and replace a boxed legend with names written beside the lines.</p></details>
+<details><summary>4. A student claims that a full moon brings more trick-or-treaters because visitors rose from 492 to 869 as the moon grew from 10% to 100%. Respond.</summary><p>There are only four points. Both rose over the same years, which can happen by chance. Other causes were not checked. Later years would test the claim.</p></details>
+<details><summary>5. Explain why time should be on the x-axis, and when columns are better than a line.</summary><p>Readers expect time to run from left to right, so a rise looks like a rise without extra work. Columns are better for a few separate periods when the size of each total matters more than the movement between them.</p></details></div>
+<h3>Sources</h3><p>Jeffrey A. Shaffer, course module "The Fundamentals of Data Visualization" (Halloween data, 2008 to 2016, and the student charts). Edward R. Tufte, <i>The Visual Display of Quantitative Information</i>. Darkhorse Analytics, "Remove to improve". Unemployment figures are US yearly averages from the Bureau of Labor Statistics. The office-supplies shop, the costume counts and the flash-game numbers are invented.</p></section>
+
+{{NEXT}}
+</main></div></div>

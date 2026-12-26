@@ -1,0 +1,47 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Practice page</p><h1>SQL Lab: from a query to a chart</h1><p>Write a query on a small store’s sales, run it, then turn the answer into a chart. The page checks both: whether the query is right, and whether the chart suits the question.</p><p>New to SQL? Press the four buttons on the picture first. They are the four moves behind most queries.</p></div><div id="open"></div></div>
+<nav id="l-links" aria-label="Sections on this page"></nav>
+<main class="l-main">
+
+<section class="n-sheet l-lab" id="lab" data-name="Write and chart"><h2>Write a query, then chart the answer</h2>
+<p class="n-lead">Ten exercises. Each one is done when the query is correct and the chart fits the question.</p>
+<div class="sqll" id="sql-lab">
+<aside class="sql-side"><div id="sql-tower"></div><div class="sql-pick"><h3 class="l-head">Exercises</h3><ol class="sql-ex" id="sql-ex"></ol></div><div class="sql-tabs"><h3 class="l-head">Tables you can query</h3><div class="sql-schema" id="sql-schema"></div></div></aside>
+<div class="sql-main">
+<div class="sql-task" id="sql-task"></div>
+<textarea id="sql-in" spellcheck="false" aria-label="SQL query" autocomplete="off" autocapitalize="off"></textarea>
+<div class="l-row"><button class="n-btn main" type="button" id="sql-run">Run query</button><button class="n-btn" type="button" id="sql-check">Check my answer</button><button class="n-btn" type="button" id="sql-hint">Hint</button><button class="n-btn" type="button" id="sql-sol">Show solution</button><span class="l-sub">Ctrl + Enter also runs it. Esc, then Tab, leaves the box.</span></div>
+<p class="sql-msg" id="sql-msg" aria-live="polite">Loading the query engine…</p>
+<details class="sql-res" id="sql-res-d" open><summary>Result table <span id="sql-res-n"></span></summary><div class="sql-out" id="sql-out" tabindex="0" role="region" aria-label="Result table"><p class="l-sub">Run a query to see its rows here.</p></div></details>
+<div class="cb" id="cb"><h3>Now chart it</h3>
+<div class="n-pick cb-types" id="cb-types" role="group" aria-label="Chart type"></div>
+<div class="cb-fields"><label>X or category <select id="cb-x"></select></label><label>Value <select id="cb-y"></select></label><label>Series <select id="cb-s"></select></label><label>Sort <select id="cb-sort"><option value="none">As returned</option><option value="desc">Largest first</option><option value="asc">Smallest first</option></select></label><label>Colour use <select id="cb-col"><option value="single">Single colour</option><option value="cat">One colour each</option><option value="hi">Highlight largest</option><option value="seq">Light to dark</option><option value="div">Diverging, around 0</option></select></label><label>Seen by someone with <select id="cb-cvd"><option value="none">Normal vision</option><option value="protan">Protanopia (no red cones)</option><option value="deutan">Deuteranopia (no green cones)</option><option value="tritan">Tritanopia (no blue cones)</option><option value="mono">A greyscale print</option></select></label><label class="wide">Title: say the message <input type="text" id="cb-title" placeholder="Technology earns most of our sales"></label><span class="l-row"><label class="l-chk"><input type="checkbox" id="cb-lab"> Data labels</label><label class="l-chk"><input type="checkbox" id="cb-grid" checked> Gridlines</label></span></div>
+<div class="cb-chart" id="cb-chart"></div>
+<div class="cb-crit" id="cb-crit" aria-live="polite"></div></div>
+</div></div>
+<p class="l-sub sql-note">The store is invented: 364 orders in 2024 and 2025. The Halloween counts are the real ones from Chapter 2. Queries run in your browser. Dates are text in the form YYYY-MM-DD, so <code>SUBSTRING(OrderDate,1,7)</code> gives the month and <code>SUBSTRING(OrderDate,1,4)</code> the year. Don’t use the words <code>total</code> or <code>value</code> as column names, because this engine keeps them for itself.</p></section>
+
+<section class="n-sheet" id="steps" data-name="Watch it run"><h2>Watch a query run, one clause at a time</h2>
+<p class="n-lead">You write SELECT first, but the database does it almost last. Seeing the real order explains most beginner errors.</p>
+<div class="stp"><div><pre id="stp-code" class="stp-code"></pre></div><div><div class="n-pick" id="stp-pick" role="group" aria-label="Step of the query"></div><p class="stp-say" id="stp-say" aria-live="polite"></p><div id="stp-out" class="stp-out"></div></div></div>
+<p class="l-sub">These are ten rows picked from the sales table so that every step fits on the screen.</p>
+<div class="n-sum"><h3>Summary</h3><ul><li>The database works in this order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.</li><li>WHERE removes rows before they are grouped. HAVING removes groups after.</li><li>GROUP BY decides how many rows come back: one for each group. In a chart, that is one bar each.</li><li>ORDER BY comes last, and it is what puts the bars in a useful order.</li></ul><details><summary>Recall: why does WHERE SUM(Sales) &gt; 1000 give an error?</summary><p>WHERE runs before the rows are grouped, so there is no sum yet. Put the condition in HAVING, which runs after GROUP BY.</p></details></div></section>
+
+<section class="n-sheet" id="patterns" data-name="Queries for each chart"><h2>Eight queries and the charts they make</h2>
+<p class="n-lead">The shape of the result decides the chart. Learn to see the shape: one label and one number, two labels and a number, or two numbers.</p>
+<div class="pat" id="sql-pat"></div>
+<div class="n-sum"><h3>Summary</h3><ul><li>One label and one number: bars, sorted. If the label is a date: a line, in date order.</li><li>Two labels and one number: clustered or stacked columns, with one label as the series.</li><li>Two numbers for each row: a scatter plot, with no GROUP BY.</li><li>Values on both sides of zero: bars in two colours that meet at zero.</li></ul><details><summary>Recall: which query shape gives a histogram?</summary><p>Turn the number into buckets with FLOOR, count the rows in each bucket, and keep the buckets in order.</p></details></div></section>
+
+<section class="n-sheet" id="mixups" data-name="Easy to mix up"><h2>Pairs that are easy to mix up</h2>
+<p class="n-lead">Both halves of each pair run without an error, or look as if they should. Only one answers the question.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">WHERE and HAVING</td><td>Removes rows, before grouping</td><td>Removes groups, after grouping</td><td>If the condition uses SUM or COUNT, it belongs in HAVING.</td></tr>
+<tr><td class="name">COUNT and SUM</td><td><code>COUNT(*)</code> counts rows, so it gives the number of orders</td><td><code>SUM(Sales)</code> adds values, so it gives the money</td><td>“How many” is COUNT. “How much” is SUM.</td></tr>
+<tr><td class="name">GROUP BY and ORDER BY</td><td>Changes how many rows you get</td><td>Changes only their order</td><td>Remove it and run again. If the number of rows changes, it was GROUP BY.</td></tr>
+<tr><td class="name">Running total and arrivals</td><td>Everyone so far. It can’t go down</td><td>People in one interval. It goes up and down</td><td>Subtract the previous reading from a running total to get the arrivals.</td></tr>
+<tr><td class="name">JOIN and LEFT JOIN</td><td>Keeps only rows that match in both tables</td><td>Keeps every row of the first table and fills the gaps with NULL</td><td>If you want “regions with no sales” to show up, you need LEFT JOIN.</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Which clause fixes it?</h3><p>Eight short questions. Choose before you look back at the table.</p><div id="q1"></div></div>
+<div class="n-sum"><h3>This page in five lines</h3><ul><li>Start from the question, not from the chart.</li><li>Pick the rows (WHERE), the bars (GROUP BY), the bar length (SUM or COUNT) and the order (ORDER BY).</li><li>Look at the shape of the result, then choose the chart that fits it.</li><li>Use one colour unless colour has a job. Give the chart a title that says the finding.</li><li>Check the numbers once more before you trust the picture.</li></ul></div></section>
+{{NEXT}}
+</main></div>

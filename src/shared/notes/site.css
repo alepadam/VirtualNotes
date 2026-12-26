@@ -1,0 +1,27 @@
+/* What joins the notes pages into one site: top bar links, search, previous and next, messages. Classes start with s-.
+   Loads after notes.css, before a page's own styles. */
+.s-skip{position:absolute;left:-999px;top:0;z-index:90;background:var(--accent);color:var(--sheet);padding:12px 18px;border-radius:0 0 10px 0}.s-skip:focus{left:0}
+.n-top .s-brand{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}.n-top .s-brand:hover{color:var(--accent)}
+.n-top .where a{display:inline-flex;align-items:center;min-height:44px;margin-right:.7em;font-weight:500}
+.s-find svg{width:16px;height:16px;margin-right:8px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.s-off{background:var(--soft);color:var(--ink);border-radius:8px;padding:4px 10px;font-weight:600}
+
+.s-search{width:min(680px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 48px));margin:24px auto auto;padding:0;border:0;border-radius:16px;background:var(--sheet);color:var(--ink);box-shadow:0 8px 0 -1px var(--edge),0 30px 60px #0006;overflow:hidden}
+.s-search[open]{display:flex;flex-direction:column}.s-search::backdrop{background:#1a172199}
+.s-search .top{display:flex;gap:10px;padding:16px 18px 14px;border-bottom:1px solid var(--rule)}
+.s-search input{flex:1;min-height:44px;padding:0 14px;border:2px solid var(--muted);border-radius:10px;background:var(--sheet);font-size:1rem}
+.s-res{overflow-y:auto;overscroll-behavior:contain;padding:8px 12px 18px}
+.s-res h2{font:600 .85rem/1.4 var(--n-read);color:var(--muted);margin:14px 10px 4px}
+.s-res a{display:block;padding:9px 10px;border-radius:9px;color:var(--ink);text-decoration:none;line-height:1.4}.s-res a:hover,.s-res a:focus{background:var(--soft)}
+.s-res a b{font-weight:600}.s-res a b span{color:var(--accent);margin-right:.5em}.s-res a small{display:block;color:var(--muted);font-size:.86rem}.s-res mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.s-res a[aria-current]{box-shadow:inset 3px 0 var(--accent);border-radius:0 9px 9px 0}.s-none{padding:18px 10px;margin:0}
+
+.s-next{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.s-next a{display:block;padding:18px 22px;border-radius:14px;background:var(--sheet);color:var(--ink);text-decoration:none;box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff1f),0 4px 0 var(--edge);transition:transform .1s,box-shadow .1s}
+.s-next a:hover{background:var(--soft)}.s-next a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.s-next small{display:block;color:var(--muted)}.s-next b{color:var(--accent);font-weight:600;line-height:1.35;display:block}.s-next .fwd{text-align:right;grid-column:2}.s-next .quiz{grid-column:1/-1;text-align:center}
+
+.s-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--sheet);padding:12px 18px;border-radius:12px;font-size:.92rem;box-shadow:0 8px 24px #0005}
+@media(max-width:700px){.s-next{grid-template-columns:1fr;gap:14px}.s-next .fwd{grid-column:auto}.s-search{margin-top:12px}.n-top .where{flex-basis:auto}}
+@media print{.s-next,.s-find,.s-toast,.s-off{display:none}}
+@media(max-width:700px){.n-top [data-m]{font-size:0;padding:0 13px}.n-top [data-m] svg{margin:0}.n-top #n-tools{gap:8px!important}.n-top [data-z]{padding:0 12px;font-size:.95rem}.s-find{padding:0 12px}}

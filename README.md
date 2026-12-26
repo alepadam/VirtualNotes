@@ -12,7 +12,8 @@ Interactive revision notes. The home page lists every subject; each subject has 
 | `personal-finance/` | Personal Finance (GBC0004) |
 | `data-mining/` | Data Mining and Data Warehousing (WIE3007) |
 | `shared/core.css`, `shared/core.js` | Engine shared by every subject (layout, navigation, search, quiz, flashcards, exam, drill, 3D toolkit) |
-| `vendor/` | Self-hosted three.js r128 (3D) and AlaSQL 4.4.0 (HiveQL practice) |
+| `shared/notes/` | The notes design, used by Data Visualization: light and dim themes, 3D openings, one page per chapter, search |
+| `vendor/` | Self-hosted three.js r128 (3D) and AlaSQL 4.4.0 (HiveQL and SQL practice) |
 | `sw.js` | Service worker: offline support and caching |
 | `manifest.webmanifest` | App name, icons and shortcuts for installing |
 | `_headers` | Netlify caching and security headers |
@@ -20,6 +21,7 @@ Interactive revision notes. The home page lists every subject; each subject has 
 | `src/` | Source: `python3 src/build.py` regenerates everything above from it |
 
 To add a subject: create `src/subjects/<folder>/` (main.html, data.js, labs.js), add it to `src/subjects.json`, run the build.
+For the notes design, set `"kind": "notes"` and list the pages; `src/build.py` explains the folders at the top.
 
 Old links such as `/#ch2` or `/#quiz` still work: the home page forwards them to `/big-data/`.
 

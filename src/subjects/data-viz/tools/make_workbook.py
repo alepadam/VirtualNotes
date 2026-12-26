@@ -8,7 +8,7 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', 'practice-workbook.xlsx')
+OUT = os.path.join(HERE, '..', 'excel-lab', 'practice-workbook.xlsx')
 D = json.load(open(os.path.join(HERE, 'dataset.json')))
 F = 'Arial'
 body = Font(name=F, size=11)

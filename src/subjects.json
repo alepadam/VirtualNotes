@@ -47,42 +47,238 @@
    "#B79CFF",
    "#4FD1C5"
   ],
-  "blurb": "Perception and preattentive attributes, chart fundamentals, colour and colour blindness, dashboard design, with a hands-on SQL → Chart lab and a guided Excel lab (PivotTables, slicers, report connections, dashboard).",
-  "chapters": [
-   "Introduction to Data Visualization",
-   "Fundamentals (Halloween review)",
-   "Use of Color",
-   "Exploratory vs. Explanatory & Dashboards"
-  ],
+  "blurb": "How we see, chart fundamentals, colour, dashboards, choosing the right chart, typography, data stories and infographics, with full notes, a game or picture in every section, a SQL Lab and a guided Excel Lab.",
   "extra": "SQL & Excel labs",
-  "quiz": 106,
-  "vendor": [
-   "three"
-  ],
-  "css": [
-   "subject.css"
-  ],
-  "scripts": [
-   "dataset.js",
-   "viz.js",
-   "labs.js",
-   "sqllab.js",
-   "excel.js"
-  ],
-  "files": [
-   "practice-workbook.xlsx"
-  ],
-  "description": "Interactive revision for Data Visualization: preattentive attributes, perception, history, chart fundamentals, data-ink, colour and colour vision deficiency, dashboard design and KPIs, plus a SQL-to-chart lab and a guided Excel lab with PivotTables, slicers, report connections and dashboards. Works offline.",
+  "description": "Interactive notes for Data Visualization: how the eye reads a chart, chart fundamentals, use of colour and colour vision deficiency, dashboards and KPIs, choosing the right chart, typography, data stories and infographics. With a SQL Lab, a guided Excel Lab, flashcards, a quiz and a timed exam. Works offline.",
   "shortcuts": [
    [
-    "Excel lab",
-    "#excel"
+    "Excel Lab",
+    "excel-lab/"
    ],
    [
-    "SQL → Chart lab",
-    "#sql"
+    "SQL Lab",
+    "sql-lab/"
    ]
-  ]
+  ],
+  "kind": "notes",
+  "kit": "viz",
+  "pages": [
+   {
+    "dir": "chapter-1",
+    "ch": 1,
+    "name": "Introduction",
+    "title": "Introduction to data visualization",
+    "about": "Why pictures of data work, who invented them, and how your eyes read them.",
+    "css": [
+     "chapter.css"
+    ],
+    "scripts": [
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-2",
+    "ch": 2,
+    "name": "Fundamentals",
+    "title": "The fundamentals of data visualization",
+    "about": "One Halloween data set, drawn well and badly: time, clutter and chart choice.",
+    "css": [
+     "chapter.css"
+    ],
+    "scripts": [
+     "engine.js",
+     "../common/dataset.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-3",
+    "ch": 3,
+    "name": "Use of colour",
+    "title": "Use of colour in data visualization",
+    "about": "The five jobs of colour, and charts that colour-blind readers can use.",
+    "css": [
+     "chapter.css"
+    ],
+    "scripts": [
+     "orders.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-4",
+    "ch": 4,
+    "name": "Dashboards",
+    "title": "Dashboards: exploring and explaining",
+    "about": "Exploring or explaining, layout, KPIs, and charts that lead to action.",
+    "css": [
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/dataset.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-5",
+    "ch": 5,
+    "name": "Choosing a chart",
+    "title": "Pie charts and choosing the right chart",
+    "about": "When a pie chart fails, and a full catalogue of better choices.",
+    "css": [
+     "chapter.css"
+    ],
+    "scripts": [
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-6",
+    "ch": 6,
+    "name": "Typography",
+    "title": "Typography",
+    "about": "Choosing and combining type, and why word clouds need care.",
+    "css": [
+     "chapter.css"
+    ],
+    "scripts": [
+     "glyphs.js",
+     "chapter.js"
+    ],
+    "fonts": "https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Bodoni+Moda:opsz,wght@28,500;28,700&family=Cabin:wght@400;700&family=Comic+Neue:wght@400;700&family=Courier+Prime:wght@400;700&family=Cousine&family=Creepster&family=Dancing+Script:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Jost:wght@400;700&family=Kaushan+Script&family=Libre+Baskerville:wght@400;700&family=Metal+Mania&family=Open+Sans:wght@400;700&family=Rokkitt:wght@500;700&family=Tinos:wght@400;700&display=swap"
+   },
+   {
+    "dir": "chapter-7",
+    "ch": 7,
+    "name": "Data stories",
+    "title": "Owning your data story",
+    "about": "How to turn a correct chart into a story that people remember.",
+    "css": [
+     "chapter.css"
+    ],
+    "scripts": [
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-8",
+    "ch": 8,
+    "name": "Infographics",
+    "title": "Infographics",
+    "about": "How to judge an infographic, and spot pictures that distort the numbers.",
+    "css": [
+     "chapter.css"
+    ],
+    "scripts": [
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "sql-lab",
+    "name": "SQL Lab",
+    "title": "SQL Lab",
+    "about": "Write a query on a small store’s sales, then turn the answer into a chart.",
+    "css": [
+     "../common/labkit.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "../common/dataset.js",
+     "../common/viz.js",
+     "page.js",
+     "sqllab.js"
+    ]
+   },
+   {
+    "dir": "excel-lab",
+    "name": "Excel Lab",
+    "title": "Excel Lab",
+    "about": "Charts, PivotTables, slicers and a dashboard in a practice Excel.",
+    "css": [
+     "../common/labkit.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "../common/dataset.js",
+     "../common/viz.js",
+     "page.js",
+     "excel.js"
+    ]
+   },
+   {
+    "dir": "practice",
+    "name": "Practice",
+    "title": "Practice",
+    "about": "Flashcards, a quiz, a timed exam and the glossary.",
+    "css": [
+     "../common/labkit.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "data.js",
+     "page.js",
+     "practice.js"
+    ]
+   }
+  ],
+  "old": {
+   "ch1": "chapter-1/",
+   "ch2": "chapter-2/",
+   "ch3": "chapter-3/",
+   "ch4": "chapter-4/",
+   "sql": "sql-lab/",
+   "sql-lab": "sql-lab/",
+   "cb": "sql-lab/",
+   "sql-ref": "sql-lab/",
+   "excel": "excel-lab/",
+   "xl-lab": "excel-lab/",
+   "xl-real": "excel-lab/#real",
+   "xl-charts": "excel-lab/#charts",
+   "practice": "practice/",
+   "glossary": "practice/#cards",
+   "quiz": "practice/#quiz",
+   "gaps": "practice/#tricky",
+   "dv-why": "chapter-1/#s1",
+   "dv-dik": "chapter-1/#s2",
+   "dv-sevens": "chapter-1/#s3",
+   "dv-hist": [
+    "chapter-1/#s5",
+    "chapter-1/#s6"
+   ],
+   "dv-perc": [
+    "chapter-1/#s7",
+    "chapter-1/#s8"
+   ],
+   "ames-lab": "chapter-1/#s7",
+   "dv-together": "chapter-1/#s12",
+   "dv-blocks": "chapter-1/#s9",
+   "dv-bertin": "chapter-1/#s10",
+   "dv-color1": "chapter-1/#s11",
+   "dv3d": "chapter-1/#s12",
+   "hw-data": "chapter-2/#s1",
+   "hw-dash": "chapter-2/#s2",
+   "time-x": "chapter-2/#s3",
+   "declutter": "chapter-2/#s4",
+   "pitfalls": "chapter-2/#s5",
+   "chooser": "chapter-2/#s6",
+   "c-framing": "chapter-3/#s1",
+   "c-meaning": "chapter-3/#s2",
+   "c-five": "chapter-3/#s3",
+   "c-toomuch": "chapter-3/#s4",
+   "cvd-lab": "chapter-3/#s5",
+   "c-pal": "chapter-3/#s6",
+   "d-discovery": "chapter-4/#s1",
+   "d-def": "chapter-4/#s2",
+   "d-rollup": "chapter-4/#s3",
+   "d-bling": "chapter-4/#s4",
+   "d-layout": "chapter-4/#s5",
+   "d-maturity": "chapter-4/#s6",
+   "d-kpi": "chapter-4/#s7",
+   "d-duell": "chapter-4/#s8"
+  }
  },
  {
   "id": "personal-finance",

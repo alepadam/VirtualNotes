@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-subject="viz" data-ch="8">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("nl2-mode")==="dim")document.documentElement.dataset.mode="dim"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Infographics: notewithliqi</title>
+<meta name="description" content="How to judge an infographic, and spot pictures that distort the numbers.">
+<meta name="theme-color" content="#fdfcfe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Infographics · notewithliqi">
+<meta property="og:description" content="How to judge an infographic, and spot pictures that distort the numbers.">
+<link rel="icon" href="../../icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="notewithliqi">
+<link rel="preload" href="../../vendor/three-r128.min.js" as="script">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,500;7..72,600&amp;display=swap">
+<link rel="stylesheet" href="../../shared/notes/notes.css">
+<link rel="stylesheet" href="../../shared/notes/site.css">
+<link rel="stylesheet" href="chapter.css">
+</head>
+<body>
+<a class="s-skip" href="#main">Skip to the notes</a>
+<noscript><p style="padding:16px">The notes below work without JavaScript. The pictures, games and quizzes need it.</p></noscript>
+<header class="n-top"><div><a class="s-brand" href="../../" title="All subjects"><strong>notewithliqi</strong></a><span class="where"><a href="../../data-viz/">Data Visualization</a>Chapter 8 of 8</span><span class="s-off" hidden>Offline</span><button class="n-btn s-find" type="button" title="Ctrl+K"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Find a topic</button><span id="n-tools"></span></div></header>
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 8</p><h1>Infographics</h1><p>An infographic can explain a hard subject in a minute, or bury it under pictures. This chapter gives you a definition, a wheel for describing any infographic, and a sharp eye for the tricks that mislead.</p>
+<p>By the end you can say what an infographic is for, judge whether one is art, communication or both, place it on Alberto Cairo's wheel, and find a distorted picture and fix it.</p></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main id="main" class="n-main">
+
+<section class="n-sheet" id="s1" data-name="What it is" data-no="8.1"><h2><span>8.1</span>What is an infographic?</h2>
+<p class="n-lead">An infographic combines data, pictures and words to tell a story or explain an idea. It serves both the person who makes it and the person who reads it.</p>
+<div class="n-two"><div class="n-txt">
+<p>Alberto Cairo, in <i>The Functional Art</i>, describes it as "a tool for the designer to communicate with readers, and a tool for readers to analyze what's being presented to them."</p>
+<p>Notice the two halves. The first is <b>communication</b>: the designer has something to say. The second is <b>analysis</b>: the reader can explore and check. Many poor infographics do the first and forget the second.</p>
+</div><dl class="n-words"><dt>Infographic</dt><dd>Charts, pictures and words in a planned order, telling one complete story.</dd><dt>Thesis</dt><dd>The main claim that a piece of work argues for.</dd></dl></div>
+<figure><div id="two"></div><figcaption>Cairo's two purposes. The same graphic has to work in both directions.</figcaption></figure>
+<h3>How marketing companies see it</h3>
+<p>Marketing companies describe an infographic another way:</p>
+<ul class="n-check"><li>a data-rich visualization of a <b>story or thesis</b></li><li>a tool to <b>educate and inform</b></li><li>a way to build <b>brand awareness</b> and attract visitors to a website</li></ul>
+<p>They add that the final goal of every infographic is to be <b>shared</b>. That goal explains a lot. A designer who wants shares may choose surprise over accuracy.</p>
+<h3>From bricks to meaning</h3>
+<p>A popular picture explains the process with toy bricks. First there is a messy heap: <b>data</b>. Then the bricks are <b>sorted</b> by colour, <b>arranged</b> in rows, and finally <b>presented visually</b> as columns. Nothing has been added, but now you can see which colour has the most. That is what design does for data.</p>
+<div class="n-play"><h3>Sort the bricks</h3><p>Each brick is one drink sold at a campus café. Which drink sold the most, and by how many more than the second? Try to answer from the heap, then make it easier for yourself.</p>
+<div class="n-pick" id="bp" role="group" aria-label="Stage of the bricks"><button type="button" aria-pressed="true">Heap</button><button type="button" aria-pressed="false">Sort</button><button type="button" aria-pressed="false">Arrange</button><button type="button" aria-pressed="false">Present</button></div>
+<div id="br"></div>
+<p class="c-ask">My answer:</p><div class="n-pick" id="ba" role="group" aria-label="Your answer"><button type="button">Tea, by 3</button><button type="button">Coffee, by 2</button><button type="button">Coffee, by 5</button><button type="button">Coffee, by 8</button></div>
+<p class="c-say" id="bs" aria-live="polite">The heap holds all the data you need. It is only hard to read.</p><small class="c-note">Invented café orders.</small></div>
+<h3>Infographic, chart or dashboard?</h3>
+<figure class="c-top"><div class="c-three"><div id="k1"></div><div id="k2"></div><div id="k3"></div></div></figure>
+<table class="n-stack"><thead><tr><th>Feature</th><th>Single chart</th><th>Infographic</th><th>Dashboard</th></tr></thead><tbody>
+<tr><td class="name">Aim</td><td>Answer one question</td><td>Tell a complete story</td><td>Monitor or understand</td></tr>
+<tr><td class="name">Contents</td><td>One view</td><td>Several charts, pictures and text</td><td>Several linked views</td></tr>
+<tr><td class="name">Data</td><td>Fixed or live</td><td>Usually fixed at one moment</td><td>Usually updated</td></tr>
+<tr><td class="name">Order</td><td>None</td><td>Designed reading path</td><td>Glance, then detail</td></tr>
+<tr><td class="name">Audience</td><td>Any</td><td>Often the public</td><td>A known group</td></tr></tbody></table>
+<div class="n-sum"><h3>Summary of 8.1</h3><ul><li>Cairo: a tool to communicate and a tool to analyse.</li><li>An infographic mixes charts, pictures and words in a planned order.</li><li>The wish to be shared can work against accuracy.</li></ul><details><summary>Recall: what are the two parts of Cairo's definition?</summary><p>It helps the designer to communicate with readers, and it helps readers to analyse what is presented.</p></details></div></section>
+
+<section class="n-sheet" id="s2" data-name="Art or communication" data-no="8.2"><h2><span>8.2</span>Art or communication?</h2>
+<p class="n-lead">Beauty and clarity can live together. When they conflict, ask what the reader needs. Seven examples show the range.</p>
+<p>For every example, ask the same four questions:</p>
+<ol class="c-four"><li><b>Message</b>What is it telling me?</li><li><b>Comparison</b>Can I compare the values?</li><li><b>Pictures</b>Does each picture carry information?</li><li><b>Trust</b>Would I believe it?</li></ol>
+<p class="c-note">The pictures below are simplified drawings made for these notes. The original works belong to their makers.</p>
+
+<article class="c-ex" id="e1"><h3>1. "Infographics are IN": pictures without evidence</h3><div><div id="x1"></div><button type="button" class="n-btn" id="x1b" aria-expanded="false">Add up the ring</button><p class="c-say" id="x1s" aria-live="polite">Four chart types share the iris. Something about them does not work. Can you see it?</p></div><div>
+<p>This poster about infographics is a big blue eye surrounded by large numbers.</p>
+<ul><li>It says 90% of the information that comes to the brain is visual. The figure is widely repeated, but <b>no reliable research source</b> for it has been found.</li><li>It says 40% of people respond better to visual information. That rests on "learning styles", an idea that research has not supported.</li><li>The iris is a ring of chart types: 22%, 24%, 24% and 32%. They add up to <b>102%</b>, and the four pieces are drawn equal.</li><li>"100% of businesses can benefit" is an opinion dressed as a statistic.</li></ul>
+<p class="c-les"><b>Lesson:</b> large numbers are not evidence. Look for the source, then add up the parts.</p></div></article>
+
+<article class="c-ex" id="e2"><h3>2. "Vacation Daze": charming, and slow to compare</h3><div><div class="n-pick" id="x2p" role="group" aria-label="How the holidays are drawn"><button type="button" aria-pressed="true">As objects</button><button type="button" aria-pressed="false">As a scatter plot</button></div><div id="x2"></div><p class="c-say" id="x2s" aria-live="polite"></p></div><div>
+<p>For 22 countries it shows days off as small landscapes bent from wire, and weekly working hours as stacks of paper clips. The materials suit the theme of office and escape, every panel has the same scale, and the numbers are printed.</p>
+<p>But is it easy to rank the countries by hours? No. You must read 22 numbers. The United States has 10 national holidays, no required vacation and 34.15 hours of work a week. France has 40 days off and 28.24 hours. South Korea has 34 days off and 39.88 hours.</p>
+<p class="c-les"><b>Lesson:</b> good for a magazine page. For comparison, a scatter plot of days against hours would show the pattern at once.</p></div></article>
+
+<article class="c-ex" id="e3"><h3>3. "How politicians use Twitter": a hairball</h3><div><div class="n-pick" id="x3p" role="group" aria-label="Which links to show"><button type="button" aria-pressed="true">Show every link</button><button type="button" aria-pressed="false">Follow one account</button></div><div id="x3"></div><p class="c-say" id="x3s" aria-live="polite"></p></div><div>
+<p>Hundreds of links form a dense circle. It looks impressive, and shows only that there are many connections. Designers call this a <b>hairball</b>.</p>
+<p class="c-les"><b>Lesson:</b> filter, group or highlight before drawing a network.</p></div></article>
+
+<article class="c-ex wide" id="e4"><div><h3>4. "Who is coming to America?": 3D that hides the data</h3>
+<p>Immigrants in 2008 are drawn as long 3D blocks, laid beside and behind each other in the colours of flags.</p>
+<ul><li>There is no common baseline, because many blocks start where another ends.</li><li>Mexico (188,015) is split over <b>two</b> blocks, so its length must be added in your head.</li><li>Near blocks cover the far ones.</li><li>The real numbers sit in small type beside small flags.</li></ul></div>
+<figure class="n-cmp"><div><b>The same numbers as 3D blocks</b><div id="x4a"></div><small>Which country comes second? The blocks start in different places and shrink with distance, and Mexico appears twice.</small></div><div><b>Sorted horizontal bars</b><div id="x4b"></div><small>Mexico sends about two and a half times as many as China.</small></div></figure>
+<p class="c-les"><b>Lesson:</b> one baseline, sorted, with the number beside each bar. The drawing should do the adding for the reader.</p></article>
+
+<article class="c-ex wide" id="e5"><div><h3>5. "Women in Business": readable, with loose pictures</h3>
+<p>Women taking a business school entrance test rise from 80,954 (38% of 210,346) in 2000–01 to 105,900 (40% of 263,979) in 2009–10. The bars are stacks of coloured books.</p>
+<ul><li>The book colours mean nothing, and the uneven books make the top of the bar hard to find.</li><li>The <b>later</b> year is on the <b>left</b>, so a rise looks like a fall.</li><li>The number grew by 31%, but the share grew by only about two percentage points. Both facts are needed.</li><li>Two highly paid chief executives, one woman ($47.2 million) and one man ($87.5 million), are compared. Two people cannot represent all women and men in business.</li></ul></div>
+<figure class="n-cmp"><div><b>Stacks of books, later year first</b><div id="x5a"></div><small>Read from left to right, it looks like a fall.</small></div><div><b>Plain bars, time from left to right</b><div id="x5b"></div><small>The rise is clear, and the share stands beside the count.</small></div></figure>
+<p class="c-les"><b>Lesson:</b> keep time running left to right, and be careful with a sample of two.</p></article>
+
+<article class="c-ex" id="e6"><h3>6. A year of record heat in Houston: dense and excellent</h3><div><div id="x6"></div><p class="c-say">A sketch of the layout only. The lines are not real temperature readings.</p></div><div>
+<p>A newspaper page shows the weather of 2011: each day's high and low against the normal range, the lack of rain, and maps of the drought. It holds a huge amount of data.</p><p>It works because everything shares one time axis, colours are quiet, and short notes explain the unusual days.</p>
+<p class="c-les"><b>Lesson:</b> a lot of data is not clutter when it is well organised.</p></div></article>
+
+<article class="c-ex wide" id="e7"><div><h3>7. "Brazilian population grows more in prisons": a guided argument</h3>
+<p>Alberto Cairo and Humberto Maia Junior tell one story in three numbered steps.</p></div>
+<div class="c-three c-steps"><div><b>1. The world</b><div id="x7a"></div><p>Prison numbers grew by 150.5% between 1997 and 2007. That is the fifth largest increase in the world, and the largest in the American countries listed.</p></div><div><b>2. The states</b><div id="x7b"></div><p>A slopegraph compares 2007 with 2010. Red lines rise, black lines fall, and a thick line shows the country's average, 258.1 per 100,000 people. <span class="c-note">Sketch: only the average is a real value.</span></p></div><div><b>3. The result</b><div id="x7c"></div><p>Prisoners against available places in each state. There are about 1.6 prisoners for each place, and only Rio de Janeiro kept control.</p></div></div>
+<p>The barbed wire is decoration, but it is light and at the edges. When one state needed a different scale, the graphic says so and shades it.</p>
+<p class="c-les"><b>Lesson:</b> numbered steps, message headings and honest scales let readers follow and check.</p></article>
+
+<div class="n-play" id="rate"><h3>Be the critic</h3><p>Rate each example on the four questions. Then compare your answers with these notes. A different answer is welcome if you can give a reason.</p><div class="n-pick" id="rx" role="group" aria-label="Example to rate"></div><div id="rq"></div></div>
+<h3>All seven together</h3>
+<table class="n-stack"><thead><tr><th>Example</th><th>Clear message</th><th>Easy to compare</th><th>Pictures inform</th><th>Trust</th></tr></thead><tbody id="seven"></tbody></table>
+<div class="n-sum"><h3>Summary of 8.2</h3><ul><li>Ask about message, comparison, pictures and trust.</li><li>Add up the parts, look for the source, check the direction of time.</li><li>Dense can be excellent. Simple can be empty.</li></ul><details><summary>Recall: why is the 3D immigration graphic hard to read?</summary><p>The blocks have no common baseline, perspective changes their apparent length, one country is split over two blocks, and front blocks hide the ones behind.</p></details></div></section>
+
+<section class="n-sheet" id="s3" data-name="Cairo's wheel" data-no="8.3"><h2><span>8.3</span>Cairo's visualization wheel</h2>
+<p class="n-lead">The wheel describes any graphic on six scales. It shows the balance you chose. It does not give a mark.</p>
+<table class="n-stack"><thead><tr><th>Upper half: deeper, more complex</th><th>Lower half: easier, more shallow</th><th>Ask</th></tr></thead><tbody>
+<tr><td><b>Abstraction</b></td><td><b>Figuration</b></td><td>Symbols and shapes, or realistic pictures?</td></tr>
+<tr><td><b>Functionality</b></td><td><b>Decoration</b></td><td>Only what is needed, or added ornament?</td></tr>
+<tr><td><b>Density</b></td><td><b>Lightness</b></td><td>Meant for study, or for a quick look?</td></tr>
+<tr><td><b>Multidimensionality</b></td><td><b>Unidimensionality</b></td><td>Many aspects of the subject, or one?</td></tr>
+<tr><td><b>Originality</b></td><td><b>Familiarity</b></td><td>A new form, or a well-known chart?</td></tr>
+<tr><td><b>Novelty</b></td><td><b>Redundancy</b></td><td>Each thing explained once, or several times in different ways?</td></tr></tbody></table>
+<div class="n-two c-gap"><div class="n-txt">
+<p>The upper half is "more complex and deeper". The lower half is "more intelligible and shallower". Neither is better. It depends on the reader.</p>
+<ul><li><b>Scientists and engineers</b> often prefer the upper half: dense, functional, abstract.</li><li><b>Artists, graphic designers and journalists</b> often prefer the lower half: light, decorated, familiar.</li></ul>
+<h3>How to use it</h3>
+<p>Mark a point on each of the six axes and join the points. The outline is the graphic's shape. Then draw the shape your <b>audience</b> needs. Where the two differ, you know what to change.</p>
+</div><dl class="n-words"><dt>Axis</dt><dd>A line with two opposite ends. Moving towards one end moves away from the other.</dd><dt>Redundancy</dt><dd>Explaining the same thing more than once, by different means.</dd></dl></div>
+<figure><div class="c-key"><span><i></i>Houston weather page</span><span class="o"><i></i>"Infographics are IN"</span></div><div id="wh"></div><figcaption>Two graphics on one wheel. Here an outline reaches far towards the end that fits, and only a little towards the opposite end, so a deep graphic bulges upwards and a light one downwards. The positions are one reading. Yours may differ.</figcaption></figure>
+<h3>The two examples, axis by axis</h3>
+<table class="n-stack"><thead><tr><th>Axis</th><th>Houston weather page</th><th>"Infographics are IN"</th></tr></thead><tbody>
+<tr><td class="name">Abstraction or figuration</td><td>Abstract</td><td>Figurative</td></tr>
+<tr><td class="name">Functionality or decoration</td><td>Functional</td><td>Decorative</td></tr>
+<tr><td class="name">Density or lightness</td><td>Dense</td><td>Light</td></tr>
+<tr><td class="name">Multi- or unidimensionality</td><td>Many dimensions</td><td>One fact at a time</td></tr>
+<tr><td class="name">Originality or familiarity</td><td>Fairly original</td><td>Familiar icons</td></tr>
+<tr><td class="name">Novelty or redundancy</td><td>Some redundancy through notes</td><td>Mostly novelty, each fact once</td></tr></tbody></table>
+<h3>Four things to remember</h3>
+<ol class="n-check"><li>Positions are <b>subjective</b>. Two careful people may differ. The discussion is the useful part.</li><li>"Shallower" is not an insult. A road sign should be shallow.</li><li><b>Redundancy</b> can be good. Saying the same thing with a chart and a sentence helps beginners.</li><li><b>Function limits form.</b> The task rules out some shapes, but several good ones usually remain. Cairo's title, <i>The Functional Art</i>, joins both ideas.</li></ol>
+<div class="n-play"><h3>Spin your own wheel</h3><p>Start from a preset or move the sliders. Keep one outline, such as the shape your audience needs, then change the sliders to see where the two differ.</p>
+<div class="n-pick" id="wp" role="group" aria-label="Preset"><button type="button" aria-pressed="true">Scientific paper</button><button type="button" aria-pressed="false">Newspaper</button><button type="button" aria-pressed="false">Children's museum</button><button type="button" aria-pressed="false">Company poster</button></div>
+<div class="c-spin"><div id="ws"></div><div id="wl"></div></div>
+<p class="c-say" id="wt" aria-live="polite"></p><button type="button" class="n-btn" id="wk" aria-pressed="false">Keep this outline to compare</button></div>
+<div class="n-sum"><h3>Summary of 8.3</h3><ul><li>Six pairs: abstraction and figuration, functionality and decoration, density and lightness, multi- and unidimensionality, originality and familiarity, novelty and redundancy.</li><li>Upper half is deeper, lower half is easier.</li><li>Match the wheel to the audience.</li></ul><details><summary>Recall: what do novelty and redundancy mean on the wheel?</summary><p>Novelty means each thing is explained only once. Redundancy means the same thing is explained several times, by different means.</p></details></div></section>
+
+<section class="n-sheet" id="s4" data-name="Pictures and size" data-no="8.4"><h2><span>8.4</span>When pictures lie about size</h2>
+<p class="n-lead">If a picture stands for a number, its visible size must match the number. Many infographics scale it wrongly.</p>
+<p>A poster presents Kenya's national economic survey as pictures. Check each picture against its numbers. Look at the drawings first and guess how much each value grew.</p>
+<figure><div class="n-pick" id="kp" role="group" aria-label="How the pictures are scaled"><button type="button" aria-pressed="true">As the poster suggests</button><button type="button" aria-pressed="false">True to the numbers</button></div><div class="c-ken" id="ken"></div><figcaption>Redrawn for these notes. The people and the circles follow approximate measurements of the poster. The poster's second pump and plane are simply "much larger", so they are drawn here at twice the area.</figcaption></figure>
+<table class="n-stack"><thead><tr><th>Item</th><th>The numbers</th><th>What the picture suggests</th></tr></thead><tbody>
+<tr><td class="name">Petrol pumps</td><td>3,765,700 and 3,857,900, a rise of <b>2.4%</b></td><td>The second pump is far bigger</td></tr>
+<tr><td class="name">Population</td><td>35.8 and 39.5 million, a rise of <b>about 10%</b></td><td>The rows grow from about 10 to about 22 small people, more than double</td></tr>
+<tr><td class="name">Inflation</td><td>4.1% and 14%, or <b>3.4 times</b></td><td>The second circle has about 6.8 times the area</td></tr>
+<tr><td class="name">Air passengers</td><td>7,516,400 and 8,721,700, a rise of <b>16%</b></td><td>A much larger plane</td></tr></tbody></table>
+<h3>Why it happens</h3>
+<div class="n-two"><div class="n-txt"><p>If you double both the width and the height of a picture, its <b>area</b> becomes four times larger. Readers see the area. So a value that is 2 times larger looks 4 times larger. In a 3D object, the volume becomes 8 times larger.</p><div id="ar"></div></div><dl class="n-words"><dt>Square root</dt><dd>The number that gives the original when multiplied by itself. The square root of 4 is 2.</dd></dl></div>
+<table class="n-stack c-gap"><thead><tr><th>Value grows by</th><th>If height is scaled, area grows by</th><th>If a 3D object is scaled, volume grows by</th></tr></thead><tbody><tr><td class="name">2 times</td><td>4 times</td><td>8 times</td></tr><tr><td class="name">3 times</td><td>9 times</td><td>27 times</td></tr></tbody></table>
+<h3>The correct way</h3>
+<ol class="n-check"><li><b>Scale the area.</b> Multiply the width by the <b>square root</b> of the ratio. For inflation, the square root of 3.4 is about 1.85, so the second circle should be 1.85 times as wide.</li><li><b>Better: repeat one picture.</b> Let one picture stand for a <b>fixed amount</b>. If one person stands for 2 million people, draw 18 for 35.8 million and 20 for 39.5 million (rounded).</li><li><b>Best: use bars.</b></li></ol>
+<figure><div class="c-three" id="pop"><div><b>The poster's method</b><div id="p1"></div><small>10 and 22 people. The population seems to double.</small></div><div><b>Equal-value icons</b><div id="p2"></div><small>One person is 2 million. 18 and 20 show a small rise.</small></div><div><b>Two bars</b><div id="p3"></div><small>Exact and quick. 35.8 and 39.5 million.</small></div></div><figcaption>Kenya's population, drawn in three ways from the same two numbers.</figcaption></figure>
+<h3>Measure it with the lie factor</h3>
+<p>Edward Tufte's <b>lie factor</b> is the size of the effect in the graphic divided by the size of the effect in the data.</p>
+<p class="c-form"><span><b>Lie factor</b> =</span> <span class="c-frac"><span>effect in the graphic</span><span>effect in the data</span></span></p>
+<p>For the pumps, suppose the second is drawn with twice the area. The graphic shows a 100% increase and the data 2.4%. The lie factor is 100 ÷ 2.4, or about 42. An honest graphic is close <span class="n-nb">to 1.</span></p>
+<div class="n-play"><h3>Lie detector</h3><p>The small cup is the first value. Before you move the slider to 3, guess: how large will the first picture look?</p>
+<label for="ld">The value is now <b id="ldv">2.0</b> times the first</label><input type="range" id="ld" min="1" max="5" step="0.1" value="2"><div id="ldp"></div><p class="c-say" id="lds" aria-live="polite"></p></div>
+<div class="n-play"><h3>Spot the lie</h3><p>Four pairs of pictures with their numbers. Is each picture fair?</p><div id="q4"></div></div>
+<h3>Not everything on the poster is bad</h3>
+<p>New motorcycles rose from 16,293 to 140,215 while new cars fell from 17,893 to 16,165. That is a striking story, and it deserved the biggest, clearest chart on the page. Also, a two-part donut of informal (86%) and formal (14%) jobs is easy to read, because there are only two parts.</p>
+<figure class="n-cmp"><div><b>Motorcycles overtook cars</b><div id="mo"></div><small>One line does the talking, and the other stays grey.</small></div><div><b>Most jobs are informal</b><div id="jo"></div><small>Two parts of one whole: the right job for a donut.</small></div></figure>
+<div class="n-sum"><h3>Summary of 8.4</h3><ul><li>Readers see area, so scaling both sides exaggerates.</li><li>Use the square root, repeated equal icons, or bars.</li><li>Lie factor = effect in the graphic ÷ effect in the data. Near 1 is honest.</li></ul><details><summary>Recall: sales double. A designer draws the coffee cup twice as tall and twice as wide. What is wrong?</summary><p>The area is four times larger, so sales look as if they grew four times. The cup should be about 1.41 times as wide and as tall.</p></details></div></section>
+
+<section class="n-sheet" id="s5" data-name="Long infographics" data-no="8.5"><h2><span>8.5</span>Long, scrolling infographics</h2>
+<p class="n-lead">Tall infographics need a clear path. Without one, they become a list of unrelated facts.</p>
+<div class="c-side"><div><p>A consulting company's infographic asks, "Are you ready for the digital revolution?" At its centre is a loop, the <b>customer decision journey</b>: consider, evaluate, buy, enjoy, advocate, bond.</p><p>That is a strong idea, and facts are attached to the stage they belong to.</p></div><figure><div id="lo"></div></figure></div>
+<h3>Where it is weak</h3>
+<ul class="n-check"><li>There are many small donuts, each with a <b>single percentage</b>: 90%, 37%, 70%, 44%, 59%. They are hard to compare. One bar chart could hold them all.</li><li>One donut shows "mobile research increases by 47% annually". A <b>growth rate is not a part of a whole</b>, so a donut is the wrong form.</li><li>The percentages describe different groups ("customers", "mobile users", "price checkers"), so readers may compare numbers that do not belong together.</li><li>People, phones and buildings decorate the page and carry no data.</li></ul>
+<figure class="n-cmp"><div><b>Five donuts, one number each</b><div id="d1"></div><small>Cover the numbers. Can you still put them in order?</small></div><div><b>One bar chart</b><div id="d2"></div><small id="d2s"></small></div></figure>
+<h3>A recipe for a good infographic</h3>
+<ol class="n-check" id="recipe"><li><b>One question</b>, written at the top as a title.</li><li><b>One path</b>: numbered steps, or a clear line from top to bottom.</li><li><b>The right chart</b> for each step.</li><li><b>Pictures that help</b>: they explain, label or remind. If a picture does nothing, remove it.</li><li><b>Few colours and fonts</b>, always with the same meaning.</li><li><b>Sources</b> at the bottom, with the year.</li><li><b>A check</b>: parts add up, pictures are to scale, time runs left to right.</li></ol>
+<div class="n-play"><h3>Build an infographic</h3><p>These seven blocks about the café are in the wrong order, and three of them use a weak version. Move the blocks, swap the weak ones, and watch the phone.</p><div class="c-build"><div><ol id="bl"></ol></div><div class="c-phone" id="ph" role="region" aria-label="Phone preview" tabindex="0"></div></div>
+<h4>Recipe check</h4><ul id="bc" class="c-chk"></ul><p class="c-say" id="bsay" aria-live="polite"></p><button type="button" class="n-btn" id="brs">Start again</button><small class="c-note">Invented café orders.</small></div>
+<div class="n-sum"><h3>Summary of 8.5</h3><ul><li>A clear path turns facts into a story.</li><li>A donut must show a share of a whole, never a growth rate.</li><li>Follow the seven steps, and end with sources.</li></ul><details><summary>Recall: why is a donut wrong for "increases by 47% a year"?</summary><p>A donut shows part of a whole. A growth rate is not part of a whole, and it could even be more than 100%.</p></details></div></section>
+
+<section class="n-sheet" id="s6" data-name="Explore and review" data-no="8.6"><h2><span>8.6</span>Seven more to explore</h2>
+<p class="n-lead">Practise your judgement on real work. Use the four questions, the wheel and the size check.</p>
+<table class="n-stack"><thead><tr><th>Example</th><th>Look for</th></tr></thead><tbody>
+<tr><td class="name">OECD Better Life Index</td><td>Countries are flowers, and each petal is a topic. You set how important each topic is. Is a petal easy to compare? See it on <a href="https://truth-and-beauty.net/projects/oecd-better-life-index">its designer's page</a>.</td></tr>
+<tr><td class="name">OECD Regional Well-Being</td><td>The same idea for regions. How does it start from the place where you live? Open <a href="https://oecdregionalwellbeing.org/">the tool</a>.</td></tr>
+<tr><td class="name">Movies over the years</td><td>How does it show time, and how many variables are there?</td></tr>
+<tr><td class="name">London 2012 Olympics results (<i>The New York Times</i>)</td><td>How does it turn times and distances into something you can feel?</td></tr>
+<tr><td class="name">How old were they?</td><td>How are ages placed on a scale?</td></tr>
+<tr><td class="name">FlowingData (Nathan Yau)</td><td>A large collection, often with the method explained. Browse <a href="https://flowingdata.com/">flowingdata.com</a>.</td></tr>
+<tr><td class="name">Your own faculty's posters</td><td>Which one passes the size check?</td></tr></tbody></table>
+<div class="n-play"><h3>Flower or bars?</h3><p>Two invented countries, five topics scored out of 10. Which country has the better health score, and by how much? Decide from the flowers first.</p><div class="n-pick" id="fp" role="group" aria-label="How the scores are drawn"><button type="button" aria-pressed="true">Flowers</button><button type="button" aria-pressed="false">Bars</button></div><div id="fl"></div><p class="c-say" id="fs" aria-live="polite"></p></div>
+<div id="card"><h3>My review card</h3><p>Choose any infographic and fill in the card. It is saved in this browser, so you can come back to it, and you can <span id="c-how">print it for revision</span>.</p>
+<form id="cf"><div class="c-f2"><label for="c-title">Title of the infographic<input id="c-title" type="text" autocomplete="off"></label><label for="c-msg">Its message, in one sentence<input id="c-msg" type="text" autocomplete="off"></label></div>
+<div id="cq"></div><div class="c-spin"><div id="cw"></div><div id="cl"></div></div>
+<label for="c-fix">One improvement, with a reason<textarea id="c-fix" rows="3"></textarea></label>
+<div class="n-pick c-act"><button type="button" id="c-print">Print my card</button><button type="button" id="c-copy">Copy as text</button><button type="button" id="c-clear">Clear the card</button></div><p class="c-say" id="cs" aria-live="polite"></p></form></div>
+<div class="n-sum"><h3>Summary of 8.6</h3><ul><li>Judge with a method and not only by taste.</li><li>Always end with one concrete improvement.</li></ul><details><summary>Recall: name the three tools of this chapter for judging an infographic.</summary><p>The four questions (message, comparison, pictures, trust), Cairo's wheel, and the size check.</p></details></div></section>
+
+<section class="n-sheet" id="s7" data-name="Easy to mix up" data-no="8.7"><h2><span>8.7</span>Pairs that are easy to mix up</h2>
+<p class="n-lead">Ask what each element does, and most pairs come apart.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">Infographic or dashboard</td><td>A fixed story</td><td>A display for monitoring</td><td>Will the data update?</td></tr>
+<tr><td class="name">Figuration or decoration</td><td>A realistic picture of the subject</td><td>Ornament that is not needed</td><td>Would you lose information without it?</td></tr>
+<tr><td class="name">Density or clutter</td><td>Much data, well organised</td><td>Many things without order</td><td>Can you find the path?</td></tr>
+<tr><td class="name">Lightness or emptiness</td><td>Quick to read on purpose</td><td>Little to say</td><td>Is there a message?</td></tr>
+<tr><td class="name">Multidimensional or 3D</td><td>Many aspects of the data</td><td>A drawing with depth</td><td>Data or drawing style?</td></tr>
+<tr><td class="name">Percent or percentage points</td><td>Relative change</td><td>Difference between two percentages</td><td>38% to 40% is 2 points, or about 5%</td></tr></tbody></table>
+<figure><div class="n-cmp"><div><b>2 percentage points</b><div id="pp1"></div><small>Subtract: 40 − 38 = 2. This is a slice of the whole 100%.</small></div><div><b>About 5 percent</b><div id="pp2"></div><small>Divide: 2 ÷ 38 = 0.053. This is measured against the old value only.</small></div></div><figcaption>The same change from 38% to 40%, described in two correct ways.</figcaption></figure>
+<h3>Common beliefs that are wrong</h3>
+<p><b>"Infographics are for people who cannot read charts."</b> The best ones contain excellent charts.</p>
+<p><b>"90% of what the brain receives is visual."</b> It is quoted everywhere, without a reliable source.</p>
+<p><b>"More icons make it clearer."</b> Only icons that carry meaning help.</p>
+<p><b>"Beautiful means unscientific."</b> The Houston page and the prison story are attractive and precise.</p>
+<div class="n-play"><h3>Which one is it?</h3><p>Six quick questions on the pairs above.</p><div id="q7"></div></div>
+<div class="n-sum"><h3>Summary of 8.7</h3><ul><li>Ask what each element does. If the answer is "nothing", remove it.</li></ul><details><summary>Recall: what is the difference between a multidimensional graphic and a 3D graphic?</summary><p>A multidimensional graphic shows many aspects of the data. A 3D graphic is only drawn with depth, and may show a single variable.</p></details></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 8 summary, section by section</h2>
+<p class="n-lead">Read this the night before. If a line does not make sense, press its name to go back to that section.</p>
+<table class="n-stack"><thead><tr><th>Section</th><th>Main idea</th><th>Be able to</th></tr></thead><tbody>
+<tr><td class="name"><a href="#s1">8.1 Definition</a></td><td>A tool to communicate and to analyse</td><td>Define it and compare it with a chart and a dashboard</td></tr>
+<tr><td class="name"><a href="#s2">8.2 Art or communication</a></td><td>Four questions, seven examples</td><td>Criticise an infographic and give evidence</td></tr>
+<tr><td class="name"><a href="#s3">8.3 Wheel</a></td><td>Six axes, deeper or easier</td><td>Draw the wheel and place an example</td></tr>
+<tr><td class="name"><a href="#s4">8.4 Size</a></td><td>Area must match the value</td><td>Calculate the right size and the lie factor</td></tr>
+<tr><td class="name"><a href="#s5">8.5 Long forms</a></td><td>One path, right charts, sources</td><td>Apply the seven-step recipe</td></tr>
+<tr><td class="name"><a href="#s6">8.6 Explore</a></td><td>Judge by method</td><td>Write a short review</td></tr>
+<tr><td class="name"><a href="#s7">8.7 Mix-ups</a></td><td>Dense is not clutter</td><td>Tell each pair apart</td></tr></tbody></table>
+<h3>Can you do this?</h3><ul class="n-check"><li>Define an infographic and say what it is for.</li><li>Judge whether one is art, communication or both.</li><li>Place an infographic on Alberto Cairo's visualization wheel.</li><li>Find distorted pictures and unsupported claims, and propose a better version.</li></ul>
+<h3>Practice questions</h3><p>Answer on paper first. Then open the outline to check yourself.</p>
+<div class="c-prac">
+<details><summary>1. Define an infographic and explain Cairo's two purposes, with an example.</summary><p>Start with the definition: data, pictures and words combined to tell a story or explain an idea. Purpose one is to help the designer communicate. Purpose two is to help the reader analyse. Example: the Brazilian prison graphic makes a claim in three steps, and its printed scales let readers check each step.</p></details>
+<details><summary>2. Draw Cairo's visualization wheel. Label the six axes and place two different infographics on it.</summary><p>Put abstraction, functionality, density, multidimensionality, originality and novelty in the upper half. Put figuration, decoration, lightness, unidimensionality, familiarity and redundancy opposite them. Place one deep example (the Houston weather page) and one light example ("Infographics are IN"), and give a reason for each position.</p></details>
+<details><summary>3. "Infographics are art, not communication." Discuss with examples.</summary><p>Disagree in part. "Vacation Daze" is charming and still prints its numbers, but it is slow to compare. The 3D immigration graphic shows style defeating the data. The Houston page and the prison story show that beauty and precision can live together. Conclude that when they conflict, the reader's need decides.</p></details>
+<details><summary>4. A value rises from 20 to 45. How much wider should the second circle be?</summary><p>The ratio is 45 ÷ 20 = 2.25, and its square root is 1.5. The second circle should be 1.5 times as wide.</p></details>
+<details><summary>5. Criticise a given infographic and propose three improvements.</summary><p>Work through message, comparison, pictures and trust, with evidence for each. Then give three improvements, each with a reason. The <a href="#card">review card</a> follows the same order.</p></details></div>
+<h3>Sources</h3><p class="c-src">Jeffrey A. Shaffer, course module "Infographics". Alberto Cairo, <i>The Functional Art</i> (2013). Edward Tufte, <i>The Visual Display of Quantitative Information</i> (lie factor). Kenya National Bureau of Statistics, <i>Economic Survey 2012</i>. GOOD and Amanda Buck, "Vacation Daze". Zabisco, "Infographics are IN". McKinsey, Chief Marketing and Sales Officer Forum. OECD Better Life Index. FlowingData.</p></section>
+
+<nav class="s-next" aria-label="More pages"><a class="back" href="../chapter-7/"><small>Previous</small><b>Chapter 7: Data stories</b></a><a class="fwd" href="../sql-lab/"><small>Next</small><b>SQL Lab</b></a><a class="quiz" href="../practice/?ch=8#quiz"><small>Ready to test yourself?</small><b>Take the Chapter 8 quiz</b></a></nav>
+</main></div></div>
+<script>window.NLSITE={"id": "data-viz", "title": "Data Visualization", "prefix": "dvl-", "kit": "viz", "index": "", "cards": 173, "old": {"ch1": "chapter-1/", "ch2": "chapter-2/", "ch3": "chapter-3/", "ch4": "chapter-4/", "sql": "sql-lab/", "sql-lab": "sql-lab/", "cb": "sql-lab/", "sql-ref": "sql-lab/", "excel": "excel-lab/", "xl-lab": "excel-lab/", "xl-real": "excel-lab/#real", "xl-charts": "excel-lab/#charts", "practice": "practice/", "glossary": "practice/#cards", "quiz": "practice/#quiz", "gaps": "practice/#tricky", "dv-why": "chapter-1/#s1", "dv-dik": "chapter-1/#s2", "dv-sevens": "chapter-1/#s3", "dv-hist": ["chapter-1/#s5", "chapter-1/#s6"], "dv-perc": ["chapter-1/#s7", "chapter-1/#s8"], "ames-lab": "chapter-1/#s7", "dv-together": "chapter-1/#s12", "dv-blocks": "chapter-1/#s9", "dv-bertin": "chapter-1/#s10", "dv-color1": "chapter-1/#s11", "dv3d": "chapter-1/#s12", "hw-data": "chapter-2/#s1", "hw-dash": "chapter-2/#s2", "time-x": "chapter-2/#s3", "declutter": "chapter-2/#s4", "pitfalls": "chapter-2/#s5", "chooser": "chapter-2/#s6", "c-framing": "chapter-3/#s1", "c-meaning": "chapter-3/#s2", "c-five": "chapter-3/#s3", "c-toomuch": "chapter-3/#s4", "cvd-lab": "chapter-3/#s5", "c-pal": "chapter-3/#s6", "d-discovery": "chapter-4/#s1", "d-def": "chapter-4/#s2", "d-rollup": "chapter-4/#s3", "d-bling": "chapter-4/#s4", "d-layout": "chapter-4/#s5", "d-maturity": "chapter-4/#s6", "d-kpi": "chapter-4/#s7", "d-duell": "chapter-4/#s8"}, "pages": [{"d": "chapter-1", "ch": 1, "name": "Introduction", "about": "Why pictures of data work, who invented them, and how your eyes read them.", "s": [["s1", "1.1", "What and why"], ["s2", "1.2", "Data to action"], ["s3", "1.3", "The sevens test"], ["s4", "1.4", "Noticing or measuring"], ["s5", "1.5", "A short history"], ["s6", "1.6", "Modern names"], ["s7", "1.7", "Your brain guesses"], ["s8", "1.8", "Patterns"], ["s9", "1.9", "Memory"], ["s10", "1.10", "Building blocks"], ["s11", "1.11", "Colour in brief"], ["s12", "1.12", "People and tools"], ["s13", "1.13", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-2", "ch": 2, "name": "Fundamentals", "about": "One Halloween data set, drawn well and badly: time, clutter and chart choice.", "s": [["s1", "2.1", "The data"], ["s2", "2.2", "Check the claims"], ["s3", "2.3", "Time on the x-axis"], ["s4", "2.4", "Remove to improve"], ["s5", "2.5", "Chart clinic"], ["s6", "2.6", "Choosing a chart"], ["s7", "2.7", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-3", "ch": 3, "name": "Use of colour", "about": "The five jobs of colour, and charts that colour-blind readers can use.", "s": [["s1", "3.1", "Colour speaks first"], ["s2", "3.2", "Three settings"], ["s3", "3.3", "Five jobs of colour"], ["s4", "3.4", "Too much colour"], ["s5", "3.5", "Colour vision deficiency"], ["s6", "3.6", "Designs for everyone"], ["s7", "3.7", "Easy to mix up"], ["s8", "", "Chapter summary"]]}, {"d": "chapter-4", "ch": 4, "name": "Dashboards", "about": "Exploring or explaining, layout, KPIs, and charts that lead to action.", "s": [["s1", "4.1", "Explore or explain"], ["s2", "4.2", "What is a dashboard?"], ["s3", "4.3", "Levels and rollups"], ["s4", "4.4", "Avoid useless bling"], ["s5", "4.5", "Layout"], ["s6", "4.6", "Analytics maturity"], ["s7", "4.7", "KPIs"], ["s8", "4.8", "Duell rules"], ["s9", "4.9", "Easy to mix up"], ["sum", "", "Chapter summary"], ["prac", "", "Practice"]]}, {"d": "chapter-5", "ch": 5, "name": "Choosing a chart", "about": "When a pie chart fails, and a full catalogue of better choices.", "s": [["goals", "", "What you will learn"], ["s1", "5.1", "Pie problems"], ["s2", "5.2", "Pie rules"], ["s3", "5.3", "What to use instead"], ["s4", "5.4", "Chart catalogue"], ["s5", "5.5", "Treemaps"], ["s6", "5.6", "Box plots"], ["s7", "5.7", "Bullet and slope"], ["s8", "5.8", "Small charts"], ["s9", "5.9", "Makeover"], ["s10", "5.10", "Easy to mix up"], ["sum", "", "Chapter summary"], ["practice", "", "Practice questions"]]}, {"d": "chapter-6", "ch": 6, "name": "Typography", "about": "Choosing and combining type, and why word clouds need care.", "s": [["s1", "6.1", "What it is"], ["s2", "6.2", "Typeface or font"], ["s3", "6.3", "Anatomy and space"], ["s4", "6.4", "Personality"], ["s5", "6.5", "Ten commandments"], ["s6", "6.6", "Ten rules"], ["s7", "6.7", "On a dashboard"], ["s8", "6.8", "Word clouds"], ["s9", "6.9", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-7", "ch": 7, "name": "Data stories", "about": "How to turn a correct chart into a story that people remember.", "s": [["s1", "7.1", "Too much information"], ["s2", "7.2", "Story and the brain"], ["s3", "7.3", "Three stages"], ["s4", "7.4", "Two plus two"], ["s5", "7.5", "Hans Rosling"], ["s6", "7.6", "A real makeover"], ["s7", "7.7", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-8", "ch": 8, "name": "Infographics", "about": "How to judge an infographic, and spot pictures that distort the numbers.", "s": [["s1", "8.1", "What it is"], ["s2", "8.2", "Art or communication"], ["s3", "8.3", "Cairo's wheel"], ["s4", "8.4", "Pictures and size"], ["s5", "8.5", "Long infographics"], ["s6", "8.6", "Explore and review"], ["s7", "8.7", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "sql-lab", "ch": 0, "name": "SQL Lab", "about": "Write a query on a small store’s sales, then turn the answer into a chart.", "s": [["lab", "", "Write and chart"], ["steps", "", "Watch it run"], ["patterns", "", "Queries for each chart"], ["mixups", "", "Easy to mix up"]]}, {"d": "excel-lab", "ch": 0, "name": "Excel Lab", "about": "Charts, PivotTables, slicers and a dashboard in a practice Excel.", "s": [["lab", "", "Practice Excel"], ["real", "", "Do it in real Excel"], ["charts", "", "Choose a chart type"], ["mixups", "", "Easy to mix up"]]}, {"d": "practice", "ch": 0, "name": "Practice", "about": "Flashcards, a quiz, a timed exam and the glossary.", "s": [["cards", "", "Flashcards"], ["quiz", "", "Quiz"], ["exam", "", "Timed exam"], ["glossary", "", "Glossary"], ["tricky", "", "True or not quite"], ["method", "", "Which one to use"]]}], "page": "chapter-8", "root": "../", "hub": "../../"}</script>
+<script src="../../vendor/three-r128.min.js"></script>
+<script src="../../shared/notes/scenes.js"></script>
+<script src="../../shared/notes/notes.js"></script>
+<script src="../../shared/notes/site.js"></script>
+<script src="chapter.js"></script>
+<script>
+(function(){if(!("serviceWorker" in navigator))return;var h=location.hostname;if(location.protocol!=="https:"&&h!=="localhost"&&h!=="127.0.0.1")return;
+ window.addEventListener("load",function(){var first=!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("../../sw.js").then(function(reg){
+   reg.addEventListener("updatefound",function(){var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){
+    if(w.state==="activated"&&first){first=false;window.bdlToast&&bdlToast("Saved for offline use. This site now works without internet.")}})});
+   setInterval(function(){reg.update().catch(function(){})},60*60*1000);
+  }).catch(function(){});
+ });
+})();
+</script>
+</body>
+</html>
