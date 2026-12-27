@@ -6,12 +6,6 @@
   "title": "Big Data Applications and Analytics",
   "short": "Big Data",
   "prefix": "bdl-",
-  "accent": [
-   "#F5B83D",
-   "#4FD1C5"
-  ],
-  "blurb": "What makes data big, how Hadoop stores and processes it (HDFS, MapReduce, YARN), and how Hive queries it, with full notes, labs in every chapter, HiveQL practice, a 176-question test drill and timed exams.",
-  "extra": "HiveQL practice",
   "drill": true,
   "description": "Interactive notes for WIH3003 Big Data Applications and Analytics: the V's of big data, the analytics stack, Hadoop, HDFS, MapReduce and YARN labs, Hive partitions and buckets, and HiveQL practice. With flashcards, a quiz, a test drill and timed exams. Works offline.",
   "shortcuts": [
@@ -140,7 +134,25 @@
    "t-3-9": "chapter-3/#s9",
    "t-3-11": "chapter-3/#s11"
   },
-  "find": "heartbeat, partition or veracity"
+  "find": "heartbeat, partition or veracity",
+  "book": {
+   "name": "Big Data",
+   "spine": [
+    "#a8662f",
+    "#cb8a4c",
+    "#7d4623"
+   ],
+   "ink": [
+    "#7c4512",
+    "#e9b777"
+   ],
+   "about": "What makes data big, how Hadoop stores and processes it across many machines, and how to query it with Hive.",
+   "remember": [
+    "HDFS cuts a file into blocks and keeps three copies of each by default, on different machines.",
+    "MapReduce works in steps: map, then shuffle and sort, then reduce.",
+    "Hive lets you query files in Hadoop with HiveQL, a language close to SQL."
+   ]
+  }
  },
  {
   "id": "data-viz",
@@ -149,12 +161,6 @@
   "title": "Data Visualization",
   "short": "Data Viz",
   "prefix": "dvl-",
-  "accent": [
-   "#B79CFF",
-   "#4FD1C5"
-  ],
-  "blurb": "How we see, chart fundamentals, colour, dashboards, choosing the right chart, typography, data stories and infographics, with full notes, a game or picture in every section, a SQL Lab and a guided Excel Lab.",
-  "extra": "SQL & Excel labs",
   "description": "Interactive notes for Data Visualization: how the eye reads a chart, chart fundamentals, use of colour and colour vision deficiency, dashboards and KPIs, choosing the right chart, typography, data stories and infographics. With a SQL Lab, a guided Excel Lab, flashcards, a quiz and a timed exam. Works offline.",
   "shortcuts": [
    [
@@ -385,7 +391,25 @@
    "d-kpi": "chapter-4/#s7",
    "d-duell": "chapter-4/#s8"
   },
-  "find": "box plot, moiré or kerning"
+  "find": "box plot, moiré or kerning",
+  "book": {
+   "name": "Data Visualization",
+   "spine": [
+    "#6a4f9c",
+    "#8c71bd",
+    "#4b3676"
+   ],
+   "ink": [
+    "#573b8e",
+    "#c9b6f0"
+   ],
+   "about": "How people see, which chart to choose, and how to turn a correct chart into a story that people remember.",
+   "remember": [
+    "Colour is noticed before you start to think. Length is better for comparing amounts.",
+    "Make everything grey first, then use one colour on what matters.",
+    "Bars start at zero, and time runs from left to right."
+   ]
+  }
  },
  {
   "id": "personal-finance",
@@ -394,12 +418,6 @@
   "title": "Personal Finance",
   "short": "Personal Finance",
   "prefix": "pfl-",
-  "accent": [
-   "#8FD694",
-   "#F5B83D"
-  ],
-  "blurb": "Financial planning, balance sheets and ratios, time value of money, Malaysian income tax (YA 2025), stocks, bonds and unit trusts, with full notes, calculators that use your own numbers, a Problem Gym with new questions every time and a 120-question test drill.",
-  "extra": "Problem Gym",
   "drill": true,
   "description": "Interactive notes for GBC0004 Personal Finance: the planning process, balance sheet and income statement, financial ratios, Belanjawanku, time value of money, annuities and loans, Malaysian income tax for YA 2025 with reliefs and a full tax calculator, stocks, bonds and unit trusts. With a Problem Gym, flashcards, a quiz, a test drill and timed exams. Works offline.",
   "shortcuts": [
@@ -664,6 +682,24 @@
    "ut-risk": "chapter-6/#ut-risk",
    "ut-buy": "chapter-6/#ut-buy",
    "ut-take": "chapter-6/#ut-take"
+  },
+  "book": {
+   "name": "Personal Finance",
+   "spine": [
+    "#4c7a4c",
+    "#6d9d68",
+    "#345836"
+   ],
+   "ink": [
+    "#33611f",
+    "#b2d79a"
+   ],
+   "about": "Plan your money, measure what you own, understand interest and Malaysian tax, and start to invest.",
+   "remember": [
+    "Net worth is what you own minus what you owe.",
+    "Rule of 72: divide 72 by the yearly rate to see roughly how many years money takes to double.",
+    "A higher tax rate applies only to the income inside its own band."
+   ]
   }
  },
  {
@@ -673,12 +709,6 @@
   "title": "Data Mining and Data Warehousing",
   "short": "Data Mining",
   "prefix": "dmw-",
-  "accent": [
-   "#4FD1C5",
-   "#B79CFF"
-  ],
-  "blurb": "Data warehousing from the first plan to the star schema, then data mining, SEMMA, data quality and missing data, with full notes, a game or picture in every section, situational questions, Colab coding, calculations and a midterm drill.",
-  "extra": "Colab coding & drill",
   "drill": true,
   "description": "Interactive notes for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and planning, ETL and ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, data quality, governance and missing data. With flashcards, a quiz, a timed exam, a midterm drill with negative marking, situational questions, Google Colab coding and calculations. Works offline.",
   "shortcuts": [
@@ -968,6 +998,24 @@
     "chapter-7/#md-simple",
     "chapter-7/#md-judge",
     "chapter-7/#md-dw"
+   ]
+  },
+  "book": {
+   "name": "Data Mining",
+   "spine": [
+    "#2f7478",
+    "#4f989a",
+    "#1f5358"
+   ],
+   "ink": [
+    "#0c5a56",
+    "#8fd6cf"
+   ],
+   "about": "Build a warehouse that people can trust, then find the patterns in it, from star schemas to missing data.",
+   "remember": [
+    "A star schema has one fact table in the centre and dimension tables around it.",
+    "SEMMA stands for sample, explore, modify, model and assess.",
+    "Ask why a value is missing before you fill it in."
    ]
   }
  }

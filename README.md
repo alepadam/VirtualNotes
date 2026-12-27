@@ -6,12 +6,13 @@ Interactive revision notes. The home page lists every subject; each subject has 
 ## Folders
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page: pick a subject, see progress, continue where you left off |
+| `index.html` | Home page: a pixel game where every subject is a book; shows progress and continues where you left off |
 | `big-data/` | Big Data Applications and Analytics (WIH3003) |
 | `data-viz/` | Data Visualization (WIE3010) |
 | `personal-finance/` | Personal Finance (GBC0004) |
 | `data-mining/` | Data Mining and Data Warehousing (WIE3007) |
-| `shared/core.css`, `shared/core.js` | Engine for one-page subjects (layout, navigation, search, quiz, flashcards, exam, drill, 3D toolkit); the home page uses its styles |
+| `shared/core.css`, `shared/core.js` | Engine for one-page subjects (layout, navigation, search, quiz, flashcards, exam, drill, 3D toolkit); no subject uses it now |
+| `shared/home/` | The home page: a pixel desk on a balcony, with a book for every subject, levels and quests |
 | `shared/notes/` | The notes design, used by Big Data Applications and Analytics and Data Visualization and Personal Finance and Data Mining and Data Warehousing: light and dim themes, 3D openings, one page per chapter, search |
 | `vendor/` | Self-hosted three.js r128 (3D) and AlaSQL 4.4.0 (HiveQL and SQL practice) |
 | `sw.js` | Service worker: offline support and caching |
@@ -20,8 +21,8 @@ Interactive revision notes. The home page lists every subject; each subject has 
 | `icons/` | App and home-screen icons |
 | `src/` | Source: `python3 src/build.py` regenerates everything above from it |
 
-To add a subject: create `src/subjects/<folder>/` (main.html, data.js, labs.js), add it to `src/subjects.json`, run the build.
-For the notes design, set `"kind": "notes"` and list the pages; `src/build.py` explains the folders at the top.
+To add a subject: create `src/subjects/<folder>/`, add it to `src/subjects.json` with `"kind": "notes"`, its pages, and its book
+under `"book"` (name, colours and text on the home page), then run the build. `src/build.py` explains the folders at the top.
 
 Old links such as `/#ch2` or `/#quiz` still work: the home page forwards them to `/big-data/`.
 

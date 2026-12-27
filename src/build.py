@@ -4,8 +4,10 @@
   python3 src/build.py --preview  -> ../preview next to the repository (no service worker, links point at index.html)
 
 Source layout
-  subjects.json               registry: every subject card on the hub, page titles, manifest shortcuts
-  hub.html                    the subject picker (root index.html)
+  subjects.json               registry: every subject on the home page, page titles, manifest shortcuts
+  hub.html                    the home page (root index.html), a pixel desk where every subject is a book; "book" in subjects.json is
+                              the look and text of each book (name, spine colours, ink for light and dusk, about, remember)
+  home/                       the home page's styles, pixel art and game (game.css, art.js, game.js)
   shared/core.css|core.js     engine used by every subject (layout, router, quiz, flashcards, exam, drill, 3D toolkit)
   shared/shell.html           header, search box, toast and sidebar markup, filled in per subject
   subjects/<id>/main.html     the subject's chapters and practice page
@@ -81,6 +83,8 @@ cp(os.path.join(HERE, 'shared/core.css'), 'shared/core.css')
 cp(os.path.join(HERE, 'shared/core.js'), 'shared/core.js')
 for name, (dst, src) in VENDOR.items(): cp(src, dst)
 NOTES = ['notes.css', 'site.css', 'scenes.js', 'notes.js', 'site.js']
+HOME = ['game.css', 'art.js', 'game.js']
+for f in HOME: cp(os.path.join(HERE, 'home', f), 'shared/home/' + f)
 for f in NOTES: cp(os.path.join(HERE, 'shared/notes', f), 'shared/notes/' + f)
 
 # ---------- subjects in the notes design: a home page and one page per chapter ----------
@@ -257,32 +261,19 @@ for s in live:
     for f in subject_files(s):
         cp(os.path.join(HERE, base + f), sid + '/' + f)
 
-# ---------- hub ----------
-def card(s):
-    st = f'--a1:{s["accent"][0]};--a2:{s["accent"][1]}'
-    if s['status'] != 'live':
-        return f'''      <article class="sc soon" style="{st}" aria-label="{E(s["title"])}, coming soon">
-        <div class="row">{f'<span class="code">{E(s["code"])}</span>' if s.get("code") else ""}<span class="st">Coming soon</span></div>
-        <h2>{E(s["title"])}</h2>
-        <p>{E(s["blurb"])}</p>
-        <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
-      </article>'''
-    href = link(s['id'])
-    chs = '\n'.join(f'          <li data-ch="{i+1}"><span class="n">CH {i+1:02d}</span><span class="t"><span>{E(c)}</span><span class="bar"><i></i></span></span><span class="v">–</span></li>' for i, c in enumerate(s['chapters']))
-    return f'''      <article class="sc live" data-subject="{s["id"]}" style="{st}">
-        <div class="row">{f'<span class="code">{E(s["code"])}</span>' if s.get("code") else ""}<span class="st">{len(s["chapters"])} chapters{f' · {E(s["extra"])}' if s.get("extra") else ""}</span></div>
-        <h2><a href="{href}">{E(s["title"])}</a></h2>
-        <p>{E(s["blurb"])}</p>
-        <ul class="chs" aria-label="Chapters">
-{chs}
-        </ul>
-        <div class="stats"><div><span>Topics learned</span><b data-k="learned">–</b></div><div><span>Cards due</span><b data-k="due">–</b></div>{'<div><span>Drill accuracy</span><b data-k="drill">–</b></div>' if s.get('drill') else '<div><span>Quiz bank</span><b>' + str(s.get('quiz', '–')) + '</b></div>'}<div><span>Last exam</span><b data-k="exam">–</b></div></div>
-        <div class="cta"><a class="go" href="{href}">Open subject <span aria-hidden="true">→</span></a><a class="cont" href="{href}" hidden>Continue <span></span></a></div>
-      </article>'''
-
-reg = [{k: s[k] for k in ('id', 'status', 'title', 'short') if k in s} | ({'prefix': s['prefix'], 'href': link(s['id'])} if s['status'] == 'live' else {}) for s in subjects]
-hub = (rd('hub.html').replace('{{CARDS}}', '\n'.join(card(s) for s in subjects))
-       .replace('{{SUBJECTS_JSON}}', json.dumps(reg, ensure_ascii=False))
+# ---------- home page ----------
+def home_entry(s):
+    """What the home page needs to know about a subject: its book, its chapters with their numbered sections, its practice pages"""
+    k = s['book']; pages = s.get('pages', []); has = {p['dir']: sections(rd('subjects/' + s['id'] + '/' + p['dir'] + '/main.html')) for p in pages}
+    return {'k': s['kit'], 'id': s['id'], 'prefix': s['prefix'], 'href': s['id'] + '/', 'code': s['code'], 'name': k['name'], 'title': s['title'],
+            'col': k['spine'], 'ink': k['ink'], 'about': k['about'], 'key': k['remember'], 'drill': bool(s.get('drill')), 'old': s.get('old', {}),
+            'cards': '#cards' if any(x[0] == 'cards' for x in has['practice']) else '#glossary',
+            'c': [{'d': p['dir'], 'name': p['name'], 's': [[x[0], x[1]] for x in has[p['dir']] if x[1]]} for p in pages if p.get('ch')],
+            'p': [{'d': p['dir'], 'name': p['name'], 'about': p['about']} for p in pages if not p.get('ch')]}
+for s in live: assert s.get('kind') == 'notes' and 'book' in s, s['id'] + ': the home page needs the notes design and "book" in subjects.json'
+data = json.dumps({'index': 'index.html' if PREVIEW else '', 'subjects': [home_entry(s) for s in live]}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+hub = (rd('hub.html').replace('{{HOME_JSON}}', data)
+       .replace('{{LINKS}}', ''.join(f'<li><a href="{link(s["id"])}">{E(s["title"])}</a></li>' for s in live))
        .replace('{{IDS}}', json.dumps([s['id'] for s in subjects]))
        .replace('{{LEGACY}}', link(live[0]['id']))
        .replace('{{SW}}', sw_reg('sw.js')))
@@ -318,7 +309,7 @@ manifest = {
     "name": "notewithliqi", "short_name": "notewithliqi",
     "description": "Interactive revision notes for university subjects: 3D labs, flashcards, quizzes and timed exams. Works offline.",
     "start_url": "./", "scope": "./", "display": "standalone",
-    "background_color": "#0D131E", "theme_color": "#0D131E",
+    "background_color": "#2e2546", "theme_color": "#2e2546",
     "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
               {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
@@ -331,7 +322,7 @@ if PREVIEW:
 
 # ---------- service worker ----------
 STATIC = [VENDOR[v][0] for v in VENDOR] + ICONS
-PAGES = ['./', 'shared/core.css', 'shared/core.js', 'manifest.webmanifest'] + ['shared/notes/' + f for f in NOTES]
+PAGES = ['./', 'shared/core.css', 'shared/core.js', 'manifest.webmanifest'] + ['shared/home/' + f for f in HOME] + ['shared/notes/' + f for f in NOTES]
 for s in live: PAGES += [s['id'] + '/'] + [s['id'] + '/' + f for f in subject_files(s)]
 def digest(files, n=10):
     h = hashlib.sha256()
@@ -462,9 +453,10 @@ Interactive revision notes. The home page lists every subject; each subject has 
 ## Folders
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page: pick a subject, see progress, continue where you left off |
+| `index.html` | Home page: a pixel game where every subject is a book; shows progress and continues where you left off |
 {rows}
-| `shared/core.css`, `shared/core.js` | Engine for one-page subjects (layout, navigation, search, quiz, flashcards, exam, drill, 3D toolkit); the home page uses its styles |
+| `shared/core.css`, `shared/core.js` | Engine for one-page subjects (layout, navigation, search, quiz, flashcards, exam, drill, 3D toolkit); no subject uses it now |
+| `shared/home/` | The home page: a pixel desk on a balcony, with a book for every subject, levels and quests |
 | `shared/notes/` | The notes design, used by {' and '.join(s['title'] for s in live if s.get('kind') == 'notes')}: light and dim themes, 3D openings, one page per chapter, search |
 | `vendor/` | Self-hosted three.js r128 (3D) and AlaSQL 4.4.0 (HiveQL and SQL practice) |
 | `sw.js` | Service worker: offline support and caching |
@@ -473,8 +465,8 @@ Interactive revision notes. The home page lists every subject; each subject has 
 | `icons/` | App and home-screen icons |
 | `src/` | Source: `python3 src/build.py` regenerates everything above from it |
 
-To add a subject: create `src/subjects/<folder>/` (main.html, data.js, labs.js), add it to `src/subjects.json`, run the build.
-For the notes design, set `"kind": "notes"` and list the pages; `src/build.py` explains the folders at the top.
+To add a subject: create `src/subjects/<folder>/`, add it to `src/subjects.json` with `"kind": "notes"`, its pages, and its book
+under `"book"` (name, colours and text on the home page), then run the build. `src/build.py` explains the folders at the top.
 
 Old links such as `/#ch2` or `/#quiz` still work: the home page forwards them to `/big-data/`.
 
