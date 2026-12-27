@@ -168,7 +168,7 @@ const GL=[
  ["Data warehouse", 3, "A system for storing and analysing large volumes of historical data, rather than running live transactions."],
  ["ETL", 3, "Extract, Transform, Load. Hive provides tools to enable easy data ETL."],
  ["CLI", 3, "Command Line Interface: Hive's shell for interactive queries."],
- ["HWI", 3, "Hive Web Interface: browser-based Hive UI (removed in Hive 2.2)."],
+ ["HWI", 3, "Hive Web Interface: browser-based Hive UI (removed after Hive 2.2)."],
  ["Thrift Server", 3, "Accepts requests from Thrift, JDBC and ODBC clients and passes them to the Driver (today: HiveServer2)."],
  ["JDBC / ODBC", 3, "Standard database connection APIs. Hive provides JDBC and ODBC drivers so apps and BI tools can query it."],
  ["Shell", 3, "Hive component that allows interactive queries."],
