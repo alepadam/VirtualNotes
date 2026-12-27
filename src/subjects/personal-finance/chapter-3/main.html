@@ -1,0 +1,189 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 3</p><h1>The time value of money</h1><p>Would you rather have RM1,000 today or RM1,000 in five years? Everyone says today. This chapter turns that feeling into numbers, so you can compare any two amounts at any two dates.</p><p>By the end you can move money forwards and backwards in time, handle regular payments and loans, and tell when a big headline number is much smaller than it looks.</p></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main class="n-main">
+
+<section class="n-sheet" id="tv-agt" data-name="A million?" data-no="3.1"><h2><span>3.1</span>Is a $1,000,000 prize really a million dollars?</h2>
+<p class="n-lead">Not if it arrives over 40 years. Money at different dates cannot simply be added up.</p>
+<p>The winner of <i>America's Got Talent</i> is promised "$1,000,000". The small print says it "is payable over forty years, or the contestant may choose to receive the present cash value of such annuity". So the winner has two options before tax: <b>$25,000 a year for 40 years</b>, or about <b>$430,000 now</b>.</p>
+<p>Forty times $25,000 is indeed a million. But the last payment comes 40 years from now, and $25,000 that far away buys very little of anything today. At 5% a year, the whole stream is worth about $429,000 today, which is why the cash offer is so close to that.</p>
+<p class="pf-key">Everything in this chapter rests on one idea. <b>A ringgit today is worth more than a ringgit in the future.</b> So move all amounts to the same date first, and compare them after that.</p>
+<p>There are three reasons a ringgit today is worth more. You could <b>invest</b> it and have more later. <b>Inflation</b> makes later ringgit buy less. And the future is <b>uncertain</b>, so a promise may not be kept.</p>
+<div class="n-play"><h3>Guess the last cheque</h3><p>How much is the 40th payment of $25,000 worth today, at 5% a year?</p><div id="g-agt"></div></div>
+<div class="n-play"><h3>At what rate does the cash win?</h3><p>Slide the discount rate. The line falls as the rate goes up. Find the point where it crosses the lump sum.</p>
+<div class="lab2"><div class="vz" id="agt-chart" style="min-height:300px"></div><aside class="panel" id="agt-p"></aside></div></div>
+<div class="n-sum"><h3>Summary of 3.1</h3><ul><li>Money at different dates cannot be added directly.</li><li>$25,000 a year for 40 years is worth about $429,000 today at 5%.</li><li>The higher the discount rate, the better the cash today looks. The break-even here is just under 5%.</li></ul><details><summary>Recall: Give three reasons why RM100 today beats RM100 next year.</summary><p>You could invest it and earn interest, inflation will make next year's RM100 buy less, and the promise might not be kept.</p></details></div></section>
+
+<section class="n-sheet" id="tv-compound" data-name="Compound interest" data-no="3.2"><h2><span>3.2</span>Compound interest is interest on your interest</h2>
+<p class="n-lead">Simple interest pays you on the money you put in. Compound interest also pays you on the interest you have already earned.</p>
+<div class="n-two"><div class="n-txt"><p>Put $100 in an account at 6%. After year 1 you have $106. In year 2 you earn 6% on the full $106, not only on the first $100. That gives $6.36 instead of $6.00.</p>
+<div class="n-eq">Year 2: $100 + $6 + $6 + $0.36 = $112.36<small>The $0.36 is 6% of last year's $6. That tiny amount is compounding.</small></div>
+<p>Thirty-six cents looks like nothing. But every year the extra part earns too, so it grows faster and faster. This works for any return that is <b>reinvested</b>, such as dividends or unit trust distributions. If you spend the interest, compounding stops.</p></div><dl class="n-words"><dt>Principal</dt><dd>The amount first deposited or borrowed.</dd><dt>Simple interest</dt><dd>Interest on the principal only.</dd><dt>Compound interest</dt><dd>Interest on the principal and on earlier interest.</dd><dt>Reinvest</dt><dd>Put the earnings back in, so that they earn too.</dd></dl></div>
+<figure><div id="f-comp"></div><figcaption>$100 at 6%. After 10 years the gap is only about $19. After 40 years it is almost $690.</figcaption></figure>
+<div class="n-play"><h3>Watch the third colour grow</h3><p>Press Play. The three layers are your deposit, the interest on it, and the interest on interest. Then set 40 years and look again.</p>
+<div class="controls"><label class="inl">Deposit <input id="ci-pv" min="1" step="1" type="number" value="100"/></label><label class="inl">Rate % <input id="ci-r" max="50" min="0" step="0.5" type="number" value="6"/></label><label class="inl">Years <input id="ci-n" max="40" min="1" type="range" value="10"/><b class="mono" id="ci-n-v">10</b></label><div aria-label="Interest type" class="seg" id="ci-mode" role="group"><button aria-pressed="true" data-m="c" type="button">Compound</button><button aria-pressed="false" data-m="s" type="button">Simple</button></div><button class="btn primary" id="ci-play" type="button">Play</button></div>
+<div class="vz pf-card" id="ci-chart" style="min-height:320px"></div>
+<p class="steptext" id="ci-msg"></p></div>
+<div class="n-sum"><h3>Summary of 3.2</h3><ul><li>Compound interest is interest paid on interest.</li><li>$100 at 6% becomes $179.08 after 10 years, against $160 with simple interest.</li><li>Compounding needs reinvestment and time.</li></ul><details><summary>Recall: You take your bank interest out every year and spend it. Are you earning compound interest?</summary><p>No. Only the principal stays in the account, so you earn simple interest.</p></details></div></section>
+
+<section class="n-sheet" id="tv-fv" data-name="Future value" data-no="3.3"><h2><span>3.3</span>Future value: what will it grow to?</h2>
+<p class="n-lead">Multiply by (1 + i) once for every year. That is the whole formula.</p>
+<div class="n-two"><div class="n-txt"><p><b>Future value (FV)</b> is what an investment will be worth at some point in the future. <b>Present value (PV)</b> is what a future sum is worth in today's ringgit.</p>
+<div class="n-eq">FVₙ = PV × (1 + i)ⁿ<small>n = number of years, i = interest rate a year as a decimal. Tables write (1 + i)ⁿ as FVIF, so FV = PV × FVIF.</small></div>
+<p>At 5%, each year multiplies the money by 1.05. After ten years you have multiplied by 1.05 ten times, which is 1.629. So RM100 becomes <b>RM162.90</b>.</p>
+<p>The <b>future-value interest factor (FVIF)</b> is just that multiplier, worked out in advance and printed in a table. Use the table when your exam gives you one. Use the formula when the rate is not in the table.</p></div><dl class="n-words"><dt>FV</dt><dd>Future value: the amount later.</dd><dt>PV</dt><dd>Present value: the amount today.</dd><dt>FVIF</dt><dd>The multiplier (1 + i)ⁿ from a table.</dd><dt>n and i</dt><dd>The number of periods, and the rate for one period. They must match.</dd></dl></div>
+<div class="n-play"><h3>One formula, three views</h3><p>Change any number. The timeline, the working and the table all move together. You can also press a cell in the table.</p>
+<div class="controls"><label class="inl">PV <input id="fv-pv" min="0" step="1" type="number" value="100"/></label><label class="inl">i % <input id="fv-i" max="30" min="0" step="1" type="number" value="5"/></label><label class="inl">n <input id="fv-n" max="50" min="1" step="1" type="number" value="10"/></label></div>
+<div class="vz pf-card" id="fv-timeline" style="min-height:150px"></div>
+<div class="pf-factor" id="fv-table"></div></div>
+<div class="n-play"><h3>Worked example</h3><p>Aina invests RM2,000 at 7% for 5 years. Try it on paper, then show each line.</p><div id="g-fvsteps"></div></div>
+<div class="n-sum"><h3>Summary of 3.3</h3><ul><li>FV = PV × (1 + i)ⁿ, or PV × FVIF.</li><li>Write the rate as a decimal: 5% is 0.05.</li><li>RM100 at 5% for 10 years is 100 × 1.629 = RM162.90.</li></ul><details><summary>Recall: What does FVIF = 2.000 tell you?</summary><p>The money doubles over that number of periods at that rate.</p></details></div></section>
+
+<section class="n-sheet" id="tv-surface" data-name="Time and rate" data-no="3.4"><h2><span>3.4</span>Time and the rate multiply each other</h2>
+<p class="n-lead">A higher rate helps. More years help. Having both is what makes money take off.</p>
+<p>The rate and the number of years both raise the future value, but not by simple addition. The years sit in the power of the formula, so growth speeds up the longer you wait.</p>
+<p>Compare two improvements to RM100 at 6% for 30 years, which gives RM574. <b>Double the rate</b> to 12% and you get RM2,996, more than five times as much. <b>Double the time</b> to 60 years and you get RM3,299. Doubling the rate and doubling the time do nearly the same thing, and you can only control one of them by yourself: starting now.</p>
+<figure><div class="n-cmp"><div><b>RM100 for 10 years</b><div id="f-t1"></div><small>The rate hardly seems to matter.</small></div><div><b>RM100 for 40 years</b><div id="f-t2"></div><small>The same three rates are now worlds apart.</small></div></div><figcaption>Flat charts with their own scales. Read the labels: the tallest bar on the right is about 30 times the tallest on the left.</figcaption></figure>
+<div class="n-play"><h3>The growth map</h3><p>Every box is RM100 at one rate for one number of years. Press boxes along an edge, then go into the corner. The 3D view turns the same numbers into a hill.</p>
+<div class="lab">
+<div class="stage" id="st-tvm" style="height:440px"><span class="hint">Drag to rotate · tap the surface</span></div>
+<aside class="panel" id="tvm-p"></aside>
+</div></div>
+<h3>The rule of 72</h3>
+<p>Need a quick answer without a calculator? Divide 72 by the rate.</p>
+<div class="n-eq">Years to double ≈ 72 ÷ interest rate in %<small>At 9%: 72 ÷ 9 = 8 years</small></div>
+<p>It also works backwards. To double in 6 years you need about 72 ÷ 6 = 12% a year. And it works for things that shrink: with 4% inflation, prices double in about 18 years.</p>
+<div class="n-play"><h3>How good is the shortcut?</h3><p>Move the rate and compare the shortcut with the exact answer.</p>
+<div class="pf-r72" id="tv-r72"></div></div>
+<p>The rule is an approximation. The exact time is ln 2 ÷ ln(1 + i). They agree closely between about 6% and 10%. At 1% the rule says 72 years and the truth is 69.7. At 24% it says 3 years and the truth is 3.2.</p>
+<div class="n-play"><h3>Rule of 72, no calculator</h3><p>Answer in your head.</p><div id="q-72"></div></div>
+<div class="n-sum"><h3>Summary of 3.4</h3><ul><li>Both the rate and the time raise future value, and together they multiply.</li><li>The rule of 72: years to double is about 72 divided by the rate.</li><li>The rule is most accurate between 6% and 10%.</li></ul><details><summary>Recall: Someone promises to double your money in one year. What rate is that, roughly?</summary><p>About 72 ÷ 1 = 72% by the rule, and exactly 100%. The rule is poor at such rates, but either way nothing safe pays that, so treat it as a warning sign.</p></details></div></section>
+
+<section class="n-sheet" id="tv-freq" data-name="How often?" data-no="3.5"><h2><span>3.5</span>Compounding more often earns a little more</h2>
+<p class="n-lead">Interest that is added every month starts earning sooner than interest that is added once a year.</p>
+<div class="n-two"><div class="n-txt"><p>Banks quote an <b>annual</b> rate, but may add interest every six months, quarter, month or day. Split the rate and multiply the periods.</p>
+<div class="n-eq">FV = PV × (1 + i/m)<sup>m × n</sup><small>m = times a year: 2 half-yearly, 4 quarterly, 12 monthly, 365 daily</small></div></div><dl class="n-words"><dt>m</dt><dd>How many times a year interest is added.</dd><dt>Quoted rate</dt><dd>The yearly rate the bank advertises.</dd><dt>Effective annual rate</dt><dd>What you really earn in a year after compounding.</dd></dl></div>
+<div class="n-play"><h3>RM100 at 6% for 3 years, five ways</h3><p>Before you look at the last row: how much more does daily give than yearly?</p>
+<div class="pf-freq" id="tv-freq-tbl"></div></div>
+<p>The gain is real and small. Going from yearly to monthly on RM100 at 6% adds 57 sen over three years. A slightly higher rate or an extra year does far more.</p>
+<h3>Comparing deposits fairly</h3>
+<p>The <b>effective annual rate (EAR)</b> puts every offer on the same footing.</p>
+<div class="n-eq">EAR = (1 + i/m)ᵐ − 1<small>6% a year becomes 6.090% half-yearly, 6.136% quarterly, 6.168% monthly and 6.183% daily</small></div>
+<div class="n-play"><h3>Which deposit pays more?</h3><p>Two banks, two quotes. Choose before you calculate.</p><div id="g-ear"></div></div>
+<h3>When the rate is huge</h3>
+<p>Start with 1 cent and double it every day. That is 100% growth, compounded daily.</p>
+<figure><div id="f-daily"></div><figcaption>One cent, doubled every day. Almost all of the growth happens in the last few days.</figcaption></figure>
+<div class="n-play"><h3>One cent a day</h3><p>Move the day. When does it pass a million dollars?</p>
+<div class="pf-two">
+<div class="mini"><span class="kicker">The daily double</span><p>1 cent at 100% compounded daily: day 1 $0.01, day 8 $1.28, day 15 $163.84, day 20 $5,242.88, day 25 $167,772.16, day 30 $5,368,709.12, day 31 $10,737,418.24. The interest rate plays a critical role in how much an investment grows.</p><div id="tv-daily"></div></div>
+<div class="mini"><span class="kicker">Effective annual rate</span><p>What the compounding really earns in a year: EAR = (1 + i/m)<sup>m</sup> − 1. At 6%: annual 6.000%, semi-annual 6.090%, quarterly 6.136%, monthly 6.168%, daily 6.183%.</p></div>
+</div></div>
+<div class="n-sum"><h3>Summary of 3.5</h3><ul><li>Divide the rate by m and multiply the years by m.</li><li>Shorter compounding periods make money grow faster, by a little.</li><li>Use the effective annual rate to compare offers.</li></ul><details><summary>Recall: What are i and n for 8% compounded quarterly for 5 years?</summary><p>The rate per period is 8% ÷ 4 = 2%, and there are 5 × 4 = 20 periods.</p></details></div></section>
+
+<section class="n-sheet" id="tv-pv" data-name="Present value" data-no="3.6"><h2><span>3.6</span>Present value: what is future money worth now?</h2>
+<p class="n-lead">The same formula, run backwards. Instead of growing today's money, you shrink tomorrow's.</p>
+<div class="n-two"><div class="n-txt"><p><b>Present value</b> tells you how much you would need today to have a certain sum later. The rate you use is called the <b>discount rate</b>.</p>
+<div class="n-eq">PV = FVₙ ÷ (1 + i)ⁿ<small>Tables write 1 ÷ (1 + i)ⁿ as PVIF, so PV = FV × PVIF</small></div>
+<p>RM100 due in 10 years, at 6%, is worth 100 × 0.558 = <b>RM55.80</b> today. In other words, put RM55.80 away at 6% and it becomes RM100 in ten years. The exact answer is RM55.84. The table is rounded to three decimals, so small differences like this are normal.</p>
+<p>PV moves in the <b>opposite direction</b> to both inputs. A longer wait makes it smaller. A higher discount rate makes it smaller too.</p></div><dl class="n-words"><dt>Discount rate</dt><dd>The rate used to bring future money back to today.</dd><dt>PVIF</dt><dd>The multiplier 1 ÷ (1 + i)ⁿ. It is always below 1.</dd><dt>Discounting</dt><dd>The reverse of compounding.</dd></dl></div>
+<figure><div id="f-pv"></div><figcaption>RM1,000 promised in the future, seen from today at 6% a year. The further away the promise, the less it is worth now.</figcaption></figure>
+<h3>Is that the same as inflation?</h3>
+<p>Not quite. People often say present value "strips out inflation". The discount rate can include expected inflation, but it also includes what you could earn elsewhere and the risk of not being paid. If you use a plain interest rate, you are asking "how much must I invest today?" and not "what will prices be?".</p>
+<div class="n-play"><h3>The four-box solver</h3><p>Leave exactly one box empty and press Solve. It writes out the working the way you would in an exam.</p>
+<div class="pf-tvm" id="tv-solver"></div></div>
+<h3>The four examples behind the buttons</h3>
+<table class="n-stack"><thead><tr><th>Example</th><th>Question</th><th>Answer</th></tr></thead><tbody>
+<tr><td class=name>Bali</td><td>RM100 in 10 years at 6%. What is it worth today?</td><td>RM55.84</td></tr>
+<tr><td class=name>Inheritance</td><td>RM500,000 in 40 years at 6%. What is it worth today?</td><td>RM48,611.09</td></tr>
+<tr><td class=name>MINI Cooper</td><td>You have RM77,250 and need RM200,000. At 9%, how long?</td><td>11.04 years</td></tr>
+<tr><td class=name>Double</td><td>How long does money take to double at 9%?</td><td>8.04 years</td></tr></tbody></table>
+<div class="n-sum"><h3>Summary of 3.6</h3><ul><li>PV = FV ÷ (1 + i)ⁿ, or FV × PVIF.</li><li>PV falls when the rate rises or the wait gets longer.</li><li>With three of PV, FV, i and n you can always find the fourth.</li></ul><details><summary>Recall: The discount rate goes from 5% to 8%. What happens to the value today of a scholarship paid in four years?</summary><p>It falls. Present value is inversely related to the discount rate.</p></details></div></section>
+
+<section class="n-sheet" id="tv-annuity" data-name="Annuities" data-no="3.7"><h2><span>3.7</span>Annuities: the same payment, again and again</h2>
+<p class="n-lead">Savings plans, rent, insurance and pensions all pay a fixed sum at fixed times. One formula handles the whole row.</p>
+<div class="n-two"><div class="n-txt"><p>An <b>annuity</b> is a series of <b>equal</b> payments at the <b>end</b> of each period for a set number of periods. Both words matter. If the amounts differ, or if they come at the start of each period, the formulas below do not fit without a change.</p>
+<p>Insurance and takaful companies also sell a product called an annuity. You pay in over the years and receive a regular income in retirement, so that you do not outlive your money.</p>
+<div class="n-eq">FVA = PMT × [((1 + i)ⁿ − 1) ÷ i]<small>Future value: what the payments add up to at the end. The bracket is called FVIFA.</small></div>
+<div class="n-eq">PVA = PMT × [1 − 1 ÷ (1 + i)ⁿ] ÷ i<small>Present value: what the payments are worth today. The factor is called PVIFA.</small></div></div><dl class="n-words"><dt>PMT</dt><dd>The equal payment.</dd><dt>FVIFA</dt><dd>Future-value interest factor of an annuity.</dd><dt>PVIFA</dt><dd>Present-value interest factor of an annuity.</dd><dt>Sinking fund</dt><dd>Equal savings that build up to a known target.</dd></dl></div>
+<div class="n-play"><h3>Watch each payment travel</h3><p>Five payments of RM500 at 6%. In future value they travel forward to year 5. In present value they travel back to today. Which payment changes most?</p>
+<div class="controls"><div aria-label="Direction" class="seg" id="an-mode" role="group"><button aria-pressed="true" data-m="fv" type="button">Future value</button><button aria-pressed="false" data-m="pv" type="button">Present value</button></div><label class="inl">PMT <input id="an-pmt" min="1" type="number" value="500"/></label><label class="inl">i % <input id="an-i" max="30" min="0" step="0.5" type="number" value="6"/></label><label class="inl">n <input id="an-n" max="12" min="1" type="number" value="5"/></label></div>
+<div class="vz pf-card" id="an-chart" style="min-height:330px"></div>
+<p class="steptext" id="an-msg"></p></div>
+<h3>Which one does the question want?</h3>
+<table class="n-stack"><thead><tr><th>The question says</th><th>Use</th><th>Solve for</th></tr></thead><tbody>
+<tr><td class=name>"How much will you <b>have</b>...?"</td><td>FVA</td><td>FVA</td></tr>
+<tr><td class=name>"How much must you <b>put away each year</b> to have...?"</td><td>FVA, a sinking fund</td><td>PMT</td></tr>
+<tr><td class=name>"What is it <b>worth today</b>?" or "annuity or lump sum?"</td><td>PVA</td><td>PVA</td></tr>
+<tr><td class=name>"What are the <b>loan payments</b>?"</td><td>PVA</td><td>PMT</td></tr></tbody></table>
+<div class="n-play"><h3>Pick the formula</h3><p>You do not need to calculate, only to choose.</p><div id="q-ann"></div></div>
+<div class="n-play"><h3>Five worked examples</h3><p>Try each one first, then open the working. Three of them can be loaded into the chart above.</p>
+<div class="pf-ex" id="tv-annex"></div></div>
+<p>Look at the third one again. A dollar a day for 50 years at 12% becomes about $876,000, and only $18,250 of that was paid in. Remember, though, that 12% every year for 50 years is a very hopeful assumption.</p>
+<div class="n-sum"><h3>Summary of 3.7</h3><ul><li>An annuity is equal payments at the end of each period.</li><li>FVA answers "how much will I have?" and PVA answers "what is it worth now?".</li><li>A sinking fund solves the FVA formula for PMT.</li><li>RM500 a year for 5 years at 6% is RM2,818.55 at the end and RM2,106.18 today.</li></ul><details><summary>Recall: RM25,000 a year for 20 years or RM300,000 now, at 5%?</summary><p>The annuity is worth 25,000 × 12.462 = RM311,555 today, so take the annuity. At a higher rate the answer could change.</p></details></div></section>
+
+<section class="n-sheet" id="tv-loan" data-name="Loans" data-no="3.8"><h2><span>3.8</span>Loans: equal payments, unequal insides</h2>
+<p class="n-lead">Every instalment is the same size. What changes is how much of it is interest.</p>
+<div class="n-two"><div class="n-txt"><p>With an <b>amortised loan</b> you are on the paying side of an annuity. The bank gives you the present value today and you pay equal instalments. Each one first covers the <b>interest</b> on what you still owe, and the rest reduces the <b>principal</b>.</p>
+<p>At the start you owe a lot, so interest takes most of the payment. Near the end you owe little, so nearly all of it is principal. That is why paying extra <b>early</b> saves so much.</p>
+<div class="n-eq">PMT = Loan ÷ PVIFA<small>RM16,000 at 8% for 4 years: 16,000 ÷ 3.3121 = RM4,830.73 a year, and RM3,323 of interest in total</small></div></div><dl class="n-words"><dt>Amortised loan</dt><dd>A loan repaid in equal instalments.</dd><dt>Principal</dt><dd>The part of the payment that reduces what you owe.</dd><dt>Balance</dt><dd>What is still owed after a payment.</dd></dl></div>
+<figure><div class="n-cmp"><div><b>First payment of the car loan</b><div id="f-am1"></div><small>RM1,280 of RM4,830.73 is interest.</small></div><div><b>Last payment of the car loan</b><div id="f-am2"></div><small>Only RM357.83 is interest. The payment itself has not changed.</small></div></div><figcaption>RM16,000 at 8% for 4 years, paid once a year.</figcaption></figure>
+<div class="n-play"><h3>See inside your instalments</h3><p>Load the car loan, then the mortgage. In which year does principal overtake interest on the house?</p>
+<div class="controls"><label class="inl">Loan <input id="am-pv" min="100" step="100" type="number" value="16000"/></label><label class="inl">Rate % <input id="am-i" max="30" min="0" step="0.1" type="number" value="8"/></label><label class="inl">Years <input id="am-n" max="40" min="1" type="number" value="4"/></label><label class="inl">Payments/yr <select id="am-m"><option selected="" value="1">1 (annual)</option><option value="12">12 (monthly)</option></select></label><button class="btn ghost" id="am-car" type="button">Car loan</button><button class="btn ghost" id="am-house" type="button">Mortgage</button></div>
+<div class="lab2"><div class="vz" id="am-chart" style="min-height:300px"></div><aside class="panel" id="am-p"></aside></div>
+<details class="pf-sched"><summary>Amortisation schedule</summary><div class="tbl" id="am-tbl"></div></details></div>
+<div class="n-play"><h3>Guess the interest on a house</h3><p>You borrow RM350,000 at 6% for 30 years, paid monthly. How much interest do you pay in total?</p><div id="g-extra"></div></div>
+<h3>A warning about flat rates</h3>
+<p>Malaysian car loans have usually been quoted at a <b>flat rate</b>: interest is charged on the <i>original</i> amount for the whole time, even though you owe less each month. A flat 3% over several years therefore costs close to twice as much as 3% on a reducing balance. Before you compare two loans, ask for the <b>effective</b> rate of both.</p>
+<div class="n-sum"><h3>Summary of 3.8</h3><ul><li>Each instalment pays interest first, then principal.</li><li>The interest share is highest at the start and falls every period.</li><li>PMT = loan ÷ PVIFA. For RM16,000 at 8% over 4 years it is RM4,830.73.</li><li>Compare loans by the effective rate, not the flat rate.</li></ul><details><summary>Recall: Why does an extra payment in year 1 save more than the same payment in year 20?</summary><p>It lowers the balance for every remaining year, so all the interest that would have been charged on that amount disappears.</p></details></div></section>
+
+<section class="n-sheet" id="tv-perp" data-name="Perpetuities" data-no="3.9"><h2><span>3.9</span>Perpetuities: payments that never stop</h2>
+<p class="n-lead">Forever sounds like it should cost infinity. It costs the payment divided by the rate.</p>
+<p>A <b>perpetuity</b> is an annuity with no end.</p>
+<div class="n-eq">PV of a perpetuity = PP ÷ i<small>PP = the payment each year. $10 a year at 5%: 10 ÷ 0.05 = $200</small></div>
+<p>Check it by going backwards. Put $200 in the bank at 5% and it pays $10 a year without ever touching the $200. So $200 is exactly what "$10 a year forever" is worth.</p>
+<p>The value is finite because each later payment is worth less today. The payment in year 100 adds less than eight cents.</p>
+<p>A scholarship fund is a real example. To give RM5,000 a year forever at 4%, a donor needs RM125,000.</p>
+<div class="n-play"><h3>Add up forever</h3><p>The bars are the value today of each payment. The line is the running total. Watch it approach the dashed limit without passing it.</p>
+<div class="controls"><label class="inl">Payment <input id="pp-pmt" min="1" type="number" value="10"/></label><label class="inl">i % <input id="pp-i" max="30" min="0.5" step="0.5" type="number" value="5"/></label></div>
+<div class="vz pf-card" id="pp-chart" style="min-height:260px"></div></div>
+<p>This idea comes back in Chapter 5. A share that pays the same dividend forever is valued in exactly this way.</p>
+<div class="n-sum"><h3>Summary of 3.9</h3><ul><li>PV of a perpetuity = payment ÷ rate.</li><li>It is finite because distant payments are worth almost nothing today.</li><li>$10 a year at 5% is worth $200.</li></ul><details><summary>Recall: Interest rates rise from 5% to 10%. What happens to the value of $10 a year forever?</summary><p>It halves, from $200 to $100. A higher rate means you need less money to produce the same payment.</p></details></div></section>
+
+<section class="n-sheet" id="tv-take" data-name="Myths and mix-ups" data-no="3.10"><h2><span>3.10</span>Common myths and pairs that are easy to mix up</h2>
+<p class="n-lead">Most mistakes in this chapter come from choosing the wrong direction or the wrong period.</p>
+<div class="myths" id="pf-myths3">
+<details class="myth"><summary><span class="mx">Myth</span><span>Doubling the rate doubles the final amount.</span></summary><p><b>Actually:</b> It does far more. RM100 for 30 years: at 6% → RM574; at 12% → RM2,996, more than five times as much. Compounding makes the rate act like an exponent.</p></details>
+<details class="myth"><summary><span class="mx">Myth</span><span>6% compounded monthly is the same as 6% a year.</span></summary><p><b>Actually:</b> It earns slightly more (6.17% effective), because interest is added and starts earning sooner. Shorter compounding periods grow money faster.</p></details>
+<details class="myth"><summary><span class="mx">Myth</span><span>$25,000 × 40 years = $1,000,000, so the prize is a million.</span></summary><p><b>Actually:</b> Ringgit at different dates can't be added. At 5% those payments are worth about $429,000 today.</p></details>
+<details class="myth"><summary><span class="mx">Myth</span><span>With an equal-payment loan, I repay the same amount of principal each year.</span></summary><p><b>Actually:</b> The payment is equal, but early payments are mostly interest. The principal share grows each period as the balance falls.</p></details>
+<details class="myth"><summary><span class="mx">Myth</span><span>A higher discount rate makes the future money worth more today.</span></summary><p><b>Actually:</b> The opposite. PV is inversely related to both the discount rate and the number of years.</p></details>
+</div>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class=name>FV and PV</td><td>Money moved to the future</td><td>Money moved to today</td><td>Which date does the question ask about?</td></tr>
+<tr><td class=name>Compounding and discounting</td><td>Multiply by (1 + i)</td><td>Divide by (1 + i)</td><td>Forward grows, backward shrinks</td></tr>
+<tr><td class=name>FVIF and FVIFA</td><td>One amount</td><td>A row of equal payments</td><td>Is it a single sum? Then no A</td></tr>
+<tr><td class=name>Annuity and perpetuity</td><td>Ends after n periods</td><td>Never ends</td><td>Is there an n?</td></tr>
+<tr><td class=name>Quoted and effective rate</td><td>Advertised</td><td>Really earned</td><td>They match only with yearly compounding</td></tr>
+<tr><td class=name>Flat and reducing rate</td><td>On the original loan</td><td>On what you still owe</td><td>A flat rate looks cheaper than it is</td></tr>
+<tr><td class=name>Interest and principal</td><td>The cost of borrowing</td><td>The part that cuts the debt</td><td>Only principal lowers the balance</td></tr></tbody></table>
+<div class="n-sum"><h3>Summary of 3.10</h3><ul><li>Put every amount at the same date before comparing.</li><li>Match the rate and the number of periods: monthly with monthly.</li><li>Doubling the rate far more than doubles the result over a long time.</li></ul><details><summary>Recall: A loan is 6% a year with monthly payments for 30 years. What are i and n?</summary><p>i is 0.5% a month (6% ÷ 12) and n is 360 payments.</p></details></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 3 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to remember</th><th>Example to quote</th></tr></thead><tbody>
+<tr><td class=name>3.1 A million?</td><td>Compare money only at the same date</td><td>$25,000 × 40 years is worth $429,000 at 5%</td></tr>
+<tr><td class=name>3.2 Compound interest</td><td>Interest on interest, if you reinvest</td><td>$100 at 6% is $112.36 after 2 years</td></tr>
+<tr><td class=name>3.3 Future value</td><td>FV = PV × (1 + i)ⁿ</td><td>100 × 1.629 = RM162.90</td></tr>
+<tr><td class=name>3.4 Time and rate</td><td>They multiply. Rule of 72</td><td>9% doubles in 8 years</td></tr>
+<tr><td class=name>3.5 How often</td><td>(1 + i/m)<sup>m × n</sup>, and EAR to compare</td><td>6% monthly is 6.168% effective</td></tr>
+<tr><td class=name>3.6 Present value</td><td>PV = FV ÷ (1 + i)ⁿ</td><td>RM100 in 10 years at 6% is RM55.84</td></tr>
+<tr><td class=name>3.7 Annuities</td><td>Equal payments at the end of each period</td><td>RM500 × 5 years at 6%: RM2,818.55 or RM2,106.18</td></tr>
+<tr><td class=name>3.8 Loans</td><td>PMT = loan ÷ PVIFA, interest first</td><td>RM16,000 at 8%, 4 years: RM4,830.73</td></tr>
+<tr><td class=name>3.9 Perpetuities</td><td>Payment ÷ rate</td><td>$10 ÷ 5% = $200</td></tr>
+<tr><td class=name>3.10 Myths</td><td>Five myths, seven pairs</td><td>$1,000,000 that is worth $429,000</td></tr></tbody></table>
+<div class="n-play"><h3>Check yourself</h3><p>Three questions from the bank of 25 for this chapter. The full set is on the <a href="../practice/#quiz">practice page</a>.</p><div id="cy"></div></div>
+<h3>Can you do this?</h3>
+<ul class="n-ul"><li>Explain in one sentence why money has a time value.</li><li>Find FV, PV, i or n when you know the other three.</li><li>Adjust the rate and periods for monthly or quarterly compounding.</li><li>Choose between FVA and PVA from the wording of a question.</li><li>Calculate a loan payment and explain what happens inside it.</li><li>Value a perpetuity.</li></ul>
+<h3>Sources</h3>
+<ul class="n-ul"><li>Worked examples and factor tables: course material for GBC0004 Personal Finance.</li><li>Prize terms: as quoted from the broadcast's on-screen notice in the course material.</li><li>All figures on this page were recalculated from the formulas shown.</li></ul></section>
+
+{{NEXT}}
+</main></div></div>

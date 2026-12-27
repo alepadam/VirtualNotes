@@ -11,8 +11,8 @@ Interactive revision notes. The home page lists every subject; each subject has 
 | `data-viz/` | Data Visualization (WIE3010) |
 | `personal-finance/` | Personal Finance (GBC0004) |
 | `data-mining/` | Data Mining and Data Warehousing (WIE3007) |
-| `shared/core.css`, `shared/core.js` | Engine shared by every subject (layout, navigation, search, quiz, flashcards, exam, drill, 3D toolkit) |
-| `shared/notes/` | The notes design, used by Big Data Applications and Analytics and Data Visualization and Data Mining and Data Warehousing: light and dim themes, 3D openings, one page per chapter, search |
+| `shared/core.css`, `shared/core.js` | Engine for one-page subjects (layout, navigation, search, quiz, flashcards, exam, drill, 3D toolkit); the home page uses its styles |
+| `shared/notes/` | The notes design, used by Big Data Applications and Analytics and Data Visualization and Personal Finance and Data Mining and Data Warehousing: light and dim themes, 3D openings, one page per chapter, search |
 | `vendor/` | Self-hosted three.js r128 (3D) and AlaSQL 4.4.0 (HiveQL and SQL practice) |
 | `sw.js` | Service worker: offline support and caching |
 | `manifest.webmanifest` | App name, icons and shortcuts for installing |

@@ -1,0 +1,77 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Practice page</p><h1>Revise, then test yourself</h1><p>Flashcards teach you the words. The quiz explains every answer. The exam and the drill show whether you are ready.</p><p>For calculations, go to the <a href="../problem-gym/">Problem Gym</a>.</p></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections on this page"></nav></aside><main class="n-main">
+
+<section class="n-sheet" id="glossary" data-name="Glossary and flashcards"><h2>Every term, as a list or as cards</h2>
+<p class="n-lead">Search a term, choose a chapter, or switch to flashcards. The list scrolls inside its box. Cards you know come back after 1, 3, 7 and 16 days. Cards you miss come back at once.</p>
+<div class="gloss-bar"><input type="text" id="gloss-q" placeholder="Search a term, e.g. net worth, annuity, rebate, NAV" aria-label="Search glossary"><div class="tabs" id="gloss-f"></div><div class="seg" id="gloss-v" role="group" aria-label="Glossary view"><button type="button" data-v="list" aria-pressed="true">List</button><button type="button" data-v="cards" aria-pressed="false">Flashcards</button></div></div>
+      <div class="fc-wrap" id="fc" hidden>
+        <div class="fc-stats" id="fc-stats"></div>
+        <button type="button" class="fc" id="fc-card" aria-label="Flashcard. Press to flip."><span class="fc-in"><span class="fc-face"><small id="fc-ch"></small><b id="fc-term"></b><em>Tap or press Space to flip</em></span><span class="fc-face back"><span class="fcp" id="fc-def"></span><em id="fc-pos"></em></span></span></button>
+        <div class="controls" id="fc-rate"><button class="btn" type="button" id="fc-again" disabled>Again</button><button class="btn primary" type="button" id="fc-good" disabled>Got it</button><button class="btn ghost" type="button" id="fc-skip">Skip</button></div><div class="fc-done" id="fc-done" hidden></div><label class="recall-tg" for="fc-all"><input type="checkbox" id="fc-all"> Include cards that aren't due yet</label>
+      </div>
+      <dl class="gloss" id="gloss"></dl>
+      <p class="gloss-empty" id="gloss-empty" hidden>No terms match. Try a shorter word.</p>
+    </section>
+
+<section class="n-sheet" id="quiz" data-name="Quiz"><h2>Quick quiz: 20 questions, explained one by one</h2>
+<p class="n-lead">Each chapter has 25 questions. Every attempt draws 20 at random and shuffles the answers. At the end you see what you missed.</p>
+<div class="tabs" id="quiz-f"></div><div class="quiz" id="quiz-box"></div></section>
+
+<section class="n-sheet" id="exam" data-name="Timed exam"><h2>Timed exam: no help until the end</h2>
+<p class="n-lead">The same number of questions from each chapter, against the clock. You get your result for each chapter after you submit.</p>
+<div class="exam" id="exam-box"></div></section>
+
+<section class="n-sheet" id="drill" data-name="Test drill"><h2>Test drill with negative marking</h2>
+<p class="n-lead">120 multiple-choice questions, 32 written questions with model answers, and a sheet of last-minute facts.</p>
+<div class="seg dr-tabs" role="group" aria-label="Drill section"><button type="button" data-v="mcq" aria-pressed="true">MCQ practice</button><button type="button" data-v="desc" aria-pressed="false">Written Q&amp;A</button><button type="button" data-v="facts" aria-pressed="false">Last-minute facts</button></div>
+    <div class="dr" id="dr-mcq">
+      <div class="dr-bar">
+        <label for="dr-topic">Topic<select id="dr-topic"></select></label>
+        <label for="dr-neg">Wrong answer costs<select id="dr-neg"><option value="0">0 marks</option><option value="0.25" selected>−0.25</option><option value="0.33">−0.33</option><option value="0.5">−0.5</option><option value="1">−1</option></select></label>
+        <label for="dr-order">Order<select id="dr-order"><option value="seq">By topic</option><option value="rnd">Shuffled</option></select></label>
+        <button class="btn" type="button" id="dr-wrong">Retry my wrong ones</button>
+        <button class="btn ghost" type="button" id="dr-reset">Reset</button>
+      </div>
+      <div class="dr-score"><div><span>Score</span><b id="dr-s-score">0</b></div><div title="Correct ÷ answered. Skipped questions are not counted."><span>Accuracy</span><b id="dr-s-acc">–</b><small id="dr-s-accn">no answers yet</small></div><div><span>Correct</span><b id="dr-s-c">0</b></div><div><span>Wrong</span><b id="dr-s-w">0</b></div><div><span>Skipped</span><b id="dr-s-s">0</b></div><div><span>Left</span><b id="dr-s-l">0</b></div></div>
+      <div class="dr-card" id="dr-card"></div>
+      <div class="dr-dots" id="dr-dots"></div>
+      <p class="sub" style="font-size:.85rem">Keys: A–D to answer, S to skip, → or Enter for next, ← for previous. Skip when you'd only be guessing; that's the habit negative marking rewards.</p>
+    </div>
+    <div class="dr" id="dr-desc" hidden>
+      <div class="dr-bar"><label for="dr-dtopic">Topic<select id="dr-dtopic"></select></label><button class="btn" type="button" id="dr-open">Open all</button><button class="btn" type="button" id="dr-close">Close all</button><span id="dr-count" style="font-size:.85rem;color:var(--muted)"></span></div>
+      <div id="dr-list"></div>
+    </div>
+    <div class="dr" id="dr-facts" hidden><div class="dr-facts" id="dr-factlist"></div></div>
+</section>
+
+<section class="n-sheet" id="gaps" data-name="Which figure is right?"><h2>When two sources give two answers</h2>
+<p class="n-lead">Textbooks, course material and websites do not always agree, especially about tax. This table shows what you may come across and what these notes use. For a test, follow the year and the figures in the question.</p>
+<table class="n-stack"><thead><tr><th>Topic</th><th>You may see</th><th>Use now</th><th>Why they differ</th></tr></thead><tbody>
+<tr><td class="name">Tax on RM70,001 to RM100,000</td><td>RM4,600 + 21%</td><td>RM3,700 + 19%</td><td>The bands changed. YA 2025 and YA 2026 use the second one.</td></tr>
+<tr><td class="name">Approved donations</td><td>7% of aggregate income</td><td>10%</td><td>The limit was raised.</td></tr>
+<tr><td class="name">Disabled person: self, spouse, child</td><td>RM6,000, RM5,000, RM6,000</td><td>RM7,000, RM6,000, RM8,000</td><td>Raised for YA 2025.</td></tr>
+<tr><td class="name">Sports relief</td><td>RM500</td><td>RM1,000</td><td>Now a separate relief.</td></tr>
+<tr><td class="name">Reliefs often left out</td><td>Not in the list</td><td>Spouse RM4,000, parents’ medical RM8,000, education and medical insurance RM4,000, first-home loan interest up to RM7,000</td><td>Short lists skip them. Check each person in the family.</td></tr>
+<tr><td class="name">Time to reach RM200,000 at 9%</td><td>RM77,520 in the question, RM77,250 in the working</td><td>From RM77,520: 11.00 years. From RM77,250: 11.04 years</td><td>Two digits are swapped. Use the amount in the question.</td></tr>
+<tr><td class="name">Loan of RM16,000, 8%, 4 years</td><td>16,000 ÷ 3.32</td><td>16,000 ÷ 3.312 = RM4,830.92</td><td>The table factor is 3.312. A calculator gives RM4,830.73.</td></tr>
+<tr><td class="name">RM100 in 10 years at 6%</td><td>RM55.80</td><td>RM55.84</td><td>Table factors have three decimals. Both are accepted methods.</td></tr>
+<tr><td class="name">CMSA 2007</td><td>Capital Markets and Securities Act</td><td>Capital Markets and <b>Services</b> Act</td><td>The second is the official name.</td></tr>
+<tr><td class="name">Islamic planner title</td><td>Syariah Financial Planner (RFP)</td><td>Shariah Registered Financial Planner</td><td>MFPC’s name for it.</td></tr>
+<tr><td class="name">Salary figures</td><td>2020, the pandemic year</td><td>The newer ones in Chapter 1</td><td>2020 was unusually low.</td></tr>
+<tr><td class="name">Tax and pension words</td><td>401(k), IRA, federal tax</td><td>EPF, PRS, PCB</td><td>The Tates are an American example.</td></tr>
+<tr><td class="name">Long-term debt payments</td><td>No definition</td><td>Yearly payments on home, car and study loans</td><td>State your choice when you calculate the ratio.</td></tr>
+<tr><td class="name">Brokerage fees</td><td>Rates of March 2022</td><td>The broker’s own page</td><td>Fees change. Clearing fee and stamp duty come on top.</td></tr>
+<tr><td class="name">Share valuation models</td><td>Non-constant growth and perpetuity, by name only</td><td>Perpetuity: dividend ÷ required return. Non-constant: value each stage and add them</td><td>Only the constant-growth formula is usually written out.</td></tr>
+<tr><td class="name">Bond price</td><td>Named as an aim, without a formula</td><td>PV of coupons + PV of par</td><td>See section 5.9.</td></tr>
+<tr><td class="name">Reference rate</td><td>LIBOR</td><td>SOFR, or MYOR in Malaysia</td><td>LIBOR ended in 2023.</td></tr>
+<tr><td class="name">Where to buy funds</td><td>Fidelity, Charles Schwab</td><td>UTMC, a bank, or a platform such as FSMOne</td><td>The first two serve the United States.</td></tr>
+<tr><td class="name">Fund charges</td><td>No sizes given</td><td>The prospectus. Typical sizes are in 6.7</td><td>They differ for each fund.</td></tr>
+</tbody></table></section>
+
+<section class="n-sheet" id="links" data-name="Links"><h2>Useful sites and videos</h2>
+<p class="n-lead">Filed under the chapter they support. Spectrum pages need you to be logged in to UM.</p>
+<div class="pf-alllinks" id="pf-alllinks"></div></section>
+
+{{NEXT}}
+</main></div></div>

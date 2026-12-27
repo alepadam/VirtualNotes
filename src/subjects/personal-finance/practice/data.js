@@ -1,37 +1,26 @@
-/* GBC0004 Personal Finance: subject settings and content (quiz bank, glossary, concept map, test drill).
-   Loaded before shared/core.js. */
-const SUBJ={
- id:"personal-finance",
- title:"GBC0004 Personal Finance",
- prefix:"pfl-",
- practice:[["#glossary","A–Z","Glossary &amp; flashcards"],["#quiz","Q","Quiz &amp; timed exam"],["#drill","D","Midterm test drill"],["#links","▶","Course links"],["#gaps","!","Slide gaps"]],
- pages:[{v:"gym",label:"Problem Gym",nav:"Problem Gym",sub:"Unlimited generated calculation problems (TVM, ratios, tax, stocks, bonds, unit trusts) with full working, plus a one-page formula sheet"}],
- practiceBlurb:n=>`Glossary &amp; flashcards, ${n}-question quiz, timed exam, 120-question test drill, course links, slide gaps`,
- quizTip:"Good base. Redo the calculators for the questions you missed, then try the Problem Gym for the calculation topics.",
- searchPages:[{ty:"Page",t:"Midterm test drill",s:"120 MCQs with negative marking, 32 written questions, last-minute facts",href:"#drill"},{ty:"Page",t:"Problem Gym",s:"Generated calculation problems with full working",href:"#gym"},{ty:"Page",t:"Formula sheet",s:"Every formula from Lectures 2–6",href:"#gym-sheet"}],
- bg:{home:{m:"sq",a:["#8FD694","#F5B83D"]},ch1:{m:"sq",a:["#4FD1C5","#8FD694"]},ch2:{m:"sq",a:["#7C98FF","#4FD1C5"]},ch3:{m:"hex",a:["#F5B83D","#8FD694"]},ch4:{m:"sq",a:["#F2727F","#F5B83D"]},ch5:{m:"sq",a:["#8FD694","#7C98FF"]},ch6:{m:"sq",a:["#B79CFF","#4FD1C5"]},gym:{m:"sq",a:["#F5B83D","#4FD1C5"]},practice:{m:"sq",a:["#B79CFF","#8FD694"]}},
- cmapStart:"tvm"
-};
+/* GBC0004 Personal Finance: quiz bank, glossary and test drill.
+   The chapters use the quiz bank too. Drill answers are saved by position, so add new questions at the end of a list. */
+const SUBJ={id:"personal-finance",prefix:"pfl-",quizTip:"Good base. Redo the calculators for the questions you missed, then try the Problem Gym."};
 
 /* ---------- quiz: [question, options, correct index, explanation] ---------- */
 const QZ=[],QCH=[];
 const QADD={1:[
- ["Personal finance is best defined as…",["Investing in the stock market","Developing strategies to manage financial affairs so you have enough resources for personal life goals","Paying as little tax as possible","Keeping a monthly budget"],1,"Slide 3: the process of developing strategies in managing financial affairs, to have enough financial resources to achieve personal life goals."],
- ["Which is NOT one of the personal financial activities listed on slide 3?",["Income generation","Protection","Distribution","Speculation"],3,"Income generation, spending, saving, investing, protection and distribution."],
+ ["Personal finance is best defined as…",["Investing in the stock market","Developing strategies to manage financial affairs so you have enough resources for personal life goals","Paying as little tax as possible","Keeping a monthly budget"],1,"The process of developing strategies in managing financial affairs, to have enough financial resources to achieve personal life goals."],
+ ["Which is NOT one of the personal financial activities?",["Income generation","Protection","Distribution","Speculation"],3,"Income generation, spending, saving, investing, protection and distribution."],
  ["Personal financial planning is described as…",["A one-time exercise","An ongoing process that changes as your situation changes","Only for the wealthy","Only needed at retirement"],1,"It changes as your financial situation and position in life change."],
  ["What is the first step of the personal financial planning process?",["Define your financial goals","Evaluate your financial health","Identify your risk tolerance","Develop your action plans"],1,"Evaluate → goals → risk tolerance → action plans → implement → review."],
  ["Identifying your risk tolerance is which step?",["Step 1","Step 2","Step 3","Step 4"],2,"Step 3."],
  ["Which tool does Step 2 use to set financial goals?",["The rule of 72","The SMART model","The 50/30/20 rule","CAPM"],1,"Specific, Measurable, Achievable, Relevant, Time-bound."],
  ["Under the 50/30/20 rule, 30% goes to…",["Fixed costs","Financial goals","Discretionary money","Taxes"],2,"50% fixed costs, 30% discretionary money, 20% financial goals."],
  ["Saving for a down payment on a house in 5 years is a…",["Short-term goal","Intermediate-term goal","Long-term goal","Not a financial goal"],1,"Intermediate-term: 1 to 10 years."],
- ["An emergency fund equal to 3 months' living expenses is listed as a…",["Short-term goal","Intermediate-term goal","Long-term goal","Retirement goal"],0,"Slide 14 lists it under short-term (within 1 year)."],
- ["Which is a long-term goal (more than 10 years) on slide 14?",["Pay off credit cards","Finance a vacation","Create a retirement fund","Purchase insurance"],2,"Long-term goals include a retirement fund, a retirement home, a younger child's college, starting a business."],
+ ["An emergency fund equal to 3 months' living expenses is listed as a…",["Short-term goal","Intermediate-term goal","Long-term goal","Retirement goal"],0,"It should be in place within a year, so it counts as short-term."],
+ ["Which is a long-term goal (more than 10 years)?",["Pay off credit cards","Finance a vacation","Create a retirement fund","Purchase insurance"],2,"Long-term goals include a retirement fund, a retirement home, a younger child's college, starting a business."],
  ["'Immediate use of cash by quickly and easily converting an asset' describes…",["Flexibility","Liquidity","Protection","Diversification"],1,"Step 4: liquidity."],
  ["Stage 1 of the life cycle (wealth accumulation) is roughly…",["Prior to age 54","55 to 64","After 65","Birth to 18"],0,"Stage 2 is 55–64 (approaching retirement); stage 3 is after 65."],
  ["Which is emphasised in Stage 3, the retirement years?",["Aggressive investing","Less risky investment strategy and estate planning","Buying a first home","Starting a family"],1,"Less risky strategy, nursing home protection, estate planning documents."],
  ["What is the largest cause of bankruptcy in Malaysia (2019 – Apr 2023)?",["Credit card debt","Housing loans","Personal loans","Vehicle hire purchase"],2,"Personal loans: 16,755 cases, 49.22%."],
  ["Which age group had the most bankruptcy cases (2019 – Apr 2023)?",["25–34","35–44","45–54","55 and above"],1,"35–44: 13,073 cases, 38.40%."],
- ["Which is NOT on slide 20 as a determinant of income?",["Skills","Education","Inherited wealth","Credit score"],3,"Skills, education, inherited wealth, jobs."],
+ ["Which is NOT one of the four things that determine income in this course?",["Skills","Education","Inherited wealth","Credit score"],3,"Skills, education, inherited wealth, jobs."],
  ["Principle 1 of personal finance is…",["Nothing happens without a plan","The best protection is knowledge","Time value of money","Smart spending"],1,"Understand the basics, take responsibility, seek professional advice wisely."],
  ["'Money received today is worth more than money received in the future' is principle…",["2","3","5","8"],1,"Principle 3: the time value of money."],
  ["Principle 5 says liquid funds should cover…",["1 month of expenses","3 to 6 months of living expenses","12 months of income","Your total debt"],1,"Importance of liquidity: 3 to 6 months."],
@@ -40,7 +29,7 @@ const QADD={1:[
  ["'Pay yourself first' is the first step of which principle?",["Principle 2","Principle 6","Principle 8","Principle 10"],3,"Principle 10: execution of plans: save, then spend."],
  ["Insurance/takaful should mainly focus on…",["Small, frequent expenses","Major catastrophes that could be financially devastating","Investment returns","Tax savings"],1,"Principle 7."],
  ["Which licence must a financial planner dealing in securities hold in Malaysia?",["Capital Markets Services Representative's Licence","Financial Adviser's Representative licence only","Money lender licence","No licence"],0,"Under the Capital Markets and Services Act 2007; insurance/takaful dealings need a Financial Adviser's Representative licence (FSA/IFSA 2013)."],
- ["Which is the professional body for financial planning in Malaysia named on slide 32?",["Bursa Malaysia","FPAM","LHDN","PIDM"],1,"Financial Planning Association of Malaysia."]
+ ["Which is the professional body for financial planning in Malaysia?",["Bursa Malaysia","FPAM","LHDN","PIDM"],1,"Financial Planning Association of Malaysia."]
 ],2:[
  ["A personal balance sheet is…",["A record of income and expenses over a year","A snapshot of what you own and owe at a point in time","A tax form","A budget"],1,"A snapshot of your financial status at a particular time."],
  ["Net worth equals…",["Income − expenses","Total assets − total debt","Assets ÷ liabilities","Take-home pay − living expenses"],1,"Net worth = total assets − total debt."],
@@ -51,7 +40,7 @@ const QADD={1:[
  ["On the balance sheet you record a loan at…",["The original amount borrowed","The unpaid balance","The monthly payment","Total interest"],1,"List only the unpaid balances."],
  ["The Tates have assets of $300,190 and debts of $175,500. Their net worth is…",["$475,690","$124,690","$175,500","$300,190"],1,"300,190 − 175,500 = 124,690."],
  ["The income statement is described as a financial…",["Snapshot","Motion picture","Thermometer","Road map"],1,"Where money has come from and gone over a period of time."],
- ["The income statement on the slides is prepared on a…",["Accrual basis","Cash basis","Tax basis","Market-value basis"],1,"Based on actual cash flows."],
+ ["A personal income statement is prepared on a…",["Accrual basis","Cash basis","Tax basis","Market-value basis"],1,"Based on actual cash flows."],
  ["Take-home pay is…",["Gross income","Income after taxes","Income after living expenses","Savings"],1,"After-tax income: what you have to spend or save."],
  ["Current ratio =",["Total debt ÷ total assets","Monetary assets ÷ current liabilities","Monetary assets ÷ monthly expenses","Savings ÷ income"],1,"Liquidity question 1."],
  ["The current ratio should be at least…",["0.5, aim for 1","1.0, aim above 2.0","2.5","3 to 6"],1,"Greater than 1.0; aim for above 2.0."],
@@ -60,13 +49,13 @@ const QADD={1:[
  ["A long-term debt coverage ratio below what value is a red flag?",["1.0","2.0","2.5","6.0"],2,"Less than 2.5 is a red flag."],
  ["Savings ratio =",["Income available for savings ÷ income available for living expenditures","Total savings ÷ total assets","Monetary assets ÷ living expenses","Net worth ÷ income"],0,"Question 3: am I saving as much as I think?"],
  ["Monetary assets RM6,000; annual living expenses RM36,000. Months covered?",["0.17","2","6","3"],1,"6,000 ÷ (36,000 ÷ 12) = 2 months."],
- ["Which is a reason for record keeping on slide 23?",["It increases income","Without records it's difficult to prepare taxes","It replaces a budget","It's required by Bursa"],1,"Also: track spending; someone can step in during an emergency."],
+ ["Which is a reason to keep financial records?",["It increases income","Without records it's difficult to prepare taxes","It replaces a budget","It's required by Bursa"],1,"Also: track spending; someone can step in during an emergency."],
  ["Which expenditures are hardest to track?",["Credit card","Cheque","Cash","Online transfers"],2,"Cash may not leave a paper trail."],
  ["A cash budget is…",["A list of assets","A plan for controlling cash inflows and outflows","A tax return","An emergency fund"],1,"It allocates amounts to spending categories."],
- ["The slides suggest sticking to your budget with…",["A credit card","An envelope system","A margin account","A personal loan"],1,"Slide 26."],
+ ["A good way to stick to your budget is…",["A credit card","An envelope system","A margin account","A personal loan"],1,"Each category gets an envelope of cash. When it is empty, spending stops."],
  ["The minimum monthly budget for a single public transport user in the Klang Valley (Belanjawanku 2022/23) is…",["RM1,530","RM1,930","RM2,600","RM4,630"],1,"RM2,600 for a single car owner."],
  ["A planner paid only through commissions on products sold is…",["Fee-only","Fee-offset","Commission-based","Fee-and-commission"],2,"Watch for conflicts of interest."],
- ["Which is a financial planning accreditation listed on slide 29?",["CFA","CFP","ACCA","CPA"],1,"PFS, CFP (FPAM), ChFC, RFP (MFPC), Shariah RFP (MFPC)."]
+ ["Which is a financial planning accreditation?",["CFA","CFP","ACCA","CPA"],1,"PFS, CFP (FPAM), ChFC, RFP (MFPC), Shariah RFP (MFPC)."]
 ],3:[
  ["Compound interest is…",["Interest only on the principal","Interest paid on interest","A fixed monthly fee","Interest after tax"],1,"Reinvestment of interest paid on the principal."],
  ["FV = PV × (1 + i)ⁿ. What is n?",["The interest rate","The number of years of compounding","The payment","The discount"],1,"n is the number of years during which compounding occurs."],
@@ -78,7 +67,7 @@ const QADD={1:[
  ["PV is inversely related to…",["Only the rate","Only the years","Both the discount rate and the number of years","Neither"],2,"Higher rate or longer wait → lower PV."],
  ["PV of RM100 received in 10 years at 6% (PVIF 0.558) is…",["RM55.80","RM60.00","RM94.20","RM179.10"],0,"100 × 0.558."],
  ["An annuity is…",["One lump sum","A series of equal payments at the end of each period for a set number of periods","A payment that grows","An investment in stocks"],1,"Ordinary annuity: equal, end of period."],
- ["Which is an example of an annuity on the slides?",["Buying a lottery ticket","Monthly home mortgage payments","A one-time bonus","A stock dividend that changes yearly"],1,"Also savings deposits, insurance payments, pensions."],
+ ["Which is an example of an annuity?",["Buying a lottery ticket","Monthly home mortgage payments","A one-time bonus","A stock dividend that changes yearly"],1,"Also savings deposits, insurance payments, pensions."],
  ["FVA formula:",["PMT × [((1+i)ⁿ − 1)/i]","PMT/i","PMT × (1+i)ⁿ","FV/(1+i)ⁿ"],0,"Sum of the future values of each payment."],
  ["RM500 at the end of each year for 5 years at 6% (FVIFA 5.637) grows to…",["RM2,500.00","RM2,818.50","RM2,106.00","RM3,345.00"],1,"500 × 5.637."],
  ["The PV of RM500 a year for 5 years at 6% (PVIFA 4.212) is…",["RM2,106.00","RM2,818.50","RM2,500.00","RM1,876.00"],0,"500 × 4.212."],
@@ -87,9 +76,9 @@ const QADD={1:[
  ["Loan payments on a RM16,000 car loan at 8% over 4 years are found with…",["FVA","PVA solved for PMT","Rule of 72","PV of a lump sum"],1,"PV = PMT × PVIFA → RM4,830.73."],
  ["In an amortised loan, early payments are mostly…",["Principal","Interest","Fees","Tax"],1,"The interest portion falls as the balance falls."],
  ["PV of a perpetuity =",["PP × i","PP / i","PP × n","PP / (1+i)ⁿ"],1,"$10 / 0.05 = $200."],
- ["A perpetuity is…",["An annuity that pays forever","An annuity for 30 years","A lump sum","A zero-coupon bond"],0,"Slide 29."],
+ ["A perpetuity is…",["An annuity that pays forever","An annuity for 30 years","A lump sum","A zero-coupon bond"],0,"Its value is the payment divided by the rate."],
  ["$25,000 a year for 40 years at 5% has a present value of about…",["$1,000,000","$430,000","$250,000","$625,000"],1,"The AGT example: about $429,000."],
- ["Which increases future value?",["A lower rate","Fewer years","A higher rate or more years","A higher discount rate in PV"],2,"Takeaway on slide 30."],
+ ["Which increases future value?",["A lower rate","Fewer years","A higher rate or more years","A higher discount rate in PV"],2,"Both sit in FV = PV(1 + i)ⁿ."],
  ["The 'daily double' (1 cent at 100% daily) shows…",["Simple interest","The power of the interest rate and compounding","Inflation","Tax"],1,"Day 31: $10.7 million."],
  ["RM350,000 mortgage at 6% for 30 years, monthly. Payment?",["RM1,750.00","RM2,098.43","RM2,543.10","RM2,916.67"],1,"PV of annuity with i = 0.5% per month, n = 360."],
  ["What links the FVIF and PVIF for the same n and i?",["They are equal","PVIF = 1 / FVIF","PVIF = FVIF × i","No link"],1,"(1+i)ⁿ and 1/(1+i)ⁿ."]
@@ -97,7 +86,7 @@ const QADD={1:[
  ["LHDN is the Malay name of…",["Bank Negara","Inland Revenue Board of Malaysia","Securities Commission","EPF"],1,"Lembaga Hasil Dalam Negeri."],
  ["The basic source of income tax law in Malaysia is…",["Stamp Act 1949","Income Tax Act 1967","IRBM Act 1995","Companies Act 2016"],1,"ITA 1967."],
  ["How many classes of taxable income are there for individuals?",["4","5","6","8"],2,"Business, employment, dividends & interest, rents/royalties/premiums, annuities/pensions, catch-all."],
- ["Employment income above what annual amount is eligible for MTD?",["RM24,000","RM34,000","RM37,333","RM50,000"],2,"Slide 5."],
+ ["Employment income above what annual amount is eligible for MTD?",["RM24,000","RM34,000","RM37,333","RM50,000"],2,"RM9,000 of relief and the RM400 rebate bring the tax to zero up to about RM37,333."],
  ["The individual rebate of RM400 applies if chargeable income is not more than…",["RM20,000","RM35,000","RM50,000","RM70,000"],1,"RM400 rebate (and RM400 spouse if applicable)."],
  ["The automatic individual & dependent relatives relief is…",["RM4,000","RM9,000","RM2,000","RM7,000"],1,"Self relief RM9,000."],
  ["Non-resident individuals are taxed at…",["0%","Progressive rates","A flat 30%, no reliefs","24%"],2,"No reliefs."],
@@ -107,20 +96,20 @@ const QADD={1:[
  ["Section 7(1)(c) requires…",["182 days","90 days in the basis year and 90+ days (or residence) in any 3 of the 4 preceding years","No days in Malaysia","Citizenship"],1,"The 3-out-of-4 rule."],
  ["Malaysian income tax works under the…",["Official Assessment System","Self Assessment System (pay, self assess, file)","Flat tax system","Withholding-only system"],1,"SAS."],
  ["Form BE is due by…",["31 March","30 April","30 June","31 December"],1,"Form B (business income) is due 30 June."],
- ["Supporting documents must be kept for…",["1 year","3 years","7 years","10 years"],2,"Slide 17."],
+ ["Supporting documents must be kept for…",["1 year","3 years","7 years","10 years"],2,"LHDN can check your return later, so keep them for 7 years."],
  ["Failing to pay tax on time is a…",["Criminal offence","Civil offence","No offence","Administrative error only"],1,"Failing to declare, or falsifying, is criminal."],
  ["Tax reliefs reduce…",["Tax payable directly","Chargeable income","Gross income from employment","The tax rate"],1,"Rebates reduce tax payable."],
  ["Zakat is treated as a…",["Relief","Rebate (up to tax payable)","Exemption","Deduction from gross income"],1,"Deducted from the tax charged."],
  ["Interest earned from licensed banks is an example of…",["A tax relief","A tax rebate","A tax exemption","Chargeable income"],2,"Exempt income."],
- ["Using slide 11, tax on chargeable income of RM50,000 is…",["RM600","RM1,500","RM1,800","RM3,000"],1,"RM600 + 6% × 15,000 = RM1,500."],
- ["Tax on chargeable income of RM73,400 (YA2025 table) is…",["RM4,346","RM5,314","RM3,700","RM4,600"],0,"RM3,700 + 19% × 3,400 = RM4,346."],
- ["Maximum lifestyle relief (books, internet, computer) on the slide is…",["RM1,000","RM2,500","RM3,000","RM7,000"],1,"Plus RM500 additional for sports on the slide."],
+ ["For YA 2025, tax on a chargeable income of RM50,000 is…",["RM600","RM1,500","RM1,800","RM3,000"],1,"RM600 + 6% × 15,000 = RM1,500."],
+ ["Tax on chargeable income of RM73,400 (YA 2025 table) is…",["RM4,346","RM5,314","RM3,700","RM4,600"],0,"RM3,700 + 19% × 3,400 = RM4,346."],
+ ["For YA 2025, the maximum lifestyle relief (books, internet, computer) is…",["RM1,000","RM2,500","RM3,000","RM7,000"],1,"There is a separate relief of up to RM1,000 for sports."],
  ["Relief for a child under 18 is…",["RM1,000","RM2,000","RM8,000","RM4,000"],1,"RM8,000 for a child 18+ in diploma/degree study."],
  ["Relief for life insurance & EPF combined is up to…",["RM3,000","RM4,000","RM7,000","RM9,000"],2,"RM7,000."],
- ["Approved donations on the slide are restricted to what share of aggregate income?",["5%","7%","10%","20%"],1,"Current rules allow 10%."],
+ ["Donations to approved institutions are limited to what share of aggregate income?",["5%","7%","10%","20%"],2,"The limit is 10%. Older material says 7%."],
  ["Which statement is TRUE?",["A RM1,000 relief and a RM1,000 rebate save the same tax","A rebate reduces tax payable ringgit for ringgit","Reliefs are deducted after computing tax","Exempt income is taxed at 1%"],1,"A relief saves only relief × marginal rate."]
 ],5:[
- ["Which is NOT a common reason individuals invest (slide 4)?",["Safety","Income","Growth","Liquidity of debt"],3,"Safety, income, growth, tax planning."],
+ ["Which is NOT a common reason individuals invest?",["Safety","Income","Growth","Liquidity of debt"],3,"Safety, income, growth, tax planning."],
  ["To trade shares in Malaysia you must open a…",["Savings account only","CDS account with an Authorised Depository Agent","EPF account","SSPN account"],1,"Central Depository System account through a stockbroking company."],
  ["The minimum age to open a CDS account is…",["16","18","21","25"],1,"With IC copy, bank slip, pay slip if necessary."],
  ["Preference shares usually…",["Carry voting rights","Pay a fixed dividend before ordinary shareholders","Rank last on winding up","Have higher risk than ordinary shares"],1,"No vote usually; priority on dividends and winding up."],
@@ -132,28 +121,28 @@ const QADD={1:[
  ["If the share price rises to $130 with EPS $6.50, P/E becomes…",["16","18","20","26"],2,"'Selling at 20 times earnings'."],
  ["In the constant growth model P* = D₁/(rₑ − g), D₁ is…",["Last year's dividend","Next year's expected dividend, D₀(1+g)","The share price","Earnings"],1,"D₁ = D₀(1 + g)."],
  ["D₀ = RM1.00, g = 5%, rₑ = 10%. P* =",["RM10.00","RM20.00","RM21.00","RM10.50"],2,"D₁ = 1.05; 1.05 ÷ 0.05 = RM21."],
- ["CAPM: rₑ =",["r_f + β(r_m − r_f)","r_m − β","D₁/P","β × r_m"],0,"Required return on equity."],
- ["r_f = 3%, β = 1.2, r_m = 8%. rₑ =",["9%","9.6%","11%","12%"],0,"3 + 1.2 × 5 = 9%."],
+ ["CAPM: rₑ =",["Risk-free rate + β(market return − risk-free rate)","Market return − β","D₁/P","β × r<sub>m</sub>"],0,"Required return on equity."],
+ ["r<sub>f</sub> = 3%, β = 1.2, r<sub>m</sub> = 8%. rₑ =",["9%","9.6%","11%","12%"],0,"3 + 1.2 × 5 = 9%."],
  ["In the DCF method, value of equity =",["Value of asset − value of debt","Sum of dividends","EPS × P/E","FCF × WACC"],0,"Then divide by shares outstanding for P*."],
  ["Bought at RM10, sold at RM12, dividends RM0.50. HPR =",["20%","25%","5%","22%"],1,"(12 − 10 + 0.5)/10 = 25%."],
  ["Dollar cost averaging means…",["Investing all at once","Investing a fixed amount at regular intervals","Buying only on dips","Borrowing to invest"],1,"Buys more units when prices are low."],
  ["Selling borrowed shares hoping to buy back cheaper is…",["Margin trading","Short selling","DCA","Technical analysis"],1,"Profits when prices fall."],
- ["According to slide 22, holding stocks longer…",["Increases risk","Reduces variability of the average annual return","Guarantees profit","Has no effect"],1,"Long horizons can afford more risk."],
+ ["Holding a broad mix of stocks for longer…",["Increases risk","Reduces variability of the average annual return","Guarantees profit","Has no effect"],1,"Long horizons can afford more risk."],
  ["When market interest rates rise, existing bond prices…",["Rise","Fall","Stay the same","Double"],1,"Price moves opposite to yield."],
  ["A bond paying no periodic coupon, bought below par, is a…",["Floating-rate bond","Zero-coupon bond","Convertible bond","Perpetual bond"],1,"The return is par minus price."],
  ["The risk that the issuer fails to pay interest or principal is…",["Interest rate risk","Credit (default) risk","Liquidity risk","Currency risk"],1,"Credit risk."],
  ["The primary measure of a bond's liquidity is…",["Its coupon","The bid–ask spread","Its maturity","Its rating"],1,"Wider spread → more liquidity risk."],
- ["The Malaysian bond market ranks __ in Asia.",["First","Second","Third, after Japan and South Korea","Fifth"],2,"Supported by sukuk growth."],
- ["Which is NOT one of L05's four bond risks?",["Interest rate risk","Credit risk","Currency risk","Management risk"],3,"Interest rate, credit, currency, liquidity. Management risk belongs to unit trusts."]
+ ["In the World Bank's 2020 report, the Malaysian bond market ranks __ in Asia.",["First","Second","Third, after Japan and South Korea","Fifth"],2,"Supported by sukuk growth."],
+ ["Which is NOT one of the four core bond risks?",["Interest rate risk","Credit risk","Currency risk","Management risk"],3,"Interest rate, credit, currency, liquidity. Management risk belongs to unit trusts."]
 ],6:[
- ["Unit trusts pool money from investors to invest in…",["A single company","A portfolio of equity, bonds and other securities","Only property","Only deposits"],1,"Slide 3."],
+ ["Unit trusts pool money from investors to invest in…",["A single company","A portfolio of equity, bonds and other securities","Only property","Only deposits"],1,"One purchase gives you a slice of many securities."],
  ["In Malaysia, UTMCs and IUTAs are governed by the…",["Bank Negara Malaysia","Securities Commission","LHDN","Bursa only"],1,"SC."],
  ["Who manages a unit trust's portfolio?",["The trustee","Professional fund managers hired by the UTMC","The unitholders","LHDN"],1,"Professional management."],
  ["Which is an advantage of unit trusts?",["Full control of investment decisions","No fees","Diversification with a small capital outlay","No risk"],2,"Plus professional management, liquidity, flexibility, service."],
  ["Which is a disadvantage of unit trusts?",["Diversification","Fees and charges","Liquidity","Service"],1,"Also partial loss of control and investment risks."],
  ["A fund investing mainly in short-term deposits and money market instruments is a…",["Equity fund","Money market fund","Sectoral fund","Balanced fund"],1,"Lowest risk of the types listed."],
  ["A fund mixing equities and bonds is a…",["Balanced fund","Bond fund","Global fund","ETF"],0,"Moderate risk."],
- ["ASB and ASM are examples of…",["Closed-end funds","Open-end funds","ETFs","Bonds"],1,"Slide 12."],
+ ["ASB and ASM are examples of…",["Closed-end funds","Open-end funds","ETFs","Bonds"],1,"Units are created and redeemed by the fund itself, at RM1 each."],
  ["A fund traded on the stock exchange that tracks an index like the FBM KLCI is…",["A money market fund","An ETF","An open-end fund","A REIT"],1,"Exchange-traded fund."],
  ["Which is NOT one of the ways you make money in a fund?",["NAV rises","Dividend/interest distributions","Capital gains distributions","Trustee fees"],3,"Fees are a cost."],
  ["NAV per unit =",["Total assets ÷ units","(Fund assets − fund liabilities) ÷ units outstanding","Price × units","Dividends ÷ NAV"],1,"Net asset value per unit."],
@@ -164,11 +153,11 @@ const QADD={1:[
  ["Sales RM40m, purchases RM60m, average fund size RM100m. PTR =",["0.5","1.0","0.4","0.6"],0,"½ × 100/100 = 0.5."],
  ["The charge paid when you buy units is the…",["Exit fee","Initial service (sales) charge","Trustee fee","Switching fee"],1,"Exit fee is on redemption."],
  ["A fee charged every year as a percentage of the fund for running it is the…",["Annual management fee","Switching fee","Initial service charge","Stamp duty"],0,"Plus the trustee fee."],
- ["The risk that the fund manager makes poor decisions is…",["Market risk","Management risk","Inflation risk","Country risk"],1,"Slide 17."],
+ ["The risk that the fund manager makes poor decisions is…",["Market risk","Management risk","Inflation risk","Country risk"],1,"The market may do well while the manager's choices do not."],
  ["Step 1 of buying a mutual fund is…",["Making the purchase","Selecting the fund","Determining your goals","Meeting your objectives"],2,"Goals → objectives → select → purchase."],
- ["Which is a method of investing in unit trusts on slide 13?",["Short selling","EPF withdrawals","Margin trading","Options"],1,"Lump sum, DCA, EPF withdrawals, taking a loan."],
- ["What should you study in a prospectus?",["Only past returns","Objective, strategy, benchmark, risks, distribution policy, fees, management company","Only the fund name","Only the NAV"],1,"Slides 21–22."],
- ["Unit trusts are the top capital market product among which group (SC survey 2022)?",["Retirees","Youth aged 18–40","Institutional investors","Foreign investors"],1,"Slide 4."],
+ ["Which is a method of investing in unit trusts?",["Short selling","EPF withdrawals","Margin trading","Options"],1,"Lump sum, DCA, EPF withdrawals, taking a loan."],
+ ["What should you study in a prospectus?",["Only past returns","Objective, strategy, benchmark, risks, distribution policy, fees, management company","Only the fund name","Only the NAV"],1,"These parts tell you what the fund does, how risky it is and what it costs."],
+ ["Unit trusts are the top capital market product among which group (SC survey 2022)?",["Retirees","Youth aged 18–40","Institutional investors","Foreign investors"],1,"From the Securities Commission's Youth Capital Market Survey 2022."],
  ["Which fund concentrates on one industry (e.g. technology)?",["Sectoral fund","Balanced fund","Money market fund","Government-sponsored scheme"],0,"Higher concentration risk."],
  ["Closed-end funds…",["Issue and redeem units continuously","Have a fixed number of shares traded on the exchange","Are always guaranteed","Are only for EPF"],1,"Price can trade above or below NAV."]
 ]};
@@ -244,7 +233,7 @@ const GL=[
  ["Resident individual",4,"Section 7 ITA 1967: e.g. in Malaysia 182 days or more in the basis year. Taxed at progressive rates with reliefs."],
  ["Non-resident",4,"Taxed at a flat 30% on Malaysian income, with no reliefs or rebates."],
  ["Basis year",4,"The calendar year in which income is earned; its year of assessment has the same number."],
- ["Year of assessment (YA)",4,"The year for which tax is computed; YA2025 taxes 2025 income."],
+ ["Year of assessment (YA)",4,"The year for which tax is computed; YA 2025 taxes 2025 income."],
  ["Self Assessment System (SAS)",4,"Taxpayers compute their own tax, file the form and pay; IRBM may audit."],
  ["Form BE",4,"Return for residents with no business income. Due 30 April."],
  ["Form B",4,"Return for residents with business income. Due 30 June."],
@@ -274,7 +263,7 @@ const GL=[
  ["EPS",5,"Earnings per share: net income ÷ shares outstanding."],
  ["P/E ratio",5,"Share price ÷ EPS: how many times earnings investors pay."],
  ["Dividend growth model",5,"P* = D₁ ÷ (rₑ − g), where D₁ = D₀(1 + g). Also called the Gordon or constant growth model."],
- ["CAPM",5,"Capital asset pricing model: rₑ = r_f + β(r_m − r_f)."],
+ ["CAPM",5,"Capital asset pricing model: rₑ = r<sub>f</sub> + β(r<sub>m</sub> − r<sub>f</sub>)."],
  ["Beta (β)",5,"A stock's sensitivity to market movements. β > 1 moves more than the market."],
  ["DCF",5,"Discounted cash flow valuation: value of the firm = PV of free cash flows (plus terminal value) at WACC; equity = firm − debt."],
  ["WACC",5,"Weighted average cost of capital: the discount rate for free cash flows."],
@@ -318,28 +307,11 @@ const GL=[
  ["Prospectus",6,"The fund's offer document: objective, strategy, benchmark, risks, distribution policy, fees and the management company."]
 ];
 
-/* ---------- concept map ---------- */
-const CM=[
- {k:"plan",t:"Planning process",c:1,x:110,y:90,href:"#pf-process",d:"Six steps: evaluate financial health → define goals → risk tolerance → action plans → implement → review. Every later chapter is a tool for one of these steps."},
- {k:"goals",t:"SMART goals & 50/30/20",c:1,x:110,y:280,href:"#pf-smart",d:"Goals give each ringgit a job. The 50/30/20 rule turns take-home pay into needs, wants and the 20% that funds goals."},
- {k:"risk",t:"Risk tolerance",c:1,x:110,y:460,href:"#pf-risk",d:"Step 3 of the process. It decides how much of your plan goes into stocks versus bonds, deposits or money market funds."},
- {k:"bs",t:"Balance sheet & net worth",c:2,x:330,y:70,href:"#ms-bs",d:"Assets − debts = net worth. The snapshot that step 1 evaluates."},
- {k:"is",t:"Income statement & budget",c:2,x:330,y:250,href:"#ms-is",d:"Take-home pay minus living expenses = income for savings. The budget controls it; the savings feed your goals."},
- {k:"ratio",t:"Financial ratios",c:2,x:330,y:440,href:"#ms-ratios",d:"Current, months covered, debt, long-term debt coverage and savings ratios turn the two statements into a health check."},
- {k:"tvm",t:"Time value of money",c:3,x:560,y:160,href:"#tv-compound",d:"FV = PV(1 + i)ⁿ and its inverse. The engine behind goal saving, loans, bond prices, stock valuation and fund growth."},
- {k:"ann",t:"Annuities & loans",c:3,x:560,y:380,href:"#tv-annuity",d:"Equal periodic payments: sinking funds for goals, PVA for car loans and mortgages, perpetuities for preference shares."},
- {k:"tax",t:"Tax planning",c:4,x:760,y:70,href:"#tx-rates",d:"Reliefs lower chargeable income, rebates lower tax. What you save in tax becomes take-home pay on the income statement."},
- {k:"stock",t:"Stocks",c:5,x:760,y:260,href:"#sk-value",d:"P/E, the dividend growth model (with CAPM for rₑ) and DCF all discount future cash using time value of money."},
- {k:"bond",t:"Bonds",c:5,x:760,y:450,href:"#bd-price",d:"Price = PV of coupons (an annuity) + PV of par. Rates up → price down."},
- {k:"ut",t:"Unit trusts",c:6,x:930,y:260,href:"#ut-nav",d:"Pooled stocks and bonds run by professionals. NAV, total return and fees decide what you actually earn."}];
-const CE=[["plan","goals","step 2"],["plan","risk","step 3"],["plan","bs","step 1: evaluate"],["bs","ratio","debt ratio, current ratio"],["is","ratio","savings ratio"],["goals","is","20% for goals"],["goals","ann","sinking fund"],["tvm","ann","series of payments"],["tax","is","lower tax, more take-home"],["tvm","stock","discount dividends"],["ann","bond","coupons are an annuity"],["risk","stock","higher risk, higher return"],["stock","ut","fund holds stocks"],["bond","ut","and bonds"]];
-const CMC={1:"#4FD1C5",2:"#7C98FF",3:"#F5B83D",4:"#F2727F",5:"#8FD694",6:"#B79CFF"};
-
-/* ---------- midterm test drill (Lectures 1–6) ---------- */
+/* ---------- test drill ---------- */
 const T1="Planning process & goals",T2="Life cycle, income & principles",T3="Balance sheet & income statement",T4="Ratios, budgets & planners",T5="Compounding & present value",T6="Annuities, loans & perpetuities",T7="Tax system & residency",T8="Tax computation & reliefs",T9="Stocks",T10="Bonds",T11="Unit trust basics",T12="Unit trust costs & metrics";
 const DR_MCQ=[
 /* ---- Chapter 1 ---- */
-{t:T1,q:"Which list gives the six personal financial activities on L01 slide 3?",o:["Earning, spending, borrowing, lending, saving, giving","Income generation, spending, saving, investing, protection, distribution","Budgeting, investing, insuring, retiring, taxing, giving","Saving, investing, trading, hedging, insuring, donating"],a:1,e:"Income generation, spending, saving, investing, protection and distribution."},
+{t:T1,q:"Which list gives the six personal financial activities?",o:["Earning, spending, borrowing, lending, saving, giving","Income generation, spending, saving, investing, protection, distribution","Budgeting, investing, insuring, retiring, taxing, giving","Saving, investing, trading, hedging, insuring, donating"],a:1,e:"Income generation, spending, saving, investing, protection and distribution."},
 {t:T1,q:"Put the planning steps in order: (P) identify risk tolerance (Q) evaluate financial health (R) define goals (S) develop action plans.",o:["P Q R S","Q R P S","R Q P S","Q P R S"],a:1,e:"Evaluate → define goals → risk tolerance → action plans → implement → review and revise."},
 {t:T1,q:"\"Save RM6,000 for a laptop by December next year by putting RM500 a month into a savings account.\" Which SMART letter does \"by December next year\" satisfy?",o:["Specific","Measurable","Relevant","Time-bound"],a:3,e:"A deadline makes the goal time-bound."},
 {t:T1,q:"Which goal is intermediate-term?",o:["Pay off a credit card this year","Build an emergency fund of 3 months' expenses","Save a house down payment in 6 years","Fund retirement in 30 years"],a:2,e:"Intermediate-term goals take 1 to 10 years."},
@@ -347,7 +319,7 @@ const DR_MCQ=[
 {t:T1,q:"Step 4 (develop action plans) asks you to think about…",o:["Flexibility, liquidity, protection and minimising taxes","Net worth and debt ratio","Coupon and yield","NAV and turnover"],a:0,e:"The four Cs of the action plan: flexibility, liquidity, protection from catastrophe, minimising taxes."},
 {t:T1,q:"The best reason to identify risk tolerance before choosing investments is that…",o:["It decides the tax you pay","It decides how much uncertainty and loss you can accept, which shapes the investment mix","It is required by LHDN","It sets your salary"],a:1,e:"Step 3 shapes the action plan."},
 {t:T1,q:"Which is NOT part of the review-and-revise step?",o:["Checking progress against goals","Updating the plan when life changes","Ignoring the plan once it's set","Revising goals after marriage or a new child"],a:2,e:"Planning is ongoing: it changes as your situation changes."},
-{t:T1,q:"An emergency fund on slide 14 is classed as a…",o:["Short-term goal","Intermediate-term goal","Long-term goal","Retirement plan"],a:0,e:"Within 1 year."},
+{t:T1,q:"An emergency fund is classed as a…",o:["Short-term goal","Intermediate-term goal","Long-term goal","Retirement plan"],a:0,e:"Within 1 year."},
 {t:T1,q:"Which cause accounted for about half of Malaysian bankruptcies, 2019 to April 2023?",o:["Housing loans","Business loans","Personal loans","Credit cards"],a:2,e:"Personal loans: 16,755 cases, 49.22%."},
 {t:T2,q:"Which life-cycle stage is approximately ages 55 to 64?",o:["Wealth accumulation","Approaching retirement","Retirement years","Early career"],a:1,e:"Stage 2: approaching retirement."},
 {t:T2,q:"In the retirement years stage, planning emphasises…",o:["Aggressive growth stocks","A less risky investment strategy and estate planning","Buying a first car","Starting an emergency fund"],a:1,e:"Also nursing home protection and estate planning documents."},
@@ -369,16 +341,16 @@ const DR_MCQ=[
 {t:T3,q:"Gross income RM70,220, taxes RM13,710. Take-home pay is…",o:["RM56,510","RM83,930","RM52,234","RM4,276"],a:0,e:"The Tates' income statement."},
 {t:T3,q:"Take-home pay RM56,510, living expenditures RM52,234. Income available for savings and investment is…",o:["RM4,276","RM56,510","RM108,744","RM3,276"],a:0,e:"56,510 − 52,234."},
 {t:T3,q:"The balance sheet is to the income statement as…",o:["A snapshot is to a motion picture","A budget is to a tax return","A loan is to a deposit","An asset is to a liability"],a:0,e:"Balance sheet = point in time; income statement = over a period."},
-{t:T3,q:"Which is NOT a reason for record keeping on slide 23?",o:["Track spending","Prepare taxes","Let someone step in during an emergency","Increase your credit limit"],a:3,e:"Records support taxes, budgeting and emergencies."},
+{t:T3,q:"Which is NOT a reason for keeping records?",o:["Track spending","Prepare taxes","Let someone step in during an emergency","Increase your credit limit"],a:3,e:"Records support taxes, budgeting and emergencies."},
 {t:T4,q:"Monetary assets RM3,590, current liabilities RM1,500. Current ratio?",o:["0.42","2.39","1.50","3.59"],a:1,e:"3,590 ÷ 1,500 = 2.39."},
 {t:T4,q:"Total debt RM175,500, total assets RM300,190. Debt ratio?",o:["0.585","1.71","0.415","0.175"],a:0,e:"175,500 ÷ 300,190."},
 {t:T4,q:"Monetary assets RM9,000, annual living expenses RM36,000. Months covered?",o:["0.25","3","4","9"],a:1,e:"9,000 ÷ (36,000 ÷ 12) = 3 months."},
 {t:T4,q:"Income available for living expenses RM56,510, long-term debt payments RM23,844. Long-term debt coverage ratio?",o:["0.42","2.37 (a red flag, below 2.5)","2.37 (healthy, above 2)","4.2"],a:1,e:"Below 2.5 is a red flag."},
 {t:T4,q:"Savings ratio for income available for savings RM4,276 and income available for living expenses RM56,510?",o:["7.57%","13.2%","4.28%","56.5%"],a:0,e:"4,276 ÷ 56,510."},
-{t:T4,q:"The current ratio should be at least…",o:["0.5","1.0, aiming for above 2.0","3","6"],a:1,e:"Slide 19."},
+{t:T4,q:"The current ratio should be at least…",o:["0.5","1.0, aiming for above 2.0","3","6"],a:1,e:"Below 1 you cannot cover this year's bills. Above 2 is comfortable."},
 {t:T4,q:"Belanjawanku 2022/23: minimum monthly budget for a single car owner in the Klang Valley?",o:["RM1,930","RM2,600","RM4,630","RM5,980"],a:1,e:"RM1,930 for a public transport user."},
 {t:T4,q:"In the Belanjawanku single-person budget, the gap between the public transport user and the car owner comes mainly from…",o:["Food","Housing","Transport","Savings"],a:2,e:"Transport RM140 vs RM760 (ad hoc RM90 vs RM140)."},
-{t:T4,q:"Putting each spending category's cash into a separate envelope is…",o:["The envelope system","Dollar cost averaging","A sinking fund","Mental accounting"],a:0,e:"Slide 26."},
+{t:T4,q:"Putting each spending category's cash into a separate envelope is…",o:["The envelope system","Dollar cost averaging","A sinking fund","Mental accounting"],a:0,e:"When an envelope is empty, spending in that category stops."},
 {t:T4,q:"Which planner has the smallest conflict of interest from selling products?",o:["Commission-based","Fee-only","Fee-and-commission","Fee-offset"],a:1,e:"Paid only by the client."},
 /* ---- Chapter 3 ---- */
 {t:T5,q:"RM5,000 at 8% compounded annually for 5 years grows to…",o:["RM7,000.00","RM7,346.64","RM7,400.00","RM6,802.44"],a:1,e:"5,000 × 1.08⁵."},
@@ -409,11 +381,11 @@ const DR_MCQ=[
 {t:T7,q:"A non-resident with RM60,000 Malaysian employment income pays…",o:["RM2,500","RM6,000","RM18,000","RM0"],a:2,e:"Flat 30%, no reliefs."},
 {t:T7,q:"Under the Self Assessment System, the taxpayer…",o:["Waits for IRBM to compute the tax","Computes, files and pays their own tax","Pays only if audited","Pays via the employer only"],a:1,e:"IRBM may audit."},
 {t:T7,q:"Form BE is for…",o:["Companies","Residents without business income","Residents with business income","Non-residents"],a:1,e:"Due 30 April; Form B (business) 30 June."},
-{t:T7,q:"How long must supporting documents be kept?",o:["1 year","3 years","7 years","Forever"],a:2,e:"Slide 17."},
+{t:T7,q:"How long must supporting documents be kept?",o:["1 year","3 years","7 years","Forever"],a:2,e:"Seven years, because the return can be audited later."},
 {t:T7,q:"Not paying tax on time is a…",o:["Criminal offence","Civil offence","Not an offence","Traffic offence"],a:1,e:"Not declaring, or falsifying, is criminal."},
 {t:T7,q:"The year of assessment 2025 taxes income earned in…",o:["2024","2025","2026","2023"],a:1,e:"The basis year matches the YA for individuals."},
 {t:T8,q:"Order of computation:",o:["Aggregate → total → chargeable income → tax → rebates","Chargeable → total → aggregate → tax","Tax → reliefs → rebates → income","Gross → tax → reliefs"],a:0,e:"Donations come off aggregate income, reliefs off total income, rebates off tax."},
-{t:T8,q:"Chargeable income RM50,000. Tax (YA2025)?",o:["RM600","RM1,500","RM3,000","RM1,800"],a:1,e:"RM600 on the first RM35,000 + 6% × 15,000."},
+{t:T8,q:"Chargeable income RM50,000. Tax (YA 2025)?",o:["RM600","RM1,500","RM3,000","RM1,800"],a:1,e:"RM600 on the first RM35,000 + 6% × 15,000."},
 {t:T8,q:"Chargeable income RM30,000. Tax payable after the rebate?",o:["RM450","RM50","RM0","RM850"],a:1,e:"150 + 3% × 10,000 = 450, less RM400 rebate."},
 {t:T8,q:"Chargeable income RM100,000. Tax?",o:["RM9,400","RM9,000","RM19,000","RM8,560"],a:0,e:"3,700 + 19% × 30,000."},
 {t:T8,q:"Chargeable income RM120,000. Tax?",o:["RM13,200","RM14,400","RM12,400","RM30,000"],a:1,e:"9,400 + 25% × 20,000."},
@@ -425,7 +397,7 @@ const DR_MCQ=[
 /* ---- Chapter 5 ---- */
 {t:T9,q:"Share price RM12.00, EPS RM0.80. P/E?",o:["9.6","15","0.067","12.8"],a:1,e:"12 ÷ 0.8."},
 {t:T9,q:"D₀ = RM2.00, g = 4%, rₑ = 12%. P* by the dividend growth model?",o:["RM25.00","RM26.00","RM16.67","RM50.00"],a:1,e:"D₁ = 2.08; 2.08 ÷ 0.08 = RM26."},
-{t:T9,q:"r_f = 4%, β = 1.5, r_m = 10%. CAPM rₑ?",o:["10%","13%","15%","19%"],a:1,e:"4 + 1.5 × 6."},
+{t:T9,q:"r<sub>f</sub> = 4%, β = 1.5, r<sub>m</sub> = 10%. CAPM rₑ?",o:["10%","13%","15%","19%"],a:1,e:"4 + 1.5 × 6."},
 {t:T9,q:"Bought at RM5.00, sold at RM4.50, dividend RM0.30. HPR?",o:["−10%","−4%","6%","−16%"],a:1,e:"(4.50 − 5.00 + 0.30) ÷ 5.00."},
 {t:T9,q:"A 2-year HPR of 21% annualises to…",o:["10%","10.5%","21%","11%"],a:0,e:"1.21^½ − 1."},
 {t:T9,q:"Broker charges 0.42% with a RM12 minimum. Brokerage on a RM2,000 trade?",o:["RM8.40","RM12.00","RM20.40","RM0.84"],a:1,e:"0.42% × 2,000 = 8.40 < RM12 minimum."},
@@ -439,7 +411,7 @@ const DR_MCQ=[
 {t:T10,q:"Interest rates rise. What happens to existing bond prices?",o:["Rise","Fall","Unchanged","Become par"],a:1,e:"Interest rate risk."},
 {t:T10,q:"Credit risk is…",o:["Prices fall when rates rise","The issuer fails to pay coupons or principal","Exchange rate changes","Selling below fair value"],a:1,e:"Ratings agencies such as RAM and MARC assess it."},
 {t:T10,q:"The bid–ask spread measures…",o:["Credit risk","Liquidity risk","Currency risk","Call risk"],a:1,e:"Wider spread → less liquid."},
-{t:T10,q:"Malaysia's bond market is ranked ___ in Asia.",o:["1st","3rd","5th","10th"],a:1,e:"After Japan and South Korea (W1 notes)."},
+{t:T10,q:"In the World Bank's 2020 report, Malaysia's bond market was ranked ___ in Asia.",o:["1st","3rd","5th","10th"],a:1,e:"After Japan and South Korea. Other measures and years give other rankings."},
 {t:T10,q:"Islamic bonds are called…",o:["Sukuk","Takaful","Zakat","Wadiah"],a:0,e:"Malaysia leads global sukuk issuance."},
 {t:T10,q:"A bond's coupon payments form…",o:["A perpetuity","An ordinary annuity","A lump sum","A sinking fund"],a:1,e:"Price = PV of the coupon annuity + PV of par."},
 {t:T10,q:"Which site gives Malaysian bond and sukuk prices and ratings?",o:["Bursa Malaysia Securities","BIX Malaysia","LHDN","EPF"],a:1,e:"Bond and Sukuk Information Exchange."},
@@ -447,12 +419,12 @@ const DR_MCQ=[
 {t:T11,q:"In Malaysia, unit trust management companies are regulated by…",o:["Bank Negara","Securities Commission","LHDN","Bursa Malaysia"],a:1,e:"UTMCs and IUTAs fall under the SC."},
 {t:T11,q:"Who holds the fund's assets for the unitholders?",o:["Fund manager","Trustee","Agent","LHDN"],a:1,e:"The trustee also checks the manager follows the deed."},
 {t:T11,q:"Which is NOT an advantage of unit trusts?",o:["Diversification","Professional management","Full control of each investment decision","Small capital outlay"],a:2,e:"Partial loss of control is a disadvantage."},
-{t:T11,q:"Lowest-risk fund type on the slides:",o:["Equity","Sectoral","Money market","Global"],a:2,e:"Short-term deposits and instruments."},
-{t:T11,q:"ASB is an example of…",o:["A closed-end fund","An open-end fund","An ETF","A REIT"],a:1,e:"Slide 12."},
+{t:T11,q:"Which fund type usually has the lowest risk?",o:["Equity","Sectoral","Money market","Global"],a:2,e:"Short-term deposits and instruments."},
+{t:T11,q:"ASB is an example of…",o:["A closed-end fund","An open-end fund","An ETF","A REIT"],a:1,e:"You buy from and sell to the fund itself."},
 {t:T11,q:"An ETF is…",o:["A fund traded on the exchange that tracks an index","A bank deposit","A closed-end bond","An insurance policy"],a:0,e:"E.g. tracking the FBM KLCI."},
 {t:T11,q:"A closed-end fund's price…",o:["Always equals NAV","Can trade above or below NAV","Is set by LHDN","Never changes"],a:1,e:"Fixed shares trade on the exchange."},
 {t:T11,q:"Which is a way you earn from a unit trust?",o:["NAV rises","Paying the trustee fee","Switching fee","Exit fee"],a:0,e:"Also income and capital gains distributions."},
-{t:T11,q:"Using EPF savings to buy approved unit trusts is…",o:["An investment method on slide 13","Illegal","A tax relief","A rebate"],a:0,e:"Lump sum, DCA, EPF withdrawal, loan."},
+{t:T11,q:"Using EPF savings to buy approved unit trusts is…",o:["One of the four ways to invest in them","Illegal","A tax relief","A rebate"],a:0,e:"Lump sum, DCA, EPF withdrawal, loan."},
 {t:T11,q:"The first step in buying a fund is…",o:["Select the fund","Determine your goals","Make the purchase","Read the NAV"],a:1,e:"Goals → objectives → select → buy."},
 {t:T12,q:"Fund assets RM120m, liabilities RM5m, 50m units. NAV per unit?",o:["RM2.40","RM2.30","RM2.50","RM0.43"],a:1,e:"(120 − 5) ÷ 50."},
 {t:T12,q:"Begin NAV RM2.00, end RM1.90, dividend RM0.15, capital gains distribution RM0.05. Total return?",o:["−5%","5%","10%","0%"],a:1,e:"(0.15 + 0.05 − 0.10) ÷ 2.00."},
@@ -460,8 +432,8 @@ const DR_MCQ=[
 {t:T12,q:"A high portfolio turnover ratio suggests…",o:["Passive investing","Active trading and higher trading costs","Low fees","A closed-end fund"],a:1,e:"How actively the fund trades."},
 {t:T12,q:"RM10,000 invested with a 5% initial service charge at NAV RM0.50. Units received (charge on the amount invested)?",o:["20,000","19,000","21,000","9,500"],a:1,e:"RM9,500 ÷ 0.50."},
 {t:T12,q:"A 1.5% annual management fee on a RM20,000 holding costs about…",o:["RM30","RM150","RM300","RM3,000"],a:2,e:"Charged yearly on NAV."},
-{t:T12,q:"Which fee is charged when you redeem?",o:["Initial service charge","Exit fee","Trustee fee","Management fee"],a:1,e:"Slide 14."},
-{t:T12,q:"The risk that the manager makes poor choices is…",o:["Market risk","Management risk","Inflation risk","Interest rate risk"],a:1,e:"Slide 17."},
+{t:T12,q:"Which fee is charged when you redeem?",o:["Initial service charge","Exit fee","Trustee fee","Management fee"],a:1,e:"Also called a redemption charge."},
+{t:T12,q:"The risk that the manager makes poor choices is…",o:["Market risk","Management risk","Inflation risk","Interest rate risk"],a:1,e:"The market can do well while the fund does badly."},
 {t:T12,q:"Which in the prospectus tells you how returns are paid out?",o:["Benchmark","Distribution policy","Trustee","Deed number"],a:1,e:"Also read objective, strategy, risks, fees, management company."},
 {t:T12,q:"Over long periods, a 1% higher yearly fee mainly…",o:["Doesn't matter","Compounds into a large gap in ending value","Raises NAV","Lowers risk"],a:1,e:"Fees compound just like returns. Try the fee calculator in 6.7."}
 ];
@@ -491,12 +463,12 @@ const DR_DESC=[
 {t:T7,q:"Explain the four tests of residence under Section 7(1) ITA 1967.",m:"8 marks",a:`<ol><li><b>(a)</b> In Malaysia 182 days or more in the basis year.</li><li><b>(b)</b> Less than 182 days, but linked to a period of 182 or more consecutive days in the year before or after (temporary absences for business, illness or short visits counted).</li><li><b>(c)</b> 90 days or more in the basis year and, in any 3 of the 4 preceding years, resident or in Malaysia 90 days or more.</li><li><b>(d)</b> Resident in the following year and in each of the 3 preceding years (even if absent this year).</li></ol>`},
 {t:T7,q:"Explain the Self Assessment System and the taxpayer's duties.",m:"6 marks",a:`<p>Under SAS the taxpayer <b>computes</b> their own tax, <b>files</b> the return (Form BE by 30 April, Form B by 30 June), and <b>pays</b> any balance after MTD. IRBM may audit.</p><p>Duties: register for a tax file, declare all income, keep records 7 years, pay on time (late payment is a civil offence with penalties; false declaration a criminal offence).</p>`},
 {t:T8,q:"Distinguish tax relief, rebate and exemption with an example of each.",m:"6 marks",a:`<ul><li><b>Relief</b>: deducted from total income to get chargeable income. E.g. individual RM9,000, life insurance & EPF RM7,000. Saves relief × marginal rate.</li><li><b>Rebate</b>: deducted from tax charged, ringgit for ringgit. E.g. RM400 if chargeable income ≤ RM35,000; zakat.</li><li><b>Exemption</b>: income not taxed at all. E.g. interest from licensed banks.</li></ul>`},
-{t:T8,q:"Compute tax: employment RM96,000, bonus RM20,000, rent RM11,400, donation RM2,000, reliefs RM52,000, zakat RM5,000, MTD RM2,400 (YA2025 table).",m:"10 marks",a:`<p>Aggregate income = 96,000 + 20,000 + 11,400 = <b>127,400</b>. Less donation 2,000 → total income <b>125,400</b>. Less reliefs 52,000 → chargeable income <b>73,400</b>.</p><p>Tax = 3,700 + 19% × 3,400 = <b>RM4,346</b>. Zakat RM5,000 is limited to the tax: tax payable <b>RM0</b>. MTD paid RM2,400 → <b>refund RM2,400</b>.</p><p>The slide uses an old table (RM4,600 + 21%), giving tax RM5,314, payable RM314 and refund RM2,086; check which your lecturer expects.</p>`},
+{t:T8,q:"Compute tax: employment RM96,000, bonus RM20,000, rent RM11,400, donation RM2,000, reliefs RM52,000, zakat RM5,000, MTD RM2,400 (YA 2025 table).",m:"10 marks",a:`<p>Aggregate income = 96,000 + 20,000 + 11,400 = <b>127,400</b>. Less donation 2,000 → total income <b>125,400</b>. Less reliefs 52,000 → chargeable income <b>73,400</b>.</p><p>Tax = 3,700 + 19% × 3,400 = <b>RM4,346</b>. Zakat RM5,000 is limited to the tax: tax payable <b>RM0</b>. MTD paid RM2,400 → <b>refund RM2,400</b>.</p><p>With an older table (RM4,600 + 21%) the tax was RM5,314, RM314 of it was payable and the refund was RM2,086. Always check which year the question wants.</p>`},
 {t:T8,q:"Chargeable income RM45,000. Compute tax, the average rate and the marginal rate.",m:"4 marks",a:`<p>Tax = 600 + 6% × 10,000 = <b>RM1,200</b> (no rebate; above RM35,000).</p><p>Average rate = 1,200 ÷ 45,000 = <b>2.67%</b>. Marginal rate = <b>6%</b>.</p>`},
 {t:T9,q:"Compare ordinary and preference shares.",m:"6 marks",a:`<table><tr><th></th><th>Ordinary</th><th>Preference</th></tr><tr><td>Vote</td><td>Yes</td><td>Usually no</td></tr><tr><td>Dividend</td><td>Variable, after preference</td><td>Fixed, paid first</td></tr><tr><td>Winding up</td><td>Last</td><td>Before ordinary</td></tr><tr><td>Risk/return</td><td>Higher</td><td>Lower</td></tr></table>`},
-{t:T9,q:"Value a share: D₀ RM1.50, growth 5%, r_f 4%, β 1.2, r_m 9%.",m:"6 marks",a:`<p>CAPM: rₑ = 4% + 1.2 × (9% − 4%) = <b>10%</b>.</p><p>D₁ = 1.50 × 1.05 = 1.575. P* = 1.575 ÷ (0.10 − 0.05) = <b>RM31.50</b>.</p><p>If the market price is below RM31.50 the share looks undervalued.</p>`},
+{t:T9,q:"Value a share: D₀ RM1.50, growth 5%, r<sub>f</sub> 4%, β 1.2, r<sub>m</sub> 9%.",m:"6 marks",a:`<p>CAPM: rₑ = 4% + 1.2 × (9% − 4%) = <b>10%</b>.</p><p>D₁ = 1.50 × 1.05 = 1.575. P* = 1.575 ÷ (0.10 − 0.05) = <b>RM31.50</b>.</p><p>If the market price is below RM31.50 the share looks undervalued.</p>`},
 {t:T9,q:"Explain the steps to start trading shares on Bursa Malaysia.",m:"5 marks",a:`<ol><li>Choose a stockbroker (Authorised Depository Agent), comparing brokerage.</li><li>Open a <b>CDS account</b> (age 18+, IC copy, bank details) and a trading account.</li><li>Fund the account / get a trading limit.</li><li>Research and place orders (online or via remisier).</li><li>Settlement: shares credited to CDS; pay brokerage, clearing fee and stamp duty.</li></ol>`},
-{t:T10,q:"Explain FOUR risks of investing in bonds.",m:"8 marks",a:`<ul><li><b>Interest rate risk</b>: prices fall when rates rise; longer maturity, bigger effect.</li><li><b>Credit/default risk</b>: issuer may fail to pay; rated by RAM/MARC.</li><li><b>Liquidity risk</b>: may sell below fair value; measured by bid–ask spread.</li><li><b>Currency risk</b>: foreign-currency bonds lose value if that currency weakens.</li></ul><p>The W1 notes (Fabozzi) list nine: interest-rate, reinvestment, call, credit, inflation, exchange-rate, liquidity, volatility and "risk risk" (not knowing the risk of a security).</p>`},
+{t:T10,q:"Explain FOUR risks of investing in bonds.",m:"8 marks",a:`<ul><li><b>Interest rate risk</b>: prices fall when rates rise; longer maturity, bigger effect.</li><li><b>Credit/default risk</b>: issuer may fail to pay; rated by RAM/MARC.</li><li><b>Liquidity risk</b>: may sell below fair value; measured by bid–ask spread.</li><li><b>Currency risk</b>: foreign-currency bonds lose value if that currency weakens.</li></ul><p>A longer list (Fabozzi) has nine: interest-rate, reinvestment, call, credit, inflation, exchange-rate, liquidity, volatility and "risk risk" (not knowing the risk of a security).</p>`},
 {t:T11,q:"Explain the advantages and disadvantages of unit trusts.",m:"8 marks",a:`<p><b>Advantages</b>: diversification, professional management, small minimum investment, liquidity (redeem at NAV), flexibility (switching, regular plans), service (statements, record keeping).</p><p><b>Disadvantages</b>: fees and charges (initial, annual management, trustee, exit), partial loss of control, investment risks (market, management, inflation, interest rate), performance not guaranteed.</p>`},
 {t:T12,q:"Compute NAV per unit, total return and PTR: assets RM260m, liabilities RM10m, 200m units; begin NAV RM1.20, end NAV RM1.25, dividend RM0.06; sales RM90m, purchases RM110m, average size RM250m.",m:"8 marks",a:`<p>NAV per unit = (260 − 10) ÷ 200 = <b>RM1.25</b>.</p><p>Total return = (0.06 + 0 + (1.25 − 1.20)) ÷ 1.20 = 0.11 ÷ 1.20 = <b>9.17%</b>.</p><p>PTR = ½ × (90 + 110) ÷ 250 = <b>0.40</b> (moderately active).</p>`}
 ];
@@ -504,11 +476,11 @@ const DR_DESC=[
 const DR_FACTS=[
 {h:"Ratio benchmarks",l:["Current ratio = monetary ÷ current liabilities: > 1, aim > 2","Months covered = monetary ÷ (annual living ÷ 12): 3–6","Debt ratio = debt ÷ assets: falls with age","LT debt coverage = income for living ÷ LT debt payments: < 2.5 red flag","Savings ratio = income for savings ÷ income for living","Tates: 2.39 · 0.82 · 0.585 · 2.37 · 7.57%"]},
 {h:"Time value formulas",l:["FV = PV(1 + i)ⁿ · PV = FV ÷ (1 + i)ⁿ","m times a year: i ÷ m per period, m × n periods","FVA = PMT[((1 + i)ⁿ − 1) ÷ i]","PVA = PMT[(1 − (1 + i)⁻ⁿ) ÷ i]","Loan payment = PV ÷ PVIFA · sinking fund = FV ÷ FVIFA","Perpetuity PV = PP ÷ i · rule of 72: years ≈ 72 ÷ rate"]},
-{h:"Tax YA2025 (chargeable income)",l:["0–5k 0% · 5–20k 1% · 20–35k 3% (RM150 on 20k)","35–50k 6% (RM600 on 35k) · 50–70k 11% (RM1,500 on 50k)","70–100k 19% (RM3,700 on 70k) · 100–400k 25% (RM9,400 on 100k)","400–600k 26% · 600k–2m 28% · > 2m 30% · non-resident flat 30%","Rebate RM400 if CI ≤ 35k · zakat rebate up to tax","Threshold RM37,333/yr · Form BE 30 Apr · Form B 30 Jun · records 7 yrs"]},
+{h:"Tax YA 2025 (chargeable income)",l:["0–5k 0% · 5–20k 1% · 20–35k 3% (RM150 on 20k)","35–50k 6% (RM600 on 35k) · 50–70k 11% (RM1,500 on 50k)","70–100k 19% (RM3,700 on 70k) · 100–400k 25% (RM9,400 on 100k)","400–600k 26% · 600k–2m 28% · > 2m 30% · non-resident flat 30%","Rebate RM400 if CI ≤ 35k · zakat rebate up to tax","Threshold RM37,333/yr · Form BE 30 Apr · Form B 30 Jun · records 7 yrs"]},
 {h:"Order of tax computation",l:["Aggregate income (all sources)","− approved donations = total income","− reliefs = chargeable income","× rate table = tax charged","− rebates (RM400, zakat) = tax payable","− MTD paid = balance / refund"]},
-{h:"Key reliefs on the slides",l:["Individual 9,000 · life insurance + EPF 7,000 · PRS 3,000","Medical 10,000 · lifestyle 2,500 (+500 sports)","Education fees 7,000 · SSPN 8,000 · childcare 3,000","Child < 18: 2,000 · 18+ in diploma/degree: 8,000","Disabled self 6,000 / spouse 5,000 (mytaxmate 7,000 / 6,000)","SOCSO/EIS 350 · EV charging 2,500 · breastfeeding 1,000"]},
-{h:"Stock formulas",l:["P/E = price ÷ EPS (104 ÷ 6.5 = 16)","P* = D₁ ÷ (rₑ − g), D₁ = D₀(1 + g)","CAPM rₑ = r_f + β(r_m − r_f)","DCF: VE = VA − VD; P* = VE ÷ shares; TV = FCFₙ(1 + g) ÷ (WACC − g)","HPR = (P₁ − P₀ + D) ÷ P₀ · annualised (1 + HPR)^(1/n) − 1","KLCI 30 · Mid 70 · Top 100 · EMAS · Hijrah Shariah 30"]},
-{h:"Bonds",l:["Price = coupon × PVIFA + par × PVIF","Yield > coupon → discount; yield < coupon → premium","L05 risks: interest rate, credit, currency, liquidity","Liquidity measure: bid–ask spread","Malaysia: 3rd largest in Asia (after Japan, Korea); sukuk leader","Info: BIX Malaysia, Bond Info Hub, Asian Bonds Online"]},
+{h:"Key reliefs, YA 2025",l:["Individual 9,000 · life insurance + EPF 7,000 · PRS 3,000","Medical 10,000 · lifestyle 2,500 (+1,000 sports)","Education fees 7,000 · SSPN 8,000 · childcare 3,000","Child < 18: 2,000 · 18+ in diploma/degree: 8,000","Disabled self 7,000 / spouse 6,000 · parents' medical 8,000 · spouse 4,000","SOCSO/EIS 350 · EV charging 2,500 · breastfeeding 1,000"]},
+{h:"Stock formulas",l:["P/E = price ÷ EPS (104 ÷ 6.5 = 16)","P* = D₁ ÷ (rₑ − g), D₁ = D₀(1 + g)","CAPM rₑ = r<sub>f</sub> + β(r<sub>m</sub> − r<sub>f</sub>)","DCF: VE = VA − VD; P* = VE ÷ shares; TV = FCFₙ(1 + g) ÷ (WACC − g)","HPR = (P₁ − P₀ + D) ÷ P₀ · annualised (1 + HPR)<sup>1/n</sup> − 1","KLCI 30 · Mid 70 · Top 100 · EMAS · Hijrah Shariah 30"]},
+{h:"Bonds",l:["Price = coupon × PVIFA + par × PVIF","Yield > coupon → discount; yield < coupon → premium","Core risks: interest rate, credit, currency, liquidity","Liquidity measure: bid–ask spread","Malaysia: RM2.3 trillion at the end of 2025; sukuk leader","Info: BIX Malaysia, Bond Info Hub, Asian Bonds Online"]},
 {h:"Unit trusts",l:["NAV/unit = (assets − liabilities) ÷ units","Total return = (div + cap gains + ΔNAV) ÷ begin NAV","PTR = ½(sales + purchases) ÷ average fund size","Fees: initial service charge, exit fee, annual management, trustee, switching","Types: equity, bond, money market, balanced, sectoral, global; open/closed/ETF","Buy: goals → objectives → select → purchase"]},
 {h:"Chapter 1 numbers",l:["Bankruptcy 2019–Apr 2023: 34,043 cases; personal loans 49.22%","Age 35–44: 38.40% · men 73.74%","Goals: short < 1 yr · intermediate 1–10 · long > 10","50/30/20: needs / wants / goals","Life cycle: ≤ 54 · 55–64 · 65+","Emergency fund: 3–6 months' living expenses"]}
 ];

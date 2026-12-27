@@ -1,4 +1,4 @@
-/* Data Visualization subject: a small SVG chart engine shared by every lab on this page.
+/* Personal Finance: a small SVG chart engine shared by the labs.
    chart(el, spec) draws column, bar, stacked, 100% stacked, line, area, combo, pie, donut, scatter,
    histogram, lollipop and dot charts; bullet() and spark() draw bullet graphs and sparklines.
    Exposed as window.DVZ. */
@@ -7,13 +7,13 @@
 const NS="http://www.w3.org/2000/svg";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* categorical palette tuned for the dark page; light palette mirrors Excel's default Office theme */
-const PAL=["#5B9BE6","#F2A54A","#4FC3A1","#E8697D","#A58BE8","#D9C155","#7FC6E8","#C77DBB","#9AA9BD","#8FD694","#F28E5B","#6C8EDB","#E0A3C8","#B5D86B","#5EC4C9","#D98C8C","#B9A3F0"];
+const PAL=[1,2,3,4,5,6,7,8,9].map(i=>`var(--p${i})`).concat(["var(--blue)","var(--orange)","var(--accent)","var(--purple)","var(--grey)","var(--teal)","var(--red)","var(--muted)"]);
 const EXCEL=["#4472C4","#ED7D31","#A5A5A5","#FFC000","#5B9BD5","#70AD47","#264478","#9E480E","#636363","#997300"];
 const THEMES={
- dark:{bg:"transparent",fg:"#E7EBF3",muted:"#97A3BA",dim:"#6C7A94",grid:"#2A3852",gridHeavy:"#56688C",axis:"#3A4A66",gray:"#46536B",font:"IBM Plex Sans, system-ui, sans-serif"},
+ dark:{bg:"transparent",fg:"var(--ink)",muted:"var(--muted)",dim:"var(--muted)",grid:"var(--rule)",gridHeavy:"var(--muted)",axis:"var(--grey)",gray:"var(--grey)",font:"inherit"},
  light:{bg:"#FFFFFF",fg:"#262626",muted:"#595959",dim:"#7F7F7F",grid:"#E6E6E6",gridHeavy:"#A6A6A6",axis:"#BFBFBF",gray:"#C9CDD3",font:"Calibri, Carlito, Arial, sans-serif"}};
 /* number formatting */
-const fmtN=(v,d)=>{if(v==null||isNaN(v))return"";const a=Math.abs(v);if(d!=null)return v.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});if(a>=1e6)return(v/1e6).toFixed(a>=1e7?0:1)+"M";if(a>=1e4)return(v/1e3).toFixed(a>=1e5?0:1)+"k";if(Number.isInteger(v))return v.toLocaleString();return v.toLocaleString(undefined,{maximumFractionDigits:a<10?2:1})};
+const fmtN=(v,d)=>{if(v==null||isNaN(v))return"";const a=Math.abs(v);if(d!=null)return v.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});if(a>=1e6)return(v/1e6).toFixed(a>=1e7?0:1)+"M";if(a>=1e5)return(v/1e3).toFixed(0)+"k";if(Number.isInteger(v))return v.toLocaleString();return v.toLocaleString(undefined,{maximumFractionDigits:a<10?2:1})};
 /* "nice" axis ticks */
 function ticks(lo,hi,n){if(lo===hi){hi=lo+1}const span=hi-lo,step0=span/Math.max(1,n),mag=Math.pow(10,Math.floor(Math.log10(step0))),err=step0/mag,step=(err>=7.5?10:err>=3.5?5:err>=1.5?2:1)*mag;const a=Math.floor(lo/step)*step,b=Math.ceil(hi/step)*step,out=[];for(let v=a;v<=b+step*1e-9;v+=step)out.push(+v.toFixed(10));return out}
 const textW=(s,fs)=>String(s).length*fs*.56;
@@ -44,12 +44,13 @@ function chart(el,spec){
  const api={el,spec,update(s){api.spec=Object.assign({},api.spec,s);draw()},set(s){api.spec=s;draw()}};
  let w0=0;
  function draw(){const s=api.spec,T=THEMES[s.theme||"dark"],W=Math.max(240,el.clientWidth||600),H=s.h||Math.round(Math.min(360,Math.max(220,W*.52)));w0=W;
-  const fs=s.fs||(W<420?10.5:12),pal=s.colors||(s.theme==="light"?EXCEL:PAL);
+  const fs=s.fs||(W<420?11.5:13),pal=s.colors||(s.theme==="light"?EXCEL:PAL);
   let out=`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${esc(s.title||s.aria||"Chart")}" style="font-family:${T.font};display:block;${s.cvd&&s.cvd!=="none"?`filter:url(#cvd-${s.cvd})`:""}">`;
   if(s.bg==="gradient"){const gid=api.gid||(api.gid="g"+Math.random().toString(36).slice(2,8));out+=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE6F2"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><rect x=".5" y=".5" width="${W-1}" height="${H-1}" fill="url(#${gid})" stroke="#7F7F7F"/>`}
   else if(s.theme==="light"||s.bgFill)out+=`<rect x=".5" y=".5" width="${W-1}" height="${H-1}" fill="${s.bgFill||T.bg}" ${s.border?`stroke="${T.gridHeavy}"`:""}/>`;
-  let top=10;if(s.title){out+=`<text x="${s.titleAlign==="center"?W/2:12}" y="${top+fs*1.3}" text-anchor="${s.titleAlign==="center"?"middle":"start"}" fill="${T.fg}" font-size="${fs*1.3}" font-weight="${s.titleWeight||700}">${esc(s.title)}</text>`;top+=fs*1.9}
-  if(s.sub){out+=`<text x="${s.titleAlign==="center"?W/2:12}" y="${top+fs}" text-anchor="${s.titleAlign==="center"?"middle":"start"}" fill="${T.muted}" font-size="${fs}">${esc(s.sub)}</text>`;top+=fs*1.6}
+  let top=10;const wrapT=(txt,f,wt)=>{const n=Math.max(12,Math.floor((W-24)/(f*.54))),L=[""];String(txt).split(" ").forEach(w=>{(L[L.length-1]+" "+w).trim().length>n&&L[L.length-1]?L.push(w):L[L.length-1]=(L[L.length-1]+" "+w).trim()});return L};
+  if(s.title)wrapT(s.title,fs*1.2).forEach(l=>{out+=`<text x="12" y="${top+fs*1.2}" fill="${T.fg}" font-size="${fs*1.2}" font-weight="600">${esc(l)}</text>`;top+=fs*1.6});
+  if(s.sub){top+=2;wrapT(s.sub,fs).forEach(l=>{out+=`<text x="12" y="${top+fs}" fill="${T.muted}" font-size="${fs}">${esc(l)}</text>`;top+=fs*1.4});top+=4}
   const type=s.type||"column";
   if(type==="pie"||type==="donut"){out+=drawPie(s,T,W,H,top,fs,pal);el.innerHTML=out+"</svg>";bindTips();return}
   /* legend */
@@ -57,7 +58,7 @@ function chart(el,spec){
   let legH=0,legW=0;const legend=s.legend||(series.length>1?"bottom":"none");
   if(legend==="right"){legW=Math.min(150,Math.max(...series.map(x=>textW(x.name,fs)))+28)}
   if(legend==="bottom"||legend==="top")legH=fs*2;
-  if(legend==="top"){out+=legendRow(series,pal,T,fs,12,top+fs*.9,W,s);top+=legH}
+  if(legend==="top"){out+=legendRow(series,pal,T,fs,12,top+fs*1,W,s);top+=legH}
   const horiz=type==="bar"||type==="stackedbar"||type==="dot";
   const cats=s.cats||[];
   /* value extent */
@@ -97,7 +98,7 @@ function chart(el,spec){
   /* colour of a mark */
   const col=(si,ci,v)=>{const x=series[si];if(s.colorFn)return s.colorFn(si,ci,v);if(s.highlight!=null){const hit=typeof s.highlight==="function"?s.highlight(ci,si,v):(series.length>1?si===s.highlight:ci===s.highlight);return hit?(s.hiColor||x&&x.color||pal[0]):(s.dimColor||T.gray)}return x&&x.color||pal[si%pal.length]};
   const band=(n)=>{const step=(horiz?ph:pw)/Math.max(1,n),pad=s.gap!=null?s.gap:(n>14?.18:.3);return{step,bw:step*(1-pad),off:step*pad/2}};
-  const lab=(x,y,t,anchor,color)=>`<text x="${x}" y="${y}" text-anchor="${anchor||"middle"}" fill="${color||T.fg}" font-size="${fs*.92}" font-weight="600">${esc(t)}</text>`;
+  const lab=(x,y,t,anchor,color)=>`<text x="${x}" y="${y}" text-anchor="${anchor||"middle"}" fill="${color||T.fg}" font-size="${fs*1}" font-weight="600">${esc(t)}</text>`;
   const tip=(t)=>`<title>${esc(t)}</title>`;
   if(type==="column"||type==="lollipop"||type==="combo"||type==="histogram"){
    const bars=type==="histogram"?[{name:s.seriesName||"Count",values:hist.map(h=>h.c)}]:series.filter(x=>type!=="combo"||x.type!=="line");const n=type==="histogram"?hist.length:cats.length;const b=band(n);const k=bars.length,sub=b.bw/k;
@@ -112,12 +113,12 @@ function chart(el,spec){
    if(type==="histogram"){const ed=[...hist.map(h=>h.a),hist[hist.length-1].b];const every=Math.ceil(ed.length/9);ed.forEach((e,i)=>{if(i%every&&i!==ed.length-1)return;out+=`<text x="${ml+i*b.step}" y="${mt+ph+fs*1.3}" text-anchor="middle" fill="${T.muted}" font-size="${fs}">${esc(fmt(e))}</text>`})}
    else out+=catLabels(cats,i=>ml+i*b.step+b.step/2,mt+ph,rot,T,fs,s);
   }
-  else if(type==="stacked"||type==="stacked100"){const b=band(cats.length);cats.forEach((c,ci)=>{let p=0,n=0;const tot=series.reduce((a,x)=>a+Math.abs(+x.values[ci]||0),0)||1;series.forEach((x,si)=>{let v=+x.values[ci]||0;if(type==="stacked100")v=v/tot*100;const base=v>=0?p:n;const yA=Y(base),yB=Y(base+v);if(v>=0)p+=v;else n+=v;out+=`<rect class="mk" data-i="${ci}" x="${ml+ci*b.step+b.off}" y="${Math.min(yA,yB)}" width="${b.bw}" height="${Math.abs(yA-yB)}" fill="${col(si,ci,v)}" stroke="${s.theme==="light"?"#fff":"#0D131E"}" stroke-width=".6">${tip(`${c} · ${x.name}: ${type==="stacked100"?v.toFixed(1)+"%":fmt(v)}`)}</rect>`;if(s.labels&&Math.abs(yA-yB)>fs*1.2)out+=lab(ml+ci*b.step+b.step/2,(yA+yB)/2+fs*.35,type==="stacked100"?Math.round(v)+"%":fmt(v),"middle","#0B111C")})});out+=catLabels(cats,i=>ml+i*b.step+b.step/2,mt+ph,rot,T,fs,s)}
+  else if(type==="stacked"||type==="stacked100"){const b=band(cats.length);cats.forEach((c,ci)=>{let p=0,n=0;const tot=series.reduce((a,x)=>a+Math.abs(+x.values[ci]||0),0)||1;series.forEach((x,si)=>{let v=+x.values[ci]||0;if(type==="stacked100")v=v/tot*100;const base=v>=0?p:n;const yA=Y(base),yB=Y(base+v);if(v>=0)p+=v;else n+=v;out+=`<rect class="mk" data-i="${ci}" x="${ml+ci*b.step+b.off}" y="${Math.min(yA,yB)}" width="${b.bw}" height="${Math.abs(yA-yB)}" fill="${col(si,ci,v)}" stroke="${s.theme==="light"?"#fff":"var(--sheet)"}" stroke-width=".6">${tip(`${c} · ${x.name}: ${type==="stacked100"?v.toFixed(1)+"%":fmt(v)}`)}</rect>`;if(s.labels&&Math.abs(yA-yB)>fs*1.2)out+=lab(ml+ci*b.step+b.step/2,(yA+yB)/2+fs*.35,type==="stacked100"?Math.round(v)+"%":fmt(v),"middle","var(--sheet)")})});out+=catLabels(cats,i=>ml+i*b.step+b.step/2,mt+ph,rot,T,fs,s)}
   else if(type==="bar"||type==="stackedbar"||type==="dot"){const b=band(cats.length),k=type==="bar"?series.length:1,sub=b.bw/k;
    cats.forEach((c,ci)=>{const yy=mt+ci*b.step;out+=`<text x="${ml-8}" y="${yy+b.step/2+fs*.35}" text-anchor="end" fill="${s.highlight===ci?T.fg:T.muted}" font-size="${fs}" ${s.highlight===ci?'font-weight="700"':""}>${esc(trunc(c,catLabW,fs))}</text>`;
-    if(type==="stackedbar"){let p=0;series.forEach((x,si)=>{const v=+x.values[ci]||0;out+=`<rect class="mk" data-i="${ci}" x="${X(p)}" y="${yy+b.off}" width="${Math.abs(X(p+v)-X(p))}" height="${b.bw}" fill="${col(si,ci,v)}" stroke="#0D131E" stroke-width=".6">${tip(`${c} · ${x.name}: ${fmt(v)}`)}</rect>`;p+=v})}
+    if(type==="stackedbar"){let p=0;series.forEach((x,si)=>{const v=+x.values[ci]||0;out+=`<rect class="mk" data-i="${ci}" x="${X(p)}" y="${yy+b.off}" width="${Math.abs(X(p+v)-X(p))}" height="${b.bw}" fill="${col(si,ci,v)}" stroke="var(--sheet)" stroke-width=".6">${tip(`${c} · ${x.name}: ${fmt(v)}`)}</rect>`;p+=v})}
     else if(type==="dot"){series.forEach((x,si)=>{const v=x.values[ci];if(v==null)return;out+=`<line x1="${ml}" x2="${ml+pw}" y1="${yy+b.step/2}" y2="${yy+b.step/2}" stroke="${T.grid}" stroke-dasharray="2 3"/><circle class="mk" data-i="${ci}" cx="${X(v)}" cy="${yy+b.step/2}" r="5.5" fill="${col(si,ci,v)}">${tip(`${c}: ${fmt(v)}`)}</circle>`})}
-    else series.forEach((x,si)=>{const v=x.values[ci];if(v==null)return;const x0=X(Math.max(y0,Math.min(0,y1)));out+=`<rect class="mk" data-i="${ci}" x="${Math.min(X(v),x0)}" y="${yy+b.off+si*sub}" width="${Math.abs(X(v)-x0)}" height="${Math.max(1,sub-(k>1?1:0))}" fill="${col(si,ci,v)}" rx="1.5">${tip(`${c}${k>1?" · "+x.name:""}: ${fmt(v)}`)}</rect>`;if(s.labels)out+=`<text x="${v>=0?X(v)+5:X(v)-5}" y="${yy+b.off+si*sub+sub/2+fs*.35}" text-anchor="${v>=0?"start":"end"}" fill="${s.labelColor||T.fg}" font-size="${fs*.9}" font-weight="600">${esc((s.labelFmt||fmt)(v))}</text>`})})}
+    else series.forEach((x,si)=>{const v=x.values[ci];if(v==null)return;const x0=X(Math.max(y0,Math.min(0,y1)));out+=`<rect class="mk" data-i="${ci}" x="${Math.min(X(v),x0)}" y="${yy+b.off+si*sub}" width="${Math.abs(X(v)-x0)}" height="${Math.max(1,sub-(k>1?1:0))}" fill="${col(si,ci,v)}" rx="1.5">${tip(`${c}${k>1?" · "+x.name:""}: ${fmt(v)}`)}</rect>`;if(s.labels)out+=`<text x="${v>=0?X(v)+5:X(v)-5}" y="${yy+b.off+si*sub+sub/2+fs*.35}" text-anchor="${v>=0?"start":"end"}" fill="${s.labelColor||T.fg}" font-size="${fs*1}" font-weight="600">${esc((s.labelFmt||fmt)(v))}</text>`})})}
   else if(type==="line"||type==="area"||type==="stackedarea"){const step=pw/Math.max(1,cats.length-1),xs=i=>cats.length===1?ml+pw/2:ml+i*step;let acc=cats.map(()=>0);
    series.forEach((x,si)=>{const c=col(si,0,0);let pts=x.values.map((v,ci)=>v==null?null:[xs(ci),Y(type==="stackedarea"?acc[ci]+v:v)]);
     if(type!=="line"){const base=cats.map((_,ci)=>[xs(ci),Y(type==="stackedarea"?acc[ci]:Math.max(y0,0))]);const poly=pts.filter(Boolean).map(p=>p.join(",")).join(" ")+" "+base.slice().reverse().map(p=>p.join(",")).join(" ");out+=`<polygon points="${poly}" fill="${c}" fill-opacity="${type==="stackedarea"?.85:.25}"/>`}
@@ -133,10 +134,10 @@ function chart(el,spec){
    xt.forEach(v=>{if(grid!=="none")out+=`<line x1="${XX(v)}" x2="${XX(v)}" y1="${mt}" y2="${mt+ph}" stroke="${T.grid}"/>`;out+=`<text x="${XX(v)}" y="${mt+ph+fs*1.3}" text-anchor="middle" fill="${T.muted}" font-size="${fs}">${esc((s.fmtX||fmtN)(v))}</text>`});
    out+=`<line x1="${ml}" x2="${ml+pw}" y1="${mt+ph}" y2="${mt+ph}" stroke="${T.axis}"/>`;
    if(s.trend){const P=s.trend===true?s.points:s.points.filter(s.trend);const n=P.length,mx=P.reduce((a,p)=>a+p.x,0)/n,my=P.reduce((a,p)=>a+p.y,0)/n,b=P.reduce((a,p)=>a+(p.x-mx)*(p.y-my),0)/(P.reduce((a,p)=>a+(p.x-mx)**2,0)||1),a=my-b*mx;out+=`<line x1="${XX(x0)}" x2="${XX(x1)}" y1="${Y(a+b*x0)}" y2="${Y(a+b*x1)}" stroke="${T.muted}" stroke-dasharray="5 4"/>`}
-   (s.points||[]).forEach((p,i)=>{const c=p.color||(s.colorFn?s.colorFn(p,i):pal[0]);out+=`<circle class="mk" data-i="${i}" cx="${XX(p.x)}" cy="${Y(p.y)}" r="${p.r||s.r||4.5}" fill="${c}" fill-opacity="${s.opacity||.85}" stroke="${s.theme==="light"?"#fff":"#0D131E"}" stroke-width=".7">${tip(p.label||`${fmtN(p.x)}, ${fmt(p.y)}`)}</circle>`;if(p.text)out+=`<text x="${XX(p.x)+8}" y="${Y(p.y)+4}" fill="${c}" font-size="${fs*.9}" font-weight="600">${esc(p.text)}</text>`})}
+   (s.points||[]).forEach((p,i)=>{const c=p.color||(s.colorFn?s.colorFn(p,i):pal[0]);out+=`<circle class="mk" data-i="${i}" cx="${XX(p.x)}" cy="${Y(p.y)}" r="${p.r||s.r||4.5}" fill="${c}" fill-opacity="${s.opacity||.85}" stroke="${s.theme==="light"?"#fff":"var(--sheet)"}" stroke-width=".7">${tip(p.label||`${fmtN(p.x)}, ${fmt(p.y)}`)}</circle>`;if(p.text)out+=`<text x="${XX(p.x)+8}" y="${Y(p.y)+4}" fill="${c}" font-size="${fs*1}" font-weight="600">${esc(p.text)}</text>`})}
   if(legend==="bottom")out+=legendRow(series.length?series:[],pal,T,fs,ml,H-fs*.6,W,s);
-  if(legend==="right")series.forEach((x,si)=>{const y=mt+si*fs*1.6+fs;out+=`<rect x="${W-legW}" y="${y-fs*.8}" width="${fs*.9}" height="${fs*.9}" fill="${col(si,0,0)}"/><text x="${W-legW+fs*1.3}" y="${y}" fill="${T.muted}" font-size="${fs}">${esc(x.name)}</text>`});
-  if(s.annotate)s.annotate.forEach(a=>{const b=band(cats.length);const cx=horiz?X(a.v):(type==="line"?ml+a.i*(pw/Math.max(1,cats.length-1)):ml+a.i*b.step+b.step/2),cy=horiz?mt+a.i*b.step+b.step/2:Y(a.v);out+=`<g class="ann"><line x1="${cx}" y1="${cy-6}" x2="${cx+(a.dx||0)}" y2="${cy-(a.dy||28)}" stroke="${a.color||T.fg}" stroke-width="1"/><text x="${cx+(a.dx||0)}" y="${cy-(a.dy||28)-5}" text-anchor="${a.anchor||"middle"}" fill="${a.color||T.fg}" font-size="${fs*.95}" font-weight="600">${esc(a.text)}</text></g>`});
+  if(legend==="right")series.forEach((x,si)=>{const y=mt+si*fs*1.6+fs;out+=`<rect x="${W-legW}" y="${y-fs*.8}" width="${fs*1}" height="${fs*1}" fill="${col(si,0,0)}"/><text x="${W-legW+fs*1.3}" y="${y}" fill="${T.muted}" font-size="${fs}">${esc(x.name)}</text>`});
+  if(s.annotate)s.annotate.forEach(a=>{const b=band(cats.length);const cx=horiz?X(a.v):(type==="line"?ml+a.i*(pw/Math.max(1,cats.length-1)):ml+a.i*b.step+b.step/2),cy=horiz?mt+a.i*b.step+b.step/2:Y(a.v);out+=`<g class="ann"><line x1="${cx}" y1="${cy-6}" x2="${cx+(a.dx||0)}" y2="${cy-(a.dy||28)}" stroke="${a.color||T.fg}" stroke-width="1"/><text x="${cx+(a.dx||0)}" y="${cy-(a.dy||28)-5}" text-anchor="${a.anchor||"middle"}" fill="${a.color||T.fg}" font-size="${fs*1}" font-weight="600">${esc(a.text)}</text></g>`});
   if(s.extra)out+=s.extra(ctx);
   el.innerHTML=out+"</svg>";bindTips()}
  function bindTips(){const s=api.spec;if(!s.onClick)return;el.querySelectorAll(".mk").forEach(m=>{m.style.cursor="pointer";m.addEventListener("click",()=>s.onClick(+m.dataset.i))})}
@@ -144,15 +145,15 @@ function chart(el,spec){
  function marker(p,c,si,r){const shapes=["circle","square","tri","diamond"];const sh=api.spec.markerShapes?shapes[si%4]:"circle";if(sh==="square")return`<rect x="${p[0]-r}" y="${p[1]-r}" width="${r*2}" height="${r*2}" fill="${c}"/>`;if(sh==="tri")return`<polygon points="${p[0]},${p[1]-r*1.2} ${p[0]+r*1.1},${p[1]+r*.8} ${p[0]-r*1.1},${p[1]+r*.8}" fill="${c}"/>`;if(sh==="diamond")return`<polygon points="${p[0]},${p[1]-r*1.3} ${p[0]+r*1.1},${p[1]} ${p[0]},${p[1]+r*1.3} ${p[0]-r*1.1},${p[1]}" fill="${c}"/>`;return`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}"/>`}
  function trunc(t,w,fs){t=String(t);const max=Math.floor(w/(fs*.56));return t.length>max?t.slice(0,Math.max(3,max-1))+"…":t}
  function catLabels(cats,xf,y,rot,T,fs,s){const every=s.labelEvery||Math.max(1,Math.ceil(cats.length/(s.maxLabels||(rot?12:40))));return cats.map((c,i)=>i%every?"":rot?`<text transform="translate(${xf(i)+fs*.3},${y+8}) rotate(-40)" text-anchor="end" fill="${s.highlight===i?T.fg:T.muted}" font-size="${fs}">${esc(c)}</text>`:`<text x="${xf(i)}" y="${y+fs*1.35}" text-anchor="middle" fill="${s.highlight===i?T.fg:T.muted}" font-size="${fs}" ${s.highlight===i?'font-weight="700"':""}>${esc(c)}</text>`).join("")}
- function legendRow(series,pal,T,fs,x,y,W,s){let o="",cx=x;series.forEach((ser,si)=>{const c=s.highlight!=null&&s.highlight!==si?T.gray:(ser.color||pal[si%pal.length]);const t=esc(ser.name),w=textW(ser.name,fs)+fs*2.2;if(cx+w>W-8){cx=x;y+=fs*1.4}o+=`<rect x="${cx}" y="${y-fs*.8}" width="${fs*.9}" height="${fs*.9}" rx="2" fill="${c}"/><text x="${cx+fs*1.3}" y="${y}" fill="${T.muted}" font-size="${fs}">${t}</text>`;cx+=w});return o}
+ function legendRow(series,pal,T,fs,x,y,W,s){let o="",cx=x;series.forEach((ser,si)=>{const c=s.highlight!=null&&s.highlight!==si?T.gray:(ser.color||pal[si%pal.length]);const t=esc(ser.name),w=textW(ser.name,fs)+fs*2.2;if(cx+w>W-8){cx=x;y+=fs*1.4}o+=`<rect x="${cx}" y="${y-fs*.8}" width="${fs*1}" height="${fs*1}" rx="2" fill="${c}"/><text x="${cx+fs*1.3}" y="${y}" fill="${T.muted}" font-size="${fs}">${t}</text>`;cx+=w});return o}
  function drawPie(s,T,W,H,top,fs,pal){const vals=s.values||[],cats=s.cats||[],tot=vals.reduce((a,b)=>a+Math.max(0,b),0)||1;const legW=s.legend==="none"||s.labels==="outside"?0:Math.min(W*.42,Math.max(...cats.map(c=>textW(c,fs)))+fs*5);const R=Math.max(40,Math.min((W-legW)/2-20,(H-top)/2-14)),cx=(W-legW)/2,cy=top+(H-top)/2;let a=-Math.PI/2,o="";
   vals.forEach((v,i)=>{const f=Math.max(0,v)/tot,b=a+f*Math.PI*2,large=f>.5?1:0,c=s.highlight!=null?(i===s.highlight?pal[0]:T.gray):(s.colorFn?s.colorFn(i):pal[i%pal.length]);const p=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t)];const[x0,y0]=p(R,a),[x1,y1]=p(R,b);
    if(f>=.9999)o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c}"><title>${esc(cats[i]+": "+(s.fmt||fmtN)(v))}</title></circle>`;
-   else o+=`<path class="mk" data-i="${i}" d="M${cx},${cy}L${x0},${y0}A${R},${R} 0 ${large} 1 ${x1},${y1}Z" fill="${c}" stroke="${s.theme==="light"?"#fff":"#0D131E"}" stroke-width="1.2"><title>${esc(cats[i]+": "+(s.fmt||fmtN)(v)+" ("+(f*100).toFixed(1)+"%)")}</title></path>`;
-   if(s.labels&&f>.035){const[lx,ly]=p(s.type==="donut"?R*.78:R*.64,(a+b)/2);o+=`<text x="${lx}" y="${ly+fs*.35}" text-anchor="middle" fill="#0B111C" font-size="${fs*.9}" font-weight="700">${s.labels==="value"?esc((s.fmt||fmtN)(v)):Math.round(f*100)+"%"}</text>`}
+   else o+=`<path class="mk" data-i="${i}" d="M${cx},${cy}L${x0},${y0}A${R},${R} 0 ${large} 1 ${x1},${y1}Z" fill="${c}" stroke="${s.theme==="light"?"#fff":"var(--sheet)"}" stroke-width="1.2"><title>${esc(cats[i]+": "+(s.fmt||fmtN)(v)+" ("+(f*100).toFixed(1)+"%)")}</title></path>`;
+   if(s.labels&&f>.035){const[lx,ly]=p(s.type==="donut"?R*.78:R*.64,(a+b)/2);o+=`<text x="${lx}" y="${ly+fs*.35}" text-anchor="middle" fill="var(--sheet)" font-size="${fs*1}" font-weight="700">${s.labels==="value"?esc((s.fmt||fmtN)(v)):Math.round(f*100)+"%"}</text>`}
    a=b});
-  if(s.type==="donut")o+=`<circle cx="${cx}" cy="${cy}" r="${R*.55}" fill="${s.theme==="light"?"#fff":(s.hole||"#121A28")}"/>`+(s.center?`<text x="${cx}" y="${cy+fs*.4}" text-anchor="middle" fill="${T.fg}" font-size="${fs*1.3}" font-weight="700">${esc(s.center)}</text>`:"");
-  if(legW)cats.forEach((c,i)=>{const y=cy-cats.length*fs*.8+i*fs*1.6+fs;o+=`<rect x="${W-legW+4}" y="${y-fs*.8}" width="${fs*.9}" height="${fs*.9}" fill="${s.highlight!=null?(i===s.highlight?pal[0]:T.gray):(s.colorFn?s.colorFn(i):pal[i%pal.length])}"/><text x="${W-legW+fs*1.6}" y="${y}" fill="${T.muted}" font-size="${fs}">${esc(c)}</text>`});
+  if(s.type==="donut")o+=`<circle cx="${cx}" cy="${cy}" r="${R*.55}" fill="${s.theme==="light"?"#fff":(s.hole||"var(--sheet)")}"/>`+(s.center?`<text x="${cx}" y="${cy+fs*.4}" text-anchor="middle" fill="${T.fg}" font-size="${fs*1.3}" font-weight="700">${esc(s.center)}</text>`:"");
+  if(legW)cats.forEach((c,i)=>{const y=cy-cats.length*fs*.8+i*fs*1.6+fs;o+=`<rect x="${W-legW+4}" y="${y-fs*.8}" width="${fs*1}" height="${fs*1}" fill="${s.highlight!=null?(i===s.highlight?pal[0]:T.gray):(s.colorFn?s.colorFn(i):pal[i%pal.length])}"/><text x="${W-legW+fs*1.6}" y="${y}" fill="${T.muted}" font-size="${fs}">${esc(c)}</text>`});
   return o}
  draw();
  new ResizeObserver(()=>{if(Math.abs((el.clientWidth||0)-w0)>4)draw()}).observe(el);
@@ -163,14 +164,14 @@ function bullet(o){const W=o.w||320,H=o.h||38,T=THEMES[o.theme||"dark"],max=o.ma
  const shades=o.theme==="light"?["#BDBDBD","#D9D9D9","#F0F0F0"]:["#3A4558","#2C3648","#222B3A"];
  let s=`<svg viewBox="0 0 ${W} ${H+(o.axis?16:0)}" width="100%" height="${H+(o.axis?16:0)}" role="img" aria-label="${esc(o.label||"Bullet graph")}">`;
  let prev=0;bands.forEach((b,i)=>{s+=`<rect x="${X(prev)}" y="0" width="${X(b)-X(prev)}" height="${H}" fill="${shades[i%3]}"/>`;prev=b});
- s+=`<rect x="${X(0)}" y="${H*.36}" width="${X(o.value)-X(0)}" height="${H*.28}" fill="${o.color||(o.theme==="light"?"#262626":"#E7EBF3")}"/>`;
- if(o.target!=null)s+=`<rect x="${X(o.target)-1.5}" y="${H*.16}" width="3" height="${H*.68}" fill="${o.targetColor||"#F5B83D"}"/>`;
+ s+=`<rect x="${X(0)}" y="${H*.36}" width="${X(o.value)-X(0)}" height="${H*.28}" fill="${o.color||(o.theme==="light"?"#262626":"var(--ink)")}"/>`;
+ if(o.target!=null)s+=`<rect x="${X(o.target)-1.5}" y="${H*.16}" width="3" height="${H*.68}" fill="${o.targetColor||"var(--orange)"}"/>`;
  if(o.axis)ticks(0,max,o.nt||6).forEach(v=>{if(v>max)return;s+=`<text x="${X(v)}" y="${H+13}" text-anchor="middle" font-size="10" fill="${T.muted}">${esc((o.fmt||fmtN)(v))}</text>`});
  return s+"</svg>"}
 /* sparkline */
 function spark(vals,o){o=o||{};const W=o.w||110,H=o.h||26,mn=Math.min(...vals),mx=Math.max(...vals),X=i=>2+i/(vals.length-1)*(W-6),Y=v=>H-3-(v-mn)/(mx-mn||1)*(H-6);
  const d=vals.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("");const li=vals.length-1;
- return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${o.band?`<rect x="0" y="${Y(o.band[1])}" width="${W}" height="${Math.abs(Y(o.band[0])-Y(o.band[1]))}" fill="${o.bandColor||"#2A3852"}"/>`:""}<path d="${d}" fill="none" stroke="${o.color||"#97A3BA"}" stroke-width="${o.sw||1.4}"/><circle cx="${X(li)}" cy="${Y(vals[li])}" r="2.2" fill="${o.end||o.color||"#E7EBF3"}"/></svg>`}
+ return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${o.band?`<rect x="0" y="${Y(o.band[1])}" width="${W}" height="${Math.abs(Y(o.band[0])-Y(o.band[1]))}" fill="${o.bandColor||"var(--rule)"}"/>`:""}<path d="${d}" fill="none" stroke="${o.color||"var(--muted)"}" stroke-width="${o.sw||1.4}"/><circle cx="${X(li)}" cy="${Y(vals[li])}" r="2.2" fill="${o.end||o.color||"var(--ink)"}"/></svg>`}
 
 /* small data helpers */
 function groupSum(rows,key,val,agg){const m=new Map();rows.forEach(r=>{const k=typeof key==="function"?key(r):r[key];const v=typeof val==="function"?val(r):r[val];if(!m.has(k))m.set(k,{s:0,n:0,mx:-Infinity,mn:Infinity});const o=m.get(k);o.s+=+v||0;o.n++;o.mx=Math.max(o.mx,+v);o.mn=Math.min(o.mn,+v)});return[...m.entries()].map(([k,o])=>[k,agg==="count"?o.n:agg==="avg"?o.s/o.n:agg==="max"?o.mx:agg==="min"?o.mn:o.s])}
