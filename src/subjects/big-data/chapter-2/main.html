@@ -1,0 +1,286 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 2</p><h1>Hadoop, basic concepts</h1><p>One machine cannot hold a petabyte, and moving a petabyte to a faster machine takes too long. Hadoop turns the problem around: spread the data over many ordinary machines, then send the program to the data. This chapter explains how HDFS stores the pieces, how MapReduce works on them, and how YARN shares the cluster.</p><details class="bd-goals"><summary>After this chapter you can</summary><ul><li>classify data as structured, semi-structured, quasi-structured or unstructured</li><li>explain what Hadoop is, when to use it, and its five pillars</li><li>trace a small input through the five steps of MapReduce by hand</li><li>explain how YARN changed the first version of MapReduce</li><li>describe how HDFS writes, reads and protects a file</li></ul></details></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main class="n-main">
+
+<section class="n-sheet" id="s1" data-name="One internet minute" data-no="2.1"><h2><span>2.1</span>What happens in one internet minute</h2>
+<p class="n-lead">Hundreds of millions of messages, searches and videos are created every minute. No single machine can store or process them, and this is why Hadoop exists.</p>
+<div class="n-two"><div class="n-txt">
+<p>Large numbers are hard to feel, so start the counter below and watch one minute go by. At the 2023 rate, about four million emails are sent every second.</p>
+<p>Three of the V's from Chapter 1 are visible here. The total is <b>volume</b>, the speed is <b>velocity</b>, and the mix of emails, photos, videos and clicks is <b>variety</b>.</p>
+<h3>Read these graphics with care</h3>
+<p>Such posters are made for impact. They come from different companies, count different things, and rarely explain their method. Compare the direction, not the exact values. Emails per minute read 197.6 million in 2021, 231 million in 2022 and 241.2 million in 2023, which is a believable rise. You can also judge the age of a poster from what is on it. The fourth one below shows 156 million emails and counts Skype calls. Skype closed in May 2025, and the email figure is below the one for 2021, so the poster is probably older than all the others.</p>
+</div><dl class="n-words"><dt>Throughput</dt><dd>how much is handled in a given time.</dd><dt>Per-minute rate</dt><dd>the count for 60 seconds. Divide by 60 for one second.</dd></dl></div>
+<div class="n-play"><h3>Start the minute</h3><p>Guess how many emails will be sent before you finish reading this section, then start the counter. It uses the 2023 rates.</p><div id="ticker"></div></div>
+<div class="n-play"><h3>Compare four posters</h3><p>Choose a poster to see every figure on it.</p><div id="minute"></div></div>
+<div class="n-sum"><h3>Summary of 2.1</h3><ul><li>One minute online creates more data than one machine can handle.</li><li>Volume, velocity and variety all appear in the same minute.</li><li>Check who made a poster like this, and when, before you quote it.</li></ul><details><summary>Recall: How can you judge the age of a poster from its figures?</summary><p>Look at the services and the values. One that counts Skype calls is from before May 2025, and one with 156 million emails is probably from before 2021, when the figure was already 197.6 million.</p></details></div></section>
+
+<section class="n-sheet" id="s2" data-name="Data structures" data-no="2.2"><h2><span>2.2</span>Four kinds of data structure</h2>
+<p class="n-lead">Data runs from fully structured to not structured at all. The less structure it has, the more work you do before you can ask a question.</p>
+<table class="n-stack"><thead><tr><th>Kind</th><th>What it is</th><th>Examples</th><th>Work before you can query it</th></tr></thead><tbody>
+<tr><td class="name"><b>Structured</b></td><td>Has a defined data type, format and structure</td><td>Transaction data, relational databases, CSV files, simple spreadsheets</td><td>Almost none</td></tr>
+<tr><td class="name"><b>Semi-structured</b></td><td>Text files with a visible pattern that can be parsed</td><td>XML files that describe themselves through a schema, the HTML source of a web page</td><td>Read the tags</td></tr>
+<tr><td class="name"><b>Quasi-structured</b></td><td>Between structured and unstructured: loose or irregular patterns, some recognisable tags</td><td>Clickstreams, server and web logs, email headers, sensor and IoT streams</td><td>Write special parsing rules</td></tr>
+<tr><td class="name"><b>Unstructured</b></td><td>No predefined model, schema or organisation</td><td>Text documents, PDFs, images, video</td><td>Extract features first, often with machine learning</td></tr>
+</tbody></table>
+<h3>The hard one: quasi-structured</h3>
+<p>Four examples show why it needs its own name.</p>
+<ul><li><b>Clickstream data</b> is the sequence of pages a person visits. Its length and path change with every session. Searching for "EMC data science", opening a result and then opening the certification page adds three web addresses to the log. Each address has a pattern, but no two are built the same way.</li><li><b>Server and web logs</b> begin with a timestamp and an event, then add error text of any length.</li><li><b>Email headers</b> follow standard fields (To, From, Subject, routing path), but the message under them is free text.</li><li><b>Sensor and IoT streams</b> send readings at intervals, and fields drop out or change with the type of event.</li></ul>
+<h3>Who produces unstructured data?</h3>
+<table class="n-stack"><thead><tr><th>Machine-generated</th><th>Human-generated</th></tr></thead><tbody>
+<tr><td class="name">Satellite images</td><td>Word, PDF and text documents</td></tr>
+<tr><td class="name">Scientific data</td><td>Social media: Facebook, Twitter, LinkedIn</td></tr>
+<tr><td class="name">Photographs and video from cameras</td><td>Mobile data such as text messages</td></tr>
+<tr><td class="name">Radar and sonar data</td><td>Website content: blogs, Instagram</td></tr>
+</tbody></table>
+<div class="n-play"><h3>The structure pyramid</h3><p>Press a level to see the same event, one online purchase, recorded in that form.</p><div id="pyr"></div></div>
+<div class="n-play"><h3>Sort the files</h3><p>Choose the kind for each file. This is a common exam question.</p><div id="classify"></div></div>
+<div class="n-sum"><h3>Summary of 2.2</h3><ul><li>From most to least structured: structured, semi-structured, quasi-structured, unstructured.</li><li>Tags that follow a schema mean semi-structured. Loose patterns that need special parsing mean quasi-structured.</li><li>Unstructured data comes from machines (satellites, radar) and from people (documents, posts).</li></ul><details><summary>Recall: An email has a header and a body. How would you classify each?</summary><p>The header is quasi-structured, because it has standard fields with irregular content. The body is unstructured.</p></details></div></section>
+
+<section class="n-sheet" id="s3" data-name="What Hadoop is" data-no="2.3"><h2><span>2.3</span>What Hadoop is, and when to use it</h2>
+<p class="n-lead">Hadoop is a software framework for distributed processing of large datasets across large clusters. It fits big batch jobs, not quick lookups.</p>
+<div class="n-two"><div class="n-txt">
+<p>Take the definition apart, because each part can earn a mark.</p>
+<ul><li><b>Software framework.</b> You write two functions, and Hadoop does the rest.</li><li><b>Distributed processing.</b> Many machines work on the same job at once.</li><li><b>Large datasets</b> means terabytes or petabytes.</li><li><b>Large clusters</b> means hundreds or thousands of nodes.</li></ul>
+<p>Hadoop is the open-source implementation of Google's MapReduce. It has a simple <b>programming model</b> (MapReduce) and a simple <b>data model</b> (any data will fit).</p>
+<h3>Three layers</h3>
+<p>Hadoop has a storage layer (HDFS), a resource management layer (YARN) and an application layer (MapReduce). Think of a restaurant. HDFS is the store room, YARN is the manager who assigns cooks and stoves, and MapReduce is the recipe.</p>
+<h3>The ideas behind it</h3>
+<ul><li><b>High-level code.</b> Developers do not deal with network programming or with the order in which things happen on other machines.</li><li><b>Shared nothing.</b> Nodes talk to each other as little as possible.</li><li><b>Data first.</b> Data is spread among the machines in advance, and the computation happens where the data is stored.</li><li><b>Replication.</b> Data is copied for availability and reliability.</li></ul>
+</div><dl class="n-words"><dt>Node</dt><dd>one computer in a cluster.</dd><dt>Cluster</dt><dd>many computers that work together as one system.</dd><dt>Batch job</dt><dd>work that runs from start to end without a person waiting for each answer.</dd><dt>Data locality</dt><dd>running the program on the node that already holds the data.</dd></dl></div>
+<div class="n-play"><h3>Three layers of Hadoop</h3><p>Press a layer to see its job and what would go wrong without it.</p><div id="layers"></div></div>
+<table class="n-stack"><thead><tr><th>Use Hadoop when</th><th>Choose something else when</th></tr></thead><tbody>
+<tr><td class="name">You have large volumes of unstructured data</td><td>The data fits comfortably on one machine</td></tr>
+<tr><td class="name">The task can be split into parallel parts</td><td>Every step needs the result of the step before</td></tr>
+<tr><td class="name">Batch execution is acceptable</td><td>Somebody is waiting for an answer in milliseconds</td></tr>
+<tr><td class="name">Cost-effective hardware is plentiful</td><td>You must update single records all day, as a bank does</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Hadoop or not?</h3><p>Decide for each project.</p><div id="when"></div></div>
+<div class="n-sum"><h3>Summary of 2.3</h3><ul><li>Hadoop: distributed processing of large datasets across large clusters, based on Google's MapReduce.</li><li>HDFS stores, YARN manages resources, MapReduce processes.</li><li>Use it for large, parallel, batch work on cheap hardware.</li></ul><details><summary>Recall: What does "shared nothing" mean, and why does it help?</summary><p>Nodes communicate as little as possible. They rarely wait for each other, so adding nodes adds real speed, and one failure does not stop the others.</p></details></div></section>
+
+<section class="n-sheet" id="s4" data-name="Five pillars" data-no="2.4"><h2><span>2.4</span>The five pillars of Hadoop</h2>
+<p class="n-lead">A company needs more than storage and processing. The five pillars are data management, data access, data governance and integration, security, and operations.</p>
+<div class="n-two"><div class="n-txt">
+<p>The picture comes from the Hortonworks Data Platform, a packaged version of Hadoop for businesses. Data management is the ground floor. The data access engines stand on it. The other three support the whole building.</p>
+</div><dl class="n-words"><dt>Authentication</dt><dd>proving who you are.</dd><dt>Authorization</dt><dd>what you are allowed to do.</dd><dt>Accounting</dt><dd>a record of who did what.</dd><dt>Provision</dt><dd>set up machines and software so that they are ready to use.</dd></dl></div>
+<table class="n-stack"><thead><tr><th>Pillar</th><th>Goal</th><th>Main tools</th></tr></thead><tbody>
+<tr><td class="name">Data management</td><td>Store and process vast amounts of data in a layer that scales linearly</td><td>HDFS, YARN</td></tr>
+<tr><td class="name">Data access</td><td>Work with the data in many ways, from batch to real time</td><td>MapReduce, Pig, Hive with Tez, HCatalog, HBase, Accumulo, Storm, Spark</td></tr>
+<tr><td class="name">Governance and integration</td><td>Load data quickly and manage it according to policy</td><td>Falcon, Sqoop, Flume, NFS, WebHDFS</td></tr>
+<tr><td class="name">Security</td><td>Authentication, authorization, accounting and data protection at every layer</td><td>Knox, Ranger</td></tr>
+<tr><td class="name">Operations</td><td>Provision, manage, monitor and operate clusters at scale</td><td>Ambari, ZooKeeper, Oozie</td></tr>
+</tbody></table>
+<p>Three names appear only in this picture. <b>Falcon</b> managed the life cycle of data and has been retired since 2019. <b>WebHDFS</b> lets programs use HDFS over the web. <b>NFS</b> makes HDFS look like an ordinary network drive.</p>
+<div class="n-play"><h3>Walk through the building</h3><p>Press any part to see what it does.</p><div id="pillars"></div></div>
+<div class="n-play"><h3>Send each tool to its pillar</h3><p>This is the fastest way to learn the names.</p><div id="pilsort"></div></div>
+<div class="n-sum"><h3>Summary of 2.4</h3><ul><li>Management, access, governance and integration, security, operations.</li><li>HDFS and YARN form the base. Everything else depends on them.</li><li>Security covers every layer, up to the edge of the cluster, where Knox stands guard.</li></ul><details><summary>Recall: Name the four security goals.</summary><p>Authentication, authorization, accounting and data protection.</p></details></div></section>
+
+<section class="n-sheet" id="s5" data-name="Mapper and reducer" data-no="2.5"><h2><span>2.5</span>MapReduce: the mapper and the reducer</h2>
+<p class="n-lead">MapReduce splits a task over many nodes in two phases. Map turns each piece of input into key-value pairs. Reduce combines all the values that share a key.</p>
+<div class="n-two"><div class="n-txt">
+<p>Imagine counting the votes of a whole country. Each school counts its own ballots, which is <b>map</b>. The results for each candidate are brought together, which is the <b>shuffle</b>. One person adds each candidate's numbers, which is <b>reduce</b>. Nobody moves every ballot paper to the capital.</p>
+<h3>The mapper</h3>
+<ul><li>Hadoop runs mappers on the nodes that already hold their data, to avoid network traffic.</li><li>Many mappers run in parallel, each on a portion of the input.</li><li>A mapper reads key-value pairs and outputs zero or more key-value pairs.</li><li>It may use or ignore the input key. When a file is read line by line, the key is the <b>byte offset</b> where the line starts, and the value is the line itself.</li></ul>
+<h3>The reducer</h3>
+<ul><li>After the map phase, all values for one intermediate key are combined into a list.</li><li>There may be one reducer or many, but all values for a key go to the <b>same</b> reducer.</li><li>Keys arrive in sorted order. This step is the <b>shuffle and sort</b>.</li><li>A reducer outputs zero or more final pairs, written to HDFS. Usually it is one pair for each key.</li></ul>
+</div><dl class="n-words"><dt>Key-value pair</dt><dd>a label and its data, such as (cat, 1).</dd><dt>Intermediate key</dt><dd>a key made by a mapper, before the reducers see it.</dd><dt>Byte offset</dt><dd>how many bytes come before this point in the file.</dd><dt>InputFormat</dt><dd>the part that divides the input into ranges, with one map task for each.</dd></dl></div>
+<figure><div class="n-cmp"><div><b>The mapper: one pair for every word</b><pre class="bd-code" tabindex="0">map(input_key, input_value)
+  foreach word w in input_value:
+    emit(w, 1)
+
+input
+(3414, 'the cat sat on the mat')
+(3437, 'the aardvark sat on the sofa')</pre></div><div><b>The reducer: add up the list</b><pre class="bd-code" tabindex="0">reduce(output_key, intermediate_vals)
+  count = 0
+  foreach v in intermediate_vals:
+    count += v
+  emit(output_key, count)
+
+output
+('aardvark', 1) ('cat', 1) ('mat', 1)
+('on', 2) ('sat', 2) ('sofa', 1) ('the', 4)</pre></div></div><figcaption>Word count, the "hello world" of MapReduce. The first line starts at byte 3414. It has 22 characters and one line break, so the next line starts at byte 3437.</figcaption></figure>
+<h3>The general form</h3>
+<p><code>map(key1, value) → list&lt;key2, value2&gt;</code> and <code>reduce(key2, list&lt;value2&gt;) → list&lt;value3&gt;</code>. The key can change between the two. In word count, the first key is a byte offset and the second is a word.</p>
+<p>A small trap: "The" and "the" are different keys to a computer. If the input has capital letters, the mapper must change every word to lower case first, or the count will split.</p>
+<h3>What Hadoop does for you</h3>
+<ul><li>Automatic parallelization and distribution</li><li>Fault tolerance</li><li>Tools for status and monitoring</li><li>A clean abstraction for programmers, who usually write in Java</li><li>All the housekeeping, so that developers only write the map and reduce functions</li></ul>
+<p>In the first version of Hadoop, the <b>InputFormat</b> divides the input into ranges, and the <b>JobTracker</b> gives one map task per range to the worker nodes. Each mapper's output is partitioned, with one part for each reducer. Each reducer then pulls its part from the machines where the maps ran, combines it, and writes the result to HDFS, where it is replicated.</p>
+<div class="n-play"><h3>Be the mapper, then the reducer</h3><p>Work out each answer before you press.</p><div id="byhand"></div></div>
+<div class="n-sum"><h3>Summary of 2.5</h3><ul><li>Map: one input pair in, zero or more pairs out. Reduce: one key with its list in, usually one pair out.</li><li>All values for one key reach the same reducer, in sorted key order.</li><li>Mappers run where the data is. This is data locality.</li></ul><details><summary>Recall: What are the input key and value when a mapper reads a text file line by line?</summary><p>The key is the byte offset where the line starts, and the value is the contents of the line. The key is usually ignored.</p></details></div></section>
+
+<section class="n-sheet" id="s6" data-name="Five-step lab" data-no="2.6"><h2><span>2.6</span>The five steps, on your own input</h2>
+<p class="n-lead">Splitting, mapping, shuffling and sorting, reducing, aggregating. Learn the order, then prove it to yourself with a small file.</p>
+<div class="n-two"><div class="n-txt">
+<ol><li><b>Splitting.</b> The input is divided into independent chunks, here one for each line.</li><li><b>Mapping (distribution).</b> Each mapper turns its chunk into key-value pairs, in parallel.</li><li><b>Shuffling and sorting.</b> All values for the same key are gathered and sent to the same reducer.</li><li><b>Reducing (parallelizing).</b> Each reducer combines its list into one result.</li><li><b>Aggregating.</b> The outputs are combined into the final result in HDFS.</li></ol>
+</div><dl class="n-words"><dt>Split</dt><dd>the piece of input given to one map task, usually one block.</dd><dt>Combiner</dt><dd>local adding-up beside the mapper, before the shuffle.</dd></dl></div>
+<figure><div id="letters"></div><figcaption>Nine letters from three lines: BAB, DAD, CAD. Watch the same nine blocks go through the job.</figcaption></figure>
+<div class="n-play"><h3>MapReduce lab</h3><p>Type your own lines, choose letters or words, then step through the job. Try to say what the next column will show before you press.</p><div id="mr"></div></div>
+<h3>What is a combiner?</h3>
+<p>In the first example, the mapper that reads BAB sends (B, 2) and (A, 1), not B twice. It added up its own output before sending it. Hadoop calls this a <b>combiner</b>. It is a small reducer that runs beside the mapper and saves network traffic. Untick the box in the lab to see how many more pairs travel without it.</p>
+<div class="n-sum"><h3>Summary of 2.6</h3><ul><li>Order: splitting, mapping (distribution), shuffling and sorting, reducing (parallelizing), aggregating.</li><li>For BAB, DAD, CAD the result is A 3, B 2, C 1, D 3.</li><li>A combiner cuts the traffic but does not change the answer.</li></ul><details><summary>Recall: Trace BAB, DAD, CAD after the shuffle, with a combiner.</summary><p>A: 1, 1, 1. B: 2. C: 1. D: 2, 1. After reducing: A 3, B 2, C 1, D 3.</p></details></div></section>
+
+<section class="n-sheet" id="s7" data-name="MRv1&#x27;s limits" data-no="2.7"><h2><span>2.7</span>The first version, and why it reached its limit</h2>
+<p class="n-lead">In MapReduce version 1, one JobTracker did two big jobs for the whole cluster. It became a bottleneck, and it could run nothing except MapReduce.</p>
+<table class="n-stack"><thead><tr><th></th><th>JobTracker (master)</th><th>TaskTracker (one on each worker node)</th></tr></thead><tbody>
+<tr><td class="name">Resources</td><td>Manages the worker nodes, and tracks what is used and what is free</td><td>Offers its own capacity</td></tr>
+<tr><td class="name">Jobs</td><td>Schedules tasks, follows progress, restarts failed tasks</td><td>Launches and ends tasks when told</td></tr>
+<tr><td class="name">Reports</td><td>Receives status from every node</td><td>Sends task status regularly</td></tr>
+</tbody></table>
+<h3>Why clusters are hard</h3>
+<p>A <b>computer cluster</b> is a set of loosely or tightly connected computers that work together so that they can be viewed as a single system. Three problems come with it: keeping data available when nodes fail, dealing with failures in the middle of a long computation, and the network, which slows everything down when data has to move. MapReduce answers the last one by <b>bringing the computation close to the data</b>.</p>
+<h3>Three limits of version 1</h3>
+<ul><li><b>Reduce waits for map.</b> A reducer needs every value for its keys, so the reduce function cannot run until the last map task ends. This limits how much can happen in parallel. In practice, reducers may start copying finished map output early, but they cannot start reducing.</li><li><b>One overloaded master.</b> The JobTracker handled resources and every task of every job.</li><li><b>Only MapReduce.</b> Other kinds of program could not use the cluster.</li></ul>
+<p>YARN was created as a general framework for managing resources and running distributed applications.</p>
+<div class="n-play"><h3>Send the same jobs to both clusters</h3><p>Guess which master gets busy first, then submit jobs.</p><div id="mrv"></div></div>
+<div class="n-sum"><h3>Summary of 2.7</h3><ul><li>JobTracker: resources and job life cycle for the whole cluster. TaskTracker: runs tasks on one node.</li><li>Limits: the wait between map and reduce, one overloaded master, and MapReduce only.</li><li>Hadoop 2 replaced this pair with YARN.</li></ul><details><summary>Recall: Which two responsibilities did the JobTracker combine?</summary><p>Resource management, and job scheduling and monitoring (the job life cycle).</p></details></div></section>
+
+<section class="n-sheet" id="s8" data-name="YARN" data-no="2.8"><h2><span>2.8</span>YARN: Yet Another Resource Negotiator</h2>
+<p class="n-lead">YARN splits the JobTracker's work in two. A global ResourceManager shares out the cluster, and each application gets its own ApplicationMaster.</p>
+<div class="n-two"><div class="n-txt">
+<p>YARN is part of core Hadoop. It extends MapReduce by supporting other kinds of work, so interactive SQL, real-time streaming, data science and batch jobs can all use data on one platform. An <b>application</b> is either a single job or a DAG of jobs.</p>
+</div><dl class="n-words"><dt>YARN</dt><dd>Yet Another Resource Negotiator.</dd><dt>DAG</dt><dd>directed acyclic graph. Steps with arrows between them that never loop back.</dd><dt>Container</dt><dd>a reserved share of one machine.</dd><dt>Pluggable</dt><dd>can be replaced without changing the rest.</dd></dl></div>
+<table class="n-stack"><thead><tr><th>Component</th><th>How many</th><th>What it does</th></tr></thead><tbody>
+<tr><td class="name"><b>ResourceManager</b></td><td>One for the cluster</td><td>The final authority that shares resources among all applications</td></tr>
+<tr><td class="name"><b>Scheduler</b>, inside the ResourceManager</td><td>One</td><td>Allocates resources within limits such as capacities and queues. It can be swapped for another</td></tr>
+<tr><td class="name"><b>NodeManager</b></td><td>One for each machine</td><td>Looks after containers, watches their CPU, memory, disk and network, and reports to the ResourceManager</td></tr>
+<tr><td class="name"><b>ApplicationMaster</b></td><td>One for each application</td><td>Negotiates for resources, and works with NodeManagers to run and watch the tasks</td></tr>
+<tr><td class="name"><b>Container</b></td><td>Many</td><td>A bundle of memory, CPU, disk and network in which a task runs</td></tr>
+</tbody></table>
+<p>The ResourceManager and the NodeManagers together form the <b>data-computation framework</b>.</p>
+<div class="n-play"><h3>Run an application</h3><p>Five kinds of message pass between the parts. Step through them in order.</p><div id="yarn"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>MapReduce version 1</th><th>YARN</th></tr></thead><tbody>
+<tr><td class="name">Master</td><td>JobTracker, which does everything</td><td>ResourceManager, for resources only</td></tr>
+<tr><td class="name">On each machine</td><td>TaskTracker</td><td>NodeManager</td></tr>
+<tr><td class="name">For each job</td><td>Nothing</td><td>ApplicationMaster</td></tr>
+<tr><td class="name">Unit of work</td><td>Task</td><td>Container</td></tr>
+<tr><td class="name">Messages</td><td>MapReduce status, job submission</td><td>The same, plus node status and resource requests</td></tr>
+<tr><td class="name">Workloads</td><td>MapReduce only</td><td>MapReduce, Spark, Tez, Storm and more</td></tr>
+</tbody></table>
+<h3>The centre of Enterprise Hadoop</h3>
+<p>YARN is called the "data operating system" because every engine runs on it, above HDFS. It is the prerequisite for Enterprise Hadoop, because it gives many ways of accessing data a predictable level of performance and service.</p>
+<table class="n-stack"><thead><tr><th>Way in</th><th>Engine</th></tr></thead><tbody>
+<tr><td class="name">Script</td><td>Pig, on Tez</td></tr>
+<tr><td class="name">SQL</td><td>Hive, on Tez</td></tr>
+<tr><td class="name">Java or Scala</td><td>Cascading, on Tez</td></tr>
+<tr><td class="name">NoSQL</td><td>HBase and Accumulo, through Slider</td></tr>
+<tr><td class="name">Stream</td><td>Storm, through Slider</td></tr>
+<tr><td class="name">In memory</td><td>Spark</td></tr>
+<tr><td class="name">Search</td><td>Solr</td></tr>
+<tr><td class="name">Others</td><td>Engines from other vendors that are "YARN Ready"</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Who does it?</h3><p>Match each duty to the right part of YARN.</p><div id="who"></div></div>
+<div class="n-sum"><h3>Summary of 2.8</h3><ul><li>ResourceManager: global. NodeManager: one per machine. ApplicationMaster: one per application.</li><li>A container is a bundle of memory, CPU, disk and network on one node.</li><li>The JobTracker's two duties are now separate, and MapReduce is one application among many.</li></ul><details><summary>Recall: The ApplicationMaster crashes. Which jobs are affected?</summary><p>Only its own application. Every application has its own ApplicationMaster, so the others continue. In version 1, a failed JobTracker affected every job.</p></details></div></section>
+
+<section class="n-sheet" id="s9" data-name="HDFS" data-no="2.9"><h2><span>2.9</span>HDFS: store, read, fail, repair</h2>
+<p class="n-lead">HDFS cuts files into large blocks and keeps several copies of each on different machines. The NameNode knows where everything is, and the DataNodes hold the data.</p>
+<div class="n-two"><div class="n-txt">
+<p><b>HDFS</b> is a Java-based distributed file system. It is scalable and fault-tolerant, runs on low-cost commodity hardware, and works with YARN. It grows linearly: twice the machines gives twice the space, and it stays economical at any size.</p>
+</div><dl class="n-words"><dt>Metadata</dt><dd>data about data, such as a file's name, size and location.</dd><dt>Replication factor</dt><dd>how many copies of each block are kept, usually three.</dd><dt>Heartbeat</dt><dd>a regular "I am alive" message from a DataNode.</dd><dt>Rack</dt><dd>a cabinet of machines that share a network switch.</dd></dl></div>
+<table class="n-stack"><thead><tr><th></th><th>NameNode (master)</th><th>DataNode (worker)</th></tr></thead><tbody>
+<tr><td class="name">Holds</td><td>Metadata only</td><td>The actual blocks</td></tr>
+<tr><td class="name">Where</td><td>In memory (RAM)</td><td>On its own local file system</td></tr>
+<tr><td class="name">How many</td><td>One, in the basic design</td><td>Many</td></tr>
+<tr><td class="name">Knows</td><td>File names, permissions, block numbers, block locations, number of replicas</td><td>Only its own blocks</td></tr>
+</tbody></table>
+<h3>Inside the NameNode</h3>
+<p>Files and directories are recorded as <b>inodes</b>: permissions, modification and access times, and quotas for names and disk space. The NameNode also keeps the folder tree and a map from every block to its DataNodes, all in RAM.</p>
+<p>It watches the number of copies, and makes new ones when some are lost. It never contacts a DataNode first. Each DataNode sends a <b>heartbeat</b>, by default every three seconds, and the NameNode answers with instructions. There are four:</p>
+<ol><li>Copy these blocks to other nodes.</li><li>Remove these local copies.</li><li>Register again and send a full block report at once.</li><li>Shut down.</li></ol>
+<p>A DataNode that stays silent for more than about ten minutes is treated as dead by default.</p>
+<div class="n-play"><h3>Break the cluster</h3><p>Two files are stored: foo in blocks 1, 2 and 4, and bar in blocks 3 and 5. Press a DataNode to make it fail, or read a file. Can you make the cluster lose data?</p><div id="hdfs"></div></div>
+<h3>Reading a file</h3>
+<ol><li>The client asks the NameNode which blocks make up the file and which DataNodes hold them.</li><li>The client reads the blocks <b>directly from the DataNodes</b>. The data never passes through the NameNode.</li></ol>
+<h3>How storage and processing meet</h3>
+<p>A master node usually runs the NameNode and the ResourceManager. Each worker runs a DataNode, a NodeManager and the map or reduce tasks. When data is loaded, it is split into blocks. A map task usually works on one block, and it is sent to a node that already stores that block. This is how many nodes work in parallel with little traffic.</p>
+<h3>The part with the misleading name</h3>
+<p>A diagram of HDFS often shows a <b>Secondary NameNode</b>. It is not a spare. The NameNode saves its picture of the file system in a file called the <b>fsimage</b>, and writes each later change to an <b>edit log</b>. The Secondary NameNode regularly merges the two, which is called <b>checkpointing</b>, so that a restart is quick. If the NameNode fails, the Secondary cannot take over.</p>
+<div class="n-sum"><h3>Summary of 2.9</h3><ul><li>The NameNode keeps metadata in RAM. DataNodes keep blocks on disk.</li><li>Four replies to a heartbeat: replicate, remove, re-register and report, shut down.</li><li>Clients read straight from DataNodes.</li><li>The Secondary NameNode merges the edit log into the fsimage. It is not a backup.</li></ul><details><summary>Recall: One DataNode fails. What happens next?</summary><p>Its heartbeats stop, so the NameNode marks it as dead and finds the blocks with too few copies. In replies to other heartbeats, it tells nodes that still hold those blocks to copy them to other nodes, until each block has three copies again.</p></details></div></section>
+
+<section class="n-sheet" id="s10" data-name="Writing a file" data-no="2.10"><h2><span>2.10</span>How HDFS writes a file</h2>
+<p class="n-lead">The client splits the file, asks the NameNode where to put each block, and sends it to the first DataNode, which passes it on to the next.</p>
+<div class="n-two"><div class="n-txt">
+<ol><li><b>Split.</b> The client cuts the file into blocks. The last block holds only what is left.</li><li><b>Ask.</b> The client asks the NameNode to create the file. The NameNode adds an inode, and no file data is sent to it.</li><li><b>Write each block.</b> The NameNode chooses the DataNodes. The client sends the block to the first one, which forwards it to the second, which forwards it to the third. This is a <b>pipeline</b>. Acknowledgements travel back up the same chain.</li><li><b>Close.</b> The client closes the file, and the block map is complete.</li></ol>
+<h3>Three sums to be ready for</h3>
+<ul><li><b>Number of blocks</b> = file size ÷ block size, rounded up. A 300 MB file with 128 MB blocks needs 3 blocks: 128, 128 and 44 MB.</li><li><b>Disk used</b> = file size × replication factor. 300 MB with 3 copies uses 900 MB. The last block takes 44 MB on each disk, not 128 MB.</li><li><b>Copies to track</b> = blocks × replication factor. Here it is 3 × 3 = 9.</li></ul>
+</div><dl class="n-words"><dt>Block size</dt><dd>64 MB by default in Hadoop 1, and 128 MB from Hadoop 2.</dd><dt>Pipeline</dt><dd>a chain in which each DataNode passes the block to the next.</dd><dt>Acknowledgement</dt><dd>a short reply that says "received".</dd></dl></div>
+<div class="n-play"><h3>Store a file yourself</h3><p>Choose the sizes, work out the number of blocks, then step through the write.</p><div id="write"></div></div>
+<h3>Why three copies on two racks?</h3>
+<p>By default, the first copy goes on the writer's own node, or in its rack. The other two go on two different nodes in <b>one other rack</b>. If a whole rack loses power, a copy is still safe. If all three were on three racks, every write would cross the slow links between racks twice.</p>
+<div class="n-play"><h3>Block arithmetic</h3><p>Four quick sums, as they appear in tests.</p><div id="sums"></div></div>
+<div class="n-sum"><h3>Summary of 2.10</h3><ul><li>Split, ask the NameNode, write each block through a pipeline, close.</li><li>The last block uses only the space it needs.</li><li>Default placement: one copy near the writer, two in another rack.</li><li>For both reading and writing, the NameNode handles metadata only.</li></ul><details><summary>Recall: A 500 MB file is stored with 128 MB blocks and replication 3. How many blocks, and how much disk?</summary><p>Four blocks (128, 128, 128 and 116 MB), and 1,500 MB of disk.</p></details></div></section>
+
+<section class="n-sheet" id="s11" data-name="The tools" data-no="2.11"><h2><span>2.11</span>The tools around Hadoop</h2>
+<p class="n-lead">Learn each tool as one job and one pillar. Four access tools need more detail: Hive, Pig, Spark and HBase.</p>
+<table class="n-stack"><thead><tr><th></th><th>Hive</th><th>Pig</th><th>Spark</th><th>HBase</th></tr></thead><tbody>
+<tr><td class="name">Kind</td><td>Data warehouse</td><td>Script platform</td><td>In-memory engine</td><td>Column-oriented NoSQL store</td></tr>
+<tr><td class="name">You write</td><td>HiveQL, close to SQL</td><td>Pig Latin</td><td>Scala, Java, Python or SQL</td><td>Reads and writes by row key</td></tr>
+<tr><td class="name">Good for</td><td>Summaries and ad-hoc queries</td><td>Step-by-step data preparation</td><td>Fast repeated algorithms: clustering, classification</td><td>Random, real-time reading and writing</td></tr>
+<tr><td class="name">How it runs</td><td>SQL becomes MapReduce jobs, with table details kept in a metadata store</td><td>Grunt shell or Pig server, parser, optimizer, compiler, execution engine, MapReduce, HDFS</td><td>Driver program with SparkContext, cluster manager, worker nodes with an executor, cache and tasks</td><td>Client, HMaster, region servers with regions, HDFS, coordinated by ZooKeeper</td></tr>
+</tbody></table>
+<h3>Hive or Pig?</h3>
+<p>In Hive you say <b>what</b> you want: total sales for each region. In Pig you say <b>how</b> to get it, one step at a time: load, filter, group, sum. Analysts tend to like Hive, and people who prepare data tend to like Pig.</p>
+<div class="n-play"><h3>Fifteen more tools</h3><p>Choose a group, then press a tool.</p><div id="tools"></div></div>
+<table class="n-stack"><thead><tr><th>Pair people confuse</th><th>First</th><th>Second</th></tr></thead><tbody>
+<tr><td class="name">Flume or Sqoop</td><td>Flume collects streams and logs</td><td>Sqoop moves tables in bulk between a database and Hadoop</td></tr>
+<tr><td class="name">Knox or Ranger</td><td>Knox guards the gate of the cluster</td><td>Ranger decides who may do what inside</td></tr>
+<tr><td class="name">Oozie or ZooKeeper</td><td>Oozie runs jobs in the right order</td><td>ZooKeeper keeps machines in agreement</td></tr>
+<tr><td class="name">Storm or Kafka</td><td>Storm computes on a stream</td><td>Kafka carries and stores a stream</td></tr>
+<tr><td class="name">HBase or Hive</td><td>HBase finds one row quickly</td><td>Hive scans many rows for a summary</td></tr>
+</tbody></table>
+<p>"Sqoop" is short for "SQL to Hadoop". Slider was dropped in 2018, Sqoop was retired in 2021 and Oozie in 2025. You may still meet them in older systems.</p>
+<div class="n-play"><h3>Pick the tool</h3><p>Each sentence is a real need. Which tool answers it?</p><div id="toolq"></div></div>
+<div class="n-sum"><h3>Summary of 2.11</h3><ul><li>Hive for SQL, Pig for scripts, Spark for memory, HBase for random reads and writes.</li><li>Flume and Sqoop bring data in. Knox and Ranger protect it. Ambari, Oozie and ZooKeeper run the cluster.</li><li>Modern Hive usually runs on Tez instead of MapReduce.</li></ul><details><summary>Recall: Which tool copies a MySQL customer table into HDFS, and which one collects web server logs?</summary><p>Sqoop copies the table. Flume collects the logs.</p></details></div></section>
+
+<section class="n-sheet" id="s12" data-name="Where it is used" data-no="2.12"><h2><span>2.12</span>Where Hadoop is used</h2>
+<p class="n-lead">Eight typical uses share the same three features: huge history, work that can be split, and an answer that can wait a little.</p>
+<div class="n-play"><h3>Eight areas</h3><p>Press an area to see the data it needs and the question it answers.</p><div id="uses"></div></div>
+<h3>Follow one example</h3>
+<p>A telecom company wants to know which customers are about to leave, which is called <b>churn</b>. It loads years of call records, complaints and payments into HDFS. A MapReduce or Hive job groups everything by customer. A model compares customers who left with those who stayed. Next morning, the company has a list of people to call. The job took hours, and nobody minded, because it ran at night.</p>
+<dl class="n-words bd-wide"><dt>Churn</dt><dd>customers leaving for a competitor.</dd><dt>PoS</dt><dd>point of sale, the till where a customer pays.</dd><dt>Data sandbox</dt><dd>a safe place to explore raw data without a fixed plan.</dd></dl>
+<div class="n-sum"><h3>Summary of 2.12</h3><ul><li>Modelling true risk, customer churn, recommendation engines, point-of-sale analysis, predicting network failure, threat analysis, search quality, and data sandboxes.</li><li>Hadoop is a fast-growing framework that deals with the problems of traditional large-scale computing.</li><li>Its base is HDFS, with processing built on MapReduce.</li></ul><details><summary>Recall: Why does customer churn analysis suit Hadoop?</summary><p>It uses years of mixed records, it can be split by customer and run in parallel, and the result can wait until morning.</p></details></div></section>
+
+<section class="n-sheet" id="s13" data-name="Easy to mix up" data-no="2.13"><h2><span>2.13</span>Easy to mix up</h2>
+<p class="n-lead">Many Hadoop parts have similar names. Ask what a part looks after: storage, resources, or one job.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">NameNode or ResourceManager</td><td>Master of storage</td><td>Master of resources</td><td>Files or computing power?</td></tr>
+<tr><td class="name">DataNode or NodeManager</td><td>Holds blocks</td><td>Holds containers</td><td>Both run on each worker</td></tr>
+<tr><td class="name">NameNode or Secondary NameNode</td><td>Serves the file system</td><td>Merges logs into the fsimage</td><td>Only the first answers clients</td></tr>
+<tr><td class="name">JobTracker or ApplicationMaster</td><td>One for all jobs</td><td>One for each application</td><td>Version 1 or YARN?</td></tr>
+<tr><td class="name">Block or split</td><td>A physical piece on disk</td><td>A logical piece for one mapper</td><td>Storage or processing?</td></tr>
+<tr><td class="name">Combiner or reducer</td><td>Runs beside the mapper</td><td>Runs after the shuffle</td><td>Before or after the network?</td></tr>
+<tr><td class="name">Semi-structured or quasi-structured</td><td>XML, HTML</td><td>Clickstreams, logs</td><td>Tags with a schema, or loose patterns?</td></tr>
+</tbody></table>
+<h3>Common beliefs that are wrong</h3>
+<ul><li><b>"The Secondary NameNode is a backup NameNode."</b> It merges the edit log into the fsimage at intervals. It cannot take over.</li><li><b>"When you read a file, the data passes through the NameNode."</b> The NameNode only says which blocks and DataNodes to use. The client reads from the DataNodes.</li><li><b>"The NameNode sends commands straight to DataNodes."</b> It gives instructions only in replies to heartbeats.</li><li><b>"YARN replaced MapReduce."</b> YARN replaced the JobTracker and TaskTracker. MapReduce still runs, as one application on YARN beside Spark, Tez and Storm.</li><li><b>"Replication factor 3 means a file is cut into 3 blocks."</b> It means three copies of each block. The number of blocks depends on the file size and the block size.</li><li><b>"Reducing can start before the maps finish."</b> Reducers may copy finished map output early, but the reduce function waits for the last map, because it needs every value for its keys.</li></ul>
+<div class="n-play"><h3>Check yourself</h3><p>Ten questions from the whole chapter.</p><div id="check"></div></div>
+<div class="n-sum"><h3>Summary of 2.13</h3><ul><li>Storage: NameNode and DataNodes. Resources: ResourceManager and NodeManagers. One job: ApplicationMaster.</li><li>Copies are not pieces. The replication factor counts copies, and the block size decides the pieces.</li></ul><details><summary>Recall: Which two daemons normally run on every worker node in Hadoop 2?</summary><p>A DataNode for storage and a NodeManager for resources.</p></details></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 2 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to remember</th><th>Example to quote</th></tr></thead><tbody>
+<tr><td class="name">2.1 One internet minute</td><td>Too much for one machine</td><td>241.2 million emails a minute in 2023</td></tr>
+<tr><td class="name">2.2 Data structures</td><td>Structured, semi, quasi, unstructured</td><td>CSV, XML, web log, video</td></tr>
+<tr><td class="name">2.3 What Hadoop is</td><td>Distributed processing of large data on large clusters</td><td>HDFS, YARN, MapReduce layers</td></tr>
+<tr><td class="name">2.4 Five pillars</td><td>Management, access, governance, security, operations</td><td>Ranger for security</td></tr>
+<tr><td class="name">2.5 Mapper and reducer</td><td>Pairs out of map, one list per key into reduce</td><td>('the', [1,1,1,1]) becomes ('the', 4)</td></tr>
+<tr><td class="name">2.6 Five-step lab</td><td>Split, map, shuffle and sort, reduce, aggregate</td><td>BAB, DAD, CAD gives A 3, B 2, C 1, D 3</td></tr>
+<tr><td class="name">2.7 MRv1's limits</td><td>One master, map before reduce, MapReduce only</td><td>JobTracker bottleneck</td></tr>
+<tr><td class="name">2.8 YARN</td><td>Resources and job control are separated</td><td>One ApplicationMaster per application</td></tr>
+<tr><td class="name">2.9 HDFS</td><td>Metadata in the NameNode, blocks in DataNodes</td><td>Four replies to a heartbeat</td></tr>
+<tr><td class="name">2.10 Writing a file</td><td>Split, ask, pipeline, close</td><td>300 MB is 128 + 128 + 44, and 900 MB on disk</td></tr>
+<tr><td class="name">2.11 The tools</td><td>One job and one pillar each</td><td>Flume for logs, Sqoop for tables</td></tr>
+<tr><td class="name">2.12 Where it is used</td><td>Large history, parallel, can wait</td><td>Customer churn</td></tr>
+<tr><td class="name">2.13 Easy to mix up</td><td>Storage, resources or one job?</td><td>The Secondary NameNode is not a backup</td></tr>
+</tbody></table>
+<h3>Can you do this?</h3>
+<ul class="n-check"><li>Classify ten files by structure and defend each choice.</li><li>State the definition of Hadoop and its four "when to use" conditions.</li><li>Trace word count for two sentences, writing every pair.</li><li>Draw YARN with all five messages in order.</li><li>Explain what happens when a DataNode fails, and when the client reads a file.</li><li>Work out blocks, last block size and disk use for any file.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>Explain the five steps of the MapReduce programming model. (5 to 10 marks)</summary><p>Name each step with its bracket word, say what goes in and out, and use one small input all the way through.</p></details>
+<details><summary>Show the word count process for "the cat sat on the mat" and "the aardvark sat on the sofa". (8 to 10 marks)</summary><p>Write 12 mapper pairs, then the sorted lists, then 7 results.</p></details>
+<details><summary>Compare classic MapReduce and YARN. (6 marks)</summary><p>Use the table in 2.8: master, per machine, per job, unit of work, workloads.</p></details>
+<details><summary>Explain the HDFS architecture. (8 to 10 marks)</summary><p>NameNode with inodes in RAM, DataNodes with blocks, replication, heartbeats and the four commands, and how a client reads.</p></details>
+<details><summary>How does HDFS provide fault tolerance? (5 marks)</summary><p>Replication across racks, heartbeats, detection, and new copies until the factor is restored.</p></details>
+<p><a class="n-btn bd-link" href="../practice/">Glossary, flashcards, quiz and timed exam</a></p>
+<h3>Sources</h3>
+<p>Course topics: WIH3003 Big Data Applications and Analytics, Hadoop basic concepts. Cloudera, <i>Introduction to Hadoop</i>. <a href="https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html">HDFS design</a> and <a href="https://hadoop.apache.org/docs/r3.3.0/hadoop-project-dist/hadoop-hdfs/HdfsDesign">the current HDFS architecture guide</a>. <a href="https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html">MapReduce tutorial</a>. Retired projects: <a href="https://attic.apache.org/projects.html">Apache Attic</a>. Internet minute posters: Lori Lewis and Officially Chadd (2021), LocaliQ (2022), eDiscovery Today and LTMG (2023), GO-Globe (older figures). The voting, restaurant and telecom examples are invented to explain the ideas.</p></section>
+
+{{NEXT}}
+</main></div></div>

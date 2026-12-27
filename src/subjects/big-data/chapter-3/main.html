@@ -1,0 +1,245 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 3</p><h1>Introduction to Hive</h1><p>Hadoop can process almost anything, but asking it one question used to take a page of Java. Hive lets you ask in a language close to SQL and does the rest. This chapter explains how Hive turns a query into work for the cluster, how it lays out tables as folders and files, and when it is the wrong tool.</p><details class="bd-goals"><summary>After this chapter you can</summary><ul><li>explain why Hive was created and what it is</li><li>name Hive's components and follow a query through them</li><li>use primitive and complex types, partitions and buckets</li><li>write HiveQL to filter, join, group and manage tables</li><li>compare schema on read with schema on write, and state Hive's limits</li></ul></details></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main class="n-main">
+
+<section class="n-sheet" id="s1" data-name="Why Hive" data-no="3.1"><h2><span>3.1</span>Why Hive was created</h2>
+<p class="n-lead">Hadoop is great for large data, but writing a Java program for every question is slow, and many analysts do not write Java. Hive gives them a language like SQL.</p>
+<div class="n-two"><div class="n-txt">
+<p><b>Hive</b> is a data warehouse infrastructure tool for processing <b>structured data</b> in Hadoop. It sits on top of Hadoop to summarise big data, and it makes querying and analysis easy.</p>
+<p>A good name for its role is <b>translator</b>. You speak HiveQL. Hadoop, in its first form, understands only MapReduce. Hive stands between them.</p>
+</div><dl class="n-words"><dt>Data warehouse</dt><dd>a store of historical data that is kept for analysis.</dd><dt>HiveQL</dt><dd>Hive's query language, close to SQL.</dd><dt>ETL</dt><dd>extract, transform, load. Taking data from its source, cleaning it and storing it.</dd></dl></div>
+<figure><div class="n-cmp"><div><b>In Java, shortened: a full version is about 60 lines</b><pre class="bd-code" tabindex="0">public class WordCount {
+  static class TokenizerMapper
+    extends Mapper&lt;Object, Text,
+                   Text, IntWritable&gt; {
+    public void map(Object key,
+        Text value, Context ctx) { … }
+  }
+  static class IntSumReducer
+    extends Reducer&lt;Text, IntWritable,
+                    Text, IntWritable&gt; {
+    public void reduce(Text key,
+        Iterable&lt;IntWritable&gt; vals,
+        Context ctx) { … }
+  }
+  public static void main(String[] a) { … }
+}</pre></div><div><b>In HiveQL: the whole job</b><pre class="bd-code" tabindex="0">SELECT word, COUNT(*) AS cnt
+FROM (
+  SELECT explode(split(line, ' ')) AS word
+  FROM docs
+) w
+GROUP BY word;</pre></div></div><figcaption>The same word count, two ways. Hive compiles the query on the right into MapReduce stages.</figcaption></figure>
+<h3>What Hive is like</h3>
+<ul><li>A data warehousing package built on top of Hadoop, used for data analysis</li><li>Made for people who are comfortable with SQL</li><li>Its language is similar to SQL and is called <b>HiveQL</b>. You will also see "HQL" and "QL", and all three are the same language</li><li>Manages and queries structured data stored in the databases and file systems that work with Hadoop</li><li>Hides the complexity of Hadoop, so nobody has to learn Java or the Hadoop programming interfaces</li><li>Developed by Facebook and given to the open-source community. Facebook used it to analyse several terabytes a day</li></ul>
+<h3>Hive's four roles</h3>
+<ol><li>It is <b>data warehouse infrastructure</b>.</li><li>It defines a <b>SQL-like query language</b>.</li><li>It provides tools for easy <b>ETL</b>: extract, transform and load.</li><li>It lets programmers <b>plug in their own mappers and reducers</b> when HiveQL is not enough.</li></ol>
+<div class="n-play"><h3>Java or HiveQL?</h3><p>Choose the better tool for each person and task.</p><div id="why"></div></div>
+<div class="n-sum"><h3>Summary of 3.1</h3><ul><li>Hive is a data warehouse tool on top of Hadoop for structured data.</li><li>HiveQL, HQL and QL are the same language.</li><li>It turns queries into jobs, so that people who know SQL can use Hadoop without Java.</li></ul><details><summary>Recall: What problem did Hive solve?</summary><p>Hadoop needed Java programs for every question, which are hard to write, and many users only knew SQL. Hive gave them a SQL-like language and turned it into MapReduce for them.</p></details></div></section>
+
+<section class="n-sheet" id="s2" data-name="Uses, Facebook" data-no="3.2"><h2><span>3.2</span>Where Hive is used, and the Facebook story</h2>
+<p class="n-lead">Facebook had too much data for its databases and too few people who could write MapReduce. Each Hive feature answers one part of that problem.</p>
+<div class="n-play"><h3>Five uses of Hive</h3><p>Press one to see what Hive does there.</p><div id="uses"></div></div>
+<h3>The story in three steps</h3>
+<p><b>The challenge.</b> Around 2012, Facebook had more than 950 million users. More than 500 TB of data arrived every day, with over 70,000 queries and 300 million photos a day. A traditional relational database could not cope.</p>
+<p><b>The first attempt.</b> Hadoop MapReduce could handle the size, but it was hard to program. The users already knew SQL well.</p>
+<p><b>The solution.</b> Hive kept Hadoop's scale and gave people their SQL back.</p>
+<table class="n-stack"><thead><tr><th>What Facebook needed</th><th>What Hive offered</th></tr></thead><tbody>
+<tr><td class="name">To avoid reading everything for each query</td><td>Tables can be partitioned and bucketed</td></tr>
+<tr><td class="name">To change tables as the product changed</td><td>A flexible schema that can evolve</td></tr>
+<tr><td class="name">To run special logic when SQL is not enough</td><td>Custom mapper and reducer code can be plugged in</td></tr>
+<tr><td class="name">To connect existing reporting tools</td><td>JDBC and ODBC drivers</td></tr>
+<tr><td class="name">To query files that are already in Hadoop</td><td>Tables can be defined directly on HDFS</td></tr>
+<tr><td class="name">To handle new kinds of data</td><td>Extensible types, formats, functions and scripts</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Match the need to the feature</h3><p>You are Facebook's data team in this game.</p><div id="story"></div></div>
+<dl class="n-words bd-wide"><dt>JDBC and ODBC</dt><dd>two standard ways for programs to connect to a database.</dd><dt>Schema evolution</dt><dd>changing a table's columns without rebuilding everything.</dd></dl>
+<div class="n-sum"><h3>Summary of 3.2</h3><ul><li>Uses: data mining, document indexing, predictive modelling and hypothesis testing, customer-facing business intelligence, and log processing.</li><li>Facebook: more than 950 million users, 500 TB and 70,000 queries a day.</li><li>Tell the story as challenge, failed options, Hive features.</li></ul><details><summary>Recall: MapReduce could handle Facebook's data. Why was it still not enough?</summary><p>It was hard to program. The people with questions knew SQL, not Java.</p></details></div></section>
+
+<section class="n-sheet" id="s3" data-name="Architecture" data-no="3.3"><h2><span>3.3</span>The architecture: how a query travels</h2>
+<p class="n-lead">Requests come in at the top, the Driver manages them in the middle, and Hadoop does the work at the bottom. The Metastore tells Hive where everything is.</p>
+<div class="n-two"><div class="n-txt">
+<p>There are two ways in. A person types at the <b>CLI</b> (command line) or uses a web page. A program connects through <b>JDBC</b>, <b>ODBC</b> or <b>Thrift</b>, and arrives at the <b>Thrift Server</b>. Both ways lead to the <b>Driver</b>.</p>
+</div><dl class="n-words"><dt>CLI</dt><dd>command line interface, where you type queries.</dd><dt>HWI</dt><dd>Hive Web Interface, the old browser page. Removed in Hive 2.2.</dd><dt>Thrift</dt><dd>a way for programs in different languages to call each other.</dd><dt>HD Insight</dt><dd>Microsoft's cloud service that runs Hadoop and Hive.</dd></dl></div>
+<div class="n-play"><h3>Send a query through Hive</h3><p>Press a part to read about it, or choose a route and step through it.</p><div id="arch"></div></div>
+<h3>The same design as five layers</h3>
+<table class="n-stack"><thead><tr><th>Layer</th><th>What it holds</th><th>In the diagram above</th></tr></thead><tbody>
+<tr><td class="name">User interfaces</td><td>Web UI, Hive command line, HD Insight</td><td>CLI and HWI</td></tr>
+<tr><td class="name">Metastore</td><td>Linked to the interfaces and to the process engine</td><td>Metastore</td></tr>
+<tr><td class="name">HiveQL process engine</td><td>Reads and plans the query</td><td>Driver: compiles and optimises</td></tr>
+<tr><td class="name">Execution engine</td><td>Runs the plan as MapReduce</td><td>Driver: executes</td></tr>
+<tr><td class="name">Data storage</td><td>HDFS or HBase</td><td>DFS, under the Hadoop master</td></tr>
+</tbody></table>
+<p>Newer versions of Hive use <b>HiveServer2</b> in place of the old Thrift Server. The idea is the same: one door for all outside programs.</p>
+<div class="n-play"><h3>Rebuild the route</h3><p>Put the stops of a command line query in order.</p><div id="archo"></div></div>
+<div class="n-sum"><h3>Summary of 3.3</h3><ul><li>People use the CLI or a web page. Programs use JDBC, ODBC or Thrift through the Thrift Server.</li><li>The Driver compiles, optimises and executes. The Metastore supplies the table details.</li><li>Hadoop's ResourceManager, NameNode and DFS do the heavy work.</li></ul><details><summary>Recall: A spreadsheet program wants to query Hive. Which parts does its request pass before the Driver?</summary><p>The ODBC application, the Hive ODBC driver, the ODBC connection and the Thrift Server.</p></details></div></section>
+
+<section class="n-sheet" id="s4" data-name="Components, stages" data-no="3.4"><h2><span>3.4</span>Five components and a graph of stages</h2>
+<p class="n-lead">Shell, Driver, Compiler, Execution engine and Metastore. The execution engine runs a query as a DAG: a set of stages with a fixed order and no loops.</p>
+<table class="n-stack"><thead><tr><th>Component</th><th>Job</th><th>Key phrase</th></tr></thead><tbody>
+<tr><td class="name"><b>Shell</b></td><td>Lets you type queries and see results</td><td>Interactive queries</td></tr>
+<tr><td class="name"><b>Driver</b></td><td>Receives the query, manages the session, returns results</td><td>Session handles, fetch, execute</td></tr>
+<tr><td class="name"><b>Compiler</b></td><td>Checks the query and turns it into a plan</td><td>Parse, plan, optimise</td></tr>
+<tr><td class="name"><b>Execution engine</b></td><td>Runs the plan stage by stage</td><td>DAG of stages: MapReduce, HDFS, metadata</td></tr>
+<tr><td class="name"><b>Metastore</b></td><td>Remembers every table</td><td>Schema, location in HDFS, SerDe</td></tr>
+</tbody></table>
+<h3>What is a SerDe?</h3>
+<p><b>SerDe</b> is short for serializer and deserializer. It is the code that turns the bytes of a file into table rows when Hive reads, and rows back into bytes when Hive writes. With a different SerDe, the same Hive can read CSV, JSON or a format of your own.</p>
+<div class="n-play"><h3>Who is speaking?</h3><p>Each line is said by one of the five components.</p><div id="comp"></div></div>
+<div class="n-play"><h3>Step through the stages</h3><p>Follow one query from its input file to its output file.</p><div id="dag"></div></div>
+<table class="n-stack"><thead><tr><th>Stage</th><th>Part</th><th>What it does</th></tr></thead><tbody>
+<tr><td class="name">1</td><td>HDFS NameNode</td><td>Holds file system metadata, including file names and block locations</td></tr>
+<tr><td class="name">2</td><td>HDFS DataNodes</td><td>Store the actual blocks and give the data to the tasks</td></tr>
+<tr><td class="name">3</td><td>Map</td><td>Processes input records and makes intermediate key-value pairs</td></tr>
+<tr><td class="name">4</td><td>Shuffle and sort</td><td>Transfers the intermediate data and groups values by key</td></tr>
+<tr><td class="name">5</td><td>Reduce</td><td>Processes the grouped values to make the final results</td></tr>
+<tr><td class="name">6</td><td>HDFS write</td><td>Stores the results in HDFS</td></tr>
+<tr><td class="name">7</td><td>NameNode metadata update</td><td>Records information about the output file and its blocks</td></tr>
+</tbody></table>
+<dl class="n-words bd-wide"><dt>DAG</dt><dd>directed acyclic graph. Arrows show the order, and no path returns to an earlier step.</dd><dt>Metadata</dt><dd>data about data, such as column names and file locations.</dd><dt>SerDe</dt><dd>serializer and deserializer.</dd></dl>
+<div class="n-sum"><h3>Summary of 3.4</h3><ul><li>Shell, Driver, Compiler, Execution engine, Metastore.</li><li>The Metastore keeps the schema, the HDFS location and the SerDe. It never keeps the rows.</li><li>Seven stages: find blocks, read, map, shuffle and sort, reduce, write, record.</li></ul><details><summary>Recall: Which component parses a query, and which one runs it?</summary><p>The Compiler parses, plans and optimises it. The Execution engine runs it.</p></details></div></section>
+
+<section class="n-sheet" id="s5" data-name="Data model, types" data-no="3.5"><h2><span>3.5</span>Tables, partitions, buckets and types</h2>
+<p class="n-lead">Hive data has four levels, from large to small: database, table, partition, bucket. Columns can hold simple values or whole structures.</p>
+<div class="n-two"><div class="n-txt">
+<ul><li><b>Database:</b> a namespace, which keeps groups of tables apart so that names do not clash.</li><li><b>Table:</b> a schema inside a namespace, with typed columns.</li><li><b>Partition:</b> part of a table, grouped by the value of one or more columns, such as the date. It decides how the data is stored in HDFS.</li><li><b>Bucket</b> (or cluster): a partition divided further by the hash of another column. It is used for sampling and for faster joins.</li></ul>
+</div><dl class="n-words"><dt>Namespace</dt><dd>a group in which every name must be different.</dd><dt>Zero-based</dt><dd>counting starts from 0, so <code>[0]</code> is the first item.</dd><dt>NULL</dt><dd>no value.</dd></dl></div>
+<figure><div id="gran"></div><figcaption>The four levels inside each other, for a table of page views with the columns timestamp, userid, referer_url, page_url and IP.</figcaption></figure>
+<h3>Primitive types</h3>
+<figure><div id="bytes"></div><figcaption>The four integer types and how many bytes each one uses. Choose the smallest one that safely holds your largest value.</figcaption></figure>
+<p>The others are <code>BOOLEAN</code> (true or false), <code>FLOAT</code> (single precision), <code>DOUBLE</code> (double precision) and <code>STRING</code> (a sequence of characters).</p>
+<h3>Complex types</h3>
+<p>Real data often has parts inside parts, as in JSON. Hive has three complex types, and each has its own way to reach inside.</p>
+<table class="n-stack"><thead><tr><th>Type</th><th>What it holds</th><th>How to reach a value</th></tr></thead><tbody>
+<tr><td class="name"><code>STRUCT</code></td><td>Named fields</td><td>A dot: <code>info.name</code></td></tr>
+<tr><td class="name"><code>MAP</code></td><td>Keys with values</td><td>The key in brackets: <code>marks['exam']</code></td></tr>
+<tr><td class="name"><code>ARRAY</code></td><td>An ordered list</td><td>A number that starts from zero: <code>subjects[0]</code></td></tr>
+</tbody></table>
+<p>Complex types can hold primitive types or other complex types.</p>
+<div class="n-play"><h3>Reach inside a row</h3><p>Guess what each expression returns, then press it.</p><div id="cx"></div></div>
+<div class="n-sum"><h3>Summary of 3.5</h3><ul><li>Database, table, partition, bucket: from large to small.</li><li><code>TINYINT</code> 1 byte, <code>SMALLINT</code> 2, <code>INT</code> 4, <code>BIGINT</code> 8.</li><li>Dot for a struct, key for a map, number from zero for an array.</li></ul><details><summary>Recall: A column <code>tags</code> is an array with three items. What does <code>tags[3]</code> return?</summary><p>NULL. The items are at positions 0, 1 and 2.</p></details></div></section>
+
+<section class="n-sheet" id="s6" data-name="Partitions" data-no="3.6"><h2><span>3.6</span>Folders on disk, and partition pruning</h2>
+<p class="n-lead">A Hive table is a folder, and each partition is a folder inside it. When a query filters on the partition column, Hive opens only the matching folders.</p>
+<div class="n-two"><div class="n-txt">
+<h3>Where the data is</h3>
+<ul><li>Hive keeps a <b>warehouse directory</b> in HDFS, for example <code>/user/hive/warehouse</code>.</li><li>Each table is a subdirectory of the warehouse, and each partition is a subdirectory of its table.</li><li>The rows sit in flat files: text with special separator characters, or SequenceFiles. With a custom SerDe, any format can be used.</li></ul>
+<h3>What a partition does</h3>
+<p><b>Partitioning</b> divides a table into coarse-grained parts by the value of a partition column, such as a date. Partition keys decide how the data is stored, and each different value makes one partition. Partitions are often named after dates because most questions are about a period of time.</p>
+<p>The value is not stored inside the file. It comes from the <b>folder's name</b>. A file in <code>year=2021/month=2</code> has no month column. Hive reads the path and knows.</p>
+</div><dl class="n-words"><dt>Warehouse directory</dt><dd>the main folder in HDFS where Hive keeps its tables.</dd><dt>Partition key</dt><dd>the column whose value names the folder.</dd><dt>Pruning</dt><dd>skipping folders that cannot contain matching rows.</dd><dt>SequenceFile</dt><dd>a Hadoop file format that stores key-value records in binary form.</dd><dt>Parquet</dt><dd>a file format that stores data by column, often used with Hive.</dd></dl></div>
+<div class="n-play"><h3>Explore the folders</h3><p>Press a folder or a file to see what its path tells Hive.</p><div id="tree"></div></div>
+<h3>Pruning</h3>
+<p>When the WHERE clause names a partition column, Hive skips every folder that cannot match. This is <b>partition pruning</b>. It works only on partition columns. A filter on an ordinary column still opens every folder.</p>
+<div class="n-play"><h3>Prune the folders</h3><p>Build a query for a sales table with three regions and three months. Guess how many of the nine folders Hive will open. The data is invented.</p><div id="prune"></div></div>
+<h3>Too many partitions</h3>
+<p>Every folder adds files and metadata, and the NameNode keeps all of that in memory. Partition by a column with a modest number of values, such as date or region. If you partition by user, a million users make a million tiny folders.</p>
+<div class="n-sum"><h3>Summary of 3.6</h3><ul><li>Warehouse, table folder, partition folder, file.</li><li>The partition value lives in the folder name, not in the file.</li><li>Pruning needs a filter on a partition column. Too many small partitions slow Hive down.</li></ul><details><summary>Recall: The sales table is partitioned by region. Does <code>WHERE product = 'Laptop'</code> prune anything?</summary><p>No. Product is an ordinary column, so Hive must open every region's folder.</p></details></div></section>
+
+<section class="n-sheet" id="s7" data-name="Buckets" data-no="3.7"><h2><span>3.7</span>Buckets, and how they differ from partitions</h2>
+<p class="n-lead">Partitions are folders chosen by a value. Buckets are a fixed number of files chosen by a hash.</p>
+<div class="n-two"><div class="n-txt">
+<p><b>Bucketing</b> divides the data into a fixed number of files, called buckets, by the <b>hash value</b> of a column. Partitioning suits columns with few values. Bucketing suits columns with many, such as a student number or a user ID.</p>
+<p>A <b>hash</b> turns a value into a number. Hive divides that number by the number of buckets, and the remainder chooses the file. For whole numbers in the classic method, the hash is the number itself. Student 1007 with 4 buckets gives 1007 mod 4 = 3, which is the fourth bucket. Newer versions of Hive use a different hash, but the idea is the same.</p>
+<h3>Why use buckets?</h3>
+<ul><li>They give the data extra structure, which allows more efficient queries.</li><li>Two tables bucketed on the same join column can use a <b>map-side join</b>. Matching keys are already in matching buckets, so no shuffle is needed.</li><li>Bucketing by user ID gives a quick <b>random sample</b> of all users: read one bucket out of many.</li></ul>
+</div><dl class="n-words"><dt>Hash</dt><dd>a function that turns any value into a number.</dd><dt>Mod</dt><dd>the remainder after division. 1007 mod 4 is 3.</dd><dt>Map-side join</dt><dd>a join finished by the mappers, without a shuffle.</dd><dt>Sampling</dt><dd>studying a part of the data to learn about the whole.</dd></dl></div>
+<div class="n-play"><h3>Fill the buckets</h3><p>Student records go first to a department (partition), then to a bucket. Guess the bucket before each insert.</p><div id="bucket"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>Partitioning</th><th>Bucketing</th></tr></thead><tbody>
+<tr><td class="name">Organised by</td><td>Column values</td><td>The hash of a column, into a fixed number of buckets</td></tr>
+<tr><td class="name">On disk</td><td>Separate directories</td><td>Separate files within a table or partition</td></tr>
+<tr><td class="name">Typical example</td><td>By year or month</td><td>By student ID</td></tr>
+<tr><td class="name">Main benefit</td><td>Less data to scan when a query filters on the partition column</td><td>Can support efficient joins and sampling</td></tr>
+<tr><td class="name">Number of parts</td><td>Depends on how many different values exist</td><td>You choose it</td></tr>
+<tr><td class="name">Main risk</td><td>Too many small partitions</td><td>Too many small files, or an unsuitable bucket setting</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Partition or bucket?</h3><p>Choose the better design for each column.</p><div id="pb"></div></div>
+<div class="n-sum"><h3>Summary of 3.7</h3><ul><li>Partition: a folder chosen by value. Bucket: a file chosen by hash.</li><li>Bucket number = hash of the column mod number of buckets.</li><li>Buckets help with joins and samples. They can be used inside partitions.</li></ul><details><summary>Recall: Student 1010 is stored in a table with 4 buckets, numbered from 1. Which bucket, by the classic method?</summary><p>1010 mod 4 = 2, so it goes in the third bucket.</p></details></div></section>
+
+<section class="n-sheet" id="s8" data-name="HiveQL, schema on read" data-no="3.8"><h2><span>3.8</span>HiveQL, and how Hive differs from a database</h2>
+<p class="n-lead">HiveQL looks like SQL, but Hive does not check data when it is loaded. It applies the schema when you read.</p>
+<div class="n-two"><div class="n-txt">
+<h3>What HiveQL can do</h3>
+<p>HiveQL has the parts of SQL that you need for reports. You can filter rows, join tables on equal values, and group and count. You can also create and drop tables and partitions, and save a result as a new table or as files in HDFS.</p>
+<p>You write what you want, and Hive works out the map and reduce steps. The five examples below use the same <code>page_views</code> table.</p>
+</div><dl class="n-words"><dt>Equi-join</dt><dd>a join on equal values, such as <code>p.userid = u.userid</code>.</dd><dt>Schema</dt><dd>the names and types of a table's columns.</dd><dt>ACID</dt><dd>the four guarantees of a safe transaction: atomic, consistent, isolated, durable.</dd></dl></div>
+<div class="n-play"><h3>Five abilities</h3><p>Press one to see an example.</p><div id="ql"></div></div>
+<h3>Schema on read or schema on write</h3>
+<table class="n-stack"><thead><tr><th></th><th>Traditional database</th><th>Hive</th></tr></thead><tbody>
+<tr><td class="name">Approach</td><td><b>Schema on write</b></td><td><b>Schema on read</b></td></tr>
+<tr><td class="name">When data is checked</td><td>When it is loaded</td><td>When a query runs</td></tr>
+<tr><td class="name">Loading</td><td>Slow: read, parse, check, and convert to the database's own format</td><td>Very fast: the file is only copied or moved</td></tr>
+<tr><td class="name">Bad value</td><td>Refused at the door</td><td>Becomes NULL when you read it</td></tr>
+<tr><td class="name">Good for</td><td>Data that must always be correct</td><td>Large amounts of raw data that may be used in many ways</td></tr>
+</tbody></table>
+<p>Think of two libraries. One checks and labels every book before it goes on the shelf. The other puts the boxes in the store room and looks inside when someone asks. The second one accepts deliveries much faster, but surprises come later.</p>
+<div class="n-play"><h3>Load a file with a mistake in it</h3><p>Row 3 has the price "abc" in a whole-number column. Guess what each system does, then step through it.</p><div id="sor"></div></div>
+<h3>Updates, transactions and indexes</h3>
+<p>A traditional database is built for many small updates, and it uses indexes to find a row quickly. Hive works differently:</p><ul><li><b>Updates and transactions:</b> since version 0.14, Hive supports INSERT, UPDATE and DELETE, but only on special transactional (ACID) tables. The first versions had none of these.</li><li><b>Indexes:</b> Hive has none today. They were removed in version 3.0. Partitions, and file formats that store data by column, do their work instead.</li></ul><p>Hive is still not made for many small changes. It is made for reading a lot of data at once.</p>
+<div class="n-sum"><h3>Summary of 3.8</h3><ul><li>HiveQL can filter with WHERE, make equi-joins, manage tables and partitions, and store results in a table or a directory.</li><li>Schema on read: fast loading, and checks at query time.</li><li>Updates and transactions work only on special transactional tables. Hive has no indexes.</li></ul><details><summary>Recall: Why is loading a file into Hive so fast?</summary><p>The load is only a file copy or move. Hive does not read, parse or convert the data until a query needs it.</p></details></div></section>
+
+<section class="n-sheet" id="s9" data-name="Limits" data-no="3.9"><h2><span>3.9</span>What Hive is not good at</h2>
+<p class="n-lead">Hive is made for large reports, not for quick answers. A query takes seconds or minutes, not milliseconds.</p>
+<div class="n-two"><div class="n-txt">
+<ul><li>It is <b>not designed for online transaction processing</b> (OLTP).</li><li>It is <b>not made for real-time queries or frequent row-level updates</b>.</li><li><b>Latency</b> is high: seconds with the newer engines, and often minutes with MapReduce.</li><li>For interactive browsing of data, its latency is acceptable but not optimal.</li></ul>
+</div><dl class="n-words"><dt>OLTP</dt><dd>online transaction processing, with many small and fast reads and writes.</dd><dt>Latency</dt><dd>the time between asking and receiving the answer.</dd><dt>LLAP</dt><dd>a part of newer Hive that keeps data and workers ready in memory.</dd></dl></div>
+<table class="n-stack"><thead><tr><th>Speed</th><th>Used for</th><th>Who does this well</th></tr></thead><tbody>
+<tr><td class="name">Milliseconds</td><td>Paying, booking, logging in</td><td>A relational database (OLTP)</td></tr>
+<tr><td class="name">Seconds</td><td>Browsing data and trying ideas</td><td>Fast SQL engines. Hive on Tez with LLAP is acceptable</td></tr>
+<tr><td class="name">Minutes</td><td>Reports over huge tables</td><td>Hive on MapReduce</td></tr>
+</tbody></table>
+<p>The engine decides the speed. At first Hive ran on <b>MapReduce</b>, which writes to disk between stages. Now it runs on <b>Tez</b>, and <b>LLAP</b> keeps data ready in memory, so the same query is much faster. Hive 4 advises against MapReduce. The design has not changed, though: Hive scans a lot of data for each question.</p>
+<div class="n-play"><h3>Is Hive the right tool?</h3><p>Decide for each request.</p><div id="fit"></div></div>
+<div class="n-sum"><h3>Summary of 3.9</h3><ul><li>Not for OLTP, not for real-time queries, not for frequent row-level updates.</li><li>High latency is the price of scanning very large tables.</li><li>Use Hive for batch analysis. Use a database to serve an app.</li></ul><details><summary>Recall: A shop's checkout needs to update stock after each sale. Should it use Hive?</summary><p>No. That is OLTP: small, frequent row updates that need an answer in milliseconds. Use a relational database, and load the history into Hive for analysis.</p></details></div></section>
+
+<section class="n-sheet" id="s10" data-name="HiveQL practice" data-no="3.10"><h2><span>3.10</span>Write HiveQL yourself</h2>
+<p class="n-lead">Seven exercises on three small tables. Each one checks your answer and shows how many partition folders real Hive would open.</p>
+<p>The tables are <code>sales</code> (partitioned by region and sales_date), <code>page_views</code> and <code>users</code>. The data is invented.</p>
+<div class="n-play"><h3>HiveQL practice</h3><p>Write a query, run it, then check your answer.</p><div id="hql"></div></div>
+<h3>Before you start</h3>
+<ul><li>Put text in single quotes: <code>region = 'US'</code>.</li><li><code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups after it.</li><li>Every column in SELECT must be in GROUP BY or inside a function such as SUM or COUNT.</li><li>This practice tool keeps the words <code>total</code> and <code>value</code> for itself, so choose other names, such as <code>total_qty</code>.</li></ul>
+<p>It supports SELECT, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT and JOIN, with SHOW TABLES, DESCRIBE and SHOW PARTITIONS from Hive. Here, answers come at once. Real Hive compiles each query into jobs and takes seconds to minutes.</p>
+<div class="n-sum"><h3>Summary of 3.10</h3><ul><li>Filter on partition columns first, because that decides how much Hive reads.</li><li><code>SHOW PARTITIONS</code> lists the folders, and <code>DESCRIBE</code> lists the columns.</li><li>WHERE works before grouping, HAVING after it.</li></ul><details><summary>Recall: Write the query for the total quantity sold in each region.</summary><p><code>SELECT region, SUM(qty) AS total_qty FROM sales GROUP BY region;</code></p></details></div></section>
+
+<section class="n-sheet" id="s11" data-name="Easy to mix up" data-no="3.11"><h2><span>3.11</span>Easy to mix up</h2>
+<p class="n-lead">Most mistakes come from treating Hive as an ordinary database.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">Hive or HBase</td><td>Scans many rows for a summary</td><td>Finds or updates one row quickly</td><td>Report or lookup?</td></tr>
+<tr><td class="name">Partition or bucket</td><td>Folder, by value</td><td>File, by hash</td><td>Do you choose the number?</td></tr>
+<tr><td class="name">Metastore or NameNode</td><td>Tables, columns, folder of each table</td><td>Files, blocks, DataNodes</td><td>Table details or file details?</td></tr>
+<tr><td class="name">Driver or Compiler</td><td>Manages the session and results</td><td>Makes the plan</td><td>Manager or planner?</td></tr>
+<tr><td class="name">CLI or Thrift Server</td><td>A person types</td><td>A program connects</td><td>Who is asking?</td></tr>
+<tr><td class="name">Schema on read or on write</td><td>Checked at query time</td><td>Checked at load time</td><td>When does a bad value show?</td></tr>
+</tbody></table>
+<h3>Common beliefs that are wrong</h3>
+<ul><li><b>"Hive is a database that stores my tables."</b> Hive is a warehouse layer on Hadoop. The rows stay in flat files in HDFS, and the Metastore keeps only the schema, location and SerDe.</li><li><b>"Hive checks my data when I load it."</b> Loading copies or moves the file. Values are checked when you query, and one that does not fit its column comes back as NULL.</li><li><b>"Partitioning and bucketing are the same idea."</b> Partitions are folders chosen by value. Buckets are a fixed number of files chosen by hash. You can use both together.</li><li><b>"More partitions always make queries faster."</b> Pruning helps only when WHERE uses a partition column, and too many small partitions slow everything down.</li><li><b>"Hive is good for real-time apps."</b> It is not designed for OLTP, and queries take seconds or minutes.</li><li><b>"The Metastore holds the table's rows."</b> It holds metadata only. The rows are in HDFS files under the warehouse directory.</li></ul>
+<div class="n-play"><h3>Check yourself</h3><p>Ten questions from the whole chapter.</p><div id="check"></div></div>
+<div class="n-sum"><h3>Summary of 3.11</h3><ul><li>Hive keeps the description. HDFS keeps the data. Hadoop does the work.</li><li>Folder by value, file by hash.</li></ul><details><summary>Recall: You delete Hive's Metastore by accident. Are the rows gone?</summary><p>No. The files are still in HDFS, but Hive no longer knows their columns, types or locations, so the tables must be defined again.</p></details></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 3 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to remember</th><th>Example to quote</th></tr></thead><tbody>
+<tr><td class="name">3.1 Why Hive</td><td>SQL-like access to Hadoop, without Java</td><td>About 60 lines of Java, or one short query</td></tr>
+<tr><td class="name">3.2 Uses, Facebook</td><td>Challenge, failed options, features</td><td>More than 500 TB a day</td></tr>
+<tr><td class="name">3.3 Architecture</td><td>Interfaces, Thrift Server, Driver, Metastore, Hadoop</td><td>A JDBC app goes through the Thrift Server</td></tr>
+<tr><td class="name">3.4 Components, stages</td><td>Shell, Driver, Compiler, Execution engine, Metastore</td><td>Seven stages in a DAG</td></tr>
+<tr><td class="name">3.5 Data model, types</td><td>Database, table, partition, bucket</td><td><code>info.name</code>, <code>marks['exam']</code>, <code>subjects[0]</code></td></tr>
+<tr><td class="name">3.6 Partitions</td><td>A partition is a folder, and pruning skips folders</td><td><code>region=US/sales_date=2025-08</code></td></tr>
+<tr><td class="name">3.7 Buckets</td><td>A fixed number of files, by hash</td><td>1007 mod 4 = 3</td></tr>
+<tr><td class="name">3.8 HiveQL, schema on read</td><td>Checked at query time, fast loading</td><td>"abc" becomes NULL</td></tr>
+<tr><td class="name">3.9 Limits</td><td>Not OLTP, not real time, high latency</td><td>Seconds or minutes, not milliseconds</td></tr>
+<tr><td class="name">3.10 HiveQL practice</td><td>Filter on partition columns</td><td><code>SHOW PARTITIONS sales</code></td></tr>
+<tr><td class="name">3.11 Easy to mix up</td><td>Hive describes, HDFS stores</td><td>The Metastore has no rows</td></tr>
+</tbody></table>
+<h3>Can you do this?</h3>
+<ul class="n-check"><li>Tell Facebook's story as challenge, failed options and features.</li><li>Draw the architecture and trace a JDBC query from start to finish.</li><li>Give the key phrase for each of the five components.</li><li>Write the folder path of any partition, and say which folders a query opens.</li><li>Compare partitioning and bucketing on five points.</li><li>Write a query with WHERE, JOIN and GROUP BY without looking.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>What is Hive, and why is it needed? (5 marks)</summary><p>Data warehouse tool on Hadoop for structured data. Java is hard, users know SQL, and HiveQL is turned into jobs.</p></details>
+<details><summary>Explain the main components of Hive. (8 to 10 marks)</summary><p>Five components, one key phrase and one sentence each. Finish with the order in which a query meets them.</p></details>
+<details><summary>Differentiate partitioning and bucketing. (6 marks)</summary><p>Organisation, storage, example, benefit, number of parts, risk.</p></details>
+<details><summary>Compare schema on read with schema on write. (4 to 6 marks)</summary><p>When data is checked, loading speed, what happens to a bad value, and a use for each.</p></details>
+<details><summary>State four limitations of Hive. (4 marks)</summary><p>Not for OLTP, not made for real-time queries or frequent row-level updates, high latency, and acceptable but not optimal for interactive browsing.</p></details>
+<p><a class="n-btn bd-link" href="../practice/">Glossary, flashcards, quiz and timed exam</a></p>
+<h3>Sources</h3>
+<p>Course topics: WIH3003 Big Data Applications and Analytics, introduction to Hive, taught by Ts. Dr. Tarak Nandy, FSKTM, Universiti Malaya. <a href="https://hive.apache.org/">hive.apache.org</a>, including <a href="https://hive.apache.org/docs/latest/user/hive-transactions">Hive transactions</a> and <a href="https://hive.apache.org/docs/latest/overview-of-major-changes/">changes in Hive 4</a>. <a href="https://aws.amazon.com/big-data/what-is-hive/">What is Hive, AWS</a>. <a href="https://www.tutorialspoint.com/hive">Hive tutorial, Tutorialspoint</a>. The library example and all table data are invented.</p></section>
+
+{{NEXT}}
+</main></div></div>

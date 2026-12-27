@@ -1,0 +1,204 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 1</p><h1>Big data, the overview</h1><p>Every photo, tap and sensor reading leaves data behind. Big data is what happens when that pile grows too large, too fast and too mixed for ordinary tools. This chapter covers what the term means, where the data comes from, how it turns into insight, and which layers of technology do the work.</p><details class="bd-goals"><summary>After this chapter you can</summary><ul><li>define big data and big data analytics, and give applications of each</li><li>explain the V's, who added which one, and what each looks like in practice</li><li>describe the five layers of the analytics stack with examples</li><li>explain NoSQL, data science, machine learning, datasets, cloud computing and Hadoop</li><li>say why the goal is value, not volume</li></ul></details></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main class="n-main">
+
+<section class="n-sheet" id="s1" data-name="Size and meaning" data-no="1.1"><h2><span>1.1</span>What big data is, and how big "big" is</h2>
+<p class="n-lead">Big data is any data that is expensive to manage and hard to extract value from. Size is one reason for that, but not the only one.</p>
+<div class="n-two"><div class="n-txt">
+<p>That definition comes from Michael Franklin, who directed the Algorithms, Machines and People Lab (AMPLab) at the University of California, Berkeley. Notice what it leaves out: a number of terabytes. What counts as "big" depends on the tools you have. A file that defeats a laptop spreadsheet is easy work for a cluster of a hundred machines.</p>
+<p>The definition has two halves, and a good answer explains both.</p>
+<ul><li><b>Expensive to manage.</b> You need more disks, more machines, more network and more people to keep the data available and correct.</li><li><b>Hard to extract value from.</b> Raw data does not answer questions. It has to be collected, cleaned, combined and analysed first.</li></ul>
+<h3>Reading the scale</h3>
+<p>Sizes go up in steps of one thousand. After a megabyte comes a gigabyte, then tera, peta, exa, zetta and yotta. Each step is not "a bit more". If a megabyte were one second, a terabyte would be about eleven and a half days, and a petabyte almost 32 years.</p>
+<p>After yotta come two names that were added in 2022: <b>ronna</b> for 10²⁷ and <b>quetta</b> for 10³⁰. Before that, people used nicknames such as "brontobyte" for 10²⁷ bytes.</p>
+</div><dl class="n-words"><dt>Big data</dt><dd>data that is expensive to manage and hard to extract value from.</dd><dt>Petabyte (PB)</dt><dd>10¹⁵ bytes, or one thousand terabytes.</dd><dt>Exabyte (EB)</dt><dd>10¹⁸ bytes, or one thousand petabytes.</dd></dl></div>
+<div class="n-play"><h3>Climb the data scale</h3><p>Press a unit to see its size, an example, and how long it would take to count if one megabyte were one second.</p><div id="scale"></div></div>
+<div class="n-play"><h3>Put the units in order</h3><p>Press the units from smallest to largest.</p><div id="units"></div></div>
+<div class="n-sum"><h3>Summary of 1.1</h3><ul><li>Big data is expensive to manage and hard to extract value from (Michael Franklin).</li><li>Each unit is 1,000 times the one before: MB, GB, TB, PB, EB, ZB, YB.</li><li>After yotta come ronna (10²⁷) and quetta (10³⁰).</li></ul><details><summary>Recall: Why is "more than one terabyte" a poor definition of big data?</summary><p>It sets a fixed size, while tools keep improving. Franklin's definition is about cost and difficulty, so it still works when hardware changes.</p></details></div></section>
+
+<section class="n-sheet" id="s2" data-name="Analytics and uses" data-no="1.2"><h2><span>1.2</span>Big data analytics and where it is used</h2>
+<p class="n-lead">Analytics is the work of examining large data sets to find something useful in them. Ten everyday services already depend on it.</p>
+<div class="n-two"><div class="n-txt">
+<p><b>Big data analytics</b> is the process of examining large data sets to uncover hidden patterns, unknown correlations, market trends, customer preferences and other useful business information.</p>
+<p>Read that list as five kinds of finding. A <b>hidden pattern</b> is a regularity nobody was looking for. An <b>unknown correlation</b> is two things that move together. A <b>market trend</b> is a direction over time. A <b>customer preference</b> is what people choose when they are free to choose. Everything else that helps a decision falls under useful business information.</p>
+<h3>Data, analytics and value are different things</h3>
+<p>A shop's receipts are data. Discovering that people who buy nappies on Friday often buy snacks too is analytics. Moving the two shelves closer and selling more is value. Many projects stop after the first step.</p>
+</div><dl class="n-words"><dt>Analytics</dt><dd>examining data to find patterns, trends and preferences.</dd><dt>Correlation</dt><dd>two things that change together. It does not prove that one causes the other.</dd><dt>Re-targeting</dt><dd>showing an advert again to someone who already looked at the product.</dd></dl></div>
+<div class="n-play"><h3>Ten places you meet big data</h3><p>Press an application to see what data goes in and what comes out.</p><div id="apps"></div></div>
+<div class="n-play"><h3>What kind of finding is it?</h3><p>Sort each sentence under the kind of finding it describes.</p><div id="finds"></div></div>
+<div class="n-sum"><h3>Summary of 1.2</h3><ul><li>Analytics uncovers hidden patterns, unknown correlations, market trends, customer preferences and other useful business information.</li><li>The ten applications: internet search, digital advertisements, recommender systems, image recognition, speech recognition, gaming, price comparison websites, airline route planning, fraud and risk detection, and delivery logistics.</li><li>Data is the raw material, analytics is the work, and value is the result.</li></ul><details><summary>Recall: Define big data analytics and give four applications.</summary><p>It is the process of examining large data sets to uncover hidden patterns, unknown correlations, market trends, customer preferences and other useful business information. Four applications are recommender systems, fraud and risk detection, airline route planning and internet search.</p></details></div></section>
+
+<section class="n-sheet" id="s3" data-name="Hadoop&#x27;s growth" data-no="1.3"><h2><span>1.3</span>How the Hadoop ecosystem grew</h2>
+<p class="n-lead">Hadoop started in 2006 with two parts. Each year added tools around them, because storage and batch processing alone do not cover every job.</p>
+<div class="n-two"><div class="n-txt">
+<p>In 2006, core Hadoop was HDFS, which stores files across many machines, and MapReduce, which processes them. That was enough for large batch jobs, but it left gaps. The later tools make sense when you ask which gap each one filled.</p>
+</div><dl class="n-words"><dt>Ecosystem</dt><dd>the tools that work together around core Hadoop.</dd><dt>Core Hadoop</dt><dd>HDFS and MapReduce at first, with YARN added later.</dd><dt>Parquet</dt><dd>a file format that stores data column by column.</dd></dl></div>
+<table class="n-stack"><thead><tr><th>Gap</th><th>Tool that filled it</th></tr></thead><tbody>
+<tr><td class="name">"I need to read and write single rows quickly"</td><td>HBase</td></tr>
+<tr><td class="name">"My machines must agree on who is doing what"</td><td>ZooKeeper</td></tr>
+<tr><td class="name">"I know SQL, not Java"</td><td>Hive, then Impala</td></tr>
+<tr><td class="name">"I prefer a short script to a Java program"</td><td>Pig</td></tr>
+<tr><td class="name">"I want machine learning at scale"</td><td>Mahout, then Spark</td></tr>
+<tr><td class="name">"My data is still in a normal database"</td><td>Sqoop</td></tr>
+<tr><td class="name">"My data is a stream of logs"</td><td>Flume, then Kafka</td></tr>
+<tr><td class="name">"Ten jobs must run in the right order"</td><td>Oozie</td></tr>
+<tr><td class="name">"Other engines should share the cluster too"</td><td>YARN</td></tr>
+</tbody></table>
+<p>Some names on the timeline are supporting parts that you only need to recognise. <b>Whirr</b> helped start clusters in the cloud. <b>Avro</b> and <b>Parquet</b> are file formats: Avro stores rows, and Parquet stores columns. <b>Bigtop</b> packages and tests the whole set. <b>MRUnit</b> tested MapReduce code. <b>Impala</b> runs fast SQL. <b>Sentry</b> controlled who may read what.</p>
+<p>Not all of them are still alive. Whirr (2015), MRUnit (2016), Falcon (2019), Sentry (2020), Sqoop (2021) and Oozie (2025) have been retired by the Apache Software Foundation. The jobs they did still exist, so the ideas are worth knowing.</p>
+<div class="n-play"><h3>Build the ecosystem</h3><p>Move the slider through the years. Press any tool to see what it does.</p><div id="eco"></div></div>
+<div class="n-play"><h3>Which gap does it fill?</h3><p>Choose the tool for each problem.</p><div id="ecoq"></div></div>
+<div class="n-sum"><h3>Summary of 1.3</h3><ul><li>2006 core Hadoop; 2008 HBase and ZooKeeper; 2009 Hive, Pig and Mahout; 2010 Sqoop, Whirr and Avro.</li><li>2011 YARN, Flume, Bigtop, Oozie, MRUnit and HCatalog; 2012 Spark, Impala, Solr and Kafka; later Parquet and Sentry.</li><li>Each tool fills a gap that storage and batch processing left open.</li></ul><details><summary>Recall: What did Hadoop consist of in 2006, and what joined the core in 2011?</summary><p>HDFS and MapReduce. YARN joined in 2011 to manage the cluster's resources.</p></details></div></section>
+
+<section class="n-sheet" id="s4" data-name="The pipeline" data-no="1.4"><h2><span>1.4</span>From raw data to insight</h2>
+<p class="n-lead">Data moves through four stages: gather, store, manipulate, and insight. Its value stays untapped until the last one.</p>
+<div class="n-two"><div class="n-txt">
+<p>Data arrives from a variety of sources, and the central question is: how can we keep up? The pipeline is the answer.</p>
+<ol><li><b>Gather.</b> Data is collected from every source: medical scans, social media, news and journals, satellite images, e-commerce, TV and video, sensors and surveillance.</li><li><b>Store.</b> The collected data is correlated and kept together, so that records about the same thing can be matched.</li><li><b>Manipulate.</b> Servers analyse the stored data and make predictions.</li><li><b>Insight.</b> The result is something a person can act on: business intelligence, biodiversity trends, customer purchase habits, epidemic migration paths, falls prevention for the elderly, and extreme weather prediction. The business sees it as answers and a better return on investment.</li></ol>
+<h3>An example from start to end</h3>
+<p>A hospital wants fewer falls among older patients. It gathers readings from bed sensors, medicine records and nurse notes. It stores them together under one patient number. A model finds that most falls happen within an hour of a certain medicine. The insight is a new rule: check these patients after that dose. Without the last stage, the hospital only has a large and expensive archive.</p>
+</div><dl class="n-words"><dt>Correlate</dt><dd>match records from different sources that belong together.</dd><dt>Insight</dt><dd>a finding that somebody can act on.</dd><dt>Return on investment (ROI)</dt><dd>what you gain compared with what you spent.</dd></dl></div>
+<div class="n-play"><h3>Follow one piece of data</h3><p>Choose a source, then send it through the pipeline stage by stage.</p><div id="pipe"></div></div>
+<h3>Most of the growth is unstructured</h3>
+<p>A vendor chart from the same period estimated that stored data would grow from 80 exabytes in 2013 to 300 exabytes in 2015. Only 12% of the growth was structured data from databases. The other 88% was unstructured: documents, images, video and application files, most of it copied again for backup and archive.</p>
+<figure><div id="growth"></div><figcaption>Data growth estimate by ESG, shown by Oracle. Going from 80 to 300 exabytes in two years means growth of about 94% a year, so the total almost doubles each year.</figcaption></figure>
+<div class="n-play"><h3>Rebuild the pipeline</h3><p>Put the steps in the order that data goes through them.</p><div id="pipeo"></div></div>
+<div class="n-sum"><h3>Summary of 1.4</h3><ul><li>Gather, store and correlate, manipulate (analyse and predict), then insight.</li><li>Seven source types feed it, from medical scans to sensors.</li><li>About 88% of data growth is unstructured and 12% is structured.</li></ul><details><summary>Recall: At which stage does data become valuable, and why not earlier?</summary><p>At the insight stage. Before that, the data only costs money to collect and keep. Value appears when somebody can act on a finding.</p></details></div></section>
+
+<section class="n-sheet" id="s5" data-name="The V&#x27;s" data-no="1.5"><h2><span>1.5</span>The V's: how big data behaves</h2>
+<p class="n-lead">Volume, velocity, variety and veracity describe four separate difficulties. Data can be "big" because of any one of them.</p>
+<table class="n-stack"><thead><tr><th>V</th><th>Short label</th><th>What it means</th><th>What it breaks</th></tr></thead><tbody>
+<tr><td class="name"><b>Volume</b></td><td>Data at rest</td><td>Terabytes to exabytes of existing data to process</td><td>One machine cannot hold it or read it in time</td></tr>
+<tr><td class="name"><b>Velocity</b></td><td>Data in motion</td><td>Streaming data, with milliseconds to seconds to respond</td><td>Saving first and analysing tonight is too late</td></tr>
+<tr><td class="name"><b>Variety</b></td><td>Data in many forms</td><td>Structured, unstructured, text and multimedia</td><td>One table design cannot hold it all</td></tr>
+<tr><td class="name"><b>Veracity</b></td><td>Data in doubt</td><td>Uncertainty from inconsistency, incompleteness, ambiguity, latency, deception and model approximations</td><td>A precise answer can still be wrong</td></tr>
+<tr><td class="name"><b>Value</b></td><td>The goal</td><td>The worth you get out: hypothetical, correlations, events and statistical</td><td>Without it, the other four are only cost</td></tr>
+</tbody></table>
+<h3>The same company, four problems</h3>
+<p>Think of a ride-hailing app. Five years of trips is <b>volume</b>. Drivers' positions updating every few seconds is <b>velocity</b>. Trips, maps, voice calls and written complaints together are <b>variety</b>. A phone that reports a car in the middle of the sea is <b>veracity</b>. The company cares about all of this for one reason: shorter waits and more completed trips, which is <b>value</b>.</p>
+<figure><div id="vees"></div><figcaption>Each block is one piece of data. Choose a V to see how the same pieces behave.</figcaption></figure>
+<div class="n-play"><h3>Which V is the problem?</h3><p>Read each complaint and choose the V behind it.</p><div id="vsort"></div></div>
+<dl class="n-words bd-wide"><dt>Data at rest</dt><dd>data that is stored and waiting. This is volume.</dd><dt>Data in motion</dt><dd>data that is still arriving. This is velocity.</dd><dt>Latency</dt><dd>the delay between something happening and the data being ready.</dd></dl>
+<div class="n-sum"><h3>Summary of 1.5</h3><ul><li>Volume is data at rest, velocity is data in motion, variety is data in many forms, and veracity is data in doubt.</li><li>Value is the reason to deal with the others.</li><li>A small data set can still be hard because of its speed, mix or quality.</li></ul><details><summary>Recall: Six things make data "in doubt". Name four.</summary><p>Any four of inconsistency, incompleteness, ambiguity, latency, deception and model approximations.</p></details></div></section>
+
+<section class="n-sheet" id="s6" data-name="3 V&#x27;s to 6 V&#x27;s" data-no="1.6"><h2><span>1.6</span>From 3 V's to 6 V's</h2>
+<p class="n-lead">Different people added V's at different times. They are different ways to describe big data, not new versions that replace the old ones.</p>
+<table class="n-stack"><thead><tr><th>Model</th><th>From</th><th>V's</th><th>What it added</th></tr></thead><tbody>
+<tr><td class="name">3 V's</td><td>Douglas Laney</td><td>Volume, variety, velocity</td><td>The starting point</td></tr>
+<tr><td class="name">4 V's</td><td>IBM</td><td>The three above and veracity</td><td>Can we trust it?</td></tr>
+<tr><td class="name">5 V's</td><td>Yuri Demchenko</td><td>The four above and value</td><td>Is it worth it?</td></tr>
+<tr><td class="name">6 V's</td><td>Microsoft</td><td>IBM's four, variability and visibility</td><td>How complex is it, and can we see the whole picture?</td></tr>
+</tbody></table>
+<p><b>Variability</b> means how complex a data set is, judged by its number of variables. <b>Visibility</b> means having a full picture of the data in order to make an informed decision.</p>
+<p>Microsoft's six are volume, velocity, variety, veracity, variability and visibility. <b>Value</b> is not one of them. It belongs to Demchenko's five. The lists are compared in a <a href="https://arxiv.org/abs/1601.03115">2016 survey by Wu, Buyya and Ramamohanarao</a>.</p>
+<h3>Demchenko's five, in detail</h3>
+<table class="n-stack"><thead><tr><th>V</th><th>Points under it</th></tr></thead><tbody>
+<tr><td class="name"><b>Volume</b></td><td>Records or archives; tables, text and files; transactions</td></tr>
+<tr><td class="name"><b>Velocity</b></td><td>Stream data, processes, real time, batches</td></tr>
+<tr><td class="name"><b>Variety</b></td><td>Structured, semi-structured, unstructured, multi-factors</td></tr>
+<tr><td class="name"><b>Veracity</b></td><td>Trustworthiness, authenticity, origin, accountability</td></tr>
+<tr><td class="name"><b>Value</b></td><td>Hypothetical, correlations, events, statistical</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Add the V's one model at a time</h3><p>Guess what comes next, then press the model to check.</p><div id="vevo"></div></div>
+<div class="n-play"><h3>Whose point is it?</h3><p>Place each point under the right V in Demchenko's model.</p><div id="demo"></div></div>
+<div class="n-sum"><h3>Summary of 1.6</h3><ul><li>Laney: volume, variety, velocity. IBM adds veracity. Demchenko adds value. Microsoft adds variability and visibility to IBM's four.</li><li>The models are different views. A later one does not cancel an earlier one.</li><li>Veracity covers trustworthiness, authenticity, origin and accountability.</li></ul><details><summary>Recall: Which V is in Demchenko's model but not in IBM's?</summary><p>Value.</p></details></div></section>
+
+<section class="n-sheet" id="s7" data-name="Analytics stack" data-no="1.7"><h2><span>1.7</span>The analytics stack</h2>
+<p class="n-lead">Five layers sit on top of each other, from machines at the bottom to finished solutions at the top. The two middle layers each split into stream and stored data.</p>
+<p>Read the stack from the bottom up. Each layer uses the one below it.</p>
+<table class="n-stack"><thead><tr><th>Layer</th><th>Name</th><th>What it holds</th><th>Examples</th></tr></thead><tbody>
+<tr><td class="name">5</td><td>Analytics solutions</td><td>Specific solutions</td><td>Finance, health, social media, IoT</td></tr>
+<tr><td class="name">4</td><td>Analytics tools</td><td>Techniques and functions</td><td>Advanced statistics, machine learning, text processing</td></tr>
+<tr><td class="name">3</td><td>Analytics platforms</td><td>Stream analytics; stored data analytics</td><td>Drools Fusion, Esper, Event Swarm, InfoSphere Streams, Azure Stream Analytics; Elasticsearch, Pentaho</td></tr>
+<tr><td class="name">2</td><td>Big data platforms</td><td>Stream processing; stored data processing</td><td>Storm, Kafka, Flume, ActiveMQ, AWS Kinesis, Microsoft Azure; Hadoop, Spark</td></tr>
+<tr><td class="name">1</td><td>Infrastructure platforms</td><td>Cloud; enterprise distributed systems; others</td><td>Azure, Amazon; IBM, Oracle, Tibco</td></tr>
+</tbody></table>
+<h3>Processing or analytics?</h3>
+<p>Layers 2 and 3 are easy to confuse. <b>Layer 2 moves and stores</b> the data and runs the computation. <b>Layer 3 asks questions</b> of it. Kafka carries a stream of card payments. Esper watches that stream and raises an alert when one card is used in two countries within a minute.</p>
+<h3>Stream or stored?</h3>
+<p><b>Stream</b> means the data is in motion, which is velocity. <b>Stored</b> means it is at rest, which is volume. Have one example ready for each half: Storm against Hadoop in layer 2, and Esper against Pentaho in layer 3.</p>
+<div class="n-play"><h3>Take the stack apart</h3><p>Press any block to see what belongs there.</p><div id="stack"></div></div>
+<div class="n-play"><h3>Put it on the right layer</h3><p>Each item belongs to one of the five layers.</p><div id="stackq"></div></div>
+<div class="n-sum"><h3>Summary of 1.7</h3><ul><li>From bottom to top: infrastructure platforms, big data platforms, analytics platforms, analytics tools, analytics solutions.</li><li>Layers 2 and 3 each have a stream half and a stored half.</li><li>Layer 2 handles data. Layer 3 asks questions of it.</li></ul><details><summary>Recall: Place Hadoop, Esper, machine learning and Amazon in the stack.</summary><p>Hadoop is in layer 2 (stored data processing), Esper in layer 3 (stream analytics), machine learning in layer 4, and Amazon's cloud in layer 1.</p></details></div></section>
+
+<section class="n-sheet" id="s8" data-name="Key terms, NoSQL" data-no="1.8"><h2><span>1.8</span>The terms you must be able to define</h2>
+<p class="n-lead">Six terms come up in every later chapter. NoSQL needs the most care, because its name misleads people.</p>
+<table class="n-stack"><thead><tr><th>Group</th><th>What belongs to it</th></tr></thead><tbody>
+<tr><td class="name">Terminology</td><td>Big data technologies, datasets, machine learning, NoSQL, cloud computing</td></tr>
+<tr><td class="name">Frameworks</td><td>Hadoop, Spark, Storm, Flume</td></tr>
+<tr><td class="name">Programming languages</td><td>R, Python, Java, Scala, Julia</td></tr>
+</tbody></table>
+<p>"Big data technologies" is the umbrella for everything else in the table: the tools used to store, process and analyse data that ordinary tools cannot handle.</p>
+<ul><li><b>Data science</b> is an emerging area of work concerned with the collection, preparation, analysis, visualization, management and preservation of large collections of information.</li><li><b>Machine learning</b> is a type of artificial intelligence that gives computers the ability to learn without being explicitly programmed. Nobody writes the rule "this is spam". The computer finds the rule from thousands of examples.</li><li>A <b>dataset</b> is a collection of related data in which every member shares the same set of attributes. Examples are tweets stored in a flat file, image files in a directory, rows from a database table saved as CSV, and historical weather observations stored as XML files.</li><li><b>Cloud computing</b> uses a network of remote servers hosted on the internet to store, manage and process data, instead of a local server or a personal computer.</li><li><b>Hadoop</b> is an open-source collection of software for computing on massive amounts of data. It stores data in multiple locations and processes it with MapReduce.</li><li>A <b>NoSQL database</b> stores and retrieves data that is modelled in ways other than the tables of a relational database.</li></ul>
+<div class="n-play"><h3>Definition match</h3><p>Read the description and choose the term.</p><div id="terms"></div></div>
+<h3>What makes a database NoSQL</h3>
+<ul><li><b>Non-relational.</b> Data is not kept in related tables.</li><li><b>No schema needed.</b> Two records can have different fields.</li><li><b>Replicated and partitioned.</b> Copies sit on several nodes, so a failed node is easily replaced and there is no single point of failure.</li><li><b>Horizontally scalable.</b> To grow, you add machines.</li><li><b>Cheap and easy to implement.</b> Most are open source.</li><li><b>Fast key-value access.</b> Give the key, get the value.</li></ul>
+<table class="n-stack"><thead><tr><th></th><th>Relational database</th><th>NoSQL database</th></tr></thead><tbody>
+<tr><td class="name">Shape of data</td><td>Tables with fixed columns</td><td>Key-value pairs, documents, wide columns or graphs</td></tr>
+<tr><td class="name">Schema</td><td>Decided before you store anything</td><td>Not required</td></tr>
+<tr><td class="name">Usual way to grow</td><td>Scale up: buy a bigger machine</td><td>Scale out: add more machines</td></tr>
+<tr><td class="name">If one machine fails</td><td>The database may stop</td><td>Another node has a copy</td></tr>
+<tr><td class="name">Best at</td><td>Transactions, and joins across tables</td><td>Very large or changing data, and quick lookups by key</td></tr>
+</tbody></table>
+<p>Names to recognise: Redis, HBase, Cassandra, MongoDB, Riak, CouchDB, Tokyo Cabinet, Scalaris, Project Voldemort, Membase, and Neo4j, which is a graph database.</p>
+<div class="n-play"><h3>Scale it, then break it</h3><p>Twelve keys are spread over the nodes, and each key has two copies. Add load, then fail some nodes. Before you press, guess how many failures the data can survive.</p><div id="nosql"></div></div>
+<div class="n-sum"><h3>Summary of 1.8</h3><ul><li>Hadoop, Spark, Storm and Flume are frameworks. R, Python, Java, Scala and Julia are languages.</li><li>NoSQL means stored in ways other than relational tables. It does not mean "no queries".</li><li>Partitioning spreads the load. Replication survives failures. Together they remove the single point of failure.</li></ul><details><summary>Recall: What is the difference between scaling up and scaling out?</summary><p>Scaling up replaces a machine with a bigger one, and stops when no bigger machine exists. Scaling out adds more ordinary machines and shares the data between them.</p></details></div></section>
+
+<section class="n-sheet" id="s9" data-name="V&#x27;s to M&#x27;s" data-no="1.9"><h2><span>1.9</span>From V's to M's: does it make money?</h2>
+<p class="n-lead">Big data has to pay for itself. Many organisations remember the V's and forget the four M's: Make Me More Money.</p>
+<div class="n-two"><div class="n-txt">
+<p>The usual story goes like this. An organisation sees its competitors using big data and follows them. It then struggles with the maintenance. Hidden costs and processes appear, and these either slow the organisation down or split it into <b>silos</b>, where each department keeps its own data and tools. By then, few people remember what the project was meant to improve.</p>
+<p>The four M's bring the question back: how will this make more money? A useful answer names a benefit, the data that supports it, and the way it earns.</p>
+</div><dl class="n-words"><dt>Four M's</dt><dd>Make Me More Money.</dd><dt>Silo</dt><dd>a department whose data and tools are cut off from the others.</dd><dt>Monetize</dt><dd>earn money from something, here from data.</dd><dt>Benchmarking</dt><dd>comparing your results with those of others.</dd></dl></div>
+<figure><div id="trend1"></div><figcaption>What companies gain: top benefits that drive the use of data analytics (Chicago Analytics Group, 2019).</figcaption></figure>
+<figure><div id="trend2"></div><figcaption>Where they invest: data that companies plan to spend more on analysing (BI Survey, 2019).</figcaption></figure>
+<figure><div id="trend3"></div><figcaption>How they earn: ways companies plan to make money from their data (BARC, April 2019).</figcaption></figure>
+<h3>What the three charts say together</h3>
+<p>Companies value <b>speed</b> first: faster innovation cycles lead at 25%, ahead of business efficiencies at 17%, more effective research and development at 13%, and product or service at 12%. They put new money into <b>unstructured data</b>: social media at 50% and documents at 44%, well ahead of system logs at 25%. The most common plan for earning is a <b>digital platform</b> at 38%, then selling analysis results at 26% and benchmarking data at 25%.</p>
+<h3>Three questions to be ready for</h3>
+<ul><li><b>What exactly is big data?</b> Start with Franklin's definition, then use the V's to explain why such data is expensive and hard to use.</li><li><b>What are the biggest challenges?</b> Collecting the right data, combining several outside sources (variety), trusting it (veracity), maintenance, hidden costs and silos.</li><li><b>How does analysis increase revenue?</b> It finds patterns, trends and preferences, which lead to better targeting, faster innovation and lower costs. Data can also be sold through a platform, as analysis results or as benchmarks.</li></ul>
+<div class="n-play"><h3>Guess the numbers first</h3><p>Set the slider to your guess, then compare it with the survey.</p><div id="guess"></div></div>
+<div class="n-sum"><h3>Summary of 1.9</h3><ul><li>Following competitors without a goal leads to hidden costs, slow processes and silos.</li><li>The four M's: Make Me More Money.</li><li>Top benefit: faster innovation cycles (25%). Top investment: social media data (50%). Top way to earn: a digital platform (38%).</li></ul><details><summary>Recall: Why do some organisations end up worse off after adopting big data?</summary><p>They copy competitors without a clear goal, struggle with maintenance, and meet hidden costs and processes that slow them down or split them into silos.</p></details></div></section>
+
+<section class="n-sheet" id="s10" data-name="Easy to mix up" data-no="1.10"><h2><span>1.10</span>Easy to mix up</h2>
+<p class="n-lead">These mistakes cost marks. Say why each one is wrong before you open it.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">Volume or velocity</td><td>Data at rest</td><td>Data in motion</td><td>Is it stored, or still arriving?</td></tr>
+<tr><td class="name">Variety or veracity</td><td>Many forms</td><td>In doubt</td><td>Hard to fit together, or hard to trust?</td></tr>
+<tr><td class="name">Big data platform or analytics platform</td><td>Moves, stores and processes (layer 2)</td><td>Asks questions (layer 3)</td><td>Does it carry data or interpret it?</td></tr>
+<tr><td class="name">Scale up or scale out</td><td>A bigger machine</td><td>More machines</td><td>Does the number of machines change?</td></tr>
+<tr><td class="name">Partitioning or replication</td><td>Different data on each node</td><td>The same data on several nodes</td><td>For speed, or for safety?</td></tr>
+<tr><td class="name">Data science or machine learning</td><td>The whole area of work with data</td><td>One technique inside it</td><td>Whole job or single tool?</td></tr>
+</tbody></table>
+<h3>Common beliefs that are wrong</h3>
+<ul><li><b>"Big data just means a lot of data."</b> Volume is only one V. Data is big when it is expensive to manage and hard to extract value from. Speed, mix and doubt can cause that without a huge size.</li><li><b>"Each new V model replaced the one before it."</b> The models come from different people: Laney, IBM, Demchenko and Microsoft. They are different views, so know who added which V.</li><li><b>"Hadoop and big data mean the same thing."</b> Hadoop is one framework. In the stack it sits in the stored half of layer 2, beside stream platforms such as Storm and Kafka, with three more layers above.</li><li><b>"NoSQL means you can't use SQL."</b> It means the data is not modelled as relational tables. It says nothing about the query language, and Chapter 3 shows Hive putting a SQL-like language on top of Hadoop.</li><li><b>"Most new data is neatly structured."</b> The opposite is true. About 88% of the growth is unstructured.</li></ul>
+<div class="n-play"><h3>Check yourself</h3><p>Eight questions from the whole chapter.</p><div id="check"></div></div>
+<div class="n-sum"><h3>Summary of 1.10</h3><ul><li>Ask one short question to separate each pair.</li><li>Big data is not only size, Hadoop is not all of big data, and NoSQL is not "no SQL".</li></ul><details><summary>Recall: A database keeps the same record on three nodes. Is that partitioning or replication?</summary><p>Replication. Partitioning would put different records on different nodes.</p></details></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 1 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to remember</th><th>Example to quote</th></tr></thead><tbody>
+<tr><td class="name">1.1 Size and meaning</td><td>Expensive to manage, hard to extract value from. Units rise by 1,000</td><td>CERN's Large Hadron Collider produces about 1 PB per second</td></tr>
+<tr><td class="name">1.2 Analytics and uses</td><td>Finds patterns, correlations, trends and preferences</td><td>Recommender systems, fraud detection</td></tr>
+<tr><td class="name">1.3 Hadoop's growth</td><td>Two parts in 2006, then a tool for each gap</td><td>Hive for people who know SQL</td></tr>
+<tr><td class="name">1.4 The pipeline</td><td>Gather, store, manipulate, insight</td><td>Falls prevention for the elderly</td></tr>
+<tr><td class="name">1.5 The V's</td><td>At rest, in motion, in many forms, in doubt</td><td>Ride-hailing app: trips, positions, complaints, bad GPS</td></tr>
+<tr><td class="name">1.6 3 V's to 6 V's</td><td>Laney 3, IBM adds veracity, Demchenko adds value, Microsoft adds variability and visibility to IBM's four</td><td>Veracity: trustworthiness, authenticity, origin, accountability</td></tr>
+<tr><td class="name">1.7 Analytics stack</td><td>Five layers, with stream and stored halves in 2 and 3</td><td>Storm or Hadoop; Esper or Pentaho</td></tr>
+<tr><td class="name">1.8 Key terms, NoSQL</td><td>Not relational tables; replicated, partitioned, scales out</td><td>Redis, Cassandra, MongoDB, Neo4j</td></tr>
+<tr><td class="name">1.9 V's to M's</td><td>Make Me More Money</td><td>Faster innovation cycles, 25%</td></tr>
+<tr><td class="name">1.10 Easy to mix up</td><td>One question separates each pair</td><td>Partitioning is for speed, replication for safety</td></tr>
+</tbody></table>
+<h3>Can you do this?</h3>
+<ul class="n-check"><li>Define big data and explain both halves of the definition.</li><li>Give ten applications of big data analytics.</li><li>Name who proposed 3, 4, 5 and 6 V's and what each one added.</li><li>Draw the five layers of the analytics stack with two examples on each.</li><li>List six characteristics of NoSQL databases.</li><li>Argue, with one number, why a company should or should not start a big data project.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>What exactly is big data? (4 to 5 marks)</summary><p>Give Franklin's definition. Explain volume, velocity and variety. Name a few sources. End with value: gathered, stored and manipulated data becomes insight.</p></details>
+<details><summary>Explain the evolution from 3 V's to 6 V's. (6 to 8 marks)</summary><p>Take one model at a time: who proposed it, what it added, and what the new V means. Add Demchenko's points under each V.</p></details>
+<details><summary>Describe the five layers of the analytics stack with examples. (10 marks)</summary><p>Draw it from the bottom up. One mark for each layer's name and one for its examples. Show the stream and stored halves.</p></details>
+<details><summary>List and explain the characteristics of NoSQL databases. (5 to 6 marks)</summary><p>Non-relational, no schema, replicated and partitioned, horizontally scalable, cheap and easy, fast key-value access. Give a reason for each.</p></details>
+<details><summary>What are the biggest challenges of big data? (5 to 6 marks)</summary><p>Use the V's for the technical challenges, then add cost, maintenance and silos.</p></details>
+<p><a class="n-btn bd-link" href="../practice/">Glossary, flashcards, quiz and timed exam</a></p>
+<h3>Sources</h3>
+<p>Course topics: WIH3003 Big Data Applications and Analytics, overview. Hurwitz, Nugent, Halper and Kaufman, <i>Big Data For Dummies</i>. White, <i>Hadoop: The Definitive Guide</i>. <i>Big Data Fundamentals</i>. Further reading: <a href="https://www.sciencedirect.com/science/article/pii/S0306437914001288">ScienceDirect S0306437914001288</a> and bigdata.andreamostosi.name. Applications list: analyticsvidhya.com, 2015. V models: <a href="https://arxiv.org/abs/1601.03115">Wu, Buyya and Ramamohanarao, 2016</a>. Retired projects: <a href="https://attic.apache.org/projects.html">Apache Attic</a>. The hospital, shop and ride-hailing examples are invented to explain the ideas.</p></section>
+
+{{NEXT}}
+</main></div></div>

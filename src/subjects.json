@@ -10,31 +10,137 @@
    "#F5B83D",
    "#4FD1C5"
   ],
-  "blurb": "Big Data concepts, Hadoop (HDFS, MapReduce, YARN) and Hive, with 3D labs, HiveQL practice, a 176-question test drill and timed exams.",
-  "chapters": [
-   "Big Data overview",
-   "Hadoop",
-   "Hive"
-  ],
-  "vendor": [
-   "three"
-  ],
-  "description": "Interactive revision for WIH3003 Big Data Applications and Analytics: Big Data, Hadoop, HDFS, MapReduce, YARN and Hive labs, HiveQL practice, spaced-repetition flashcards, quizzes and timed exams. Works offline.",
+  "blurb": "What makes data big, how Hadoop stores and processes it (HDFS, MapReduce, YARN), and how Hive queries it, with full notes, labs in every chapter, HiveQL practice, a 176-question test drill and timed exams.",
+  "extra": "HiveQL practice",
+  "drill": true,
+  "description": "Interactive notes for WIH3003 Big Data Applications and Analytics: the V's of big data, the analytics stack, Hadoop, HDFS, MapReduce and YARN labs, Hive partitions and buckets, and HiveQL practice. With flashcards, a quiz, a test drill and timed exams. Works offline.",
   "shortcuts": [
    [
     "Big Data flashcards",
-    "#glossary"
+    "practice/#cards"
    ],
    [
     "Big Data quiz and exam",
-    "#quiz"
+    "practice/#quiz"
    ],
    [
     "HiveQL practice",
-    "#hql-lab"
+    "chapter-3/#s10"
    ]
   ],
-  "drill": true
+  "kind": "notes",
+  "kit": "big",
+  "pages": [
+   {
+    "dir": "chapter-1",
+    "ch": 1,
+    "name": "Big data, the overview",
+    "title": "Big data, the overview",
+    "about": "What makes data big, where it comes from, and the layers of tools that turn it into decisions.",
+    "css": [
+     "../common/big-data.css"
+    ],
+    "scripts": [
+     "../common/big-data.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-2",
+    "ch": 2,
+    "name": "Hadoop",
+    "title": "Hadoop, basic concepts",
+    "about": "How many ordinary machines store and process one huge data set: HDFS, MapReduce and YARN.",
+    "css": [
+     "../common/big-data.css"
+    ],
+    "scripts": [
+     "../common/big-data.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-3",
+    "ch": 3,
+    "name": "Hive",
+    "title": "Introduction to Hive",
+    "about": "How Hive turns a query into jobs, and why partitions and buckets make it faster.",
+    "css": [
+     "../common/big-data.css"
+    ],
+    "scripts": [
+     "../common/big-data.js",
+     "chapter.js",
+     "hiveql.js"
+    ]
+   },
+   {
+    "dir": "practice",
+    "name": "Practice",
+    "title": "Big Data practice",
+    "about": "Flashcards, a quiz, a timed exam, the test drill, written questions and the glossary.",
+    "css": [
+     "../common/big-data.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/big-data.js",
+     "data.js",
+     "practice.js"
+    ]
+   }
+  ],
+  "old": {
+   "ch1": "chapter-1/",
+   "ch2": "chapter-2/",
+   "ch3": "chapter-3/",
+   "practice": "practice/",
+   "glossary": "practice/#cards",
+   "quiz": "practice/#quiz",
+   "exam-box": "practice/#exam",
+   "gaps": "practice/",
+   "cmap": "practice/#map",
+   "drill": "practice/#drill",
+   "dr-mcq": "practice/#drill",
+   "dr-desc": "practice/#written",
+   "dr-facts": "practice/#facts",
+   "mr-lab": "chapter-2/#s6",
+   "hdfs-lab": "chapter-2/#s9",
+   "hdfs-write": "chapter-2/#s10",
+   "hive-arch": "chapter-3/#s3",
+   "part-lab": "chapter-3/",
+   "bucket-lab": "chapter-3/#s7",
+   "hql-lab": "chapter-3/#s10",
+   "t-1-1": "chapter-1/#s1",
+   "t-1-2": "chapter-1/#s2",
+   "t-1-3": "chapter-1/#s3",
+   "t-1-4": "chapter-1/#s4",
+   "t-1-5": "chapter-1/#s5",
+   "t-1-6": "chapter-1/#s6",
+   "t-1-7": "chapter-1/#s7",
+   "t-1-8": "chapter-1/#s8",
+   "t-1-9": "chapter-1/#s9",
+   "t-1-10": "chapter-1/#s10",
+   "t-2-1": "chapter-2/#s1",
+   "t-2-2": "chapter-2/#s2",
+   "t-2-3": "chapter-2/#s3",
+   "t-2-4": "chapter-2/#s4",
+   "t-2-5": "chapter-2/#s5",
+   "t-2-7": "chapter-2/#s7",
+   "t-2-8": "chapter-2/#s8",
+   "t-2-11": "chapter-2/#s11",
+   "t-2-12": "chapter-2/#s12",
+   "t-2-13": "chapter-2/#s13",
+   "t-3-1": "chapter-3/#s1",
+   "t-3-2": "chapter-3/#s2",
+   "t-3-4": "chapter-3/#s4",
+   "t-3-5": "chapter-3/#s5",
+   "t-3-6": "chapter-3/#s6",
+   "t-3-8": "chapter-3/#s8",
+   "t-3-9": "chapter-3/#s9",
+   "t-3-11": "chapter-3/#s11"
+  },
+  "find": "heartbeat, partition or veracity"
  },
  {
   "id": "data-viz",
