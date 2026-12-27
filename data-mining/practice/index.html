@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-subject="mine" data-ch="practice">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("nl2-mode")==="dim")document.documentElement.dataset.mode="dim"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice for Data Mining: notewithliqi</title>
+<meta name="description" content="Flashcards, a quiz, a timed exam and the glossary.">
+<meta name="theme-color" content="#fdfcfe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Practice for Data Mining · notewithliqi">
+<meta property="og:description" content="Flashcards, a quiz, a timed exam and the glossary.">
+<link rel="icon" href="../../icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="notewithliqi">
+<link rel="preload" href="../../vendor/three-r128.min.js" as="script">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,500;7..72,600&amp;display=swap">
+<link rel="stylesheet" href="../../shared/notes/notes.css">
+<link rel="stylesheet" href="../../shared/notes/site.css">
+<link rel="stylesheet" href="../common/labs.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="s-skip" href="#main">Skip to the notes</a>
+<noscript><p style="padding:16px">The notes below work without JavaScript. The pictures, games and quizzes need it.</p></noscript>
+<header class="n-top"><div><a class="s-brand" href="../../" title="All subjects"><strong>notewithliqi</strong></a><span class="where"><a href="../../data-mining/">Data Mining</a></span><nav class="l-pages" aria-label="Data Mining and Data Warehousing practice pages"><a href="../practice/" aria-current="page">Practice</a><a href="../midterm/">Midterm</a><a href="../situations/">Situations</a><a href="../coding/">Coding</a><a href="../calculations/">Calculations</a></nav><span class="s-off" hidden>Offline</span><button class="n-btn s-find" type="button" title="Ctrl+K"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Find a topic</button><span id="n-tools"></span></div></header>
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Practice page</p><h1>Remember it, then test it</h1><p>Flashcards help you learn the terms. The quiz explains each answer. The timed exam shows which chapter needs work.</p><p>A card you know climbs a step and comes back later. A card you miss starts again on step 1.</p></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections on this page"></nav></aside><main id="main" class="n-main">
+
+<section class="n-sheet" id="cards" data-name="Flashcards"><h2>Flashcards that come back at the right time</h2>
+<p class="n-lead">Say the meaning in your own words first. Then turn the card and be honest about whether you knew it.</p>
+<div class="n-pick" id="fc-f" role="group" aria-label="Cards from which chapter"></div>
+<div class="fcs"><aside><div id="fc-tower"></div><div class="fc-stats" id="fc-stats"></div></aside>
+<div class="fc-main"><p class="fc-only" id="fc-only" hidden><span></span> <button class="n-btn" type="button" id="fc-clear">Back to all cards</button></p>
+<div id="fc-play"><button type="button" class="fc" id="fc-card" aria-expanded="false" aria-describedby="fc-keys"><span class="in"><span class="face"><small id="fc-ch"></small><b id="fc-term"></b><em>Press to turn the card</em></span><span class="face back"><small id="fc-back-t"></small><span id="fc-def" aria-live="polite"></span><em>Did you remember it?</em></span></span></button>
+<div class="l-row"><button class="n-btn" type="button" id="fc-again" disabled>Again</button><button class="n-btn main" type="button" id="fc-good" disabled>Got it</button><button class="n-btn skip" type="button" id="fc-skip">Skip</button></div>
+<p class="l-sub" id="fc-keys"><span id="fc-left"></span> With a keyboard: Space turns the card, 1 is Again, 2 is Got it.</p></div>
+<div class="fc-done" id="fc-done" hidden></div>
+<p class="fc-say" id="fc-say" aria-live="polite"></p>
+<ol class="shelf" id="fc-shelf" aria-label="Cards in each box"></ol>
+<label class="l-chk"><input type="checkbox" id="fc-all"> Include cards that aren’t due yet</label></div></div>
+<p class="l-sub sec-note">Your boxes are saved in this browser, on this device only.</p></section>
+
+<section class="n-sheet" id="quiz" data-name="Quiz"><h2>Quiz: twenty questions, explained one by one</h2>
+<p class="n-lead">Every set is drawn at random and the answers are shuffled, so you can’t learn the positions by heart. The number beside each chapter shows how many questions it has.</p>
+<div class="n-pick" id="quiz-f" role="group" aria-label="Questions from which chapter"></div>
+<div class="qbox" id="quiz-box"></div></section>
+
+<section class="n-sheet" id="exam" data-name="Timed exam"><h2>Timed exam: no help until the end</h2>
+<p class="n-lead">Choose the chapters. You get the same number of questions from each one. You can move back and forward and change your answers. After you submit, you see a score for each chapter.</p>
+<div class="qbox" id="exam-box"></div></section>
+
+<section class="n-sheet" id="glossary" data-name="Glossary"><h2>Glossary</h2>
+<p class="n-lead">Look up any term, or hide the meanings and test yourself down the list.</p>
+<div class="g-bar"><label>Search the terms <input type="text" id="gloss-q" placeholder="star schema, lift, MCAR" autocomplete="off"></label><div class="n-pick" id="gloss-f" role="group" aria-label="Terms from which chapter"></div></div>
+<div class="g-bar two"><label class="l-chk"><input type="checkbox" id="gloss-hide"> Hide the meanings until I ask</label><button class="n-btn" type="button" id="gloss-cards"></button><span class="l-sub" id="gloss-n" aria-live="polite"></span></div>
+<dl class="gloss" id="gloss"></dl><p id="gloss-empty" hidden>No terms match. Try a shorter word.</p></section>
+
+<section class="n-sheet" id="tricky" data-name="True or not quite"><h2>True or not quite?</h2>
+<p class="n-lead">These are details that are easy to remember wrongly. Decide first, then read why.</p>
+<div class="n-pick" id="tf-f" role="group" aria-label="Statements from which chapter"></div>
+<div id="tf"></div>
+<div class="l-row tf-end"><span id="tf-score" aria-live="polite"></span><button class="n-btn" type="button" id="tf-all">Show the rest of the answers</button><button class="n-btn" type="button" id="tf-reset">Start again</button></div></section>
+
+<section class="n-sheet" id="method" data-name="Which one to use"><h2>Which one should you use today?</h2>
+<p class="n-lead">They all ask you to pull an answer out of your memory. That is what makes it stick, much more than reading the notes again.</p>
+<table class="n-stack"><thead><tr><th>Activity</th><th>Best for</th><th>What you get back</th><th>When</th></tr></thead><tbody>
+<tr><td class="name">Flashcards</td><td>Terms, names and definitions</td><td>A date when each card returns</td><td>A few minutes on most days</td></tr>
+<tr><td class="name">Quiz</td><td>Checking that you understood a chapter</td><td>An explanation after each answer</td><td>Right after you study the chapter</td></tr>
+<tr><td class="name">Timed exam</td><td>Pace, and choosing what to revise next</td><td>A score for each chapter, only at the end</td><td>Once the quiz feels comfortable</td></tr>
+<tr><td class="name"><a href="../coding/">Coding</a> and <a href="../calculations/">calculations</a></td><td>Doing it, not only knowing it</td><td>A check of your code or your number</td><td>When you can explain a method but haven’t used it</td></tr>
+</tbody></table>
+<h3 class="when-h">One card you always get right needs five looks in 27 days</h3><div id="f-when"></div>
+<p class="l-sub">Miss it once, and it goes back to box 1. The gaps then start again from the beginning.</p>
+<div class="n-sum"><h3>This page in five lines</h3><ul><li>Answer before you look. A wrong guess still helps you remember the right answer.</li><li>Do the cards that are due first, then add new ones.</li><li>Use “Again” freely. It costs one minute now and saves a mark later.</li><li>After a quiz, practise only the ones you missed.</li><li>After an exam, start with the weakest chapter.</li></ul><details><summary>Recall: why does a card in box 5 wait 16 days?</summary><p>You have remembered it several times in a row. Recalling it just before you would forget strengthens it most, and the time you save goes to harder cards.</p></details></div></section>
+
+<nav class="s-next" aria-label="More pages"><a class="back" href="../chapter-7/"><small>Previous</small><b>Chapter 7: Handling missing data</b></a><a class="fwd" href="../midterm/"><small>Next</small><b>Midterm</b></a></nav>
+</main></div></div>
+<script>window.NLSITE={"id": "data-mining", "title": "Data Mining and Data Warehousing", "prefix": "dmw-", "kit": "mine", "index": "", "cards": 204, "find": "star schema, lift or MCAR", "old": {"ch1": "chapter-1/", "ch2": "chapter-2/", "ch3": "chapter-3/", "ch4": "chapter-4/", "ch5": "chapter-5/", "ch6": "chapter-6/", "ch7": "chapter-7/", "practice": "practice/", "glossary": "practice/#cards", "quiz": "practice/#quiz", "quiz-box": "practice/#quiz", "exam-box": "practice/#exam", "gaps": "practice/#tricky", "drill": "midterm/", "dr-mcq": "midterm/#mcq", "dr-desc": "midterm/#written", "dr-facts": "midterm/#facts", "scenario": "situations/#stories", "sc-art": "situations/#stories", "code": "coding/", "code-art": "coding/#code", "gym": "calculations/", "gym-box": "calculations/#gym", "gym-sheet": "calculations/#sheet", "dw-def": "chapter-1/#dw-def", "dw-hist": "chapter-1/#dw-hist", "dw-why": "chapter-1/#dw-why", "dw-fail": "chapter-1/#dw-fail", "dw-bi": "chapter-1/#dw-bi", "dw-vs": "chapter-1/#dw-vs", "dw-lake": "chapter-1/#dw-lake", "dw-future": "chapter-1/#dw-future", "pd-phases": "chapter-2/#pd-phases", "pd-req": "chapter-2/#pd-req", "pd-plan": "chapter-2/#pd-plan", "pd-source": "chapter-2/#pd-source", "pd-model": "chapter-2/#pd-model", "pd-etl": "chapter-2/#pd-etl", "pd-arch": "chapter-2/#pd-arch", "pd-sec": "chapter-2/#pd-sec", "pd-proto": "chapter-2/#pd-proto", "pd-api": "chapter-2/#pd-api", "ar-layers": "chapter-3/#ar-layers", "ar-why": "chapter-3/#ar-why", "ar-flow": "chapter-3/#ar-flow", "ar-infra": "chapter-3/#ar-infra", "ar-star": "chapter-3/#ar-star", "ar-draw": "chapter-3/#ar-draw", "ar-lakehouse": "chapter-3/#ar-lakehouse", "ar-talend": "chapter-3/#ar-talend", "dm-what": "chapter-4/#dm-what", "dm-types": "chapter-4/#dm-types", "dm-hist": "chapter-4/#dm-hist", "dm-vsdb": "chapter-4/#dm-vsdb", "dm-kdd": "chapter-4/#dm-kdd", "dm-class": "chapter-4/#dm-class", "dm-cluster": "chapter-4/#dm-cluster", "dm-assoc": "chapter-4/#dm-assoc", "dm-more": "chapter-4/#dm-more", "dm-dbtech": "chapter-4/#dm-dbtech", "dm-apps": "chapter-4/#dm-apps", "se-intro": "chapter-5/#se-intro", "se-sample": "chapter-5/#se-sample", "se-explore": "chapter-5/#se-explore", "se-modify": "chapter-5/#se-modify", "se-model": "chapter-5/#se-model", "se-assess": "chapter-5/#se-assess", "dq-dims": "chapter-6/#dq-dims", "dq-why": "chapter-6/#dq-why", "dq-chal": "chapter-6/#dq-chal", "dq-gx": "chapter-6/#dq-gx", "dq-life": "chapter-6/#dq-life", "dq-clean": "chapter-6/#dq-clean", "dq-etl": "chapter-6/#dq-etl", "dq-ops": "chapter-6/#dq-ops", "dq-gov": "chapter-6/#dq-gov", "md-what": "chapter-7/#md-what", "md-mech": "chapter-7/#md-mech", "md-viz": "chapter-7/#md-viz", "md-impute": ["chapter-7/#md-impute", "chapter-7/#md-simple", "chapter-7/#md-judge", "chapter-7/#md-dw"]}, "pages": [{"d": "chapter-1", "ch": 1, "name": "Introduction to data warehousing", "about": "What a warehouse is, how it differs from a database, lakes and lakehouses, and why projects fail.", "s": [["dw-def", "1.1", "What it is"], ["dw-hist", "1.2", "History"], ["dw-why", "1.3", "Why it matters"], ["dw-fail", "1.4", "Why projects fail"], ["dw-bi", "1.5", "Role in BI"], ["dw-vs", "1.6", "Warehouse or database"], ["dw-lake", "1.7", "Lakes and lakehouses"], ["dw-future", "1.8", "What comes next"], ["s-mix", "1.9", "Easy to mix up"], ["quiz", "", "Test yourself"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-2", "ch": 2, "name": "Planning and design", "about": "Ten planning phases, ETL and ELT, quality, mesh and fabric, and a two-year plan.", "s": [["pd-phases", "2.1", "The ten phases"], ["pd-req", "2.2", "Phase 1: requirements"], ["pd-plan", "2.3", "Phase 2: scope and plan"], ["pd-source", "2.4", "Phase 3: source systems"], ["pd-model", "2.5", "Phase 4: data model"], ["pd-etl", "2.6", "Phase 5: ETL and ELT"], ["pd-arch", "2.7", "Phase 6: architecture"], ["pd-sec", "2.8", "Phase 7: security"], ["pd-proto", "2.9", "Phases 8 to 10"], ["pd-api", "2.10", "APIs in the design"], ["s-mix", "2.11", "Easy to mix up"], ["quiz", "", "Test yourself"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-3", "ch": 3, "name": "Architecture and infrastructure", "about": "Six layers, the cloud, the star schema, the OLAP cube and the Talend lab.", "s": [["ar-layers", "3.1", "The layers"], ["ar-why", "3.2", "Why layers"], ["ar-flow", "3.3", "One record's journey"], ["ar-infra", "3.4", "Infrastructure"], ["ar-star", "3.5", "Star schema and cube"], ["ar-draw", "3.6", "Draw your own"], ["ar-lakehouse", "3.7", "Lakehouse"], ["ar-talend", "3.8", "Lab: Talend"], ["s-mix", "3.9", "Easy to mix up"], ["quiz", "", "Test yourself"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-4", "ch": 4, "name": "Introduction to data mining", "about": "KDD, clustering, classification, association rules, anomalies, text and images.", "s": [["dm-what", "4.1", "What it is"], ["dm-types", "4.2", "Data and models"], ["dm-hist", "4.3", "History"], ["dm-vsdb", "4.4", "Mining or processing"], ["dm-kdd", "4.5", "The KDD process"], ["dm-class", "4.6", "Classification and regression"], ["dm-cluster", "4.7", "Clustering"], ["dm-assoc", "4.8", "Association rules"], ["dm-more", "4.9", "More techniques"], ["dm-dbtech", "4.10", "Database techniques"], ["dm-apps", "4.11", "Applications and challenges"], ["s-mix", "4.12", "Easy to mix up"], ["quiz", "", "Test yourself"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-5", "ch": 5, "name": "SEMMA", "about": "Sample, explore, modify, model, assess, with every formula you need.", "s": [["se-intro", "5.1", "The method"], ["se-sample", "5.2", "S: Sample"], ["se-explore", "5.3", "E: Explore"], ["se-modify", "5.4", "M: Modify"], ["se-model", "5.5", "M: Model"], ["se-assess", "5.6", "A: Assess"], ["s-mix", "5.7", "Easy to mix up"], ["quiz", "", "Test yourself"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-6", "ch": 6, "name": "Data quality", "about": "Six dimensions, Great Expectations, the lifecycle, ETL gates and governance.", "s": [["dq-dims", "6.1", "Six dimensions"], ["dq-why", "6.2", "Why it matters"], ["dq-chal", "6.3", "Seven challenges"], ["dq-gx", "6.4", "Great Expectations"], ["dq-life", "6.5", "The lifecycle"], ["dq-clean", "6.6", "Repair"], ["dq-etl", "6.7", "The ETL gate"], ["dq-ops", "6.8", "Automation"], ["dq-gov", "6.9", "Governance"], ["s-mix", "6.10", "Easy to mix up"], ["quiz", "", "Test yourself"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-7", "ch": 7, "name": "Handling missing data", "about": "MCAR, MAR and MNAR, simple and clever ways to fill gaps, and gaps in a warehouse.", "s": [["md-what", "7.1", "The disguises"], ["md-mech", "7.2", "The reason"], ["md-viz", "7.3", "The pattern"], ["md-simple", "7.4", "Simple methods"], ["md-impute", "7.5", "Clever methods"], ["md-judge", "7.6", "Choose and prove"], ["md-dw", "7.7", "In the warehouse"], ["s-mix", "7.8", "Easy to mix up"], ["quiz", "", "Test yourself"], ["sum", "", "Chapter summary"]]}, {"d": "practice", "ch": 0, "name": "Practice", "about": "Flashcards, a quiz, a timed exam and the glossary.", "s": [["cards", "", "Flashcards"], ["quiz", "", "Quiz"], ["exam", "", "Timed exam"], ["glossary", "", "Glossary"], ["tricky", "", "True or not quite"], ["method", "", "Which one to use"]]}, {"d": "midterm", "ch": 0, "name": "Midterm", "about": "140 questions with negative marking, 40 written answers and last-minute facts.", "s": [["mcq", "", "Multiple choice"], ["guess", "", "When to guess"], ["written", "", "Written questions"], ["facts", "", "Last-minute facts"]]}, {"d": "situations", "ch": 0, "name": "Situations", "about": "35 workplace stories with questions and full written answers.", "s": [["how", "", "How to answer"], ["stories", "", "35 situations"]]}, {"d": "coding", "ch": 0, "name": "Coding", "about": "Google Colab: set-up, 7 demo notebooks and 24 exercises.", "s": [["code", "", "Colab coding"], ["errors", "", "Read an error"]]}, {"d": "calculations", "ch": 0, "name": "Calculations", "about": "14 kinds of problems with full working, and the formula sheet.", "s": [["gym", "", "Problems"], ["which", "", "Which formula?"], ["sheet", "", "Formula sheet"]]}], "page": "practice", "root": "../", "hub": "../../"}</script>
+<script src="../../vendor/three-r128.min.js"></script>
+<script src="../../shared/notes/scenes.js"></script>
+<script src="../../shared/notes/notes.js"></script>
+<script src="../../shared/notes/site.js"></script>
+<script src="../common/scenes.js"></script>
+<script src="../common/labkit.js"></script>
+<script src="data.js"></script>
+<script src="page.js"></script>
+<script>
+(function(){if(!("serviceWorker" in navigator))return;var h=location.hostname;if(location.protocol!=="https:"&&h!=="localhost"&&h!=="127.0.0.1")return;
+ window.addEventListener("load",function(){var first=!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("../../sw.js").then(function(reg){
+   reg.addEventListener("updatefound",function(){var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){
+    if(w.state==="activated"&&first){first=false;window.bdlToast&&bdlToast("Saved for offline use. This site now works without internet.")}})});
+   setInterval(function(){reg.update().catch(function(){})},60*60*1000);
+  }).catch(function(){});
+ });
+})();
+</script>
+</body>
+</html>

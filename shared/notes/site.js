@@ -22,7 +22,7 @@ const last=()=>{let l=store.get(K('last'));if(typeof l==='string'&&l[0]==='#')l=
  return{at:l,href:url(d,h||''),label:s?`${s[1]?s[1]+' ':''}${s[2]}`:p.name,page:p.ch?`Chapter ${p.ch}: ${p.name}`:p.name}};
 function save(){if(here>=0){const y=innerHeight*.4,s=$$('.n-sheet[data-name][id]').filter(e=>e.getBoundingClientRect().top<y).pop();store.set(K('last'),N.page+'/'+(s?'#'+s.id:''))}
  const c=progress(),l=last(),ex=store.get(K('exam-last'));
- store.set(K('summary'),{v:1,at:Date.now(),learned:c.reduce((a,x)=>a+x.done,0),topics:c.reduce((a,x)=>a+x.total,0),chapters:c,cards:N.cards,drill:null,exam:ex?ex.pct:null,last:l?l.at:null,lastLabel:l?l.label:''});
+ store.set(K('summary'),{v:1,at:Date.now(),learned:c.reduce((a,x)=>a+x.done,0),topics:c.reduce((a,x)=>a+x.total,0),chapters:c,cards:N.cards,drill:store.get(K('drill'))||(store.get(K('summary'))||{}).drill||null,exam:ex?ex.pct:null,last:l?l.at:null,lastLabel:l?l.label:''});
  if(l&&here>=0)store.set('nlq-last',{id:N.id,hash:l.at,label:l.label,at:Date.now()})}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 window.NLS={store,K,url,progress,last,save,doneKey,chapters};
@@ -41,7 +41,7 @@ function results(){const q=$('input',box).value.trim().toLowerCase(),out=$('.s-r
   const T=(index?index.t:[]).filter(t=>fit((t[0]+' '+t[2]).toLowerCase())).map(t=>({r:rank(t[0]),h:`<a href="${N.root}practice/${N.index}?term=${encodeURIComponent(t[0])}#glossary"><b>${hit(t[0],q)}</b><small>${hit(t[2],q)}</small></a>`}));
   const best=a=>a.sort((x,y)=>x.r-y.r).slice(0,12).map(x=>x.h).join('');h=(S.length?'<h2>Sections</h2>'+best(S):'')+(T.length?'<h2>Terms</h2>'+best(T):'')||`<p class="s-none">Nothing matches “${esc(q)}”. Try a shorter word.</p>`}
  out.innerHTML=h;out.scrollTop=0}
-function find(){if(!box){box=document.createElement('dialog');box.className='s-search';box.setAttribute('aria-label','Find a topic');box.innerHTML='<div class="top"><input type="search" aria-label="Search sections and terms" placeholder="Try box plot, moiré or kerning" autocomplete="off" spellcheck="false"><button type="button" class="n-btn">Close</button></div><div class="s-res"></div>';document.body.append(box);
+function find(){if(!box){box=document.createElement('dialog');box.className='s-search';box.setAttribute('aria-label','Find a topic');box.innerHTML=`<div class="top"><input type="search" aria-label="Search sections and terms" placeholder="${N.find?`Try ${esc(N.find)}`:'Search'}" autocomplete="off" spellcheck="false"><button type="button" class="n-btn">Close</button></div><div class="s-res"></div>`;document.body.append(box);
   $('input',box).oninput=results;$('button',box).onclick=()=>box.close();box.onclick=e=>{if(e.target===box||e.target.closest('.s-res a'))box.close()};
   box.onkeydown=e=>{const L=$$('.s-res a',box),i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();(L[i+1]||L[0])?.focus()}else if(e.key==='ArrowUp'){e.preventDefault();i>0?L[i-1].focus():$('input',box).focus()}else if(e.key==='Enter'&&i<0&&e.target.matches('input')&&L[0]){e.preventDefault();L[0].click()}};
   fetch(N.root+'search.json').then(r=>r.json()).then(j=>{index=j;results()}).catch(()=>{})}

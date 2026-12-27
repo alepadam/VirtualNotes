@@ -12,7 +12,7 @@ Source layout
   subjects/<id>/data.js       SUBJ settings + quiz bank, glossary, concept map, drill
   subjects/<id>/labs.js       the subject's own visuals; ends with NL.start([...labs])
 
-A subject with "kind": "notes" in subjects.json uses the notes design, with one page per chapter:
+A subject with "kind": "notes" in subjects.json uses the notes design, with one page per chapter ("find" there gives example words for its search box):
   shared/notes/               its design and behaviour (notes.css|js, scenes.js) and what joins the pages (site.css|js)
   subjects/<id>/main.html     the subject's home page, with home.css and home.js
   subjects/<id>/<page>/       main.html plus the page's own styles, scripts and data; "pages" in subjects.json lists them in order
@@ -120,7 +120,9 @@ def notes_page(s, site, body, up, page=None):
     desc = page['about'] if page else s['description']
     css = ([] if page else ['home.css']) if not page else page.get('css', [])
     js = page['scripts'] if page else ['home.js']
-    where = f'<a href="{sub}">{E(s["title"])}</a>' + (f'Chapter {page["ch"]} of {len(s["chapters"])}' if page and page.get('ch') else '')
+    # practice pages also have links to each other in the top bar, so a long subject name gives way to its short one
+    called = s['short'] if page and not page.get('ch') and len(s['title']) > 22 else s['title']
+    where = f'<a href="{sub}">{E(called)}</a>' + (f'Chapter {page["ch"]} of {len(s["chapters"])}' if page and page.get('ch') else '')
     labs = ''
     if page and not page.get('ch'):
         labs = f'<nav class="l-pages" aria-label="{E(s["title"])} practice pages">' + ''.join(f'<a href="../{p["dir"]}/{INDEX}"{" aria-current=" + chr(34) + "page" + chr(34) if p is page else ""}>{E(p["name"])}</a>' for p in s['pages'] if not p.get('ch')) + '</nav>'
@@ -187,7 +189,7 @@ def build_notes(s):
     for k, v in s.get('old', {}).items():
         for t in ([v] if isinstance(v, str) else v):
             d, h = t.split('/'); assert d in found and (not h or h[1:] in [x[0] for x in found[d]]), (k, t)
-    site = {'id': s['id'], 'title': s['title'], 'prefix': s['prefix'], 'kit': s['kit'], 'index': INDEX, 'cards': len(terms), 'old': s.get('old', {}),
+    site = {'id': s['id'], 'title': s['title'], 'prefix': s['prefix'], 'kit': s['kit'], 'index': INDEX, 'cards': len(terms), 'find': s.get('find', ''), 'old': s.get('old', {}),
             'pages': [{'d': p['dir'], 'ch': p.get('ch', 0), 'name': p['name'], 'about': p['about'], 's': [x[:3] for x in found[p['dir']]]} for p in pages]}
     for i, p in enumerate(pages):
         nav = ''
@@ -463,7 +465,7 @@ Interactive revision notes. The home page lists every subject; each subject has 
 | `index.html` | Home page: pick a subject, see progress, continue where you left off |
 {rows}
 | `shared/core.css`, `shared/core.js` | Engine shared by every subject (layout, navigation, search, quiz, flashcards, exam, drill, 3D toolkit) |
-| `shared/notes/` | The notes design, used by Data Visualization: light and dim themes, 3D openings, one page per chapter, search |
+| `shared/notes/` | The notes design, used by {' and '.join(s['title'] for s in live if s.get('kind') == 'notes')}: light and dim themes, 3D openings, one page per chapter, search |
 | `vendor/` | Self-hosted three.js r128 (3D) and AlaSQL 4.4.0 (HiveQL and SQL practice) |
 | `sw.js` | Service worker: offline support and caching |
 | `manifest.webmanifest` | App name, icons and shortcuts for installing |

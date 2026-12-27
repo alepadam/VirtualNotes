@@ -278,7 +278,8 @@
    "d-maturity": "chapter-4/#s6",
    "d-kpi": "chapter-4/#s7",
    "d-duell": "chapter-4/#s8"
-  }
+  },
+  "find": "box plot, moiré or kerning"
  },
  {
   "id": "personal-finance",
@@ -341,51 +342,298 @@
    "#4FD1C5",
    "#B79CFF"
   ],
-  "blurb": "Data warehousing basics, planning and design, cloud architecture and the star schema, data mining and KDD, SEMMA, data quality and missing data, with 3D labs (warehouse layers, star schema, OLAP cube), 40+ interactive labs, situational questions, a Practice Lab of generated calculations and Colab coding demos and practice, and a 140-question midterm drill for Chapters 1–7.",
-  "chapters": [
-   "Introduction to Data Warehousing",
-   "Modern Data Warehouse Planning and Design",
-   "Data Warehouse Architecture and Infrastructure",
-   "Introduction to Data Mining",
-   "The SEMMA Methodology",
-   "Modern Data Quality Management",
-   "Handling Missing Data"
-  ],
-  "extra": "Practice Lab",
+  "blurb": "Data warehousing from the first plan to the star schema, then data mining, SEMMA, data quality and missing data, with full notes, a game or picture in every section, situational questions, Colab coding, calculations and a midterm drill.",
+  "extra": "Colab coding & drill",
   "drill": true,
-  "vendor": [
-   "three"
-  ],
-  "css": [
-   "subject.css"
-  ],
-  "scripts": [
-   "viz.js",
-   "labs.js",
-   "labs2.js",
-   "gym.js",
-   "scenario.js",
-   "code-data.js",
-   "code.js"
-  ],
-  "description": "Interactive revision for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and history, DW vs database, planning phases, ETL vs ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, sampling, EDA, scaling and encoding, model assessment, data quality dimensions, Great Expectations, SCD, DataOps, governance, and missing-data handling. 3D labs, situational questions, Google Colab coding demos and fill-in-the-blank code practice, a Practice Lab, flashcards, quizzes, a midterm drill and timed exams. Works offline.",
+  "description": "Interactive notes for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and planning, ETL and ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, data quality, governance and missing data. With flashcards, a quiz, a timed exam, a midterm drill with negative marking, situational questions, Google Colab coding and calculations. Works offline.",
   "shortcuts": [
    [
     "Colab coding",
-    "#code"
+    "coding/"
    ],
    [
-    "Midterm drill (Ch 1–7)",
-    "#drill"
+    "Midterm test",
+    "midterm/"
    ],
    [
-    "Practice Lab",
-    "#gym"
+    "Calculations",
+    "calculations/"
    ]
   ],
-  "files": [
-   "img/t-miss-9-0.png",
-   "img/t-miss-10-0.png"
-  ]
+  "find": "star schema, lift or MCAR",
+  "kind": "notes",
+  "kit": "mine",
+  "pages": [
+   {
+    "dir": "chapter-1",
+    "ch": 1,
+    "name": "Introduction to data warehousing",
+    "title": "Introduction to data warehousing",
+    "about": "What a warehouse is, how it differs from a database, lakes and lakehouses, and why projects fail.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-2",
+    "ch": 2,
+    "name": "Planning and design",
+    "title": "Planning and design in the cloud era",
+    "about": "Ten planning phases, ETL and ELT, quality, mesh and fabric, and a two-year plan.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-3",
+    "ch": 3,
+    "name": "Architecture and infrastructure",
+    "title": "Architecture and infrastructure",
+    "about": "Six layers, the cloud, the star schema, the OLAP cube and the Talend lab.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-4",
+    "ch": 4,
+    "name": "Introduction to data mining",
+    "title": "Introduction to data mining",
+    "about": "KDD, clustering, classification, association rules, anomalies, text and images.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-5",
+    "ch": 5,
+    "name": "SEMMA",
+    "title": "SEMMA, a path through a data mining project",
+    "about": "Sample, explore, modify, model, assess, with every formula you need.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-6",
+    "ch": 6,
+    "name": "Data quality",
+    "title": "Data quality, can you trust the numbers?",
+    "about": "Six dimensions, Great Expectations, the lifecycle, ETL gates and governance.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-7",
+    "ch": 7,
+    "name": "Handling missing data",
+    "title": "Missing data, what to do with the gaps",
+    "about": "MCAR, MAR and MNAR, simple and clever ways to fill gaps, and gaps in a warehouse.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "practice",
+    "name": "Practice",
+    "title": "Practice for Data Mining",
+    "about": "Flashcards, a quiz, a timed exam and the glossary.",
+    "css": [
+     "../common/labs.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "data.js",
+     "page.js"
+    ]
+   },
+   {
+    "dir": "midterm",
+    "name": "Midterm",
+    "title": "Midterm test for Data Mining",
+    "about": "140 questions with negative marking, 40 written answers and last-minute facts.",
+    "css": [
+     "../common/labs.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "data.js",
+     "page.js"
+    ]
+   },
+   {
+    "dir": "situations",
+    "name": "Situations",
+    "title": "Situations for Data Mining",
+    "about": "35 workplace stories with questions and full written answers.",
+    "css": [
+     "../common/labs.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "page.js"
+    ]
+   },
+   {
+    "dir": "coding",
+    "name": "Coding",
+    "title": "Coding for Data Mining",
+    "about": "Google Colab: set-up, 7 demo notebooks and 24 exercises.",
+    "css": [
+     "../common/labs.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "code-data.js",
+     "page.js"
+    ]
+   },
+   {
+    "dir": "calculations",
+    "name": "Calculations",
+    "title": "Calculations for Data Mining",
+    "about": "14 kinds of problems with full working, and the formula sheet.",
+    "css": [
+     "../common/labs.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "page.js"
+    ]
+   }
+  ],
+  "old": {
+   "ch1": "chapter-1/",
+   "ch2": "chapter-2/",
+   "ch3": "chapter-3/",
+   "ch4": "chapter-4/",
+   "ch5": "chapter-5/",
+   "ch6": "chapter-6/",
+   "ch7": "chapter-7/",
+   "practice": "practice/",
+   "glossary": "practice/#cards",
+   "quiz": "practice/#quiz",
+   "quiz-box": "practice/#quiz",
+   "exam-box": "practice/#exam",
+   "gaps": "practice/#tricky",
+   "drill": "midterm/",
+   "dr-mcq": "midterm/#mcq",
+   "dr-desc": "midterm/#written",
+   "dr-facts": "midterm/#facts",
+   "scenario": "situations/#stories",
+   "sc-art": "situations/#stories",
+   "code": "coding/",
+   "code-art": "coding/#code",
+   "gym": "calculations/",
+   "gym-box": "calculations/#gym",
+   "gym-sheet": "calculations/#sheet",
+   "dw-def": "chapter-1/#dw-def",
+   "dw-hist": "chapter-1/#dw-hist",
+   "dw-why": "chapter-1/#dw-why",
+   "dw-fail": "chapter-1/#dw-fail",
+   "dw-bi": "chapter-1/#dw-bi",
+   "dw-vs": "chapter-1/#dw-vs",
+   "dw-lake": "chapter-1/#dw-lake",
+   "dw-future": "chapter-1/#dw-future",
+   "pd-phases": "chapter-2/#pd-phases",
+   "pd-req": "chapter-2/#pd-req",
+   "pd-plan": "chapter-2/#pd-plan",
+   "pd-source": "chapter-2/#pd-source",
+   "pd-model": "chapter-2/#pd-model",
+   "pd-etl": "chapter-2/#pd-etl",
+   "pd-arch": "chapter-2/#pd-arch",
+   "pd-sec": "chapter-2/#pd-sec",
+   "pd-proto": "chapter-2/#pd-proto",
+   "pd-api": "chapter-2/#pd-api",
+   "ar-layers": "chapter-3/#ar-layers",
+   "ar-why": "chapter-3/#ar-why",
+   "ar-flow": "chapter-3/#ar-flow",
+   "ar-infra": "chapter-3/#ar-infra",
+   "ar-star": "chapter-3/#ar-star",
+   "ar-draw": "chapter-3/#ar-draw",
+   "ar-lakehouse": "chapter-3/#ar-lakehouse",
+   "ar-talend": "chapter-3/#ar-talend",
+   "dm-what": "chapter-4/#dm-what",
+   "dm-types": "chapter-4/#dm-types",
+   "dm-hist": "chapter-4/#dm-hist",
+   "dm-vsdb": "chapter-4/#dm-vsdb",
+   "dm-kdd": "chapter-4/#dm-kdd",
+   "dm-class": "chapter-4/#dm-class",
+   "dm-cluster": "chapter-4/#dm-cluster",
+   "dm-assoc": "chapter-4/#dm-assoc",
+   "dm-more": "chapter-4/#dm-more",
+   "dm-dbtech": "chapter-4/#dm-dbtech",
+   "dm-apps": "chapter-4/#dm-apps",
+   "se-intro": "chapter-5/#se-intro",
+   "se-sample": "chapter-5/#se-sample",
+   "se-explore": "chapter-5/#se-explore",
+   "se-modify": "chapter-5/#se-modify",
+   "se-model": "chapter-5/#se-model",
+   "se-assess": "chapter-5/#se-assess",
+   "dq-dims": "chapter-6/#dq-dims",
+   "dq-why": "chapter-6/#dq-why",
+   "dq-chal": "chapter-6/#dq-chal",
+   "dq-gx": "chapter-6/#dq-gx",
+   "dq-life": "chapter-6/#dq-life",
+   "dq-clean": "chapter-6/#dq-clean",
+   "dq-etl": "chapter-6/#dq-etl",
+   "dq-ops": "chapter-6/#dq-ops",
+   "dq-gov": "chapter-6/#dq-gov",
+   "md-what": "chapter-7/#md-what",
+   "md-mech": "chapter-7/#md-mech",
+   "md-viz": "chapter-7/#md-viz",
+   "md-impute": [
+    "chapter-7/#md-impute",
+    "chapter-7/#md-simple",
+    "chapter-7/#md-judge",
+    "chapter-7/#md-dw"
+   ]
+  }
  }
 ]

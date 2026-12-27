@@ -1,0 +1,2 @@
+/* this page only */
+.dm-qco{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(max-width:600px){.dm-qco{grid-template-columns:minmax(0,1fr)!important}}.ans{margin:8px 0;line-height:1.6}#sc-f{margin:0 0 12px}.sc-q{margin-top:22px}.dm-qco button.ok{outline:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--sheet))}.dm-qco button.bad{outline:2px dashed var(--orange);background:color-mix(in srgb,var(--orange) 13%,var(--sheet))}.dm-qco button.ok::before{content:"\2713\00a0"}.dm-qco button.bad::before{content:"\2715\00a0"}

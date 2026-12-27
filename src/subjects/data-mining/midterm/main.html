@@ -1,0 +1,38 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Practice page</p><h1>Practise for the mid-semester test</h1><p>140 multiple-choice questions, 40 written questions with model answers, and the facts to read last. It covers Chapters 1 to 7.</p><p>With a quarter of a mark off for each wrong answer, a blind guess gains almost nothing. Every answer you can rule out makes a guess better.</p></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections on this page"></nav></aside><main class="n-main">
+
+<section class="n-sheet" id="mcq" data-name="Multiple choice"><h2>Multiple choice with negative marking</h2>
+<p class="n-lead">Choose what a wrong answer costs. Your answers are saved in this browser.</p>
+<div class="dr" id="dr-mcq">
+      <div class="dr-bar">
+        <label for="dr-topic">Topic<select id="dr-topic"></select></label>
+        <label for="dr-neg">Wrong answer costs<select id="dr-neg"><option value="0">0 marks</option><option value="0.25" selected>−0.25</option><option value="0.33">−0.33</option><option value="0.5">−0.5</option><option value="1">−1</option></select></label>
+        <label for="dr-order">Order<select id="dr-order"><option value="seq">By chapter</option><option value="rnd">Shuffled</option></select></label>
+        <button class="btn" type="button" id="dr-wrong">Retry my wrong ones</button>
+        <button class="btn ghost" type="button" id="dr-reset">Reset</button>
+      </div>
+      <div class="dr-score"><div><span>Score</span><b id="dr-s-score">0</b></div><div title="Correct ÷ answered. Skipped questions are not counted."><span>Accuracy</span><b id="dr-s-acc">–</b><small id="dr-s-accn">no answers yet</small></div><div><span>Correct</span><b id="dr-s-c">0</b></div><div><span>Wrong</span><b id="dr-s-w">0</b></div><div><span>Skipped</span><b id="dr-s-s">0</b></div><div><span>Left</span><b id="dr-s-l">0</b></div></div>
+      <div class="dr-card" id="dr-card"></div>
+      <div class="dr-dots" id="dr-dots"></div>
+      <p class="sub" style="font-size:.85rem">Keys: A–D to answer, S to skip, → or Enter for next, ← for previous. No idea at all? Practise skipping: a blind guess gains almost nothing.</p>
+    </div></section>
+
+<section class="n-sheet" id="guess" data-name="When to guess"><h2>When is a guess worth it?</h2>
+<p class="n-lead">With four options, a blind guess is right once in four times. Whether it pays depends on the penalty.</p>
+<div class="n-play lab"><h3>Guess or skip?</h3><p>Set the penalty and the number of answers you can rule out. Predict first: plus or minus?</p><div id="g-odds"></div></div>
+<div class="n-sum"><h3>Summary</h3><ul><li>Average gain of a guess = chance of being right − chance of being wrong × penalty.</li><li>With a penalty of 0.25, a blind guess gives 0.25 − 0.75 × 0.25 = +0.06 marks on average.</li><li>With a penalty of 1, you must rule out two of the four answers just to break even.</li></ul><details><summary>Recall: the penalty is 0.5 and you can rule out one answer. Guess or skip?</summary><p>The chance is 1 in 3. 0.33 − 0.67 × 0.5 = 0. On average it changes nothing.</p></details></div></section>
+
+<section class="n-sheet" id="written" data-name="Written questions"><h2>Written questions with model answers</h2>
+<p class="n-lead">Answer on paper first. Then open the model answer and compare. Tick a question when you can answer it without looking.</p>
+<div class="dr" id="dr-desc">
+      <div class="dr-bar"><label for="dr-dtopic">Topic<select id="dr-dtopic"></select></label><button class="btn" type="button" id="dr-open">Open all</button><button class="btn" type="button" id="dr-close">Close all</button><span id="dr-count" style="font-size:.85rem;color:var(--muted)"></span></div>
+      <div id="dr-list"></div>
+    </div></section>
+
+<section class="n-sheet" id="facts" data-name="Last-minute facts"><h2>One look before you go in</h2>
+<p class="n-lead">Short reminders, chapter by chapter. They only help if you have read the chapters before.</p>
+<div class="dr" id="dr-facts"><div class="dr-facts" id="dr-factlist"></div></div></section>
+
+{{NEXT}}
+</main></div></div>
