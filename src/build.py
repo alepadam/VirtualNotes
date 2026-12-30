@@ -83,7 +83,7 @@ cp(os.path.join(HERE, 'shared/core.css'), 'shared/core.css')
 cp(os.path.join(HERE, 'shared/core.js'), 'shared/core.js')
 for name, (dst, src) in VENDOR.items(): cp(src, dst)
 NOTES = ['notes.css', 'site.css', 'scenes.js', 'notes.js', 'site.js']
-HOME = ['game.css', 'art.js', 'game.js']
+HOME = ['game.css', 'art.js', 'game.js']  # and cat.json, written with the home page
 for f in HOME: cp(os.path.join(HERE, 'home', f), 'shared/home/' + f)
 for f in NOTES: cp(os.path.join(HERE, 'shared/notes', f), 'shared/notes/' + f)
 
@@ -272,6 +272,20 @@ def home_entry(s):
             'p': [{'d': p['dir'], 'name': p['name'], 'about': p['about']} for p in pages if not p.get('ch')]}
 for s in live: assert s.get('kind') == 'notes' and 'book' in s, s['id'] + ': the home page needs the notes design and "book" in subjects.json'
 data = json.dumps({'index': 'index.html' if PREVIEW else '', 'subjects': [home_entry(s) for s in live]}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+# the cat on the home page asks from every subject's quiz: [chapter, question, answers, right one, why]
+def quiz_bank(s):
+    src = rd('subjects/' + s['id'] + '/practice/data.js'); src = src[src.index('const QADD='):src.index('const GL=[')]; out = []; ch = 0
+    for l in src.splitlines():
+        m = re.match(r'(?:const QADD=\{|\s*\]?,?\s*)"?(\d+)"?:\s*\[', l)
+        if m: ch = int(m[1])
+        if re.match(r'^ \[".*\],?$', l): out.append([ch] + json.loads(l.strip().rstrip(',')))
+    # Data Visualization turns straight quotes into curly ones when its page opens; the others hold code, so theirs stay as written
+    if '“$1”' in rd('subjects/' + s['id'] + '/practice/data.js'):
+        curl = lambda x: [curl(y) for y in x] if isinstance(x, list) else re.sub(r'"([^"]*)"', r'“\1”', x).replace("'", '’') if isinstance(x, str) else x
+        out = curl(out)
+    assert len(out) == s['quiz'] and all(0 < q[0] <= len(s['chapters']) and 0 <= q[3] < len(q[2]) for q in out), s['id'] + ': quiz bank not read'
+    return out
+wr('shared/home/cat.json', json.dumps({s['kit']: quiz_bank(s) for s in live}, ensure_ascii=False, separators=(',', ':')))
 hub = (rd('hub.html').replace('{{HOME_JSON}}', data)
        .replace('{{LINKS}}', ''.join(f'<li><a href="{link(s["id"])}">{E(s["title"])}</a></li>' for s in live))
        .replace('{{IDS}}', json.dumps([s['id'] for s in subjects]))
@@ -322,7 +336,7 @@ if PREVIEW:
 
 # ---------- service worker ----------
 STATIC = [VENDOR[v][0] for v in VENDOR] + ICONS
-PAGES = ['./', 'shared/core.css', 'shared/core.js', 'manifest.webmanifest'] + ['shared/home/' + f for f in HOME] + ['shared/notes/' + f for f in NOTES]
+PAGES = ['./', 'shared/core.css', 'shared/core.js', 'manifest.webmanifest'] + ['shared/home/' + f for f in HOME + ['cat.json']] + ['shared/notes/' + f for f in NOTES]
 for s in live: PAGES += [s['id'] + '/'] + [s['id'] + '/' + f for f in subject_files(s)]
 def digest(files, n=10):
     h = hashlib.sha256()

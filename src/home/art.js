@@ -81,4 +81,20 @@ function book(c,w,h,top,col,p){const [a,hi,lo]=col;for(let j=0;j<top;j++)box(c,(
 const star=(c,on)=>outline(c,12,12,0,0,on?'#8a5a2c':'#8f8399',d=>{const f=on?'#f3c27a':'#cfc4c9';['.....##.....','.....##.....','....####....','.##########.','..########..','...######...','...######...','..###..###..','..##....##..'].forEach((r,y)=>[...r].forEach((q,x)=>q==='#'&&box(d,x,y+1,1,1,f)));if(on)box(d,5,3,1,3,'#ffeec6')});
 const mark={big:d=>[0,1,2].forEach(m=>[0,1,2].forEach(k=>box(d,3+m*9,21-k*8,8,7,(k+m)%3?'#fff1d8':'#f3c27a'))),viz:d=>[22,16,12,8,5].forEach((q,i)=>box(d,2+i*6,28-q,5,q,i?'#fff1d8':'#f3c27a')),fin:d=>[1,2,4,6].forEach((n,x)=>{for(let i=0;i<n;i++)box(d,2+x*7,25-i*4,6,3,i>=n/2&&x?'#f3c27a':'#fff1d8')}),mine:d=>{[[15,4],[26,12],[22,25],[7,25],[3,12]].forEach(p=>{for(let i=0;i<=10;i++)box(d,15+(p[0]-15)*i/10,15+(p[1]-15)*i/10,1,1,'#fff1d8');box(d,p[0]-2,p[1]-2,5,5,'#fff1d8')});box(d,11,11,9,9,'#f3c27a')}};
 const icon={mug:d=>mug(d,7,8),plant:d=>plant(d,3,2),lantern:d=>lantern(d,7,4),telescope:d=>scope(d,1,1),lights:d=>{for(let x=2;x<34;x++){const y=8+Math.round(Math.sin((x-2)/32*Math.PI)*10);box(d,x,y,1,1,'#33284a');if(x%8===5){box(d,x-2,y+1,5,7,'#e9a95a');box(d,x-1,y+1,3,5,'#ffe0a4')}}},cushion:d=>outline(d,36,20,0,10,'#3b2440',e=>{oval(e,18,10,16,7,'#8d5a86');oval(e,18,8,14,5,'#a9719e')})};
-return{LIGHT,DUSK,sky,city,rail,table,cat,book,star,mark,icon,make,box}})();
+/* what flies past the balcony, facing right. f counts the frames */
+const crow=(c,f)=>outline(c,34,30,0,0,'#6f6192',d=>{const K='#2a2338',H='#473d5e',w=[9,5,-3,-7,-3,5][f%6];
+ tri(d,5,13,7,5,K);box(d,5,14,4,3,K);oval(d,14,15,9,3,K);oval(d,23,13,4,3,K);box(d,8,14,12,1,H);box(d,27,13,4,2,'#e0a24a');box(d,24,12,1,1,'#fff');
+ for(let j=0,n=Math.abs(w);j<=n;j++){box(d,11-j*.7,w>0?13-j:16+j,8-j*.5,1,j%3===1?H:K)}});
+/* a flying figure: o has the colours, and hold draws what is in the hand */
+const flyer=(c,f,o)=>outline(c,56,30,0,0,'#2b2440',d=>{const A=f%4;
+ for(let i=0;i<24;i++){const y=7+Math.round(Math.sin(i/4+A*1.57)*(24-i)/14)+(24-i)*.08;box(d,1+i,y,1,3+i*.22,i%7<2?o.cape[1]:o.cape[0])}
+ box(d,3,18,7,3,o.boot);box(d,6,15,6,3,o.boot);box(d,10,17,9,3,o.leg);box(d,12,14,8,4,o.leg);
+ box(d,19,12,12,8,o.suit[0]);box(d,19,12,12,2,o.suit[1]);box(d,18,12,3,8,o.belt);box(d,24,17,8,3,o.sleeve);box(d,31,17,3,3,o.skin);
+ box(d,31,13,9,3,o.sleeve);box(d,40,13,4,3,o.skin);
+ box(d,30,5,8,8,o.skin);box(d,29,3,9,3,o.hair);box(d,28,4,3,6,o.hair);box(d,35,7,2,2,'#2b2440');o.more(d,A)});
+const thor=(c,f)=>flyer(c,f,{cape:['#b5394a','#8c2a40'],boot:'#6b4630',leg:'#5b5470',suit:['#3f5f8c','#6285b5'],belt:'#e2b45e',sleeve:'#8f98b3',skin:'#eab48a',hair:'#d9692f',more:(d,A)=>{
+ box(d,31,10,8,3,'#d9692f');box(d,32,13,5,2,'#b9521f');box(d,30,2,7,2,'#a9b2c9');box(d,30,2,7,1,'#dfe5f0');
+ box(d,43,14,3,2,'#7a4e30');box(d,46,9,7,12,'#8f99b0');box(d,46,9,7,2,'#d5dcea');box(d,51,11,2,10,'#6b748c');
+ [[47,5],[49,3],[48,1]].forEach(([x,y],i)=>box(d,x+(A>1?i%2*2:0),y,2,2,'#ffe58a'));[[48,23],[50,25],[49,27]].forEach(([x,y],i)=>box(d,x-(A>1?i%2*2:0),y,2,2,'#ffe58a'))}});
+const hero=(c,f)=>flyer(c,f,{cape:['#c83a3f','#98283a'],boot:'#c83a3f',leg:'#3b62b0',suit:['#3b62b0','#5f88d6'],belt:'#f0c04e',sleeve:'#3b62b0',skin:'#eab48a',hair:'#2b2535',more:d=>{box(d,37,4,2,3,'#2b2535')}});
+return{LIGHT,DUSK,crow,thor,hero,sky,city,rail,table,cat,book,star,mark,icon,make,box}})();

@@ -3,7 +3,7 @@
    Progress is only read here. The subject pages save it: nl2-done-<kit>-<chapter> (finished sections), <prefix>srs (flashcards),
    <prefix>exam-last, <prefix>drill, <prefix>summary and nlq-last (where you stopped).
    This page saves nlq-game: extra XP from quests, and which quests are finished today.
-   To give the cat another question, add a line to Q. */
+   The cat asks from the quiz questions of every subject: the build collects them into cat.json. nlq-cat remembers which ones it has asked. */
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),sum=a=>a.reduce((x,y)=>x+y,0);
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -111,14 +111,24 @@ function list(){const own=owned(),nx=ITEMS.find(i=>!own[i[0]]);win('Quests',`<h3
  <h3>Things for your balcony</h3><p>Every section you finish gives 10 XP, quests give a little more, and 100 XP is one level. ${nx?`Next: ${nx[1].toLowerCase()} at level ${nx[2]}.`:'You have unlocked everything.'}</p><ul class="items">${ITEMS.map(i=>`<li class="${own[i[0]]?'':'no'}" data-i="${i[0]}"><b>${i[1]}</b><small>${own[i[0]]?'Unlocked':'Level '+i[2]}</small></li>`).join('')}</ul>`);
  $$('[data-i]',pop).forEach(e=>e.prepend(ART.make(36,36,ART.icon[e.dataset.i])));$$('[data-go]',pop).forEach(b=>b.onclick=()=>act(b.dataset.go))}
 
-/* ---------- The cat ---------- */
+/* ---------- The cat ----------
+   Q: [subject, chapter, question, answers, right one, why, hint]. These few are here so the cat can always ask something; cat.json adds the rest */
 const Q=[['big',2,'A 1,000 MB file is stored in 128 MB blocks. How many blocks does it need?',['7','8','9'],1,'Seven full blocks hold 896 MB. The last 104 MB goes into an eighth block.','Work out how much seven full blocks hold, then see what is left.'],
  ['viz',1,'Which pair is easiest to compare exactly?',['Two slices of a pie','Two shades of blue','Two bars on one baseline'],2,'We judge length from a shared baseline well. Angles and shades give only a rough idea.','Could you say exactly how much bigger one is than the other?'],
  ['fin',3,'Your savings earn 6% a year. About how long until they double?',['12 years','17 years','6 years'],0,'The Rule of 72: divide 72 by the rate, and 72 ÷ 6 is 12 years.','Try the Rule of 72: divide 72 by the interest rate.'],
  ['mine',3,'What sits in the centre of a star schema?',['The date table','The fact table','The customer table'],1,'The fact table holds what you measure, such as quantity and sales. The dimensions around it describe each sale.','That is one of the points of the star. It describes a sale and does not measure it.']];
-let zz=3,qn=Math.floor(Math.random()*Q.length),awake=false,breath=0;const drawCat=()=>{$('#zzz span').textContent=awake?'Mew':still?'zzz':['z','zz','zzz','zzz','zzz'][zz];const c=$('#cat canvas').getContext('2d');ART.cat(c,breath,awake);if(root.dataset.mode==='dim'){c.globalCompositeOperation='source-atop';ART.box(c,0,0,84,50,'#19143a44');c.globalCompositeOperation='source-over'}};
-function askCat(){if(!Q.length)return;awake=true;drawCat();const q=Q[qn%Q.length],s=by(q[0]);qn++;win('The cat asks',`<h3>${esc(s.name)}</h3><p><b>${esc(q[2])}</b></p><div class="ans">${q[3].map(a=>`<button class="b" type="button">${esc(a)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><div class="tabs" hidden><a class="b" href="${chUrl(s,q[1])}">Read Chapter ${q[1]}</a><button class="b go" type="button">Ask me another</button></div>`);
- const B=$$('.ans .b',pop),fb=$('.fb',pop);B.forEach((b,i)=>b.onclick=()=>{const ok=i===q[4];b.classList.add(ok?'good':'bad');b.textContent=(ok?'Right: ':'Not this one: ')+q[3][i];fb.innerHTML=ok?`<b>Purr.</b> ${esc(q[5])}`:`<b>The cat blinks slowly.</b> ${esc(q[6])}`;if(ok){const n=earn('cat',5);if(n){fb.innerHTML+=` <b>You got ${n} XP.</b>`;gain(`The cat is happy with me. ${n} XP.`)}B.forEach(x=>x.disabled=true);$('.tabs',pop).hidden=false}else b.disabled=true});$('.tabs button',pop).onclick=askCat}
+let zz=3,awake=false,breath=0;const drawCat=()=>{$('#zzz span').textContent=awake?'Mew':still?'zzz':['z','zz','zzz','zzz','zzz'][zz];const c=$('#cat canvas').getContext('2d');ART.cat(c,breath,awake);if(root.dataset.mode==='dim'){c.globalCompositeOperation='source-atop';ART.box(c,0,0,84,50,'#19143a44');c.globalCompositeOperation='source-over'}};
+fetch('shared/home/cat.json').then(r=>r.json()).then(j=>SUB.forEach(s=>(j[s.k]||[]).forEach(q=>Q.push([s.k,...q])))).catch(()=>{});
+/* a random subject, not the one before, then a random question from it that was not asked yet. When all were asked, they start again */
+let was='',asked=get('nlq-cat');if(!Array.isArray(asked))asked=[];
+const hash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)},any=a=>a[Math.floor(Math.random()*a.length)];
+const pick=()=>{const K=[...new Set(Q.map(q=>q[0]))].filter(k=>by(k)),k=any(K.length>1?K.filter(k=>k!==was):K),all=Q.filter(q=>q[0]===k);let left=all.filter(q=>!asked.includes(hash(q[2])));
+ if(!left.length){const h=all.map(q=>hash(q[2]));asked=asked.filter(x=>!h.includes(x)||x===asked[asked.length-1]);left=all}
+ const q=any(left);was=k;asked.push(hash(q[2]));save('nlq-cat',JSON.stringify(asked));return q};
+/* the questions may hold a small raised or lowered letter */
+const rich=t=>esc(t).replace(/&lt;(\/?su[bp])&gt;/g,'<$1>');
+function askCat(){awake=true;drawCat();const q=pick(),s=by(q[0]);win('The cat asks',`<h3>${esc(s.name)}</h3><p><b>${rich(q[2])}</b></p><div class="ans">${q[3].map(a=>`<button class="b" type="button"><span>${rich(a)}</span></button>`).join('')}</div><p class="fb" aria-live="polite"></p><div class="tabs" hidden><a class="b" href="${chUrl(s,q[1])}">Read Chapter ${q[1]}</a><button class="b go" type="button">Ask me another</button></div>`);
+ const B=$$('.ans .b',pop),fb=$('.fb',pop);B.forEach((b,i)=>b.onclick=()=>{const ok=i===q[4];b.classList.add(ok?'good':'bad');b.innerHTML=`<span>${ok?'Right: ':'Not this one: '}${rich(q[3][i])}</span>`;fb.innerHTML=ok?`<b>Purr.</b> ${rich(q[5])}`:`<b>The cat blinks slowly.</b> ${esc(q[6]||'Not that one. Look again.')}`;if(ok){const n=earn('cat',5);if(n){fb.innerHTML+=` <b>You got ${n} XP.</b>`;gain(`The cat is happy with me. ${n} XP.`)}B.forEach(x=>x.disabled=true);$('.tabs',pop).hidden=false}else b.disabled=true});$('.tabs button',pop).onclick=askCat}
 pop.addEventListener('close',()=>{awake=false;drawCat()});
 $('#cat').onclick=askCat;$('#laptop').onclick=laptop;$('#notes').onclick=list;
 
@@ -128,7 +138,20 @@ G.addEventListener('pointerover',e=>{const b=e.target.closest('[data-say]');b&&s
 const look=(x,y)=>$$('.lay',G).forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${Math.round(-x*d)*S}px,${Math.round(-y*d*.5)*S}px)`});
 G.addEventListener('pointermove',e=>{if(still||e.pointerType!=='mouse')return;const r=G.getBoundingClientRect();look((e.clientX-r.left)/r.width*2-1,Math.max(0,(e.clientY-r.top)/r.height*2-1))});
 setInterval(()=>{if(still||document.hidden||bookD.open)return;breath^=1;zz=(zz+1)%5;drawCat()},1100);
-const setStill=()=>{root.toggleAttribute('data-still',still);$('#still').textContent=still?'Motion off':'Motion on';$('#still').setAttribute('aria-pressed',still);if(still){look(0,0);drawCat()}};
+/* ---------- Flying past ----------
+   A crow, then Thor, then a hero in a cape, each on its own way across the sky, then again from the start. Nothing flies with motion off */
+const FLY=[{art:ART.crow,w:34,h:30,t:11,wait:5,dir:1,y:.55,up:-.25,ms:130,say:'A crow. It must be on its way home too.'},
+ {art:ART.thor,w:56,h:30,t:8,wait:9,dir:-1,y:.1,up:.3,ms:170,say:'Was that Thor? I hope he keeps the thunder away.'},
+ {art:ART.hero,w:56,h:30,t:6,wait:9,dir:1,y:.6,up:-.6,ms:110,say:'A flying hero in a cape. This is a busy sky tonight.'}];
+let turn=0,from=0,frame=-1;const sky=$('#fly'),idleNow=()=>!document.hidden&&!bookD.open&&!pop.open;
+const fly=now=>{const o=FLY[turn%FLY.length];if(still)return stopFly();if(!from)from=now;const p=(now-from)/1000/o.t;
+ if(p>=1){turn++;stopFly();later();return}
+ const W=G.clientWidth/S+o.w*2,hz=G.clientHeight/S*(G.clientWidth/G.clientHeight>1.2?.40:.24),room=Math.max(0,hz-48),x=o.dir>0?p*W-o.w:W-o.w*2-p*W+o.w,y=16+room*Math.min(1,Math.max(0,o.y+o.up*p))+Math.sin(p*9)*2,n=Math.floor((now-from)/o.ms);
+ if(n!==frame){frame=n;sky.width=o.w;sky.height=o.h;const c=sky.getContext('2d');if(o.dir<0){c.translate(o.w,0);c.scale(-1,1)}o.art(c,n);if(root.dataset.mode==='dim'){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';ART.box(c,0,0,o.w,o.h,'#19143a33')}}
+ sky.style.width=o.w*S+'px';sky.style.height=o.h*S+'px';sky.style.transform=`translate(${Math.round(x)*S}px,${Math.round(y)*S}px)`;sky.hidden=false;run=requestAnimationFrame(fly)};
+let run=0,soon=0;const stopFly=()=>{cancelAnimationFrame(run);clearTimeout(soon);sky.hidden=true;from=0;frame=-1};
+const later=()=>{clearTimeout(soon);if(still)return;soon=setTimeout(()=>{if(!idleNow())return later();const o=FLY[turn%FLY.length];if(!G.querySelector('[data-say]:hover,[data-say]:focus-visible')){speak(o.say);rest()}run=requestAnimationFrame(fly)},FLY[turn%FLY.length].wait*1000)};
+const setStill=()=>{root.toggleAttribute('data-still',still);$('#still').textContent=still?'Motion off':'Motion on';$('#still').setAttribute('aria-pressed',still);if(still){look(0,0);drawCat();stopFly()}else if(!run||sky.hidden)later()};
 $('#still').onclick=()=>{still=!still;save('nl2-still',still?1:0);setStill()};
 const modeText=()=>$('#mode').textContent=root.dataset.mode==='dim'?'Dusk':'Sunset';$('#mode').setAttribute('aria-label','Change between sunset and dusk');
 $('#mode').onclick=()=>{const d=root.dataset.mode!=='dim';root.dataset.mode=d?'dim':'light';save('nl2-mode',root.dataset.mode);modeText();paint()};
