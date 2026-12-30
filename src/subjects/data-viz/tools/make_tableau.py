@@ -574,7 +574,7 @@ KEYS = [
 SRC = [('Order of operations', 'order_of_operations.htm'), ('Filters', 'filtering.htm'), ('Blending', 'multiple_connections.htm'), ('Union', 'union.htm'), ('Split', 'split.htm'), ('Sets', 'sortgroup_sets_create.htm'), ('Table calculations', 'calculations_tablecalculations_quick.htm'), ('Table calculation functions', 'functions_functions_tablecalculation.htm'), ('Reference lines', 'reference_lines.htm'), ('Forecast', 'forecast_create.htm'), ('Clusters', 'clustering.htm'), ('Mark types', 'viewparts_marks_marktypes.htm'), ('Dashboards', 'dashboards_create.htm'), ('Actions', 'actions.htm'), ('Export', 'save_export_image.htm'), ('Shortcuts', 'shortcut.htm')]
 S.append(section('fix', 'Fix and shortcuts', 'When something looks wrong', 'Find what you see on the left. The cause is nearly always one of these.', table(['What you see', 'Why', 'Fix'], FIX)
  + '<h3>Shortcuts</h3>\n' + table(['To do this', 'Mac', 'Windows'], KEYS)
- + '<p class="l-sub t-src">Added recipes were checked against Tableau Help in December 2026: ' + ', '.join(f'<a href="https://help.tableau.com/current/pro/desktop/en-us/{u}">{n}</a>' for n, u in SRC) + '. Menu names can differ a little between versions. The shop, its orders and its customers are practice data.</p>'))
+ + '<p class="l-sub t-src">Tableau Help pages used for the added recipes, read in December 2026: ' + ', '.join(f'<a href="https://help.tableau.com/current/pro/desktop/en-us/{u}">{n}</a>' for n, u in SRC) + '. Menu names can differ a little between versions. The shop, its orders and its customers are practice data.</p>'))
 
 # ---------- finder: every recipe by group ----------
 groups = list(dict.fromkeys(g for g, *_ in recipes)); own = sum(not r[3] for r in recipes)
