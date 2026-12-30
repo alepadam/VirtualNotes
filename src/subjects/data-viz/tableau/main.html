@@ -1,0 +1,918 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Notes to follow in Tableau</p><h1>Tableau step by step</h1><p>72 recipes, from opening a file to handing in a dashboard. Each one gives you the clicks in order, a picture of the window, and a number to check yourself.</p><p>Keep this page beside the real Tableau and work through your practice workbook, Tableau Practice Data.xlsx.</p><p class="t-os"><span class="n-pick" role="group" aria-label="Your computer"><button type="button" data-os="mac" aria-pressed="true">I use a Mac</button><button type="button" data-os="win" aria-pressed="false">I use Windows</button></span></p></div><div id="open"></div></div>
+<nav id="l-links" aria-label="Sections on this page"></nav>
+<main class="l-main">
+
+<section class="n-sheet l-lab" id="find" data-name="Find it fast"><h2>Find it fast</h2>
+<div class="t-top"><div><p class="n-lead">Type what the question asks for, such as union, rank or null. Press a name to open its recipe.</p>
+<input type="text" id="t-q" aria-label="Find a recipe" placeholder="What do you need to do?" autocomplete="off">
+<div class="l-row t-tools"><button class="n-btn" type="button" id="t-open" aria-pressed="false">Open every recipe</button><a class="n-btn l-file" href="tableau-step-by-step.pdf" download>Download the printable guide (PDF)</a></div>
+<p class="l-sub">“Added” marks 41 operations that the printable guide does not have.</p></div><div id="t-tower"></div></div>
+<div class="t-find" id="t-find"><div><h3>Start</h3><ul><li><a href="#t-connect">Connect your file and save your work</a></li><li><a href="#t-pills" data-new>Read the colours: blue and green pills</a></li><li><a href="#t-agg" data-new>Change SUM to average, count or COUNTD</a></li><li><a href="#t-types" data-new>Fix a data type or give a field a role</a></li><li><a href="#t-look" data-new>Look at the rows behind a number</a></li><li><a href="#t-live" data-new>Live connection or extract?</a></li><li><a href="#t-replace" data-new>Rename, hide, move and replace</a></li></ul></div>
+<div><h3>Join tables</h3><ul><li><a href="#t-join">Join two tables (the basic one)</a></li><li><a href="#t-which-join">Choose inner, left, right or full</a></li><li><a href="#t-join-many">Join three or four tables</a></li><li><a href="#t-rate">Join, then calculate a rate</a></li><li><a href="#t-no-match">Find what has no match</a></li><li><a href="#t-two-keys">Join on two keys, with a join calculation</a></li><li><a href="#t-join-wrong">When the join goes wrong</a></li><li><a href="#t-self-join" data-new>Join a table to itself, or join every row to every row</a></li></ul></div>
+<div><h3>Other ways to combine</h3><ul><li><a href="#t-relate">Relationship (the line without circles)</a></li><li><a href="#t-union">Union (stack rows)</a></li><li><a href="#t-wildcard" data-new>Union many files at once (wildcard)</a></li><li><a href="#t-pivot">Pivot (columns to rows)</a></li><li><a href="#t-merge">Merge tables: which way?</a></li><li><a href="#t-sources">Combine multiple data sources (different files)</a></li><li><a href="#t-blend">Blend (two data sources in one sheet)</a></li></ul></div>
+<div><h3>Prepare fields</h3><ul><li><a href="#t-nulls">Remove null values</a></li><li><a href="#t-split">Split one column into two</a></li><li><a href="#t-group">Create groups</a></li><li><a href="#t-hierarchy">Create a hierarchy</a></li><li><a href="#t-bins">Create bins</a></li><li><a href="#t-sets" data-new>Create a set (in or out)</a></li><li><a href="#t-alias" data-new>Rename the values (aliases)</a></li><li><a href="#t-combined" data-new>Join two fields into one label</a></li></ul></div>
+<div><h3>Clean data</h3><ul><li><a href="#t-clean">Fix a messy sheet from start to finish</a></li><li><a href="#t-dupes" data-new>Mark the duplicates so you can see them</a></li><li><a href="#t-dateparse" data-new>Turn text into a date</a></li><li><a href="#t-source-filter" data-new>Leave rows out for the whole workbook</a></li></ul></div>
+<div><h3>Calculate</h3><ul><li><a href="#t-calc">Create a calculated field</a></li><li><a href="#t-quick">Running total, % of total, growth and rank</a></li><li><a href="#t-compute" data-new>Compute Using: table, pane or cell</a></li><li><a href="#t-lod">LOD: per customer or per order</a></li><li><a href="#t-lod3" data-new>INCLUDE, EXCLUDE and the first purchase</a></li><li><a href="#t-parameter">Parameter (let the user choose)</a></li><li><a href="#t-swap" data-new>Let the user switch the measure</a></li><li><a href="#t-dates" data-new>Work with dates</a></li><li><a href="#t-totals" data-new>Totals and subtotals</a></li></ul></div>
+<div><h3>Filter</h3><ul><li><a href="#t-topn">Top N inside a region</a></li><li><a href="#t-filter-dim" data-new>Filter a category, a pattern or a condition</a></li><li><a href="#t-filter-num" data-new>Filter a number</a></li><li><a href="#t-filter-date" data-new>Filter a date</a></li><li><a href="#t-filter-show" data-new>Give the reader a filter, for one sheet or for many</a></li><li><a href="#t-topn-param" data-new>Top N that the user can change</a></li><li><a href="#t-filter-tc" data-new>Hide rows without breaking a calculation</a></li></ul></div>
+<div><h3>Charts</h3><ul><li><a href="#t-line">Line chart by month</a></li><li><a href="#t-scatter">Scatter plot with a trend line</a></li><li><a href="#t-hist">Histogram and box plot</a></li><li><a href="#t-pareto">Pareto chart (dual axis)</a></li><li><a href="#t-map">Map by state</a></li><li><a href="#t-refline" data-new>Add an average line, target line or band</a></li><li><a href="#t-forecast" data-new>Forecast the next months</a></li><li><a href="#t-cluster" data-new>Find clusters</a></li></ul></div>
+<div><h3>Polish</h3><ul><li><a href="#t-sort" data-new>Sort</a></li><li><a href="#t-labels" data-new>Labels, number format and tooltips</a></li><li><a href="#t-viztip" data-new>Put a small chart inside a tooltip</a></li><li><a href="#t-colour" data-new>Colours that carry a meaning</a></li><li><a href="#t-axis" data-new>Fix an axis, a title or a note</a></li><li><a href="#t-pages" data-new>Play through time (Pages)</a></li></ul></div>
+<div><h3>Finish</h3><ul><li><a href="#t-dashboard">Build a dashboard and hand it in</a></li><li><a href="#t-layout" data-new>Arrange with containers and floating objects</a></li><li><a href="#t-objects" data-new>Text, pictures, buttons and more</a></li><li><a href="#t-actions" data-new>Actions: click one chart, change another</a></li><li><a href="#t-zones" data-new>Show a chart only when it is needed</a></li><li><a href="#t-device" data-new>Make it fit a phone</a></li><li><a href="#t-story" data-new>Tell it as a story</a></li><li><a href="#t-export" data-new>Export or publish</a></li></ul></div>
+</div><p id="t-none" hidden>No recipe has that word. Try a shorter one, such as “date”.</p></section>
+
+<section class="n-sheet t-sec" id="plan" data-name="Exam plan"><h2>Your plan for a Tableau exam</h2>
+<p class="n-lead">Six moves, in this order, for every question. Most lost marks come from skipping the check in the middle.</p>
+<ol class="t-plan"><li><strong>Read the question twice</strong>Underline what it wants: a number, a name or a chart. Which year? Which region?</li><li><strong>Find the fields</strong>If they are in two tables, you need to join.</li><li><strong>Write the check numbers</strong>Before you join, note Orders (Count) and total Sales. Both are on Sheet 1.</li><li><strong>Join, then check again</strong>Bigger total: rows were duplicated. Smaller total: rows were lost.</li><li><strong>Build the view</strong>Dimension to Rows, measure to Columns. Then fix SUM, AVG or COUNTD.</li><li><strong>Answer in a sentence</strong>Give the number and its unit. Save as .twbx.</li></ol>
+<h3>Which method do I use?</h3>
+<table class="n-stack"><thead><tr><th>What you see</th><th>Use</th><th>Result</th></tr></thead><tbody>
+<tr><td class="name">The field is in another table with a matching key</td><td><strong>Left join</strong></td><td>More columns</td></tr>
+<tr><td class="name">“Only the ones that match”</td><td><strong>Inner join</strong></td><td>Fewer rows</td></tr>
+<tr><td class="name">“Which ones have no…”</td><td><strong>Left join + ISNULL</strong></td><td>The unmatched rows</td></tr>
+<tr><td class="name">Same columns, different sheets or months</td><td><strong>Union</strong></td><td>More rows</td></tr>
+<tr><td class="name">Years or times across the columns</td><td><strong>Pivot</strong></td><td>Tall data</td></tr>
+<tr><td class="name">Tables at different levels, such as orders and yearly targets</td><td><strong>Relationship</strong>, or a join on two keys</td><td>No duplication</td></tr>
+<tr><td class="name">The question says “blend”, or there are two separate sources</td><td><strong>Blend</strong></td><td>Linked on the sheet</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Name the method</h3><p>Seven exam-style lines. Decide what to do before you touch Tableau.</p><div id="q1"></div></div>
+<div class="n-sum"><h3>Summary</h3><ul><li>Read, find, check, join, check, build, answer.</li><li>Two check numbers catch almost every joining mistake: the row count and total sales.</li><li>The words of the question tell you the method. “Only” points to inner, “no” points to left with ISNULL.</li></ul><details><summary>Recall: your total sales went up after a join. What happened?</summary><p>The key repeats in the second table, so some rows were copied. Add another join clause, or use a relationship.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="start" data-name="Start"><h2>Start: connect, check and save</h2>
+<p class="n-lead">Open a recipe and follow it beside Tableau. The numbers come from the practice workbook, so you can check yourself at every step.</p>
+<details class="t-rec" id="t-connect"><summary><b>Connect your file and save your work</b><span>Always the first two minutes.</span></summary>
+<ol class="t-steps">
+<li><div>Open Tableau Public. On the left, under <strong>Connect ▸ To a File</strong>, click <strong>Microsoft Excel</strong> and choose your file. For a .csv, click <strong>Text file</strong>.</div></li>
+<li class="pic"><div>You are now on the <strong>Data Source page</strong>. Every sheet of the Excel file is listed on the left.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li class='on'>Orders</li><li>Products</li><li>Returns</li><li>States</li><li>Targets</li></ul></div><div class="main"><div class="canvas"><span class="t-box drop">drop here</span></div></div></div></div></li>
+<li class="pic"><div>Drag the <strong>main table</strong> to the canvas. The main table is the one with the numbers and the most rows. Here it is Orders.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li class='on'>Orders</li><li>Products</li><li>Returns</li><li>States</li><li>Targets</li></ul></div><div class="main"><div class="canvas"><span class="t-box a">Orders</span></div><p class="nt">Preview only: the “100 rows” box is not the real total.</p><div class="scroll"><div class="t-grid" style="--n:5"><span class="h">Order ID</span><span class="h">Order Date</span><span class="h">State</span><span class="h">Product ID</span><span class="h">Sales</span><span class="">MY-1001</span><span class="">…</span><span class="">…</span><span class="">…</span><span class="">…</span></div></div></div></div></div></li>
+<li><div>Click <strong>Sheet 1</strong> at the bottom. Drag <strong>Orders (Count)</strong> to Text on the Marks card: 654. Drag it off, then do the same with <strong>Sales</strong>: RM 405,708.60. Write both down. These are your <strong>check numbers</strong>.</div></li>
+<li><div>The Data pane has a thin line. Above it are <strong>dimensions</strong>, what you split by. Below it are <strong>measures</strong>, what you calculate. The same table can appear in both parts.</div></li>
+<li><div>Save early: <strong>File ▸ Save As</strong>, choose .twbx, and save to your laptop. If your version only shows “Save to Tableau Public”, it is older than 2024.1.2, and saving puts your work online.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>On a Mac, right-click means a two-finger click or Control-click. To select several things, hold <span class="t-key" data-mac="Command" data-win="Ctrl">Command</span> and click. To choose COUNTD while you drag, <span class="t-key" data-mac="hold Option" data-win="drag with the right mouse button">hold Option</span>.</p>
+</details>
+<details class="t-rec" id="t-pills" data-new><summary><b>Read the colours: blue and green pills</b><i>Added</i><span>“Why did I get headers when I wanted an axis?”</span></summary>
+<ol class="t-steps">
+<li class="pic"><div><strong>Blue means discrete.</strong> It makes separate headers, one for each value. <strong>Green means continuous.</strong> It makes one axis with a scale.</div><div class="t-pics"><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Bar</span><small>Colour · Size · Label · Detail · Tooltip</small></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill b">YEAR(Order Date)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill g">SUM(Sales)</span></div></div><div class="view"><div class="t-cols"><div><em>111,311</em><i class="" style="height:59px"></i><span>2023</span></div><div><em>119,510</em><i class="" style="height:63px"></i><span>2024</span></div><div><em>174,887</em><i class="" style="height:92px"></i><span>2025</span></div></div></div></div></div></div></div></li>
+<li><div>To switch, click the arrow on the pill and choose <strong>Discrete</strong> or <strong>Continuous</strong>.</div></li>
+<li><div>Colour is not the same as dimension or measure. A date can be blue or green, and a measure can be made discrete.</div></li>
+<li><div>To change a field for good, right-click it in the Data pane and choose <strong>Convert to Dimension</strong>, <strong>Convert to Measure</strong>, <strong>Convert to Discrete</strong> or <strong>Convert to Continuous</strong>.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>An ID or a year stored as a number may land below the line, and Tableau then adds it up. Drag it above the line to make it a dimension.</p>
+</details>
+<details class="t-rec" id="t-agg" data-new><summary><b>Change SUM to average, count or COUNTD</b><i>Added</i><span>“Average discount.” “How many orders?”</span></summary>
+<ol class="t-steps">
+<li><div>Drag the field to the view. A measure arrives as SUM.</div></li>
+<li class="pic"><div>Click the arrow on the pill ▸ <strong>Measure</strong>, then choose.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Pill menu: Measure"><p class="bar">Pill menu: Measure</p><ul class="t-menu"><li class="">Sum</li><li class="">Average</li><li class="">Median</li><li class="">Count</li><li class="on">Count (Distinct)</li><li class="">Minimum</li><li class="">Maximum</li><li class="">Percentile</li><li class="">Std. Dev</li><li class="">Variance</li></ul></div></li>
+<li><div><strong>Count</strong> counts rows. <strong>Count (Distinct)</strong> counts different values. One order with three lines gives COUNT 3 and COUNTD 1.</div></li>
+<li><div>To choose while you drop the field, <span class="t-key" data-mac="hold Option" data-win="use the right mouse button">hold Option</span> while you drag. A list opens when you let go.</div></li>
+<li><div>To change the default for every new sheet: right-click the field in the Data pane ▸ <strong>Default Properties ▸ Aggregation</strong>.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>654 order lines (COUNT) belong to 340 orders (COUNTD).</p>
+</details>
+<details class="t-rec" id="t-types" data-new><summary><b>Fix a data type or give a field a role</b><i>Added</i><span>“The date is text.” “The ID adds up.”</span></summary>
+<ol class="t-steps">
+<li><div>Click the small icon above the column on the Data Source page, or beside the field in the Data pane.</div></li>
+<li class="pic"><div>Pick the right type.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Data type"><p class="bar">Data type</p><ul class="t-menu"><li class="">Number (decimal)</li><li class="">Number (whole)</li><li class="">Date &amp; Time</li><li class="on">Date</li><li class="">String</li><li class="">Boolean</li><li class="">Default</li><li class="">Geographic Role</li></ul></div></li>
+<li><div>For places, choose <strong>Geographic Role</strong>. For web links to pictures, choose <strong>Image Role</strong>.</div></li>
+<li><div>If a date turns into Null, Tableau could not read its format. Use DATEPARSE, shown in the Calculate part.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-look" data-new><summary><b>Look at the rows behind a number</b><i>Added</i><span>“Is this total right?”</span></summary>
+<ol class="t-steps">
+<li><div>Click a mark in the view, then click the <strong>View Data</strong> icon in its tooltip.</div></li>
+<li><div>You see the summary and the full rows behind it. This is the fastest way to spot duplicates after a join.</div></li>
+<li><div>To keep the numbers under a chart, right-click the sheet tab ▸ <strong>Duplicate as Crosstab</strong>.</div></li>
+<li><div>To see everything about a field, right-click it ▸ <strong>Describe</strong>.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-live" data-new><summary><b>Live connection or extract?</b><i>Added</i><span>“Work offline”, “make it faster”.</span></summary>
+<ol class="t-steps">
+<li><div><strong>Live</strong> reads the file each time. <strong>Extract</strong> keeps a fast copy inside Tableau.</div></li>
+<li><div>On the Data Source page, choose <strong>Live</strong> or <strong>Extract</strong> at the top right. Tableau asks where to keep the extract when you open a sheet.</div></li>
+<li><div>To use only part of the data, click <strong>Edit</strong> beside Extract and add a filter.</div></li>
+<li><div>After the Excel file changes, use <strong>Data ▸ (your source) ▸ Refresh</strong> for a live file. For an extract, use <strong>Extract ▸ Refresh</strong> in the same menu.</div></li>
+<li><div>Publishing to Tableau Public always makes an extract.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>File type matters. A .twb keeps only the steps and needs your data file beside it. A .twbx packs the data in, so it opens anywhere. Hand in the .twbx.</p>
+</details>
+<details class="t-rec" id="t-replace" data-new><summary><b>Rename, hide, move and replace</b><i>Added</i><span>Small jobs that keep a workbook tidy.</span></summary>
+<ol class="t-steps">
+<li><div>Rename a field: double-click its name on the Data Source page, or right-click ▸ <strong>Rename</strong>.</div></li>
+<li><div>Hide a field: right-click ▸ <strong>Hide</strong>. To bring it back, open the arrow at the top of the Data pane ▸ <strong>Show Hidden Fields</strong>.</div></li>
+<li><div>Make a folder: select several fields, right-click ▸ <strong>Folders ▸ Create Folder</strong>. If you see no such option, first choose <strong>Group by Folder</strong> in the Data pane menu.</div></li>
+<li><div>The file moved or has a new version? <strong>Data ▸ (your source) ▸ Edit Connection</strong>, then choose the new file.</div></li>
+<li><div>Two sources with the same fields? <strong>Data ▸ Replace Data Source</strong> moves every sheet from one to the other.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>Fields with a red “!” lost their match after a change. Right-click one ▸ <strong>Replace References</strong> and point it to the new name.</p>
+</details>
+<div class="n-sum"><h3>Summary</h3><ul><li>Drag the main table first, then write down 654 rows and RM 405,708.60.</li><li>Blue makes headers. Green makes an axis.</li><li>COUNT counts lines, COUNTD counts different orders.</li><li>Save as .twbx early.</li></ul><details><summary>Recall: why is a .twbx safer to submit than a .twb?</summary><p>The .twbx carries the data with it. A .twb needs the original file, so it may open with errors on another computer.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="join" data-name="Join tables"><h2>Join tables: add columns with a key</h2>
+<p class="n-lead">A join puts two tables side by side wherever their keys match. The kind of join decides what happens to rows without a match.</p>
+<h3>The four joins in one picture</h3>
+<div class="t-four"><div><svg class="t-venn" viewBox="4 2 44 28" width="120" aria-hidden="true"><path d="M26 7.500a11 11 0 0 1 0 17a11 11 0 0 1 0-17z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><strong>Inner: 54</strong><span>Orders that were returned. In both tables.</span></div><div><svg class="t-venn" viewBox="4 2 44 28" width="120" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><strong>Left: 654</strong><span>All orders. Keeps the main table.</span></div><div><svg class="t-venn" viewBox="4 2 44 28" width="120" aria-hidden="true"><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><strong>Right: 57</strong><span>All returns.</span></div><div><svg class="t-venn" viewBox="4 2 44 28" width="120" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><strong>Full: 657</strong><span>All records from both.</span></div></div>
+<p class="l-sub">Orders has 654 rows. Returns has 37 rows, and 3 of them are not in Orders.</p>
+<details class="t-rec" id="t-join"><summary><b>Join two tables (the basic one)</b><span>“Which category has the highest sales?” But Category is in another table.</span></summary>
+<ol class="t-steps">
+<li><div>Find the <strong>key</strong>: the column that exists in both tables. Orders and Products both have <strong>Product ID</strong>.</div></li>
+<li><div>Drag <strong>Orders</strong> to the canvas.</div></li>
+<li class="pic"><div><strong>Double-click the Orders box.</strong> This is the step everybody forgets. A new canvas opens and says “Orders is made of 1 table”.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li>Orders</li><li class='on'>Products</li><li>Returns</li><li>States</li><li>Targets</li></ul></div><div class="main"><p class="hd">Orders is made of 1 table.<span>✕</span></p><div class="canvas"><span class="t-box a">Orders</span><span class="t-box drop">drop here</span></div></div></div></div></li>
+<li class="pic"><div>Drag <strong>Products</strong> to the right of Orders. Two circles appear between them.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li>Orders</li><li class='on'>Products</li><li>Returns</li><li>States</li><li>Targets</li></ul></div><div class="main"><p class="hd">Orders is made of 2 tables.<span>✕</span></p><div class="canvas"><span class="t-box a">Orders</span><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M26 7.500a11 11 0 0 1 0 17a11 11 0 0 1 0-17z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span class="t-box b">Products</span></div></div></div></div></li>
+<li class="pic"><div>Click the <strong>two circles</strong>. Choose <strong>Left</strong>. Check that the clause says Product ID = Product ID. If it is empty, choose the fields yourself.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Join: click the two circles to open this"><p class="bar">Join: click the two circles to open this</p><div class="t-join"><div class="kinds"><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M26 7.500a11 11 0 0 1 0 17a11 11 0 0 1 0-17z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Inner</span></div><div class="on"><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Left</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Right</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Full Outer</span></div></div><div class="cl"><strong>Data Source</strong><span></span><strong>Products</strong><code>Product ID</code><span>=</span><code>Product ID (Products)</code></div><small>Add new join clause</small></div></div></li>
+<li><div>Close the small box, then close the join canvas with the <strong>✕</strong> at the top right.</div></li>
+<li class="pic"><div><strong>Check</strong> in Sheet 1: Orders (Count) is still 654 and Sales is still 405,708.60. Good, nothing was duplicated. The name may change to Orders+ (Count).</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li>Orders</li><li>Products</li><li>Returns</li><li>States</li><li>Targets</li></ul></div><div class="main"><div class="canvas"><span class="t-box a">Orders+</span></div><p class="nt">One box on the main page: the join is inside it.</p><div class="scroll"><div class="t-grid" style="--n:5"><span class="h">Order ID</span><span class="h">Product ID</span><span class="h">Sales</span><span class="h">Product Name</span><span class="h">Category</span><span class="">MY-1001</span><span class="">…</span><span class="">…</span><span class="">…</span><span class="">…</span></div></div></div></div></div></li>
+<li class="pic"><div>On Sheet 1: <strong>Category</strong> to Rows, <strong>Sales</strong> to Columns, click the sort icon, and turn on labels.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">SUM(Sales)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill g">SUM(Sales)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Category</span></div></div><div class="view"><div class="t-bars"><span>Technology</span><div><i class="hot" style="--w:1.000"></i><em>218,735.88</em></div><span>Furniture</span><div><i class="" style="--w:0.644"></i><em>140,883.97</em></div><span>Office Supplies</span><div><i class="" style="--w:0.211"></i><em>46,088.75</em></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Technology, RM 218,735.88.</p>
+<p class="t-watch"><strong>Watch out</strong>If you drag the second table without double-clicking first, you get a plain line and no circles. That is a <strong>relationship</strong>, not a join. It can still give the right answer, but if the question says “join”, you need the circles.</p>
+</details>
+<details class="t-rec" id="t-which-join"><summary><b>Choose inner, left, right or full</b><span>The words in the question tell you which one.</span></summary>
+<ol class="t-steps">
+<li class="pic"><div><strong>Inner</strong> keeps only rows that match in both. Words: “orders that <strong>were</strong> returned”, “only matching”, “both”. Orders with Returns gives <strong>54 rows</strong>.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Join: click the two circles to open this"><p class="bar">Join: click the two circles to open this</p><div class="t-join"><div class="kinds"><div class="on"><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M26 7.500a11 11 0 0 1 0 17a11 11 0 0 1 0-17z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Inner</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Left</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Right</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Full Outer</span></div></div><div class="cl"><strong>Data Source</strong><span></span><strong>Returns</strong><code>Order ID</code><span>=</span><code>Order ID (Returns)</code></div><small>Add new join clause</small></div></div></li>
+<li class="pic"><div><strong>Left</strong> keeps everything on the left and adds details where they exist. Words: “<strong>all</strong> orders, with…”, “including those without”. It gives <strong>654 rows</strong>. No match becomes Null.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Join: click the two circles to open this"><p class="bar">Join: click the two circles to open this</p><div class="t-join"><div class="kinds"><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M26 7.500a11 11 0 0 1 0 17a11 11 0 0 1 0-17z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Inner</span></div><div class="on"><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Left</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Right</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Full Outer</span></div></div><div class="cl"><strong>Data Source</strong><span></span><strong>Returns</strong><code>Order ID</code><span>=</span><code>Order ID (Returns)</code></div><small>Add new join clause</small></div></div></li>
+<li><div><strong>Right</strong> keeps everything on the right. It is the same idea as left with the tables swapped. It gives <strong>57 rows</strong>: 54 matches and 3 returned IDs that are not in Orders.</div></li>
+<li><div><strong>Full Outer</strong> keeps everything from both. Words: “all records from both tables”. It gives <strong>657 rows</strong>.</div></li>
+<li><div>Quick check on the numbers: inner 54, left 654, right 54 + 3 = 57, full 654 + 3 = 657.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>Not sure? Use <strong>left</strong> with the main table on the left. You do not lose any orders, so percentages stay correct.</p>
+</details>
+<details class="t-rec" id="t-join-many"><summary><b>Join three or four tables</b><span>“Sales by region and category”, where Region is in States and Category is in Products.</span></summary>
+<ol class="t-steps">
+<li><div>Drag Orders, then <strong>double-click</strong> it.</div></li>
+<li><div>Drag <strong>Products</strong> to the right. Left join on Product ID.</div></li>
+<li class="pic"><div>Drag <strong>States</strong> below Products. Make sure the line goes back to <strong>Orders</strong>. Left join on State.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li>Orders</li><li>Products</li><li>Returns</li><li class='on'>States</li><li>Targets</li></ul></div><div class="main"><p class="hd">Orders is made of 3 tables.<span>✕</span></p><div class="canvas"><span class="t-box a">Orders</span><span class="t-fan"><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span class="t-box b">Products</span><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span class="t-box b">States</span></span></div></div></div></div></li>
+<li><div>Need returns too? Add <strong>Returns</strong> in the same way, with a left join on Order ID.</div></li>
+<li><div>Check after <strong>every</strong> table: 654 rows and 405,708.60.</div></li>
+<li class="pic"><div>On the sheet: <strong>Region</strong> to Columns, <strong>Category</strong> to Rows, <strong>Sales</strong> to Text.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Text</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">SUM(Sales)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill b">Region</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Category</span></div></div><div class="view"><div class="scroll"><div class="t-grid" style="--n:6"><span class="h"></span><span class="h">Central</span><span class="h">East Coast</span><span class="h">East M’sia</span><span class="h">North</span><span class="h">South</span><span class="">Furniture</span><span class="">26,780</span><span class="">9,900</span><span class="">11,833</span><span class="">54,074</span><span class="">38,297</span><span class="">Office S.</span><span class="">10,928</span><span class="">2,831</span><span class="">3,737</span><span class="">17,767</span><span class="">10,826</span><span class="">Technology</span><span class="">40,717</span><span class="">21,876</span><span class="">20,313</span><span class="hot">74,266</span><span class="">61,564</span></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>The biggest combination is Technology in North, RM 74,266.19.</p>
+<p class="t-watch"><strong>Watch out</strong>Same column name in two tables? Tableau renames the second one, for example “Order ID (Returns)”. Use the one from the main table.</p>
+</details>
+<details class="t-rec" id="t-rate"><summary><b>Join, then calculate a rate</b><span>“What percentage of orders was returned?”</span></summary>
+<ol class="t-steps">
+<li><div><strong>Left</strong> join Returns to Orders on Order ID. Do not use inner: the orders that were not returned would disappear, and the rate becomes 100%.</div></li>
+<li class="pic"><div>Go to the sheet. <strong>Analysis ▸ Create Calculated Field</strong>. Name it Return Rate.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Return Rate</b><pre>COUNTD(IF NOT ISNULL([Return Reason])
+THEN [Order ID] END)
+/ COUNTD([Order ID])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Drag Return Rate to Text. Click the pill ▸ <strong>Format ▸ Numbers ▸ Percentage</strong>.</div></li>
+<li class="pic"><div>By region? Join States as well, then drag Region to Rows and sort.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">AGG(Return Rate)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill g">AGG(Return Rate)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Region</span></div></div><div class="view"><div class="t-bars"><span>North</span><div><i class="hot" style="--w:1.000"></i><em>12.4%</em></div><span>South</span><div><i class="" style="--w:0.782"></i><em>9.7%</em></div><span>East Coast</span><div><i class="" style="--w:0.734"></i><em>9.1%</em></div><span>Central</span><div><i class="" style="--w:0.677"></i><em>8.4%</em></div><span>East Malaysia</span><div><i class="" style="--w:0.306"></i><em>3.8%</em></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>10.0% overall (34 of 340 orders). Highest: North, 12.4%.</p>
+</details>
+<details class="t-rec" id="t-no-match"><summary><b>Find what has no match</b><span>“Which states have no orders?” “Which products were never sold?” “How many orders were not returned?”</span></summary>
+<ol class="t-steps">
+<li class="pic"><div>Put the list you want to keep complete on the <strong>left</strong>. For states with no orders: drag <strong>States</strong> first, double-click it, then add Orders.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li>Orders</li><li>Products</li><li>Returns</li><li class='on'>States</li><li>Targets</li></ul></div><div class="main"><p class="hd">States is made of 2 tables.<span>✕</span></p><div class="canvas"><span class="t-box a">States</span><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span class="t-box b">Orders</span></div></div></div></div></li>
+<li><div><strong>Left</strong> join on State. You get 658 rows: 654 orders and 4 states with nothing.</div></li>
+<li class="pic"><div>On the sheet: <strong>State</strong> (from States) to Rows. Create this field, drag it to Filters and tick <strong>True</strong>.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">No Orders?</b><pre>ISNULL([Order ID])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li class="pic"><div>Read the names that are left.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><span class="t-pill b">No Orders?: True</span></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">State</span></div></div><div class="view"><div class="scroll"><div class="t-grid" style="--n:1"><span class="h">State</span><span class="">Labuan</span><span class="">Negeri Sembilan</span><span class="">Perlis</span><span class="">Sarawak</span></div></div></div></div></div></div></li>
+<li><div>Products never sold: Products on the left, Orders on the right, same filter. Orders not returned: Orders on the left, Returns on the right, filter <code>ISNULL([Return Reason])</code>.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>States: 4. Products never sold: 2 (Standing Desk Mat, Smart Projector). Orders not returned: 306.</p>
+<p class="t-watch"><strong>Watch out</strong>If Orders is on the left, states with no orders cannot appear at all. The order of the tables matters.</p>
+</details>
+<details class="t-rec" id="t-two-keys"><summary><b>Join on two keys, with a join calculation</b><span>“Compare sales with the target for each category and year.”</span></summary>
+<ol class="t-steps">
+<li><div>Join Orders and Products first (left, Product ID). Category comes from Products.</div></li>
+<li><div>Drag <strong>Targets</strong> in. If you join on Category only, the total becomes 1,217,125.80. That is 3 times too big, because each category has 3 yearly targets.</div></li>
+<li class="pic"><div>Fix: add a second clause. On the left side choose <strong>Create Join Calculation</strong>, type <code>YEAR([Order Date])</code> and click OK. On the right choose <strong>Year</strong>.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Join: click the two circles to open this"><p class="bar">Join: click the two circles to open this</p><div class="t-join"><div class="kinds"><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M26 7.500a11 11 0 0 1 0 17a11 11 0 0 1 0-17z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Inner</span></div><div class="on"><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Left</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Right</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Full Outer</span></div></div><div class="cl"><strong>Data Source</strong><span></span><strong>Targets</strong><code>Category</code><span>=</span><code>Category (Targets)</code><code>YEAR([Order Date])</code><span>=</span><code>Year</code></div><small>Add new join clause</small></div></div></li>
+<li><div>Check again: 654 rows and 405,708.60. Correct now.</div></li>
+<li class="pic"><div>The target now repeats on every order row, so <strong>never SUM it</strong>. Use MIN or AVG.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Achievement</b><pre>SUM([Sales]) / MIN([Target Sales])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li class="pic"><div>Category to Rows, YEAR(Order Date) to Columns, Achievement to Text, format as %.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Text</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">AGG(Achievement)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill b">YEAR(Order Date)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Category</span></div></div><div class="view"><div class="scroll"><div class="t-grid" style="--n:4"><span class="h"></span><span class="h">2023</span><span class="h">2024</span><span class="h">2025</span><span class="">Furniture</span><span class="">110.4%</span><span class="">93.1%</span><span class="">94.5%</span><span class="">Office Supplies</span><span class="">92.3%</span><span class="">107.4%</span><span class="hot">111.5%</span><span class="">Technology</span><span class="">105.0%</span><span class="">89.7%</span><span class="">104.6%</span></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>2025: Office Supplies 111.5%, Technology 104.6%, Furniture 94.5%.</p>
+</details>
+<details class="t-rec" id="t-join-wrong"><summary><b>When the join goes wrong</b><span>Match what you see, then fix it.</span></summary>
+<ol class="t-steps">
+<li><div><strong>A red “!” or an empty clause:</strong> the two columns have different names. Click the circles and choose the correct field on each side.</div></li>
+<li><div><strong>“Type mismatch”:</strong> one key is text (Abc) and the other is a number (#). Click the type icon above one column to change it, or join on a calculation such as <code>STR([ID])</code>.</div></li>
+<li class="pic"><div><strong>0 rows, or everything is Null:</strong> the values look the same but are not, such as “johor ” and “Johor”. Use a join calculation on <strong>both</strong> sides.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Join: click the two circles to open this"><p class="bar">Join: click the two circles to open this</p><div class="t-join"><div class="kinds"><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M26 7.500a11 11 0 0 1 0 17a11 11 0 0 1 0-17z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Inner</span></div><div class="on"><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Left</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Right</span></div><div class=""><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span>Full Outer</span></div></div><div class="cl"><strong>Data Source</strong><span></span><strong>States</strong><code>UPPER(TRIM([State]))</code><span>=</span><code>UPPER(TRIM([State (States)]))</code></div><small>Add new join clause</small></div></div></li>
+<li><div><strong>Total is bigger than before:</strong> the key repeats in the second table. Add another clause, or use a relationship.</div></li>
+<li><div><strong>Total is smaller than before:</strong> you used inner, so rows without a match were dropped. Change it to left.</div></li>
+<li><div><strong>Cannot find the circles:</strong> close everything, and <strong>double-click</strong> the first table again.</div></li>
+<li><div><strong>Want to start again:</strong> drag the wrong table off the canvas, or press <span class="t-key" data-mac="Command + Z" data-win="Ctrl + Z">Command + Z</span>.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-self-join" data-new><summary><b>Join a table to itself, or join every row to every row</b><i>Added</i><span>“Compare each employee with their manager.” “Every product with every month.”</span></summary>
+<ol class="t-steps">
+<li><div>Self join: open the join canvas and drag the <strong>same table in twice</strong>. Tableau names the second one with a 1, such as Staff1.</div></li>
+<li><div>Set the clause to two different columns, for example Manager ID = Staff ID (Staff1).</div></li>
+<li><div>Every row with every row: choose <strong>Create Join Calculation</strong> on both sides and type <code>1</code>. Now 1 = 1 matches everything.</div></li>
+<li><div>Check the size first. 12 products and 36 months make 432 rows. 654 orders and 654 orders make 427,716.</div></li>
+</ol>
+</details>
+<div class="n-sum"><h3>Summary</h3><ul><li>Drag the first table, then double-click it. The circles appear only inside.</li><li>Inner 54, left 654, right 57, full 657. If you can explain these four, you understand joins.</li><li>Check 654 rows and RM 405,708.60 after every table.</li><li>For “no match”, put the full list on the left and filter with ISNULL.</li></ul><details><summary>Recall: why must a return rate use a left join?</summary><p>The rate divides returned orders by all orders. An inner join keeps only the returned ones, so the answer would always be 100%.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="combine" data-name="Other ways to combine"><h2>Other ways to combine data</h2>
+<p class="n-lead">A join is not the only way. Pick the method that fits the shape of your tables.</p>
+<details class="t-rec" id="t-relate"><summary><b>Relationship (the line without circles)</b><span>Tables with different levels of detail, or when you are not told to use a join.</span></summary>
+<ol class="t-steps">
+<li><div>Drag Orders to the canvas. <strong>Do not double-click.</strong></div></li>
+<li class="pic"><div>Drag Products next to it and drop it when you see the line.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li>Orders</li><li class='on'>Products</li><li>Returns</li><li>States</li><li>Targets</li></ul></div><div class="main"><div class="canvas"><span class="t-box a">Orders</span><span class="t-line"></span><span class="t-box b">Products</span></div></div></div></div></li>
+<li class="pic"><div>The settings appear below. Check Product ID = Product ID.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Relationship settings, below the canvas"><p class="bar">Relationship settings, below the canvas</p><div class="t-join"><div class="cl"><strong>Orders</strong><span></span><strong>Products</strong><code>Product ID</code><span>=</span><code>Product ID (Products)</code></div></div></div></li>
+<li><div>Add <strong>Targets</strong> next to Products, matching Category. The total Sales stays 405,708.60, because each table keeps its own level.</div></li>
+<li class="pic"><div>On the sheet: Category to Rows, Sales and Target Sales to Text.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Text</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">Measure Values</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill b">Measure Names</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Category</span></div></div><div class="view"><div class="scroll"><div class="t-grid" style="--n:3"><span class="h"></span><span class="h">Sales</span><span class="h">Target Sales</span><span class="">Furniture</span><span class="">140,883.97</span><span class="">145,000</span><span class="">Office Supplies</span><span class="hot">46,088.75</span><span class="">44,000</span><span class="">Technology</span><span class="hot">218,735.88</span><span class="">217,000</span></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Over 3 years, Technology and Office Supplies passed their targets. Furniture did not.</p>
+<p class="t-watch"><strong>Watch out</strong>The same tables <strong>joined</strong> on Category only gave 3 times the sales. That is the main advantage of relationships, and a good open-ended answer.</p>
+</details>
+<details class="t-rec" id="t-union"><summary><b>Union (stack rows)</b><span>“Combine October, November and December.” Same columns, different sheets.</span></summary>
+<ol class="t-steps">
+<li><div>On the Data Source page, double-click <strong>New Union</strong> at the bottom of the sheet list. For a clean start, use <strong>Data ▸ New Data Source</strong> and choose the file again.</div></li>
+<li class="pic"><div>Drag the three Kiosk sheets into the box, one below the other, and click OK. Shift-click or <span class="t-key" data-mac="Command" data-win="Ctrl">Command</span>-click selects several at once.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Union"><p class="bar">Union</p><ul class="t-menu"><li class="on">Kiosk_Oct</li><li class="on">Kiosk_Nov</li><li class="on">Kiosk_Dec</li></ul></div></li>
+<li class="pic"><div>Check in a sheet: the (Count) field shows 24 + 24 + 24 = <strong>72</strong>.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li>Kiosk_Oct</li><li>Kiosk_Nov</li><li>Kiosk_Dec</li><li>New Union</li></ul></div><div class="main"><div class="canvas"><span class="t-box a">Union</span></div><p class="nt">Union of 3 sheets</p><div class="scroll"><div class="t-grid" style="--n:5"><span class="h">Date</span><span class="h">State</span><span class="h">Item</span><span class="h">Cups</span><span class="h">Table Name</span><span class="">2025-10-03</span><span class="">Selangor</span><span class="">Kopi O</span><span class="">…</span><span class="">Kiosk_Oct</span></div></div></div></div></div></li>
+<li class="pic"><div>Tableau adds a <strong>Table Name</strong> field. Drag it to Rows and Cups to Columns to compare months.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">SUM(Cups)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill g">SUM(Cups)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Table Name</span></div></div><div class="view"><div class="t-bars"><span>Kiosk_Oct</span><div><i class="" style="--w:0.854"></i><em>1,296</em></div><span>Kiosk_Nov</span><div><i class="" style="--w:0.859"></i><em>1,304</em></div><span>Kiosk_Dec</span><div><i class="hot" style="--w:1.000"></i><em>1,518</em></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Total 4,118 cups. Best drink: Latte, 1,439.</p>
+<p class="t-watch"><strong>Watch out</strong>Column names must be the same. If one sheet says “Cup” and another says “Cups”, you get two half-empty columns. Select both ▸ <strong>Merge Mismatched Fields</strong>.</p>
+</details>
+<details class="t-rec" id="t-wildcard" data-new><summary><b>Union many files at once (wildcard)</b><i>Added</i><span>“There is one file for each month.”</span></summary>
+<ol class="t-steps">
+<li><div>Double-click <strong>New Union</strong>, then click the <strong>Wildcard (automatic)</strong> tab.</div></li>
+<li class="pic"><div>Type a pattern. The star stands for any text, so <code>Kiosk_*</code> takes every sheet whose name starts with Kiosk_.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Union: Wildcard (automatic)"><p class="bar">Union: Wildcard (automatic)</p><div class="scroll"><div class="t-grid" style="--n:2"><span class="h">Sheets</span><span class="h"></span><span class="">Include</span><span class="">Kiosk_*</span></div></div><ul class="t-menu"><li>Expand search to subfolders</li><li>Expand search to parent folder</li></ul></div></li>
+<li><div>Tick a search option to look in other folders too, then click OK.</div></li>
+<li><div>New sheets or files that fit the pattern join in when you refresh.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>All tables in one union must come from the same connection. The wildcard works in Tableau Desktop, not in the browser version.</p>
+</details>
+<details class="t-rec" id="t-pivot"><summary><b>Pivot (columns to rows)</b><span>Years or times are spread across many columns.</span></summary>
+<ol class="t-steps">
+<li><div>New data source, drag <strong>Halloween</strong> to the canvas.</div></li>
+<li><div>In the data grid, click the header 6:00pm, hold Shift, click 8:15pm. All six columns turn blue.</div></li>
+<li class="pic"><div>Click the small arrow on any selected header ▸ <strong>Pivot</strong>.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Column menu"><p class="bar">Column menu</p><ul class="t-menu"><li class="">Rename</li><li class="">Hide</li><li class="">Create Calculated Field…</li><li class="on">Pivot</li><li class="">Merge Mismatched Fields</li></ul></div></li>
+<li><div>Double-click the new names to rename them: Pivot Field Names becomes <strong>Time</strong>, Pivot Field Values becomes <strong>Visitors</strong>. Now 9 × 6 = 54 rows.</div></li>
+<li><div>Time to Columns, Visitors to Rows, Year to Filters (2011).</div></li>
+<li class="pic"><div>The data is cumulative. Pill ▸ <strong>Quick Table Calculation ▸ Difference</strong> gives the visitors in each slot.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><span class="t-pill b">Year: 2011</span></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">SUM(Visitors) Δ</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill b">Time</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill g">SUM(Visitors) Δ</span></div></div><div class="view"><div class="t-cols"><div><em></em><i class="" style="height:0px"></i><span>6:00pm</span></div><div><em>172</em><i class="" style="height:63px"></i><span>6:30pm</span></div><div><em>195</em><i class="" style="height:71px"></i><span>7:00pm</span></div><div><em>252</em><i class="hot" style="height:92px"></i><span>7:30pm</span></div><div><em>197</em><i class="" style="height:72px"></i><span>8:00pm</span></div><div><em>53</em><i class="" style="height:19px"></i><span>8:15pm</span></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>The 2011 peak was 7:00 to 7:30pm, with 252 visitors.</p>
+</details>
+<details class="t-rec" id="t-merge"><summary><b>Merge tables: which way?</b><span>“Merge” can mean three things in Tableau. Decide first.</span></summary>
+<ol class="t-steps">
+<li><div><strong>Add columns from another table</strong> (Orders and Products): use a join or a relationship. You need a matching key.</div></li>
+<li><div><strong>Add rows from sheets with the same columns</strong> (Oct, Nov and Dec): use a union.</div></li>
+<li class="pic"><div><strong>Same column, different names after a union</strong> (“Cups” in one sheet, “Cup” in another): each column is half Null. On the Data Source page, <span class="t-key" data-mac="Command" data-win="Ctrl">Command</span>-click both headers ▸ arrow ▸ <strong>Merge Mismatched Fields</strong>.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Column menu, two columns selected"><p class="bar">Column menu, two columns selected</p><ul class="t-menu"><li class="">Hide</li><li class="">Create Calculated Field…</li><li class="">Pivot</li><li class="on">Merge Mismatched Fields</li></ul></div></li>
+<li><div>Check the total before and after, whichever way you use.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>If the question only says “merge the tables” and they share an ID, a left join is the safest reading. Say which join you used in your answer.</p>
+</details>
+<details class="t-rec" id="t-sources"><summary><b>Combine multiple data sources (different files)</b><span>“Use the Excel file and the CSV file together.” Practise with Membership List.csv.</span></summary>
+<ol class="t-steps">
+<li><div>Connect to Tableau Practice Data.xlsx and drag <strong>Orders</strong> to the canvas.</div></li>
+<li><div>Click the round <strong>+</strong> icon beside <strong>Connections</strong> (top left) ▸ <strong>Text file</strong> ▸ choose Membership List.csv. For another Excel file, choose Microsoft Excel.</div></li>
+<li class="pic"><div>Both files are now in the Connections list. Click a file name to see its sheets.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li class='on'>Membership List.csv</li></ul><small>2 connections in the list</small></div><div class="main"><p class="hd">Orders is made of 2 tables.<span>✕</span></p><div class="canvas"><span class="t-box a">Orders</span><svg class="t-venn" viewBox="4 2 44 28" width="44" aria-hidden="true"><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z" class="f"/><path d="M19 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/><path d="M33 5a11 11 0 1 0 0 22a11 11 0 1 0 0-22z"/></svg><span class="t-box b">Membership List.csv</span></div></div></div></div></li>
+<li><div><strong>To join:</strong> double-click Orders, drag the CSV in, click the circles ▸ Left, Customer ID = Customer ID. <strong>To relate:</strong> do not double-click, just drag it beside Orders.</div></li>
+<li><div>Check: Orders (Count) 654 and Sales 405,708.60.</div></li>
+<li class="pic"><div>Tier to Rows, Sales to Columns.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">SUM(Sales)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill g">SUM(Sales)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Tier</span></div></div><div class="view"><div class="t-bars"><span>Bronze</span><div><i class="hot" style="--w:1.000"></i><em>134,092.03</em></div><span>Silver</span><div><i class="" style="--w:0.910"></i><em>121,957.74</em></div><span>Gold</span><div><i class="" style="--w:0.803"></i><em>107,694.90</em></div><span>Null</span><div><i class="" style="--w:0.313"></i><em>41,963.93</em></div></div></div></div></div></div></li>
+<li><div>Null here means 4 customers who are not in the CSV. Keep them and name them: <code>IFNULL([Tier],"Not a member")</code>.</div></li>
+<li><div>If you want two separate sources in one sheet, use <strong>Data ▸ New Data Source</strong> and blend them. The next recipe shows how.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Bronze 134,092.03, Silver 121,957.74, Gold 107,694.90, not a member 41,963.93.</p>
+<p class="t-watch"><strong>Watch out</strong>An inner join would lose those 4 customers: only 599 rows and 363,744.67. That is how a wrong answer happens quietly.</p>
+</details>
+<details class="t-rec" id="t-blend"><summary><b>Blend (two data sources in one sheet)</b><span>The question says “data blending”, or the files are separate.</span></summary>
+<ol class="t-steps">
+<li><div>Make data source 1: Orders joined with Products. Then <strong>Data ▸ New Data Source</strong>, same file, drag only <strong>Targets</strong>.</div></li>
+<li><div>In the sheet, drag Category and Sales from source 1 first. It becomes the <strong>primary</strong> (blue tick).</div></li>
+<li><div>Click source 2 at the top of the Data pane. Look for the <strong>link icon</strong> beside Category. If the link is broken, click it.</div></li>
+<li><div>Drag Target Sales in. Source 2 becomes the <strong>secondary</strong> (orange tick).</div></li>
+<li><div>No link icon at all? <strong>Data ▸ Edit Blend Relationships ▸ Custom ▸ Add</strong>, then choose the matching fields.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Same numbers as the relationship: targets 145,000, 44,000 and 217,000.</p>
+<p class="t-watch"><strong>Watch out</strong>If you see an asterisk (*), one mark has more than one matching value in the second source. Link on another field or swap the two sources.</p>
+</details>
+<h3>Join, relationship, union or blend?</h3>
+<table class="n-stack"><thead><tr><th></th><th>What it adds</th><th>When it combines</th><th>Best for</th></tr></thead><tbody>
+<tr><td class="name">Join</td><td>Columns</td><td>Before you build the chart, row by row</td><td>Tables at the same level with a clean key</td></tr>
+<tr><td class="name">Relationship</td><td>Columns</td><td>While you build, only the tables you use</td><td>Tables at different levels</td></tr>
+<tr><td class="name">Union</td><td>Rows</td><td>Before you build the chart</td><td>The same table split over sheets or files</td></tr>
+<tr><td class="name">Blend</td><td>Columns</td><td>After each source has been summed up</td><td>Two separate data sources on one sheet</td></tr>
+</tbody></table>
+<div class="n-sum"><h3>Summary</h3><ul><li>Relationships keep each table at its own level, so totals stay right.</li><li>Union adds rows. Join adds columns.</li><li>Pivot turns many year or time columns into one tall column.</li><li>Blue tick is the primary source, orange tick is the secondary one.</li></ul><details><summary>Recall: why did joining Targets on Category give 3 times the sales?</summary><p>Each category has 3 yearly targets, so each order row matched 3 times. A relationship, or a second key for the year, keeps each order once.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="prepare" data-name="Prepare fields"><h2>Prepare fields before you build</h2>
+<p class="n-lead">Remove, split, group, layer and slice. Each one makes a new field, and your original data stays untouched.</p>
+<details class="t-rec" id="t-nulls"><summary><b>Remove null values</b><span>“Remove the missing values first.” Null means empty, not zero.</span></summary>
+<ol class="t-steps">
+<li><div><strong>Find them.</strong> Raw_Dirty, with Data Interpreter on. Drag Amount to Rows and look for Null. Here there are 3.</div></li>
+<li><div><strong>Way 1, one member:</strong> right-click the word <strong>Null</strong> in the view ▸ <strong>Exclude</strong>.</div></li>
+<li class="pic"><div><strong>Way 2, filter a text field:</strong> drag the field to Filters, untick <strong>Null</strong>, click OK.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Filter: untick Null, keep the rest"><p class="bar">Filter: untick Null, keep the rest</p><ul class="t-menu"><li class="on">☐ Null</li><li>☑ RM 1,…</li><li>☑ RM 2,…</li><li>☑ RM …</li></ul></div></li>
+<li><div><strong>Way 3, filter a number:</strong> drag the measure to Filters ▸ <strong>All values ▸ Special ▸ Non-null values</strong>.</div></li>
+<li><div><strong>Way 4, the small grey “nulls” message</strong> at the bottom right of a chart: click it ▸ <strong>Filter data</strong>. “Show data at default position” draws them at 0 instead.</div></li>
+<li><div><strong>Way 5, for every sheet:</strong> on the Data Source page click <strong>Add</strong> under Filters (top right), choose the field and remove Null there.</div></li>
+<li class="pic"><div><strong>Replace a number instead of removing it:</strong> ZN turns Null into 0.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Amount No Null</b><pre>ZN([Amount Clean])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div><strong>Replace a text Null:</strong> make another field, such as <code>IFNULL([Return Reason],"Not returned")</code>.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>43 rows become 40 after removing nulls. With duplicates removed too, 37 orders remain.</p>
+<p class="t-watch"><strong>Watch out</strong>Removing and replacing give different averages. AVG is 1,156.56 when nulls are ignored, but 1,075.87 when they count as 0. After a left join, Null can be useful information (for example, “not returned”), so do not remove it without thinking.</p>
+</details>
+<details class="t-rec" id="t-split"><summary><b>Split one column into two</b><span>“Name - Segment” or “First Last” in one column.</span></summary>
+<ol class="t-steps">
+<li class="pic"><div>On the Data Source page: click the small arrow beside the column name ▸ <strong>Split</strong>. Tableau guesses the separator.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Column menu"><p class="bar">Column menu</p><ul class="t-menu"><li class="">Rename</li><li class="">Hide</li><li class="">Aliases…</li><li class="">Create Calculated Field…</li><li class="on">Split</li><li class="">Custom Split…</li></ul></div></li>
+<li><div>Wrong result? Undo and choose <strong>Custom Split</strong>. Type the separator (here: space, dash, space), then choose First, Last or All, and how many columns.</div></li>
+<li><div>In a sheet you can do the same: right-click the field ▸ <strong>Transform ▸ Split</strong>.</div></li>
+<li><div>Rename the new fields: double-click the name, or right-click ▸ Rename.</div></li>
+<li class="pic"><div>Or write it yourself. The number is the part you want, and −1 means the last part.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Segment</b><pre>TRIM(SPLIT([Customer - Segment], &quot;-&quot;, 2))</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Check: Segment to Rows, COUNTD([Order No]) to Text.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Consumer 17, Home Office 12, Corporate 11 orders.</p>
+<p class="t-watch"><strong>Watch out</strong>Split only appears for text (Abc) fields. A split field cannot be used as a join key, so if you need it for a join, put the SPLIT formula in a join calculation.</p>
+</details>
+<details class="t-rec" id="t-group"><summary><b>Create groups</b><span>“Combine KL and Kuala Lumpur”, or “compare fast and normal shipping”.</span></summary>
+<ol class="t-steps">
+<li class="pic"><div>Right-click Ship Mode in the Data pane ▸ <strong>Create ▸ Group</strong>.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Right-click a field: Create"><p class="bar">Right-click a field: Create</p><ul class="t-menu"><li class="">Calculated Field…</li><li class="on">Group…</li><li class="">Set…</li><li class="">Parameter…</li></ul></div></li>
+<li><div><span class="t-key" data-mac="Command" data-win="Ctrl">Command</span>-click First Class and Same Day ▸ click <strong>Group</strong> ▸ type the name Fast.</div></li>
+<li><div>Do the same with Second Class and Standard, named Normal. Or tick <strong>Include Other</strong> to put the rest in one group. Click OK.</div></li>
+<li class="pic"><div>A new field with a paperclip icon appears: Ship Mode (group). Drag it to Rows and Sales to Columns.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">SUM(Sales)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill g">SUM(Sales)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Ship Mode (group)</span></div></div><div class="view"><div class="t-bars"><span>Normal</span><div><i class="hot" style="--w:1.000"></i><em>346,169.75</em></div><span>Fast</span><div><i class="" style="--w:0.172"></i><em>59,538.85</em></div></div></div></div></div></div></li>
+<li><div>Quick way in a chart: <span class="t-key" data-mac="Command" data-win="Ctrl">Command</span>-click the labels ▸ <strong>paperclip icon</strong>.</div></li>
+<li><div>Change it later: right-click the group field ▸ <strong>Edit Group</strong>.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Fast: RM 59,538.85 from 66 orders. Normal: RM 346,169.75 from 274 orders.</p>
+<p class="t-watch"><strong>Watch out</strong><strong>Group</strong> combines members into bigger ones. <strong>Set</strong> means in or out. <strong>Bin</strong> makes ranges of a number. <strong>Hierarchy</strong> makes levels to drill into.</p>
+</details>
+<details class="t-rec" id="t-hierarchy"><summary><b>Create a hierarchy</b><span>“Allow the user to drill down from category to product.”</span></summary>
+<ol class="t-steps">
+<li><div>Decide the order, from big to small: Category, Sub-Category, Product Name. (Join Products first.)</div></li>
+<li><div>In the Data pane, drag <strong>Sub-Category and drop it on top of Category</strong>. Type a name, such as Product Hierarchy, and click OK.</div></li>
+<li><div>Or: right-click Category ▸ <strong>Hierarchy ▸ Create Hierarchy</strong>.</div></li>
+<li class="pic"><div>Drag <strong>Product Name</strong> into it, below Sub-Category. If the order is wrong, drag the fields up or down.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Data pane: Product Hierarchy"><p class="bar">Data pane: Product Hierarchy</p><ul class="t-menu"><li class="on">Product Hierarchy</li><li class="">Category</li><li class="">Sub-Category</li><li class="">Product Name</li></ul></div></li>
+<li class="pic"><div>Drag the hierarchy to Rows and Sales to Columns. Click the <strong>+</strong> on the Category pill to drill down, and <strong>−</strong> to go back up.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">SUM(Sales)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill g">SUM(Sales)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">− Category</span><span class="t-pill b">+ Sub-Category</span></div></div><div class="view"><div class="t-bars"><span>Technology: Phones</span><div><i class="hot" style="--w:1.000"></i><em>109,569.18</em></div><span>Copiers</span><div><i class="" style="--w:0.423"></i><em>46,305.30</em></div><span>Accessories</span><div><i class="" style="--w:0.312"></i><em>34,226.85</em></div><span>Machines</span><div><i class="" style="--w:0.261"></i><em>28,634.55</em></div></div></div></div></div></div></li>
+<li><div>Remove it: right-click the hierarchy ▸ <strong>Remove Hierarchy</strong>. The fields stay.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Drill down: Technology, then Phones 109,569.18, then Nova Phone 70,889.95.</p>
+<p class="t-watch"><strong>Watch out</strong>Other good hierarchies: Region and State, and dates. Tableau already gives dates one: Year, Quarter, Month, Day.</p>
+</details>
+<details class="t-rec" id="t-bins"><summary><b>Create bins</b><span>“Show the distribution of sales in ranges of 500.”</span></summary>
+<ol class="t-steps">
+<li><div>Right-click Sales in the Data pane ▸ <strong>Create ▸ Bins</strong>.</div></li>
+<li><div>Set <strong>Size of bins</strong> to 500. Click OK. A new field, Sales (bin), appears above the line.</div></li>
+<li class="pic"><div>Drag <strong>Sales (bin)</strong> to Columns. Drag <strong>Sales</strong> to Rows, then click the pill ▸ <strong>Measure ▸ Count</strong>.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Bar</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">CNT(Sales)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill b">Sales (bin)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill g">CNT(Sales)</span></div></div><div class="view"><div class="t-cols touch"><div><em>426</em><i class="hot" style="height:92px"></i><span>0</span></div><div><em>94</em><i class="" style="height:20px"></i><span>500</span></div><div><em>51</em><i class="" style="height:11px"></i><span>1,000</span></div><div><em>36</em><i class="" style="height:8px"></i><span>1,500</span></div><div><em></em><i class="" style="height:0px"></i><span>…</span></div></div></div></div></div></div></li>
+<li><div>Want the bars to touch like a real histogram? Right-click Sales (bin) ▸ <strong>Convert to Continuous</strong> and drag it in again.</div></li>
+<li><div>Change the size: right-click Sales (bin) ▸ <strong>Edit</strong>.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>0 to under 500: 426 rows. 500 to under 1,000: 94 rows. With a size of 1,000, the first bin has 520.</p>
+<p class="t-watch"><strong>Watch out</strong>The label is the <strong>start</strong> of the range, and that number is included. So the bin “500” means 500 up to just under 1,000. Bins are made from measures. For text, use a group.</p>
+</details>
+<details class="t-rec" id="t-sets" data-new><summary><b>Create a set (in or out)</b><i>Added</i><span>“Compare the top 5 customers with everyone else.”</span></summary>
+<ol class="t-steps">
+<li><div>Right-click Customer Name ▸ <strong>Create ▸ Set</strong>. Name it Top 5 Customers.</div></li>
+<li class="pic"><div>Use one tab. <strong>General:</strong> tick names by hand. <strong>Condition:</strong> a rule such as Sales at least 10,000. <strong>Top:</strong> by field, Top 5 by Sales, Sum.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Create Set"><p class="bar">Create Set</p><ul class="t-menu"><li class="">General</li><li class="">Condition</li><li class="on">Top</li></ul></div></li>
+<li><div>Drag the set to Rows or Colour. You get two groups: <strong>In</strong> and <strong>Out</strong>.</div></li>
+<li><div>To list the names instead, right-click the set in the view ▸ <strong>Show Members in Set</strong>.</div></li>
+<li><div>From a chart: select the marks, then right-click ▸ <strong>Create Set</strong>.</div></li>
+<li><div>Compare two sets: select both, right-click ▸ <strong>Create Combined Set</strong>. Choose all members, shared members, or one set except the shared ones.</div></li>
+<li><div>Let the reader change it: right-click the set ▸ <strong>Show Set</strong>.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>A set with a condition or a Top rule updates when the data changes. A set made from selected marks stays fixed.</p>
+</details>
+<details class="t-rec" id="t-alias" data-new><summary><b>Rename the values (aliases)</b><i>Added</i><span>“Show M as Male.” “Show Null as No reason given.”</span></summary>
+<ol class="t-steps">
+<li><div>Right-click the field in the Data pane ▸ <strong>Aliases</strong>.</div></li>
+<li><div>Click a value and type the new name. Click OK.</div></li>
+<li><div>Undo them all with <strong>Clear Aliases</strong>.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>Aliases only change the label, and only for discrete dimensions. Two values with different spelling stay two values. To combine them, use a group.</p>
+</details>
+<details class="t-rec" id="t-combined" data-new><summary><b>Join two fields into one label</b><i>Added</i><span>“Show State and City together.”</span></summary>
+<ol class="t-steps">
+<li><div><span class="t-key" data-mac="Command" data-win="Ctrl">Command</span>-click both fields in the Data pane, then right-click ▸ <strong>Create ▸ Combined Field</strong>.</div></li>
+<li class="pic"><div>Or write it yourself and choose the separator.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Place</b><pre>[State] + &quot;, &quot; + [City]</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Numbers need STR first: <code>STR([Year]) + " Q" + STR([Quarter])</code>.</div></li>
+</ol>
+</details>
+<div class="n-sum"><h3>Summary</h3><ul><li>Null is empty, not zero. Removing it and replacing it give different averages.</li><li>Group joins names, set says in or out, bin cuts numbers, hierarchy adds levels.</li><li>A bin label is the start of its range.</li></ul><details><summary>Recall: the average is 1,156.56 one way and 1,075.87 another. Why?</summary><p>The first ignores the 3 nulls. The second counts them as zero, so it divides the same total by 43 instead of 40.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="clean" data-name="Clean data"><h2>Clean a messy sheet</h2>
+<p class="n-lead">Work in the same order each time: headers, columns, types, spelling, nulls, duplicates.</p>
+<details class="t-rec" id="t-clean"><summary><b>Fix a messy sheet from start to finish</b><span>“Preprocess the data before you answer.”</span></summary>
+<ol class="t-steps">
+<li><div>New data source, drag <strong>Raw_Dirty</strong>. The headers look wrong (F2, F3, F4).</div></li>
+<li class="pic"><div>Tick <strong>Use Data Interpreter</strong> on the left. The title rows disappear. COUNT([Order No]) is now 43.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Data Source page"><p class="bar">Data Source page</p><div class="t-ds"><div class="side"><span>Connections</span><b class="cn">Tableau Practice Data</b><span>Sheets</span><ul><li class='on'>Raw_Dirty</li><li>Orders</li><li>Products</li></ul><small>☑ Use Data Interpreter</small></div><div class="main"><div class="canvas"><span class="t-box a">Raw_Dirty</span></div><p class="nt">After Data Interpreter</p><div class="scroll"><div class="t-grid" style="--n:4"><span class="h">Order No</span><span class="h">Customer - Segment</span><span class="h">State</span><span class="h">Amount</span><span class="">X001</span><span class="">… - Consumer</span><span class="">selangor</span><span class="">RM 1,…</span></div></div></div></div></div></li>
+<li><div><strong>Split:</strong> arrow on Customer - Segment ▸ Split. Rename the new columns to Customer and Segment.</div></li>
+<li class="pic"><div><strong>Text to number:</strong> create Amount Clean.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Amount Clean</b><pre>FLOAT(TRIM(REPLACE(REPLACE([Amount],&quot;RM&quot;,&quot;&quot;),&quot;,&quot;,&quot;&quot;)))</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div><strong>Fix State:</strong> create State 1 = <code>UPPER(TRIM([State]))</code>. In a sheet, right-click State 1 ▸ <strong>Create ▸ Group</strong>. <span class="t-key" data-mac="Command" data-win="Ctrl">Command</span>-click SLGR and SELANGOR ▸ Group. Do the same for KL and PENANG.</div></li>
+<li><div><strong>Nulls:</strong> <code>ISNULL([Amount])</code> shows 3. Decide: leave them (AVG ignores them) or ZN() to count them as 0.</div></li>
+<li class="pic"><div><strong>Duplicates:</strong> COUNT([Order No]) = 43 but COUNTD = 40, so 3 duplicates. Sum each order once.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Amount per Order</b><pre>{FIXED [Order No] : MAX([Amount Clean])}</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Drag Amount per Order to Text.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Correct total RM 42,609.51. With duplicates it was 46,262.59.</p>
+</details>
+<details class="t-rec" id="t-dupes" data-new><summary><b>Mark the duplicates so you can see them</b><i>Added</i><span>“Which orders were entered twice?”</span></summary>
+<ol class="t-steps">
+<li class="pic"><div>Count how often each number appears.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Duplicate?</b><pre>{FIXED [Order No] : COUNT([Order No])} &gt; 1</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Drag Order No to Rows and Duplicate? to Filters. Tick True.</div></li>
+<li><div>You now see the repeated numbers only. Use them as proof in your answer.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>43 rows minus 40 different order numbers leaves 3 extra rows.</p>
+</details>
+<details class="t-rec" id="t-dateparse" data-new><summary><b>Turn text into a date</b><i>Added</i><span>“The date column is Abc.” “31.12.2025 shows Null.”</span></summary>
+<ol class="t-steps">
+<li><div>First try the easy way: click the Abc icon ▸ <strong>Date</strong>.</div></li>
+<li class="pic"><div>Still Null? Describe the pattern to Tableau. <code>dd</code> is the day, <code>MM</code> the month and <code>yyyy</code> the year. Small <code>mm</code> means minutes.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Real Date</b><pre>DATEPARSE(&quot;dd.MM.yyyy&quot;, [Date Text])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li class="pic"><div>Day, month and year in three columns? Build the date.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Real Date</b><pre>MAKEDATE([Year], [Month], [Day])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Check: drag the new field to Rows. It should show YEAR with a small +.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-source-filter" data-new><summary><b>Leave rows out for the whole workbook</b><i>Added</i><span>“Use only 2025 in every sheet.”</span></summary>
+<ol class="t-steps">
+<li><div>Data Source page ▸ <strong>Filters ▸ Add</strong> (top right) ▸ <strong>Add…</strong></div></li>
+<li><div>Choose Order Date ▸ <strong>Years</strong> ▸ tick 2025 ▸ OK.</div></li>
+<li><div>Every sheet that uses this source now starts from those rows. You do not need to repeat the filter.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>FIXED calculations also follow a data source filter, because it runs before them.</p>
+</details>
+<table class="n-stack"><thead><tr><th>Problem</th><th>How you notice</th><th>Fix</th></tr></thead><tbody>
+<tr><td class="name">Title rows above the headers</td><td>Columns are called F2, F3, F4</td><td>Use Data Interpreter</td></tr>
+<tr><td class="name">Two facts in one column</td><td>“Aina - Consumer”</td><td>Split or Custom Split</td></tr>
+<tr><td class="name">Number stored as text</td><td>Abc icon, “RM 1,200”</td><td>REPLACE, TRIM, then FLOAT</td></tr>
+<tr><td class="name">Same place, many spellings</td><td>SLGR, selangor, Selangor</td><td>UPPER and TRIM, then a group</td></tr>
+<tr><td class="name">Missing values</td><td>Null in the list, or a grey message</td><td>Exclude, filter, ZN or IFNULL</td></tr>
+<tr><td class="name">Rows entered twice</td><td>COUNT is bigger than COUNTD</td><td>{FIXED [Order No] : MAX(…)}</td></tr>
+</tbody></table>
+<div class="n-sum"><h3>Summary</h3><ul><li>Headers, columns, types, spelling, nulls, duplicates: always in this order.</li><li>COUNT against COUNTD shows duplicates in ten seconds.</li><li>FIXED with MAX takes each order once.</li></ul><details><summary>Recall: why MAX inside the FIXED expression, and not SUM?</summary><p>A duplicated order has the same amount twice. SUM would add both. MAX takes the amount once.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="calculate" data-name="Calculate"><h2>Calculate new numbers</h2>
+<p class="n-lead">Three kinds do almost everything. A calculated field works on rows or totals, a table calculation works on what you see, and an LOD works at the level you name.</p>
+<details class="t-rec" id="t-calc"><summary><b>Create a calculated field</b><span>Profit ratio, loss or profit, days to ship, discount bands.</span></summary>
+<ol class="t-steps">
+<li><div><strong>Analysis ▸ Create Calculated Field</strong>, or right-click an empty space in the Data pane.</div></li>
+<li class="pic"><div>Type the name, then the formula. Pick field names from the list that pops up, so there are no spelling mistakes.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Profit Ratio</b><pre>SUM([Profit]) / SUM([Sales])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Wait for “The calculation is valid”, then click OK.</div></li>
+<li><div>Drag it to the view. Click the pill ▸ <strong>Format ▸ Percentage</strong>.</div></li>
+<li class="pic"><div>For labels, use IF. It must finish with END.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Discount Band</b><pre>IF [Discount] = 0 THEN &quot;None&quot;
+ELSEIF [Discount] &lt;= 0.2 THEN &quot;Low&quot;
+ELSE &quot;High&quot; END</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Overall profit ratio 9.87%. Office Supplies 16.70%, Technology 12.18%, Furniture 4.06%.</p>
+<p class="t-watch"><strong>Watch out</strong>“Cannot mix aggregate and non-aggregate” means one part has SUM and the other does not. Put SUM on both.</p>
+</details>
+<details class="t-rec" id="t-quick"><summary><b>Running total, % of total, growth and rank</b><span>Words: cumulative, share, contribution, compared with last year, position.</span></summary>
+<ol class="t-steps">
+<li><div>Build the normal chart first. For growth: YEAR(Order Date) to Columns, Sales to Text.</div></li>
+<li class="pic"><div>Click the arrow on SUM(Sales) ▸ <strong>Quick Table Calculation</strong> ▸ choose one.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Quick Table Calculation"><p class="bar">Quick Table Calculation</p><ul class="t-menu"><li class="">Running Total</li><li class="">Difference</li><li class="on">Percent Difference</li><li class="">Percent of Total</li><li class="">Rank</li><li class="">Percentile</li><li class="">Moving Average</li><li class="">YTD Total</li><li class="">Compound Growth Rate</li><li class="">Year Over Year Growth</li><li class="">YTD Growth</li></ul></div></li>
+<li><div>If the numbers look strange, click the pill ▸ <strong>Compute Using</strong> and change the direction.</div></li>
+<li class="pic"><div>Want to see the original numbers too? Drag Sales in again.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Text</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">Measure Values</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill b">YEAR(Order Date)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Measure Names</span></div></div><div class="view"><div class="scroll"><div class="t-grid" style="--n:4"><span class="h"></span><span class="h">2023</span><span class="h">2024</span><span class="h">2025</span><span class="">Sales</span><span class="">111,310.73</span><span class="">119,510.48</span><span class="">174,887.39</span><span class="">% Difference</span><span class=""></span><span class="">7.37%</span><span class="hot">46.34%</span></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Growth: 7.37% in 2024, 46.34% in 2025.</p>
+</details>
+<h3>What each table calculation does to the same three years</h3>
+<div class="scroll"><table class="t-mini t-wide"><thead><tr><th>Calculation</th><th>2023</th><th>2024</th><th>2025</th><th>Formula</th></tr></thead><tbody>
+<tr><td class="name">Sales</td><td>111,310.73</td><td>119,510.48</td><td>174,887.39</td><td><code>SUM([Sales])</code></td></tr>
+<tr><td class="name">Running total</td><td>111,310.73</td><td>230,821.21</td><td>405,708.60</td><td><code>RUNNING_SUM(SUM([Sales]))</code></td></tr>
+<tr><td class="name">Difference</td><td>Null</td><td>8,199.75</td><td>55,376.91</td><td><code>SUM([Sales]) - LOOKUP(SUM([Sales]), -1)</code></td></tr>
+<tr><td class="name">Percent difference</td><td>Null</td><td>7.37%</td><td>46.34%</td><td>The difference, divided by <code>LOOKUP(SUM([Sales]), -1)</code></td></tr>
+<tr><td class="name">Percent of total</td><td>27.44%</td><td>29.46%</td><td>43.11%</td><td><code>SUM([Sales]) / TOTAL(SUM([Sales]))</code></td></tr>
+<tr><td class="name">Rank</td><td>3</td><td>2</td><td>1</td><td><code>RANK(SUM([Sales]))</code></td></tr>
+<tr><td class="name">Moving average</td><td>111,310.73</td><td>115,410.60</td><td>135,236.20</td><td><code>WINDOW_AVG(SUM([Sales]), -2, 0)</code></td></tr>
+<tr><td class="name">Compound growth rate</td><td>0.00%</td><td>7.37%</td><td>25.35%</td><td>The steady yearly rate from the first year to this one</td></tr>
+</tbody></table>
+</div>
+<details class="t-rec" id="t-compute" data-new><summary><b>Compute Using: table, pane or cell</b><i>Added</i><span>“Share of each category inside its region.”</span></summary>
+<ol class="t-steps">
+<li><div>A table calculation needs a direction and a place to start again. That is what <strong>Compute Using</strong> sets.</div></li>
+<li class="pic"><div>Click the pill ▸ <strong>Compute Using</strong>.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Compute Using"><p class="bar">Compute Using</p><ul class="t-menu"><li class="">Table (across)</li><li class="">Table (down)</li><li class="">Table</li><li class="on">Pane (down)</li><li class="">Pane</li><li class="">Cell</li><li class="">Specific fields, such as Category</li></ul></div></li>
+<li><div><strong>Table</strong> uses everything. <strong>Pane</strong> starts again in each block, for example in each region. Choosing a <strong>field</strong> is the safest, because it does not change when you move pills.</div></li>
+<li><div>For full control: pill ▸ <strong>Edit Table Calculation ▸ Specific Dimensions</strong>. Ticked fields are the direction. Unticked fields start the count again.</div></li>
+<li><div>Check: the shares inside one region must add up to 100%.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-lod"><summary><b>LOD: per customer or per order</b><span>“Average sales per order”, “customers with at least 5 orders”, “first purchase”.</span></summary>
+<ol class="t-steps">
+<li><div>Find the word after “per”. Per customer means FIXED [Customer ID].</div></li>
+<li class="pic"><div>Create the field.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Orders per Customer</b><pre>{FIXED [Customer ID] : COUNTD([Order ID])}</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Drag it to Filters ▸ <strong>All values ▸ At least ▸ 5</strong>.</div></li>
+<li class="pic"><div>Drag Customer ID to Text and change it to Count (Distinct).</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><span class="t-pill g">Orders per Cust…</span></div><div><span>Marks: Text</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">CNTD(Customer ID)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div></div></div><div class="t-shelf"><span>Rows</span><div></div></div><div class="view"><p class="big">30</p></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>30 customers. Average sales per order is RM 1,193.26.</p>
+<p class="t-watch"><strong>Watch out</strong>A normal filter does not change a FIXED result. If it should, right-click the filter ▸ <strong>Add to Context</strong>.</p>
+</details>
+<h3>FIXED, INCLUDE and EXCLUDE side by side</h3>
+<p>Six small sales: in North, Ali bought for 100 and 50, and Mei for 200. In South, Raj bought for 80 and 120, and Siti for 60.</p>
+<div class="scroll"><table class="t-mini t-wide"><thead><tr><th>Formula</th><th>Region on Rows</th><th>Region and Customer on Rows</th><th>After a normal filter to Ali and Raj</th></tr></thead><tbody>
+<tr><td class="name"><code>SUM([Sales])</code></td><td>North 350, South 260</td><td>Ali 150, Mei 200, Raj 200, Siti 60</td><td>North 150, South 200</td></tr>
+<tr><td class="name"><code>{FIXED [Region] : SUM([Sales])}</code></td><td>North 350, South 260</td><td>350 for Ali and Mei, 260 for Raj and Siti</td><td>Still North 350, South 260</td></tr>
+<tr><td class="name"><code>AVG({INCLUDE [Customer] : SUM([Sales])})</code></td><td>North 175, South 130</td><td>The same as SUM</td><td>North 150, South 200</td></tr>
+<tr><td class="name"><code>{EXCLUDE [Customer] : SUM([Sales])}</code></td><td>North 350, South 260</td><td>350 for Ali and Mei, 260 for Raj and Siti</td><td>North 150, South 200</td></tr>
+</tbody></table>
+</div>
+<details class="t-rec" id="t-lod3" data-new><summary><b>INCLUDE, EXCLUDE and the first purchase</b><i>Added</i><span>“Average customer spend in each region.” “Compare each state with its region.”</span></summary>
+<ol class="t-steps">
+<li class="pic"><div><strong>INCLUDE</strong> goes finer than the view. This finds each customer’s total first. Then set the pill to Average.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Customer Total</b><pre>{INCLUDE [Customer ID] : SUM([Sales])}</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li class="pic"><div><strong>EXCLUDE</strong> goes coarser. With Region and State in the view, this gives the region total on every state row.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Region Total</b><pre>{EXCLUDE [State] : SUM([Sales])}</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li class="pic"><div><strong>First purchase:</strong> one date for each customer, whatever is in the view.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">First Purchase</b><pre>{FIXED [Customer ID] : MIN([Order Date])}</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div><strong>One number for everything:</strong> <code>{SUM([Sales])}</code> needs no keyword. It is useful for a share: <code>SUM([Sales]) / SUM({SUM([Sales])})</code>.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>FIXED ignores what is in the view. INCLUDE and EXCLUDE start from it. Normal dimension filters change INCLUDE and EXCLUDE, but not FIXED.</p>
+</details>
+<details class="t-rec" id="t-parameter"><summary><b>Parameter (let the user choose)</b><span>“Allow the user to change…”, what-if, dynamic Top N.</span></summary>
+<ol class="t-steps">
+<li><div>Small arrow at the top of the Data pane ▸ <strong>Create Parameter</strong>. Name: Growth. Type: Float. Current value: 0.1.</div></li>
+<li class="pic"><div>Use it in a calculation. A parameter does nothing alone.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">New Sales</b><pre>SUM([Sales]) * (1 + [Growth])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Right-click Growth ▸ <strong>Show Parameter</strong>. Change the number and watch the result.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>With 10%: RM 446,279.46.</p>
+</details>
+<details class="t-rec" id="t-swap" data-new><summary><b>Let the user switch the measure</b><i>Added</i><span>“One chart that can show sales, profit or quantity.”</span></summary>
+<ol class="t-steps">
+<li class="pic"><div>Create a parameter. Name: Show. Type: <strong>String</strong>. Allowable values: <strong>List</strong>. Add Sales, Profit and Quantity.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Create Parameter"><p class="bar">Create Parameter</p><div class="scroll"><div class="t-grid" style="--n:2"><span class="h">Setting</span><span class="h">Value</span><span class="">Name</span><span class="">Show</span><span class="">Data type</span><span class="">String</span><span class="">Allowable values</span><span class="">List</span><span class="">List</span><span class="">Sales, Profit, Quantity</span></div></div></div></li>
+<li class="pic"><div>Create a calculated field that reads it.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Chosen Measure</b><pre>CASE [Show]
+WHEN &quot;Sales&quot; THEN SUM([Sales])
+WHEN &quot;Profit&quot; THEN SUM([Profit])
+WHEN &quot;Quantity&quot; THEN SUM([Quantity])
+END</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Put Chosen Measure on Columns. Right-click the parameter ▸ <strong>Show Parameter</strong>.</div></li>
+<li><div>Double-click the sheet title and insert the parameter, so the title changes with the choice.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-dates" data-new><summary><b>Work with dates</b><i>Added</i><span>“Average days to ship.” “Orders in the last quarter.”</span></summary>
+<ol class="t-steps">
+<li class="pic"><div>Days between two dates. Change the pill to Average.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Days to Ship</b><pre>DATEDIFF(&quot;day&quot;, [Order Date], [Ship Date])</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Cut a date back to the start of its month: <code>DATETRUNC("month", [Order Date])</code>. This gives a real date.</div></li>
+<li><div>Take one part as a number: <code>DATEPART("month", [Order Date])</code> or <code>MONTH([Order Date])</code>. As a name: <code>DATENAME("month", [Order Date])</code>.</div></li>
+<li><div>Move a date: <code>DATEADD("month", 3, [Order Date])</code>.</div></li>
+<li><div>Compare with today: <code>[Order Date] &gt;= DATEADD("day", -30, TODAY())</code>.</div></li>
+<li><div>Change when the year or week starts: right-click the date field ▸ <strong>Default Properties ▸ Fiscal Year Start</strong>, or right-click the data source ▸ <strong>Date Properties</strong>.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Average days to ship: 4.14 days.</p>
+</details>
+<details class="t-rec" id="t-totals" data-new><summary><b>Totals and subtotals</b><i>Added</i><span>“Add a total row.”</span></summary>
+<ol class="t-steps">
+<li><div>Build a text table or a bar chart.</div></li>
+<li><div><strong>Analytics</strong> tab ▸ drag <strong>Totals</strong> into the view. Drop it on <strong>Row Grand Totals</strong>, <strong>Column Grand Totals</strong> or <strong>Subtotals</strong>.</div></li>
+<li><div>Move the total to the front: <strong>Analysis ▸ Totals ▸ Row Totals to Left</strong> or <strong>Column Totals to Top</strong>.</div></li>
+<li><div>The total of an average column shows an average, not a sum. To change that: <strong>Analysis ▸ Totals ▸ Total All Using</strong>.</div></li>
+</ol>
+</details>
+<h3>Functions worth knowing</h3>
+<p class="l-sub">Open a kind to see its functions with an example you can copy.</p>
+<div class="t-fun"><details><summary>Logic</summary><dl><dt><code>IF … THEN … ELSEIF … ELSE … END</code></dt><dd>Several conditions, in order. The first true one wins.</dd><dt><code>CASE [Region] WHEN "North" THEN 1 … END</code></dt><dd>One field compared with a list of exact values.</dd><dt><code>IIF([Profit] &lt; 0, "Loss", "Profit")</code></dt><dd>A short IF with two results.</dd><dt><code>AND, OR, NOT, IN</code></dt><dd><code>[State] IN ("Johor","Perak")</code> is shorter than two ORs.</dd></dl></details>
+<details><summary>Nulls</summary><dl><dt><code>ISNULL([Tier])</code></dt><dd>True when it is empty.</dd><dt><code>IFNULL([Tier], "None")</code></dt><dd>Uses the second value when the first is empty.</dd><dt><code>ZN([Profit])</code></dt><dd>Null becomes 0. Numbers only.</dd></dl></details>
+<details><summary>Text</summary><dl><dt><code>UPPER, LOWER, PROPER</code></dt><dd>Change the case. PROPER works with some file types and with extracts.</dd><dt><code>TRIM(" Johor ")</code></dt><dd>Removes spaces at both ends.</dd><dt><code>LEFT, RIGHT, MID([ID], 4, 2)</code></dt><dd>Cut out letters. MID starts counting at 1.</dd><dt><code>LEN([Name])</code></dt><dd>How many characters.</dd><dt><code>CONTAINS([Item], "Latte")</code></dt><dd>True or false. Also STARTSWITH and ENDSWITH.</dd><dt><code>FIND([Text], "-")</code></dt><dd>The position, or 0 if it is not there.</dd><dt><code>REPLACE([Amount], "RM", "")</code></dt><dd>Swaps one piece of text for another.</dd><dt><code>SPLIT([Name], " ", -1)</code></dt><dd>The last word.</dd></dl></details>
+<details><summary>Convert</summary><dl><dt><code>INT, FLOAT, STR, DATE</code></dt><dd>Change the type of a value. INT cuts off the decimals and does not round.</dd><dt><code>ROUND([Sales], 2)</code></dt><dd>Rounds to 2 decimals. CEILING goes up, FLOOR goes down.</dd><dt><code>ABS([Profit])</code></dt><dd>Removes the minus sign.</dd></dl></details>
+<details><summary>Dates</summary><dl><dt><code>DATEDIFF("day", start, end)</code></dt><dd>How far apart.</dd><dt><code>DATETRUNC("month", d)</code></dt><dd>The first day of that month.</dd><dt><code>DATEPART / DATENAME</code></dt><dd>One part, as a number or as text.</dd><dt><code>DATEADD("year", 1, d)</code></dt><dd>Moves a date.</dd><dt><code>DATEPARSE("dd/MM/yyyy", text)</code></dt><dd>Reads text as a date.</dd><dt><code>TODAY(), NOW()</code></dt><dd>The current date, or date and time.</dd></dl></details>
+<details><summary>Aggregate</summary><dl><dt><code>SUM, AVG, MIN, MAX, MEDIAN</code></dt><dd>One result for each mark.</dd><dt><code>COUNT, COUNTD</code></dt><dd>Rows, or different values.</dd><dt><code>ATTR([State])</code></dt><dd>The value if there is only one, otherwise *.</dd><dt><code>PERCENTILE([Sales], 0.9)</code></dt><dd>The value that 90% stay below.</dd><dt><code>CORR([Sales], [Profit])</code></dt><dd>From −1 to 1: how strongly two numbers move together.</dd></dl></details>
+<details><summary>Table calculations</summary><dl><dt><code>RUNNING_SUM(SUM([Sales]))</code></dt><dd>Cumulative total.</dd><dt><code>LOOKUP(SUM([Sales]), -1)</code></dt><dd>The value one step back.</dd><dt><code>RANK(SUM([Sales]))</code></dt><dd>Biggest is 1. Ties share a rank and the next one is skipped. RANK_DENSE does not skip.</dd><dt><code>INDEX(), FIRST(), LAST(), SIZE()</code></dt><dd>Row number, distance to the first or last row, number of rows.</dd><dt><code>WINDOW_AVG(SUM([Sales]), -2, 0)</code></dt><dd>Average of this value and the two before it.</dd><dt><code>TOTAL(SUM([Sales]))</code></dt><dd>The total of the whole table or pane.</dd></dl></details>
+</div>
+<div class="n-sum"><h3>Summary</h3><ul><li>Divide totals, not rows: <code>SUM([Profit]) / SUM([Sales])</code>.</li><li>If a table calculation looks wrong, change Compute Using first.</li><li>Look for the word after “per”. It goes inside FIXED.</li><li>A parameter does nothing until a calculation, filter or line uses it.</li></ul><details><summary>Recall: why does a normal filter not change a FIXED result?</summary><p>FIXED is worked out before dimension filters run. Add the filter to context, and it runs first.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="filter" data-name="Filter"><h2>Filter the right rows at the right time</h2>
+<p class="n-lead">A filter that runs at the wrong moment gives a wrong answer without any warning. Learn the order once, and Top N questions become easy.</p>
+<h3>Which filter runs first?</h3>
+<p>Tableau always works from top to bottom.</p>
+<ol class="t-ops"><li><strong>Extract filters</strong><span>Rows that never get into the extract. Set with Edit, beside Extract.</span></li><li><strong>Data source filters</strong><span>Rows left out of every sheet. Set at the top right of the Data Source page.</span></li><li><strong>Context filters</strong><span>Grey pills. Make a filter run early with right-click ▸ Add to Context.</span></li><li><strong>FIXED calculations</strong><span>Normal filters below cannot change them. Context filters above can.</span></li><li><strong>Dimension filters, Top N, conditions and sets</strong><span>They run together, so “Top 5” does not know about “North” unless North is in context.</span></li><li><strong>INCLUDE, EXCLUDE and blending</strong><span>They follow your dimension filters.</span></li><li><strong>Measure filters</strong><span>Such as “Sum of Sales at least 1,000”. They test the total of each mark.</span></li><li><strong>Table calculations, forecasts, clusters and totals</strong><span>They only see what is still in the view.</span></li><li><strong>Table calculation filters</strong><span>They hide marks after everything is worked out, so a growth number survives.</span></li><li><strong>Trend lines and reference lines</strong><span>Drawn last, on the marks that are left.</span></li></ol>
+<details class="t-rec" id="t-topn"><summary><b>Top N inside a region</b><span>“Top 5 customers in North.”</span></summary>
+<ol class="t-steps">
+<li><div>Customer Name to Rows, Sales to Columns, sort descending.</div></li>
+<li><div>Drag Customer Name to Filters ▸ <strong>Top</strong> tab ▸ By field ▸ Top 5 by Sales, Sum.</div></li>
+<li><div>Drag Region to Filters ▸ tick North. Only 2 names are left. Tableau chose the top 5 of <strong>all</strong> regions first.</div></li>
+<li class="pic"><div>Right-click Region in Filters ▸ <strong>Add to Context</strong>. The pill turns grey and 5 names appear.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><span class="t-pill x">Region: North</span><span class="t-pill b">Customer Name: Top 5</span></div><div><span>Marks: Automatic</span><small>Colour · Size · Label · Detail · Tooltip</small><span class="t-pill g">SUM(Sales)</span></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill g">SUM(Sales)</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill b">Customer Name</span></div></div><div class="view"><div class="t-bars"><span>Arjun Kumar</span><div><i class="hot" style="--w:1.000"></i><em>20,268.69</em></div><span>Ravi Lim</span><div><i class="hot" style="--w:0.889"></i><em>18,014.61</em></div><span>Anis Lim</span><div><i class="hot" style="--w:0.695"></i><em>14,083.87</em></div><span>Syafiq Nair</span><div><i class="hot" style="--w:0.507"></i><em>10,268.30</em></div><span>Balqis Wong</span><div><i class="hot" style="--w:0.485"></i><em>9,835.54</em></div></div></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Arjun Kumar, Ravi Lim, Anis Lim, Syafiq Nair, Balqis Wong.</p>
+</details>
+<details class="t-rec" id="t-filter-dim" data-new><summary><b>Filter a category, a pattern or a condition</b><i>Added</i><span>“Only North and South.” “Names with Lim.” “Customers above RM 10,000.”</span></summary>
+<ol class="t-steps">
+<li><div>Drag the field to <strong>Filters</strong>. The window has four tabs, and you can combine them.</div></li>
+<li class="pic"><div><strong>General:</strong> tick names. <strong>Wildcard:</strong> contains, starts with, ends with or exactly matches. <strong>Condition:</strong> by field, for example Sales, Sum, at least 10,000. <strong>Top:</strong> first or last N.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Filter: Customer Name"><p class="bar">Filter: Customer Name</p><ul class="t-menu"><li class="">General</li><li class="">Wildcard</li><li class="on">Condition</li><li class="">Top</li></ul></div></li>
+<li><div>Tick <strong>Exclude</strong> to turn the choice around.</div></li>
+<li><div>Quick way: select headers or marks in the view, then choose <strong>Keep Only</strong> or <strong>Exclude</strong>.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>10 customers spent above RM 10,000.</p>
+</details>
+<details class="t-rec" id="t-filter-num" data-new><summary><b>Filter a number</b><i>Added</i><span>“Orders above RM 5,000.” “Lines that lost money.”</span></summary>
+<ol class="t-steps">
+<li><div>Drag the measure to Filters.</div></li>
+<li class="pic"><div>First choose what to test. <strong>All values</strong> checks each row. <strong>Sum</strong> checks the total of each mark.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Filter field"><p class="bar">Filter field</p><ul class="t-menu"><li class="on">All values</li><li class="">Sum</li><li class="">Average</li><li class="">Median</li><li class="">Count</li><li class="">Count (Distinct)</li></ul></div></li>
+<li><div>Then choose <strong>Range of values</strong>, <strong>At least</strong>, <strong>At most</strong> or <strong>Special</strong>.</div></li>
+<li><div>For “orders above 5,000”, one order can have several lines. Use <code>{FIXED [Order ID] : SUM([Sales])}</code> as the filter field.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>7 orders are above RM 5,000. 101 of 654 lines made a loss.</p>
+</details>
+<details class="t-rec" id="t-filter-date" data-new><summary><b>Filter a date</b><i>Added</i><span>“Only 2025.” “The last 3 months.”</span></summary>
+<ol class="t-steps">
+<li><div>Drag Order Date to Filters.</div></li>
+<li class="pic"><div><strong>Relative dates</strong> moves with time, such as last 3 months. <strong>Range of dates</strong> has a fixed start and end. <strong>Years, Months</strong> and the rest pick parts.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Filter field: Order Date"><p class="bar">Filter field: Order Date</p><ul class="t-menu"><li class="">Relative dates</li><li class="">Range of dates</li><li class="on">Years</li><li class="">Quarters</li><li class="">Months</li><li class="">Month / Year</li><li class="">Individual dates</li></ul></div></li>
+<li><div>Relative dates count from today. For old practice data, tick <strong>Anchor relative to</strong> and choose a date inside the data.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-filter-show" data-new><summary><b>Give the reader a filter, for one sheet or for many</b><i>Added</i><span>“Add a region filter to the dashboard.”</span></summary>
+<ol class="t-steps">
+<li><div>Right-click the field, in Filters or in the Data pane ▸ <strong>Show Filter</strong>.</div></li>
+<li><div>Open the arrow on the filter card to choose its style: list, dropdown, slider, one value or several.</div></li>
+<li><div>To hide choices that lead to nothing, choose <strong>Only Relevant Values</strong> in the same menu.</div></li>
+<li><div>To use it on more sheets: right-click the pill in Filters ▸ <strong>Apply to Worksheets ▸ Selected Worksheets</strong>, or <strong>All Using This Data Source</strong>.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-topn-param" data-new><summary><b>Top N that the user can change</b><i>Added</i><span>“Let the reader choose top 3, 5 or 10.”</span></summary>
+<ol class="t-steps">
+<li><div>Create a parameter. Name: Top N. Type: <strong>Integer</strong>. Range 1 to 20. Current value 5.</div></li>
+<li><div>Drag Customer Name to Filters ▸ <strong>Top</strong> ▸ By field. Click the number and choose the parameter <strong>Top N</strong>.</div></li>
+<li><div>Right-click the parameter ▸ <strong>Show Parameter</strong>.</div></li>
+<li><div>Add the parameter to the title: “Top &lt;Parameters.Top N&gt; customers by sales”.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-filter-tc" data-new><summary><b>Hide rows without breaking a calculation</b><i>Added</i><span>“Show growth for 2025 only, but still compare with 2024.”</span></summary>
+<ol class="t-steps">
+<li><div>If you filter Year to 2025, last year is gone and the growth becomes Null.</div></li>
+<li class="pic"><div>Filter on a table calculation instead. It runs after the growth has been worked out.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Year Shown</b><pre>LOOKUP(MIN(YEAR([Order Date])), 0)</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Drag Year Shown to Filters and keep 2025. The growth of 46.34% stays.</div></li>
+<li><div>Quicker: right-click the headers 2023 and 2024 ▸ <strong>Hide</strong>.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Growth in 2025 is still 46.34%.</p>
+</details>
+<div class="n-sum"><h3>Summary</h3><ul><li>Context first, then FIXED, then dimension filters and Top N, then measure filters.</li><li>A grey pill is a context filter.</li><li>“Top 5 in North” needs Region in context.</li><li>Filter each order with FIXED, not each line.</li></ul><details><summary>Recall: why did only 2 names appear at first?</summary><p>Tableau picked the top 5 of all regions, and only 2 of them bought in North. In context, North is chosen first and the top 5 come from there.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="charts" data-name="Charts"><h2>Build the chart</h2>
+<p class="n-lead">First the five that come up most, then a gallery of 26 with the exact shelves.</p>
+<details class="t-rec" id="t-line"><summary><b>Line chart by month</b><span>Trend, over time, seasonal.</span></summary>
+<ol class="t-steps">
+<li><div>Drag <strong>Order Date</strong> to Columns. It shows YEAR.</div></li>
+<li class="pic"><div>Click the arrow on the pill. There are <strong>two</strong> Month options. The lower one, like “May 2015”, gives a real timeline (green).</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Order Date menu"><p class="bar">Order Date menu</p><ul class="t-menu"><li class="">Year</li><li class="">Quarter   Q2</li><li class="">Month   May: all years added together</li><li class="">Day   8</li><li class="">Year   2015</li><li class="">Quarter   Q2 2015</li><li class="on">Month   May 2015: real timeline</li></ul></div></li>
+<li><div><strong>Sales</strong> to Rows. Hover over the highest point.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>December 2023, RM 26,786.34. With the upper Month option the answer is December (all years), RM 69,119.34.</p>
+</details>
+<details class="t-rec" id="t-scatter"><summary><b>Scatter plot with a trend line</b><span>Relationship, correlation, does X affect Y.</span></summary>
+<ol class="t-steps">
+<li><div><strong>Sales</strong> to Columns, <strong>Profit</strong> to Rows. You see only one dot. That is normal.</div></li>
+<li><div>Drag <strong>Sub-Category</strong> to Detail (or Label). Now there are 12 dots.</div></li>
+<li><div><strong>Analytics</strong> tab (beside Data) ▸ drag <strong>Trend Line</strong> into the view ▸ drop on <strong>Linear</strong>.</div></li>
+<li><div>Hover over the line to read R-squared and the p-value.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>R-squared = 0.418. A positive relationship, moderate fit. It does not prove cause.</p>
+</details>
+<details class="t-rec" id="t-hist"><summary><b>Histogram and box plot</b><span>Distribution, spread, median, outlier.</span></summary>
+<ol class="t-steps">
+<li><div><strong>Histogram:</strong> click Sales, open <strong>Show Me</strong> (top right), choose histogram. Right-click Sales (bin) ▸ Edit ▸ 500.</div></li>
+<li><div><strong>Box plot:</strong> Category to Columns, Sales to Rows.</div></li>
+<li><div><strong>Analysis</strong> menu ▸ untick <strong>Aggregate Measures</strong>. Now each row is a dot.</div></li>
+<li><div>Analytics tab ▸ drag <strong>Box Plot</strong> into the view ▸ <strong>Cell</strong>. Hover for the median.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>The first bin has 426 rows. Highest median: Technology, 731.89.</p>
+</details>
+<details class="t-rec" id="t-pareto"><summary><b>Pareto chart (dual axis)</b><span>“Which few items make up 80% of sales?”</span></summary>
+<ol class="t-steps">
+<li><div>Sub-Category to Columns, Sales to Rows, sort descending.</div></li>
+<li><div>Drag Sales to Rows <strong>again</strong>, so there are two charts.</div></li>
+<li><div>Second Sales pill ▸ <strong>Add Table Calculation ▸ Running Total</strong>. Tick <strong>Add secondary calculation ▸ Percent of Total</strong>.</div></li>
+<li><div>Right-click the second pill ▸ <strong>Dual Axis</strong>.</div></li>
+<li class="pic"><div>Marks card: first = Bar, second = Line. Count the bars until the line passes 80%.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Worksheet"><p class="bar">Worksheet</p><div class="t-ws"><div class="side"><div><span>Filters</span><i>Empty</i></div><div><span>Marks: Multiple</span><small>Colour · Size · Label · Detail · Tooltip</small></div></div><div class="main"><div class="t-shelf"><span>Columns</span><div><span class="t-pill b">Sub-Category</span></div></div><div class="t-shelf"><span>Rows</span><div><span class="t-pill g">SUM(Sales)</span><span class="t-pill g">SUM(Sales) Δ</span></div></div><div class="view"><svg class="t-pareto" viewBox="0 0 320 130" role="img" aria-label="Sketch of a Pareto chart: twelve bars from tall to short, and a line that rises past 80% at the seventh bar"><rect x="8" y="32" width="19" height="86" class="hot"/><rect x="33" y="64" width="19" height="54" class="hot"/><rect x="58" y="71" width="19" height="47" class="hot"/><rect x="83" y="76" width="19" height="42" class="hot"/><rect x="108" y="82" width="19" height="36" class="hot"/><rect x="133" y="87" width="19" height="31" class="hot"/><rect x="158" y="90" width="19" height="28" class="hot"/><rect x="183" y="98" width="19" height="20" class=""/><rect x="208" y="103" width="19" height="15" class=""/><rect x="233" y="107" width="19" height="11" class=""/><rect x="258" y="110" width="19" height="8" class=""/><rect x="283" y="113" width="19" height="5" class=""/><path d="M0 34H312" class="g"/><path d="M17 94L42 80L67 67L92 55L117 45L142 37L167 29L192 24L217 20L242 17L267 14L292 13"/><text x="4" y="29">80%</text></svg></div></div></div></div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>7 of the 12 sub-categories.</p>
+</details>
+<details class="t-rec" id="t-map"><summary><b>Map by state</b><span>“Show sales on a map.”</span></summary>
+<ol class="t-steps">
+<li><div>Right-click State ▸ <strong>Geographic Role ▸ State/Province</strong>. A globe icon appears.</div></li>
+<li><div>Double-click <strong>State</strong>. A map appears. Drag <strong>Sales</strong> to Colour.</div></li>
+<li><div>If you see “unknown” at the bottom right: <strong>Map ▸ Edit Locations ▸ Country/Region ▸ Malaysia</strong>, then match the names that are not found.</div></li>
+<li><div>For a coloured map, choose <strong>Map</strong> on the Marks card. For circles, choose <strong>Circle</strong> and put Sales on Size.</div></li>
+</ol>
+<p class="t-ans"><strong>Check answer</strong>Highest: Johor, RM 97,491.92.</p>
+</details>
+<h3>Every chart you may be asked to build</h3>
+<p>Pick a chart. You get its picture, the shelves to fill, the clicks and when to use it. <a href="../chapter-5/">Chapter 5</a> helps you decide which one tells the truth best.</p>
+<div class="t-gal" id="gal"><div class="n-pick" role="group" aria-label="Kind of question"></div><div class="list" role="group" aria-label="Chart"></div><div class="out" aria-live="polite"></div></div>
+<details class="t-rec" id="t-refline" data-new><summary><b>Add an average line, target line or band</b><i>Added</i><span>“Which months are above average?” “Show the target of 172,000.”</span></summary>
+<ol class="t-steps">
+<li><div><strong>Analytics</strong> tab ▸ drag <strong>Average Line</strong> or <strong>Constant Line</strong> into the view. Choose <strong>Table</strong>, <strong>Pane</strong> or <strong>Cell</strong>: one line for all, one for each block, or one for each header.</div></li>
+<li><div>For more choices, drag <strong>Reference Line</strong>. Choose Total, Sum, Constant, Minimum, Maximum, Average or Median, and a label.</div></li>
+<li><div><strong>Reference Band</strong> shades between two values. <strong>Distribution Band</strong> shades percentiles or standard deviations.</div></li>
+<li><div>A line that the reader can move: make a parameter, then choose it as the <strong>Value</strong> of the line.</div></li>
+<li><div>To edit or remove it, click the line.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>A line can only use a field that is in the view. If yours is missing, drag it to Detail first.</p>
+</details>
+<details class="t-rec" id="t-forecast" data-new><summary><b>Forecast the next months</b><i>Added</i><span>“Predict sales for next year.”</span></summary>
+<ol class="t-steps">
+<li><div>Make a line chart with a real date on Columns and one measure on Rows.</div></li>
+<li><div><strong>Analytics</strong> tab ▸ drag <strong>Forecast</strong> into the view, or <strong>Analysis ▸ Forecast ▸ Show Forecast</strong>.</div></li>
+<li><div>The lighter part is the forecast. The shaded band is the prediction interval.</div></li>
+<li><div>Change the length and the interval (90%, 95% or 99%): <strong>Analysis ▸ Forecast ▸ Forecast Options</strong>.</div></li>
+<li><div>Read the quality: <strong>Analysis ▸ Forecast ▸ Describe Forecast</strong>.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>It continues the old pattern. It does not know about new shops, holidays or prices. Say this in your answer.</p>
+</details>
+<details class="t-rec" id="t-cluster" data-new><summary><b>Find clusters</b><i>Added</i><span>“Which customers behave alike?”</span></summary>
+<ol class="t-steps">
+<li><div>Build a scatter plot with one dot for each customer: Sales to Columns, Profit to Rows, Customer Name to Detail.</div></li>
+<li><div><strong>Analytics</strong> tab ▸ drag <strong>Cluster</strong> into the view.</div></li>
+<li><div>Choose the variables and, if you like, the number of clusters (2 to 50). Close the box.</div></li>
+<li><div>To keep them, drag <strong>Clusters</strong> from the Marks card to the Data pane. It becomes a group that you can rename.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>Tableau uses k-means. It finds groups that are close together, but you have to explain what each group means.</p>
+</details>
+<div class="n-sum"><h3>Summary</h3><ul><li>The lower Month option gives a real timeline.</li><li>One dot on a scatter plot is normal. Add a dimension to Detail.</li><li>Two measures on one chart: put both on Rows, then Dual Axis, then Synchronize Axis if they share a unit.</li><li>A trend line shows a relationship. It does not prove a cause.</li></ul><details><summary>Recall: why does a box plot need Aggregate Measures switched off?</summary><p>With it on, each category has one total, so there is one dot and nothing to spread out. Off, every order line is a dot.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="polish" data-name="Polish"><h2>Make it clear and tidy</h2>
+<p class="n-lead">Correct numbers still need a clear chart. These clicks turn a rough view into one you can hand in.</p>
+<details class="t-rec" id="t-sort" data-new><summary><b>Sort</b><i>Added</i><span>“Highest first.” “Keep Small, Medium, Large in order.”</span></summary>
+<ol class="t-steps">
+<li><div>Click the sort icon on the axis or header. The first click sorts from high to low, the second from low to high, and the third clears it.</div></li>
+<li class="pic"><div>For more: click the arrow on the dimension pill ▸ <strong>Sort</strong>.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Sort by"><p class="bar">Sort by</p><ul class="t-menu"><li class="">Data Source Order</li><li class="">Alphabetic</li><li class="on">Field</li><li class="">Manual</li><li class="">Nested</li></ul></div></li>
+<li><div><strong>Field</strong> sorts by any number, even one that is not in the view. <strong>Manual</strong> lets you drag names into order. <strong>Nested</strong> sorts again inside each block, for example inside each region.</div></li>
+<li><div>You can also drag a header to a new place.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-labels" data-new><summary><b>Labels, number format and tooltips</b><i>Added</i><span>“Show the values in RM.” “Show % with one decimal.”</span></summary>
+<ol class="t-steps">
+<li><div>Labels: drag the field to <strong>Label</strong>, or click <strong>Label ▸ Show mark labels</strong>. To label only the highest and lowest, choose <strong>Min/Max</strong> there.</div></li>
+<li><div>Number format: right-click the pill ▸ <strong>Format ▸ Numbers</strong>. <strong>Currency (Custom)</strong> lets you type RM in front and choose thousands (K) or millions (M).</div></li>
+<li><div>For the same format in every sheet: right-click the field in the Data pane ▸ <strong>Default Properties ▸ Number Format</strong>.</div></li>
+<li><div>Tooltip: click <strong>Tooltip</strong> on the Marks card, then write a sentence with the fields inside.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-viztip" data-new><summary><b>Put a small chart inside a tooltip</b><i>Added</i><span>“Hover on a state to see its monthly trend.”</span></summary>
+<ol class="t-steps">
+<li><div>Make the small chart on its own sheet. Name it Tip: Trend.</div></li>
+<li><div>On the main sheet, click <strong>Tooltip ▸ Insert ▸ Sheets</strong> and choose Tip: Trend.</div></li>
+<li><div>Tableau writes a line of code. Change <code>maxwidth</code> and <code>maxheight</code> (300 at first) if the chart is cut off.</div></li>
+<li><div>Hover over a mark to test it. Then right-click the tab of the small sheet ▸ <strong>Hide</strong>.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-colour" data-new><summary><b>Colours that carry a meaning</b><i>Added</i><span>“Highlight the best region.” “Show loss in another colour.”</span></summary>
+<ol class="t-steps">
+<li><div>Click <strong>Colour ▸ Edit Colours</strong> on the Marks card to choose a palette.</div></li>
+<li><div>Loss and profit: put Profit on Colour and choose a <strong>diverging</strong> palette. In <strong>Advanced</strong>, set the centre to 0.</div></li>
+<li class="pic"><div>One highlight: make a field, put it on Colour, and use grey for the rest.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Calculated field editor"><p class="bar">Calculated field editor</p><div class="t-calc"><b class="nm">Highlight</b><pre>[Region] = &quot;North&quot;</pre><p><span>The calculation is valid.</span><span class="ok">OK</span></p></div></div></li>
+<li><div>Same colour for the same thing in every sheet: right-click the field ▸ <strong>Default Properties ▸ Colour</strong>.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>Blue and orange are safer than red and green for colour-blind readers. Chapter 3 shows why.</p>
+</details>
+<details class="t-rec" id="t-axis" data-new><summary><b>Fix an axis, a title or a note</b><i>Added</i><span>“Start at zero.” “Say which point is the peak.”</span></summary>
+<ol class="t-steps">
+<li><div>Right-click the axis ▸ <strong>Edit Axis</strong>. You can fix the range, reverse the scale, make it logarithmic, or change the title.</div></li>
+<li><div>After <strong>Dual Axis</strong>, right-click the second axis ▸ <strong>Synchronize Axis</strong>, so that both use the same scale.</div></li>
+<li><div>Hide an axis you no longer need: right-click it ▸ untick <strong>Show Header</strong>.</div></li>
+<li><div>Note on a point: right-click the mark ▸ <strong>Annotate ▸ Mark</strong>. For a place in the chart, choose <strong>Point</strong> or <strong>Area</strong>.</div></li>
+<li><div>Title: double-click it and write the finding. Insert fields or parameters if it should change.</div></li>
+<li><div>Remove clutter: <strong>Format ▸ Lines</strong> for gridlines, <strong>Format ▸ Borders</strong> and <strong>Format ▸ Shading</strong>.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>Bars must start at zero, because we read their length. A line can start higher if you say so.</p>
+</details>
+<details class="t-rec" id="t-pages" data-new><summary><b>Play through time (Pages)</b><i>Added</i><span>“Animate the change by year.”</span></summary>
+<ol class="t-steps">
+<li><div>Drag Order Date to the <strong>Pages</strong> shelf, above Filters.</div></li>
+<li><div>Press play on the card that appears, or drag the slider.</div></li>
+<li><div>Tick <strong>Show history</strong> to leave a trail behind each mark.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>Good for a talk. On paper or in an exam answer, small charts side by side are easier to compare.</p>
+</details>
+<div class="n-sum"><h3>Summary</h3><ul><li>Sort by value, unless the names have their own order.</li><li>Put RM and % in the number format, not in the formula.</li><li>One colour for the point, grey for the rest.</li><li>The title says the finding.</li></ul><details><summary>Recall: where do you set a format so that every new sheet uses it?</summary><p>In the Data pane: right-click the field, then Default Properties. Formatting a pill changes only that sheet.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="finish" data-name="Finish"><h2>Finish: dashboard, story and export</h2>
+<p class="n-lead">Put the pieces together, test the clicks, then hand in a file that opens anywhere.</p>
+<details class="t-rec" id="t-dashboard"><summary><b>Build a dashboard and hand it in</b><span>“Create a dashboard with at least three charts.”</span></summary>
+<ol class="t-steps">
+<li><div>Rename each sheet first (double-click the tab).</div></li>
+<li><div>Click the <strong>New Dashboard</strong> icon at the bottom. Size: <strong>Automatic</strong>.</div></li>
+<li class="pic"><div>Drag the sheets in. Main number at the <strong>top left</strong>, details below.</div><div class="t-win " role="group" aria-label="Picture of Tableau: Dashboard"><p class="bar">Dashboard</p><div class="t-dash"><span class="k">RM 405,709<small>Total sales</small></span><span class="ti">North sells the most, but South earns more from every ringgit</span><span class="m">Sales by month</span><span>Sales by region</span><span>Profit ratio by region</span></div></div></li>
+<li><div>Click one chart ▸ funnel icon (<strong>Use as Filter</strong>). Click a bar to test that the others change.</div></li>
+<li><div>Tick <strong>Show dashboard title</strong> and write the finding, not only the topic: “North sells the most, but South earns more from every ringgit”.</div></li>
+<li><div>Write the answer in a <strong>Text</strong> object if they ask for an insight.</div></li>
+<li><div><strong>File ▸ Save As ▸ .twbx</strong>. Open the file again to make sure it works before you submit.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-layout" data-new><summary><b>Arrange with containers and floating objects</b><i>Added</i><span>“Everything moves when I drag one chart.”</span></summary>
+<ol class="t-steps">
+<li><div>Drag a <strong>Horizontal</strong> or <strong>Vertical</strong> container in first, then drop the sheets inside. They share the space.</div></li>
+<li><div>Same width for all: container menu ▸ <strong>Distribute Contents Evenly</strong>.</div></li>
+<li><div><strong>Tiled</strong> objects fit side by side. <strong>Floating</strong> objects can lie on top. Hold Shift while you drag to make a sheet float.</div></li>
+<li><div>Set exact sizes, borders and inner space on the <strong>Layout</strong> tab. The <strong>Item hierarchy</strong> there shows what is inside what.</div></li>
+<li><div>A sheet does not fill its space? On the sheet choose <strong>Entire View</strong> in the toolbar.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-objects" data-new><summary><b>Text, pictures, buttons and more</b><i>Added</i><span>What else you can drag from Objects.</span></summary>
+<ol class="t-steps">
+<li><div><strong>Text, Image, Web Page, Blank:</strong> drag them in from the Objects list.</div></li>
+<li><div><strong>Navigation:</strong> a button to another sheet or dashboard.</div></li>
+<li><div><strong>Download:</strong> a button that saves the dashboard, for example as PDF or an image.</div></li>
+<li><div>Hide a group of filters behind a button: select the object ▸ menu ▸ <strong>Add Show/Hide Button</strong>.</div></li>
+<li><div>While you are building, press a button with <span class="t-key" data-mac="Option" data-win="Alt">Option</span>-click. In a published dashboard, a normal click works.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-actions" data-new><summary><b>Actions: click one chart, change another</b><i>Added</i><span>“Click a region to filter.” “Go to the detail page.”</span></summary>
+<ol class="t-steps">
+<li class="pic"><div><strong>Dashboard ▸ Actions ▸ Add Action</strong>, then choose the kind.</div><div class="t-win small" role="group" aria-label="Picture of Tableau: Add Action"><p class="bar">Add Action</p><ul class="t-menu"><li class="on">Filter</li><li class="">Highlight</li><li class="">Go to URL</li><li class="">Go to Sheet</li><li class="">Change Parameter</li><li class="">Change Set Values</li></ul></div></li>
+<li><div>Choose the <strong>source</strong> sheet, the <strong>target</strong>, and how it starts: <strong>Hover</strong>, <strong>Select</strong> (a click) or <strong>Menu</strong> (a link in the tooltip).</div></li>
+<li><div>Decide what happens when the reader clicks away: keep the result, show everything again, or show nothing.</div></li>
+<li><div><strong>Change Parameter</strong> sends the clicked value to a parameter. <strong>Change Set Values</strong> puts the clicked marks in a set.</div></li>
+<li><div>Test each action. The name of a filter made by an action is shown in italics on the Filters shelf.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-zones" data-new><summary><b>Show a chart only when it is needed</b><i>Added</i><span>“Show the detail chart after a click.”</span></summary>
+<ol class="t-steps">
+<li><div>Make a True/False field or parameter that gives one value for the whole sheet.</div></li>
+<li><div>On the dashboard, select the chart ▸ <strong>Layout</strong> tab ▸ tick <strong>Control visibility using value</strong> and choose it.</div></li>
+<li><div>Add a <strong>Change Parameter</strong> action to switch it with a click.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>This does not work in stories.</p>
+</details>
+<details class="t-rec" id="t-device" data-new><summary><b>Make it fit a phone</b><i>Added</i><span>“Design for desktop and mobile.”</span></summary>
+<ol class="t-steps">
+<li><div>Dashboard tab ▸ <strong>Device Preview</strong>. Choose Phone or Tablet.</div></li>
+<li><div>Click <strong>Add Phone Layout</strong> or <strong>Add Tablet Layout</strong>.</div></li>
+<li><div>Move, resize or remove objects there. Your desktop layout does not change.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-story" data-new><summary><b>Tell it as a story</b><i>Added</i><span>“Present your findings in steps.”</span></summary>
+<ol class="t-steps">
+<li><div>Click the <strong>New Story</strong> icon at the bottom.</div></li>
+<li><div>Drag a sheet or dashboard in, and write one sentence in the caption.</div></li>
+<li><div>Add the next step with <strong>Blank</strong>, or <strong>Duplicate</strong> to keep the same view and change its filter.</div></li>
+<li><div>Three steps are a good shape: what is happening, why, and what to do. Chapter 7 explains how.</div></li>
+</ol>
+</details>
+<details class="t-rec" id="t-export" data-new><summary><b>Export or publish</b><i>Added</i><span>“Put the chart in a report.” “Submit a link.”</span></summary>
+<ol class="t-steps">
+<li><div>Picture: <strong>Worksheet ▸ Export ▸ Image</strong>, or <strong>Worksheet ▸ Copy ▸ Image</strong> to paste it. For a dashboard, use the <strong>Dashboard</strong> menu.</div></li>
+<li><div>PDF: <strong>File ▸ Print to PDF</strong>. Set the paper in <strong>File ▸ Page Setup</strong>.</div></li>
+<li><div>Slides: <strong>File ▸ Export as PowerPoint</strong>.</div></li>
+<li><div>Numbers: <strong>Worksheet ▸ Export ▸ Data</strong>, or <strong>Worksheet ▸ Export ▸ Crosstab to Excel</strong>.</div></li>
+<li><div>Link: <strong>Server ▸ Tableau Public ▸ Save to Tableau Public</strong>, then sign in. In the free edition, the same command is in the <strong>File</strong> menu.</div></li>
+</ol>
+<p class="t-watch"><strong>Watch out</strong>Anything on Tableau Public can be seen by everyone, with its data. Never publish names, marks or other private data.</p>
+</details>
+<div class="n-sum"><h3>Summary</h3><ul><li>Name the sheets, set the size, put the main number at the top left.</li><li>Use as Filter is the fastest action. Test it before you submit.</li><li>Save as .twbx, close it, and open it again.</li></ul><details><summary>Recall: what makes a good dashboard title?</summary><p>It says the finding: “North sells the most, but South earns more from every ringgit”. “Sales dashboard” says only the topic.</p></details></div></section>
+
+<section class="n-sheet t-sec" id="bank" data-name="Question bank"><h2>If they ask this, do this</h2>
+<p class="n-lead">Thirty-two questions with the method and the answer. Say your answer first, then press the cover. Amounts are in RM unless stated.</p>
+<div class="l-row t-bank-bar"><button class="n-btn" type="button" id="bk-method" aria-pressed="false">Cover the method too</button><button class="n-btn" type="button" id="bk-all">Show all answers</button><span id="bk-say" role="status"></span></div>
+<h3>Join and look up</h3>
+<table class="n-stack t-bank"><thead><tr><th>Question</th><th>What to do</th><th>Answer</th></tr></thead><tbody>
+<tr><td class="name">Total sales by category</td><td>Join Products. Category + SUM(Sales)</td><td>Technology 218,735.88</td></tr>
+<tr><td class="name">Which category has the best profit ratio?</td><td>Join Products. SUM(Profit)/SUM(Sales)</td><td>Office Supplies 16.70%</td></tr>
+<tr><td class="name">Sales by manager</td><td>Join States. Manager + SUM(Sales)</td><td>Mei Ling 146,107.32</td></tr>
+<tr><td class="name">How many orders did each manager handle?</td><td>COUNTD(Order ID), not COUNT</td><td>Top three: Mei Ling 137, Aisyah 83, Daniel 72</td></tr>
+<tr><td class="name">Best-selling product by sales</td><td>Join Products. Product Name, sort</td><td>Nova Phone 70,889.95</td></tr>
+<tr><td class="name">Best-selling product by quantity</td><td>Same, but SUM(Quantity)</td><td>Lever Arch File, 218 units</td></tr>
+<tr><td class="name">Technology sales in North in 2025</td><td>Join both. Three filters</td><td>34,848.86</td></tr>
+<tr><td class="name">How many orders were NOT returned?</td><td>Left join Returns, ISNULL filter</td><td>306</td></tr>
+<tr><td class="name">Total sales from returned orders</td><td>Inner join Returns</td><td>32,353.81</td></tr>
+<tr><td class="name">Which category is in the most returned orders?</td><td>Join Products and Returns, COUNTD</td><td>Furniture, 20 orders</td></tr>
+<tr><td class="name">Products never sold</td><td>Products on the left, ISNULL(Order ID)</td><td>2 products</td></tr>
+<tr><td class="name">Sales by membership tier</td><td>Add the CSV, left join on Customer ID</td><td>Bronze 134,092.03</td></tr>
+<tr><td class="name">Did 2025 total sales reach the target?</td><td>Sum of targets for 2025 = 172,000</td><td>Yes, 174,887.39</td></tr>
+</tbody></table>
+<h3>Count and compare</h3>
+<table class="n-stack t-bank"><thead><tr><th>Question</th><th>What to do</th><th>Answer</th></tr></thead><tbody>
+<tr><td class="name">How many orders and how many order lines?</td><td>COUNTD and COUNT of Order ID</td><td>340 and 654</td></tr>
+<tr><td class="name">Largest single order</td><td>Order ID to Rows, sort</td><td>MY-1028, 11,573.96</td></tr>
+<tr><td class="name">How many orders are above RM 5,000?</td><td><code>{FIXED [Order ID] : SUM([Sales])}</code> at least 5000</td><td>7</td></tr>
+<tr><td class="name">How many customers spent above RM 10,000?</td><td><code>{FIXED [Customer ID] : SUM([Sales])}</code> at least 10000</td><td>10</td></tr>
+<tr><td class="name">Top customer</td><td>Customer Name, sort by Sales</td><td>Balqis Tan 33,455.84</td></tr>
+<tr><td class="name">Most used ship mode</td><td>Ship Mode + COUNTD(Order ID)</td><td>Standard, 195 orders</td></tr>
+<tr><td class="name">Fast vs normal shipping sales</td><td>Group Ship Mode</td><td>Normal 346,169.75, Fast 59,538.85</td></tr>
+<tr><td class="name">How many sales lines are from 500 to under 1,000?</td><td>Bins of 500, Count</td><td>94</td></tr>
+<tr><td class="name">Which segment has the most sales?</td><td>Segment + SUM(Sales)</td><td>Consumer 203,477.15</td></tr>
+<tr><td class="name">Which category has the highest average discount?</td><td>Change Discount to Average</td><td>Technology 12.1%</td></tr>
+</tbody></table>
+<h3>Time</h3>
+<table class="n-stack t-bank"><thead><tr><th>Question</th><th>What to do</th><th>Answer</th></tr></thead><tbody>
+<tr><td class="name">Which year had the highest profit?</td><td>YEAR(Order Date) + SUM(Profit)</td><td>2025, 17,890.23</td></tr>
+<tr><td class="name">Which year had the lowest profit?</td><td>Same view</td><td>2024, 9,340.07, although sales grew</td></tr>
+<tr><td class="name">Sales in December 2025</td><td>Lower Month option, hover</td><td>23,347.21</td></tr>
+<tr><td class="name">Which sub-category grew fastest in 2025?</td><td>Percent Difference by year</td><td>Copiers, 570%</td></tr>
+<tr><td class="name">Average days to ship</td><td>DATEDIFF, change to Average</td><td>4.14 days</td></tr>
+</tbody></table>
+<h3>Spot the problem</h3>
+<table class="n-stack t-bank"><thead><tr><th>Question</th><th>What to do</th><th>Answer</th></tr></thead><tbody>
+<tr><td class="name">Which sub-category loses the most money?</td><td>Sub-Category + Profit, sort ascending</td><td>Tables −4,684.91</td></tr>
+<tr><td class="name">Is a high discount bad for profit?</td><td>Discount band + SUM(Profit)</td><td>Above 20%: −5,748.85</td></tr>
+<tr><td class="name">How many order lines made a loss?</td><td>IF [Profit] &lt; 0, then COUNT</td><td>101 of 654</td></tr>
+<tr><td class="name">Suggest one action</td><td>Name the number, then the action</td><td>Limit discounts to 20% and review Tables</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Final check</h3><p>Ten questions from the whole page.</p><div id="q2"></div></div>
+</section>
+
+<section class="n-sheet t-sec" id="fix" data-name="Fix and shortcuts"><h2>When something looks wrong</h2>
+<p class="n-lead">Find what you see on the left. The cause is nearly always one of these.</p>
+<table class="n-stack"><thead><tr><th>What you see</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td class="name">Cannot mix aggregate and non-aggregate</td><td>One part has SUM, the other does not</td><td>Put an aggregate on both, or use FIXED</td></tr>
+<tr><td class="name">The total is too big after a join</td><td>The key repeats in the second table</td><td>Add a second clause, or use a relationship</td></tr>
+<tr><td class="name">An asterisk (*) in the view</td><td>More than one value for one mark</td><td>Add the field to the view, or link the blend on another field</td></tr>
+<tr><td class="name">A red pill or a red “!”</td><td>The field no longer exists or its formula is broken</td><td>Edit it, or right-click ▸ <strong>Replace References</strong></td></tr>
+<tr><td class="name">Only one dot on a scatter plot</td><td>Everything is added up</td><td>Drag a dimension to Detail</td></tr>
+<tr><td class="name">The line is broken or zigzags</td><td>Missing dates, or the pill is the upper Month</td><td>Pill menu ▸ <strong>Show Missing Values</strong>, or choose the lower Month</td></tr>
+<tr><td class="name">Years are added up, such as 6,072</td><td>Year is a measure</td><td>Convert it to a dimension</td></tr>
+<tr><td class="name">“5 unknown” on a map</td><td>Tableau does not know the place</td><td><strong>Map ▸ Edit Locations</strong>, set the country, match the names</td></tr>
+<tr><td class="name">Growth is empty for the first year</td><td>There is no year before it</td><td>That is correct. Hide it, or explain it</td></tr>
+<tr><td class="name">Top 5 shows fewer than 5</td><td>Top N ran together with another filter</td><td>Add the other filter to context</td></tr>
+<tr><td class="name">A filter does not change a number</td><td>The number uses FIXED</td><td>Add the filter to context</td></tr>
+<tr><td class="name">Nothing happens when you drag</td><td>Automatic updates are paused</td><td>Press the pause button in the toolbar again</td></tr>
+</tbody></table>
+<h3>Shortcuts</h3>
+<table class="n-stack"><thead><tr><th>To do this</th><th>Mac</th><th>Windows</th></tr></thead><tbody>
+<tr><td class="name">Undo, redo</td><td>Command + Z, Shift + Command + Z</td><td>Ctrl + Z, Ctrl + Y</td></tr>
+<tr><td class="name">Save</td><td>Command + S</td><td>Ctrl + S</td></tr>
+<tr><td class="name">New worksheet</td><td>Command + T</td><td>Ctrl + M</td></tr>
+<tr><td class="name">Swap rows and columns</td><td>Control + Command + W</td><td>Ctrl + W</td></tr>
+<tr><td class="name">Show Me</td><td>Command + 1</td><td>Ctrl + 1</td></tr>
+<tr><td class="name">Copy a pill to another shelf</td><td>Command + drag</td><td>Ctrl + drag</td></tr>
+<tr><td class="name">Choose the aggregation while dropping</td><td>Option + drag</td><td>Right-click + drag</td></tr>
+<tr><td class="name">Clear the sheet</td><td>Option + Shift + Delete</td><td>Alt + Shift + Backspace</td></tr>
+<tr><td class="name">Find a field</td><td>Command + F</td><td>Ctrl + F</td></tr>
+<tr><td class="name">Refresh the data</td><td>Command + R</td><td>F5</td></tr>
+<tr><td class="name">Presentation mode</td><td>Option + Return</td><td>F7</td></tr>
+<tr><td class="name">Select several marks</td><td>Command + click</td><td>Ctrl + click</td></tr>
+<tr><td class="name">Clear the selection</td><td>Esc</td><td>Esc</td></tr>
+</tbody></table>
+<p class="l-sub t-src">Added recipes were checked against Tableau Help in December 2026: <a href="https://help.tableau.com/current/pro/desktop/en-us/order_of_operations.htm">Order of operations</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/filtering.htm">Filters</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/multiple_connections.htm">Blending</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/union.htm">Union</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/split.htm">Split</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/sortgroup_sets_create.htm">Sets</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations_quick.htm">Table calculations</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/functions_functions_tablecalculation.htm">Table calculation functions</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/reference_lines.htm">Reference lines</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/forecast_create.htm">Forecast</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/clustering.htm">Clusters</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/viewparts_marks_marktypes.htm">Mark types</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/dashboards_create.htm">Dashboards</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/actions.htm">Actions</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/save_export_image.htm">Export</a>, <a href="https://help.tableau.com/current/pro/desktop/en-us/shortcut.htm">Shortcuts</a>. Menu names can differ a little between versions. The shop, its orders and its customers are practice data.</p></section>
+
+{{NEXT}}
+</main></div>

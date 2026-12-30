@@ -1,4 +1,4 @@
-/* Shared by SQL Lab, Excel Lab and Practice. 
+/* Shared by SQL Lab, Excel Lab, Tableau and Practice. 
    Loads after shared/notes/notes.js and before the page's own scripts.
    NL        the few helpers the original labs expect. Saved progress keeps the live site's names (dvl-...).
    LAB.page  sets up the page: light/dim, text size, this page's own background, section links

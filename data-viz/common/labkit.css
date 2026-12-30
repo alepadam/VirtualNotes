@@ -1,4 +1,4 @@
-/* Shared by SQL Lab, Excel Lab and Practice. Colours come from shared/notes/notes.css. */
+/* Shared by SQL Lab, Excel Lab, Tableau and Practice. Colours come from shared/notes/notes.css. */
 #n-back{display:none}#l-back{position:fixed;left:0;top:0;width:100%;height:115vh;z-index:-1;pointer-events:none}
 .n-top .l-pages{display:flex;flex-wrap:wrap;gap:0 4px}.l-pages a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;text-decoration:none}.l-pages a:hover{background:var(--soft)}.l-pages a[aria-current]{font-weight:600;color:var(--ink);box-shadow:inset 0 -3px var(--accent);border-radius:0}
 #l-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}#l-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:500;font-size:.92rem;background:var(--sheet);box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff1f),0 3px 0 var(--edge)}#l-links a:hover{background:var(--soft)}

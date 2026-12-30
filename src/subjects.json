@@ -161,8 +161,12 @@
   "title": "Data Visualization",
   "short": "Data Viz",
   "prefix": "dvl-",
-  "description": "Interactive notes for Data Visualization: how the eye reads a chart, chart fundamentals, use of colour and colour vision deficiency, dashboards and KPIs, choosing the right chart, typography, data stories and infographics. With a SQL Lab, a guided Excel Lab, flashcards, a quiz and a timed exam. Works offline.",
+  "description": "Interactive notes for Data Visualization: how the eye reads a chart, chart fundamentals, use of colour and colour vision deficiency, dashboards and KPIs, choosing the right chart, typography, data stories and infographics. With a SQL Lab, a guided Excel Lab, Tableau step by step, flashcards, a quiz and a timed exam. Works offline.",
   "shortcuts": [
+   [
+    "Tableau",
+    "tableau/"
+   ],
    [
     "Excel Lab",
     "excel-lab/"
@@ -317,6 +321,20 @@
      "../common/viz.js",
      "page.js",
      "excel.js"
+    ]
+   },
+   {
+    "dir": "tableau",
+    "name": "Tableau",
+    "title": "Tableau step by step",
+    "about": "Notes to follow in Tableau: join, clean, calculate, filter, chart and dashboard.",
+    "css": [
+     "../common/labkit.css",
+     "page.css"
+    ],
+    "scripts": [
+     "../common/labkit.js",
+     "page.js"
     ]
    },
    {

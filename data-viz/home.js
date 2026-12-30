@@ -33,6 +33,7 @@ const PIC=[
  shade(104,88,62,13)+box(100,94,34,50,20)+[[0,0],[1,0],[2,0]].map(([i])=>drum(94+i*17,64-i*8.500,7,5,A)).join('')+[0,1,2].map(i=>drum(78+i*17,56-i*8.500,7,5)).join('')];
 const LAB=[shade(104,86,56,13)+[0,1,2].map(i=>drum(84,82-i*20,34,15,i===2?A:T)).join('')+box(160,86,11,11,48)+box(182,76,11,11,28),
  shade(104,86,70,14)+[2,1,0].flatMap(j=>[3,2,1,0].map(i=>box(88+(i-j)*22,92-(i+j)*11,19,19,i===3?16:6,j===1&&i<3?A:T))).join(''),
+ shade(104,88,68,13)+box(74,88,30,40,8)+box(160,88,30,40,8,A)+box(116,62,30,40,8)+P('M84 74L134 76',D,` stroke="${D}" stroke-width="4"`)+[0,1,2].map(i=>box(108+i*13,48-i*6.500,8,8,[12,20,30][i],i===2?A:T)).join(''),
  shade(104,88,62,13)+[0,1,2,3].map(i=>box(98+[0,4,-3,2][i],94-i*9,36,54,4,i===3?A:T)).join('')];
 const pic=s=>`<svg viewBox="0 0 208 104" aria-hidden="true">${s}</svg>`;
 $('#h-cards').innerHTML=site.pages.filter(p=>p.ch).map((p,i)=>{const c=ch[i];return`<a class="h-card" href="${S.url(p.d)}">${pic(PIC[i])}<span class="no">Chapter ${p.ch}</span><b>${esc(p.name)}</b><p>${esc(p.about)}</p><span class="bar"><i style="--w:${c.done/c.total*100}%"></i>${c.done===c.total?'Finished':c.done?`${c.done} of ${c.total} sections done`:`${c.total} sections`}</span></a>`}).join('');
