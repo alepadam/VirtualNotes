@@ -20,6 +20,7 @@ header{display:flex;align-items:center;gap:10px 28px;padding:8px 20px;min-height
 
 #game{position:relative;overflow:hidden;height:max(420px,calc(100svh - 66px - 62px));background:#c8747f}
 .lay{position:absolute;inset:0}.lay>canvas{position:absolute;top:0;left:calc(var(--s)*-8)}
+#clouds canvas{position:absolute;left:0;top:0}
 .lay>#fly{left:0;will-change:transform;pointer-events:none}
 .lay button{position:absolute;border:0;background:none;padding:0;touch-action:manipulation}
 #cat canvas{width:100%;height:100%}#cat:hover canvas,#cat:focus-visible canvas{filter:brightness(1.08)}

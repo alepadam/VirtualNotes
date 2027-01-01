@@ -17,9 +17,9 @@ function sky(c,w,h,hz,P,stars){const n=P.sky.length-1,C=P.sky.map(hex),im=c.crea
  if(stars)for(let i=0;i<46;i++)box(c,rnd(i)*w,rnd(i+70)*hz*.5,1,1,i%4?'#b9aed0':'#fff3dc');
  const sx=Math.round(w*.31),sy=hz-15,r=17;
  for(let y=-34;y<35;y++)for(let x=-34;x<35;x++){const d=Math.hypot(x,y);if(d<34&&d>r&&(BAY[((sy+y)&3)*4+((sx+x)&3)]+.5)/16<(34-d)/26)box(c,sx+x,sy+y,1,1,P.halo)}
- oval(c,sx,sy,r,r,P.sun[1]);oval(c,sx-1,sy-2,r-3,r-4,P.sun[0]);
- const cloud=(x,y,s)=>{[[0,0,34],[5,-2,20],[-7,2,44],[9,-4,8]].forEach(a=>box(c,x+a[0]*s,y+a[1],a[2]*s,2,P.cloud[0]));box(c,x-7*s,y+4,40*s,1,P.cloud[1]);box(c,x+3*s,y+2,28*s,1,P.cloud[1])};
- cloud(w*.05,hz*.40,1);cloud(w*.48,hz*.24,1.3);cloud(w*.76,hz*.50,1);cloud(w*.20,hz*.68,.8);if(w>300)cloud(w*.62,hz*.72,.7)}
+ oval(c,sx,sy,r,r,P.sun[1]);oval(c,sx-1,sy-2,r-3,r-4,P.sun[0]);}
+/* one cloud on its own small canvas, so that it can drift. s is its size */
+const cloud=(P,s)=>make(Math.ceil(46*s)+2,9,d=>{[[0,0,34],[5,-2,20],[-7,2,44],[9,-4,8]].forEach(a=>box(d,(a[0]+7)*s,4+a[1],a[2]*s,2,P.cloud[0]));box(d,0,8,40*s,1,P.cloud[1]);box(d,10*s,6,28*s,1,P.cloud[1])});
 
 function city(c,w,h,hz,P){const ridge=(y,a,f,k)=>{for(let x=0;x<w;x++){const q=Math.round(y-a*(.5+.32*Math.sin(x*.021+k)+.18*Math.sin(x*.057+k*2)));box(c,x,q,1,h-q,f)}};
  ridge(hz+2,20,P.hill[0],1.4);ridge(hz+6,14,P.hill[1],4);
@@ -97,4 +97,76 @@ const thor=(c,f)=>flyer(c,f,{cape:['#b5394a','#8c2a40'],boot:'#6b4630',leg:'#5b5
  box(d,43,14,3,2,'#7a4e30');box(d,46,9,7,12,'#8f99b0');box(d,46,9,7,2,'#d5dcea');box(d,51,11,2,10,'#6b748c');
  [[47,5],[49,3],[48,1]].forEach(([x,y],i)=>box(d,x+(A>1?i%2*2:0),y,2,2,'#ffe58a'));[[48,23],[50,25],[49,27]].forEach(([x,y],i)=>box(d,x-(A>1?i%2*2:0),y,2,2,'#ffe58a'))}});
 const hero=(c,f)=>flyer(c,f,{cape:['#c83a3f','#98283a'],boot:'#c83a3f',leg:'#3b62b0',suit:['#3b62b0','#5f88d6'],belt:'#f0c04e',sleeve:'#3b62b0',skin:'#eab48a',hair:'#2b2535',more:d=>{box(d,37,4,2,3,'#2b2535')}});
-return{LIGHT,DUSK,crow,thor,hero,sky,city,rail,table,cat,book,star,mark,icon,make,box}})();
+
+/* ---------- The fight: Thor meets an armoured villain in an iron mask ----------
+   Figures stand upright and face right; flip turns them. (x,y) is the middle of the body at the feet */
+const stand=(c,x,y,flip,line,f)=>{c.save();c.translate(Math.round(x),Math.round(y));if(flip)c.scale(-1,1);outline(c,76,62,-34,-58,line,d=>{d.translate(14,18);f(d)});c.restore()};
+const cloak=(d,f,w,n,a,b)=>{for(let j=0;j<n;j++){const q=Math.sin(j/5-f*.9)*j/9;box(d,14-j*.42-q,13+j,w+j*.2,1,a);[3,7].forEach(k=>box(d,14-j*.42-q+k,13+j,1,1,b))}};
+/* the hammer: (x,y) is the middle of its head; side 0: handle below, 1: handle to the left, 2: handle to the right, 3: handle above */
+const hammer=(d,x,y,side)=>{const G=['#98a3ba','#dfe6f2','#6c768f'];if(side===0||side===3){box(d,x-1,side?y-13:y+3,3,10,'#7a4e30');box(d,x-1,side?y-11:y+6,3,1,'#c79a5a');box(d,x-7,y-4,14,8,G[0]);box(d,x-7,y-4,14,2,G[1]);box(d,x-7,y+2,14,2,G[2]);box(d,x-4,y-4,1,8,G[2]);box(d,x+4,y-4,1,8,G[2])}
+ else{box(d,side===1?x-13:x+3,y-1,10,3,'#7a4e30');box(d,side===1?x-9:x+8,y-1,1,3,'#c79a5a');box(d,x-4,y-7,8,14,G[0]);box(d,x-4,y-7,8,2,G[1]);box(d,x+2,y-5,2,12,G[2]);box(d,x-4,y-4,8,1,G[2]);box(d,x-4,y+4,8,1,G[2])}};
+/* pose: ready, wind (hammer back), swing (hammer forward), raise (hammer up), empty (hammer thrown), hurt */
+const thorUp=(c,x,y,flip,pose,f)=>stand(c,x,y,flip,'#2b2440',d=>{const S='#eab48a',A='#8f98b3',H='#d9692f',h=pose==='hurt';cloak(d,f,11,23,'#b5394a','#8c2a40');
+ if(pose==='wind'){hammer(d,3,2,1);box(d,8,10,7,4,A)}
+ box(d,14,27,5,7,'#5b5470');box(d,12,33,6,5,'#6b4630');box(d,12,33,6,1,'#c9a98a');box(d,21,27,5,6,'#6c6484');box(d,22,32,7,5,'#6b4630');box(d,22,32,7,1,'#c9a98a');
+ box(d,13,14,14,13,'#3f5f8c');box(d,13,14,14,2,'#6285b5');[[16,18],[22,18],[16,22],[22,22]].forEach(p=>{box(d,p[0],p[1],3,3,'#c3cbdb');box(d,p[0]+2,p[1]+2,1,1,'#7f89a2')});box(d,13,25,14,3,'#8a5a38');box(d,18,25,4,3,'#f0c86a');
+ box(d,11,12,18,3,'#8a6a52');[12,16,20,24].forEach(k=>box(d,k,14,2,1,'#6d503d'));
+ box(d,16,3,11,9,S);box(d,13,4,4,11,H);box(d,13,7,1,8,'#b9521f');box(d,18,9,10,6,H);box(d,20,14,5,4,H);box(d,21,17,3,1,'#f0c86a');box(d,22,9,5,1,h?'#7a3038':'#b9521f');
+ box(d,15,0,12,4,'#a9b2c9');box(d,15,0,12,1,'#e6ebf5');box(d,15,3,13,1,'#e2b45e');box(d,25,4,2,3,'#a9b2c9');
+ if(h){box(d,20,6,3,1,'#2b2440')}else{box(d,21,6,2,2,'#2b2440');box(d,20,5,4,1,'#b9521f')}
+ const arm=(X,Y,n)=>{box(d,X,Y,n,4,A);box(d,X,Y,n,1,'#b9c2d6');box(d,X+n,Y,4,4,S)};
+ if(pose==='ready'){hammer(d,34,9,0);arm(25,16,7)}else if(pose==='swing'){hammer(d,48,18,1);arm(25,16,11)}else if(pose==='empty')arm(25,15,10);
+ else if(pose==='raise'){hammer(d,26,-10,0);box(d,24,2,4,13,A);box(d,24,2,1,13,'#b9c2d6');box(d,24,-2,5,4,S)}
+ else if(h){hammer(d,33,30,3);box(d,25,16,4,8,A);box(d,26,23,4,3,S)}else{box(d,24,15,4,7,A)}
+ if(pose!=='wind'){box(d,10,15,4,8,A);box(d,10,22,4,3,S)}});
+/* pose: cross (arms folded), aim (one fist forward), guard (both arms up), hurt. jet: fire under the boots */
+const villain=(c,x,y,flip,pose,f,jet)=>stand(c,x,y,flip,'#1d1a2c',d=>{const M='#8d97a6',L='#c9d1dc',K='#5c6575',G='#3f7a55',g2='#2c5a41',h=pose==='hurt';cloak(d,f,12,25,G,g2);
+ if(jet)[[13,38],[23,37]].forEach(([X,Y],i)=>{box(d,X,Y,4,2+(f+i)%2,'#ffe7a0');box(d,X+1,Y+2,2,3+(f+i)%3,'#f09a4a')});
+ [[14,27,12,33],[21,27,22,32]].forEach(q=>{box(d,q[0],q[1],5,7,M);box(d,q[0],q[1],2,7,L);box(d,q[0],q[1]+3,5,1,K);box(d,q[2],q[3],6,5,M);box(d,q[2],q[3],6,1,L);box(d,q[2],q[3]+4,6,1,K)});
+ box(d,13,14,14,16,G);box(d,13,14,14,1,'#5a9a70');[15,19,24].forEach(k=>box(d,k,24,1,6,g2));box(d,13,23,14,3,'#7a5230');box(d,18,22,5,4,'#f0c86a');box(d,20,23,1,2,'#7a5230');
+ oval(d,20,8,9,8,G);box(d,11,8,4,7,G);box(d,12,9,1,6,g2);box(d,16,3,11,11,M);box(d,16,3,11,1,L);box(d,16,3,1,11,K);box(d,26,4,1,9,K);
+ box(d,18,6,3,2,'#1d1a2c');box(d,23,6,3,2,'#1d1a2c');if(!h){box(d,19,6,1,1,'#b6ff9a');box(d,24,6,1,1,'#b6ff9a')}box(d,21,8,2,2,K);box(d,19,11,7,1,'#1d1a2c');[20,22,24].forEach(k=>box(d,k,10,1,3,K));
+ box(d,15,0,13,3,'#d9a94e');box(d,15,0,13,1,'#ffe2a0');[15,19,23,27].forEach(k=>box(d,k-(k===27?1:0),-3,2,3,'#d9a94e'));
+ [[13,13],[25,13]].forEach(p=>{box(d,p[0],p[1],4,4,'#d9a94e');box(d,p[0]+1,p[1]+1,1,1,'#ffe2a0')});
+ const arm=(X,Y,n)=>{box(d,X,Y,n,4,M);box(d,X,Y,n,1,L);for(let k=3;k<n;k+=3)box(d,X+k,Y,1,4,K);box(d,X+n,Y-1,5,6,L);box(d,X+n,Y+3,5,2,K)};
+ if(pose==='cross'){arm(14,17,10);box(d,15,20,11,2,K)}else if(pose==='aim'){arm(26,16,8);box(d,9,16,4,8,M);box(d,9,23,4,4,L)}else if(pose==='guard'){arm(25,12,6);arm(25,18,6)}else{box(d,27,10,7,4,M);box(d,33,8,4,5,L);box(d,6,13,7,4,M);box(d,4,11,4,5,L)}});
+/* effects */
+const ray=(c,x,y,X,Y,f,a,b,z)=>{const n=Math.max(2,Math.round(Math.hypot(X-x,Y-y)/7));let px=x,py=y;for(let i=1;i<=n;i++){const k=i/n,o=i===n?0:(rnd(i*7+f*13)-.5)*z,qx=x+(X-x)*k+(Math.abs(Y-y)>Math.abs(X-x)?o:0),qy=y+(Y-y)*k+(Math.abs(Y-y)>Math.abs(X-x)?0:o),m=Math.ceil(Math.max(Math.abs(qx-px),Math.abs(qy-py)));for(let j=0;j<=m;j++){const u=px+(qx-px)*j/m,v=py+(qy-py)*j/m;box(c,u-1,v-1,4,4,a+'88');box(c,u,v,2,2,b)}px=qx;py=qy}};
+const burst=(c,x,y,r,a,b)=>{for(let i=0;i<8;i++){const q=i*Math.PI/4,R=i%2?r*.7:r;for(let j=2;j<R;j+=1.5)box(c,x+Math.cos(q)*j-1,y+Math.sin(q)*j-1,j<R*.6?3:2,j<R*.6?3:2,j<R*.6?b:a)}box(c,x-2,y-2,5,5,'#fffdf0')};
+const bits=(c,x,y,t,a,n)=>{for(let i=0;i<n;i++){const q=rnd(i*5)*6.3,v=8+rnd(i*9)*16;if(t<.3+rnd(i)*.5)box(c,x+Math.cos(q)*v*t*2,y+Math.sin(q)*v*t*2+t*t*22,2,2,i%3?a:'#fffdf0')}};
+const puff=(c,x,y,r,a)=>{c.globalAlpha=a;oval(c,x,y,r,r*.75,'#4b4460');oval(c,x-r*.25,y-r*.2,r*.55,r*.35,'#7d7594');c.globalAlpha=1};
+/* T: seconds since the start, W and H: the size of the sky, base: where the feet are. Thor comes from the right, and wins */
+const FIGHT=21;
+function fight(c,W,H,base,T){const f=Math.floor(T*6),mid=W/2,gap=Math.min(44,W*.25),e=(a,b)=>Math.min(1,Math.max(0,(T-a)/(b-a))),ease=k=>k*k*(3-2*k),in_=(a,b)=>T>=a&&T<b,bob=(k)=>Math.round(Math.sin(T*2.4+k)*1.6);
+ const tx=mid+gap,vx=mid-gap,chest=base-21;
+ /* 1. Thor flies in. 2. the villain rises from the left */
+ if(T<2.6){const k=e(0,2.6);c.save();c.translate(Math.round(W+56-(W+56-tx-26)*k),base-34+Math.round(Math.sin(T*3)*2));c.scale(-1,1);thor(c,Math.floor(T*6));c.restore()}
+ const clash=in_(8.6,11),near=clash?ease(Math.min(e(8.6,9.1),1-e(10.6,11))):0,kick=in_(11.9,13)?ease(e(11.9,12.15))*(1-e(12.6,13))*13:0,hit=Math.floor((T-9.1)/.5),beat=(T-9.1)%.5;
+ const X1=tx-near*(gap-17)+kick,Y1=base+bob(0),X2=vx+near*(gap-17),Y2=base+bob(2);
+ /* dark cloud for the lightning */
+ const dark=Math.min(e(13,13.8),1-e(17,18));if(dark>0){c.globalAlpha=dark;[[0,0,24,6],[-14,3,16,5],[15,3,17,5],[3,-4,14,5]].forEach(q=>oval(c,tx-6+q[0],base-60+q[1],q[2],q[3],'#3a3350'));[[-4,-4,12,2],[10,0,8,2]].forEach(q=>oval(c,tx-6+q[0],base-60+q[1],q[2],q[3],'#5b5278'));c.globalAlpha=1}
+ /* the villain */
+ if(in_(1.6,18.2)){const k=ease(e(1.6,3.2)),q=e(16,18.2),fall=in_(15.1,16),x=(-40+(X2+40)*k)*(T<16?1:0)+(T<16?0:vx-10-(vx+70)*q*q),y=Y2+(1-k)*16+(fall?e(15.1,15.5)*7:0)+(T>=16?7-q*q*46:0);
+  let p=T<4.3?'cross':in_(4.3,5.7)||in_(11.2,12.4)?'aim':in_(6.2,8.2)?'guard':clash&&T>9.1&&T<10.6?(hit===1?'aim':'guard'):T>=14.9?'hurt':'cross';
+  if(T>=15)for(let i=0;i<5;i++){const a=(T*1.3+i/5)%1;puff(c,x-4+(T>=16?a*34:rnd(i)*10-5),y-26-a*12+(T>=16?a*16:0),2+a*5,.7*(1-a))}
+  villain(c,x-(fall?6:0),y,T>=16.2,p,f,T<3.4||T>=16)}
+ /* Thor on his feet, in the air */
+ const away=in_(6.2,8);if(in_(2.6,18.6)){const p=in_(5,5.9)?'swing':in_(5.9,6.2)?'wind':away?'empty':clash&&T>9.1&&T<10.6?(hit===1?'ready':beat<.16?'wind':'swing'):in_(11.9,13)?'hurt':in_(13.2,14.6)?'raise':in_(14.6,15.5)?'swing':'ready';thorUp(c,X1,Y1,true,p,f)}
+ /* 3. green bolt, knocked away by the hammer */
+ if(in_(4.5,5.2)){const k=e(4.5,5.2),x=vx+26+(tx-26-vx-26)*k;oval(c,x,chest,6,4,'#4fae5f');oval(c,x+1,chest,4,2,'#d8ffc4');for(let i=1;i<4;i++)box(c,x-5-i*5,chest+(i+f)%3-1,4,2,'#7fd67f')}
+ if(in_(4.3,4.5))oval(c,vx+27,chest,3,3,'#b6ff9a');if(in_(5.2,5.7)){const k=e(5.2,5.7);burst(c,tx-27,chest,5+k*6,'#7fd67f','#f3ffe0');bits(c,tx-27,chest-k*8,k,'#8fe08a',10)}
+ /* 4. the hammer is thrown, hits a shield and comes back */
+ if(away){const go=e(6.2,6.9),back=e(7.1,8),k=T<7.1?go:1-back,x=vx+38+(tx-26-vx-38)*(1-k),y=chest-Math.sin(k*3.14)*9;hammer(c,x,y,[0,1,3,2][Math.floor(T*12)%4]);for(let i=1;i<4;i++)box(c,x+(T<7.1?8+i*4:-8-i*4),y+(i%2?2:-2),3,1,'#ffe9b0')}
+ if(in_(6.3,8.2)){const a=Math.min(e(6.3,6.5),1-e(7.9,8.2));for(let q=-1.25;q<=1.25;q+=.09){const r=25+(in_(6.9,7.3)?1:0);box(c,vx+4+Math.cos(q)*r,chest+Math.sin(q)*r,a>.6?3:2,2,Math.floor(q*9+f)%3?'#7fd67f':'#e2ffd2')}}
+ if(in_(6.9,7.4)){const k=e(6.9,7.4);burst(c,vx+31,chest,6+k*6,'#ffe58a','#fffbe0');bits(c,vx+31,chest,k,'#b6ff9a',10)}
+ /* 5. three blows, close up */
+ if(in_(9.1,10.6)&&beat>.14&&beat<.44){const y=chest+[-5,4,-2][hit];burst(c,mid,y,5+beat*16,hit===1?'#7fd67f':'#ffcf6a','#fff3c0');bits(c,mid,y,beat*2,'#ffe58a',8)}
+ /* 6. a blast throws Thor back */
+ if(in_(11.4,12.2)){const k=e(11.4,11.6);ray(c,vx+23,chest,vx+23+(X1-10-vx-23)*k,chest,Math.floor(T*4),'#4fae5f','#e2ffd2',5);if(T>11.7)burst(c,X1-8,chest,9,'#7fd67f','#f3ffe0')}
+ /* 7. lightning to the hammer, then to the villain */
+ if(in_(13.7,14.6)){const hx=tx-12,hy=Y1-54;ray(c,hx+5,base-58,hx,hy+4,Math.floor(T*3),'#8fc3ff','#fffbe0',8);burst(c,hx,hy+4,7+(T-13.7)*4,'#a9d2ff','#fffbe0')}
+ if(in_(14.7,15.5)){const k=e(14.7,14.85);ray(c,tx-30,chest,tx-30+(vx+12-tx+30)*k,chest-3,Math.floor(T*3),'#8fc3ff','#fffbe0',14);if(k===1)burst(c,vx+10,chest-3,12,'#a9d2ff','#fffbe0')}
+ if(in_(14.85,16))bits(c,vx,chest,e(14.85,16),'#c9d1dc',14);
+ /* 8. Thor flies on */
+ if(T>=18.6){const k=e(18.6,FIGHT);c.save();c.translate(Math.round(tx+26-(tx+90)*k*k),base-34-Math.round(k*10));c.scale(-1,1);thor(c,Math.floor(T*6));c.restore()}}
+return{LIGHT,DUSK,cloud,crow,thor,hero,fight,FIGHT,sky,city,rail,table,cat,book,star,mark,icon,make,box}})();

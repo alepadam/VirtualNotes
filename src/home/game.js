@@ -45,7 +45,7 @@ const paint=()=>{const vw=G.clientWidth,vh=G.clientHeight,wide=vw/vh>1.2,d=devic
  else{const y=top-46;L={lap:{x:m-60,y:y-7,w:120,h:69},books:{x:W-99,y:y+178-SUB.length*bh,w:96,h:bh,n:SUB.length},cat:{x:Math.max(-2,m-86),y:y+112,w:72,h:43},notes:{x:Math.max(3,m-84),y:y+160,w:66,h:34},zzz:{x:Math.max(26,m-54),y:y+100},mug:{x:m+8,y:y+184},lamp:{x:m+48,y:y+182}}}
  const P2=root.dataset.mode==='dim'?ART.DUSK:ART.LIGHT,own=owned(),cv=(id,f)=>{const c=$(id);c.width=W+PAD*2;c.height=H+6;c.style.width=c.width*S+'px';c.style.height=c.height*S+'px';f(c.getContext('2d'),c.width,c.height)};
  const sh=o=>({...o,x:o.x+PAD}),LL=Object.fromEntries(Object.entries(L).map(([k,o])=>[k,sh(o)]));
- cv('#sky',(c,w,h)=>ART.sky(c,w,h,hz,P2,root.dataset.mode==='dim'));cv('#city',(c,w,h)=>ART.city(c,w,h,hz,P2));cv('#rail',(c,w,h)=>ART.rail(c,w,h,hz+16,top,P2,own));cv('#table',(c,w,h)=>ART.table(c,w,h,top,P2,LL,own));
+ cv('#sky',(c,w,h)=>ART.sky(c,w,h,hz,P2,root.dataset.mode==='dim'));clouds(W,hz,P2);cv('#city',(c,w,h)=>ART.city(c,w,h,hz,P2));cv('#rail',(c,w,h)=>ART.rail(c,w,h,hz+16,top,P2,own));cv('#table',(c,w,h)=>ART.table(c,w,h,top,P2,LL,own));
  place($('#laptop'),L.lap.x+3,L.lap.y+3,L.lap.w-6,L.lap.h-6);place($('#cat'),L.cat.x,L.cat.y,L.cat.w,L.cat.h);place($('#zzz'),L.zzz.x,L.zzz.y,27,13);place($('#notes'),L.notes.x,L.notes.y,L.notes.w,L.notes.h);
  const B=L.books;$('#books').innerHTML='';SUB.forEach((s,i)=>{const e=document.createElement('button'),off=[4,-2,2,0][i%4],w=B.w-[8,0,4,0][i%4],t=6;e.type='button';e.className='bk';e.dataset.say=`${s.title}. ${got(s)?`${got(s)} of ${all(s)} sections done`:`${some(s.c.length,'chapter')} to explore`}. Press to open the book.`;
   const c=ART.make(w,bh+t,d=>{ART.book(d,w,bh,t,s.col,got(s)/all(s));if(P2.shade){d.globalCompositeOperation='source-atop';ART.box(d,0,0,w,bh+t,'#19143a33')}});place(e,B.x+off,B.y+i*bh-t,w,bh+t);e.style.zIndex=9-i;const n=document.createElement('span');n.textContent=s.name;e.append(c,n);e.onclick=()=>openBook(s);$('#books').append(e)});
@@ -138,19 +138,33 @@ G.addEventListener('pointerover',e=>{const b=e.target.closest('[data-say]');b&&s
 const look=(x,y)=>$$('.lay',G).forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${Math.round(-x*d)*S}px,${Math.round(-y*d*.5)*S}px)`});
 G.addEventListener('pointermove',e=>{if(still||e.pointerType!=='mouse')return;const r=G.getBoundingClientRect();look((e.clientX-r.left)/r.width*2-1,Math.max(0,(e.clientY-r.top)/r.height*2-1))});
 setInterval(()=>{if(still||document.hidden||bookD.open)return;breath^=1;zz=(zz+1)%5;drawCat()},1100);
+/* ---------- Clouds ----------
+   x and y as a share of the sky, size, and speed in art pixels a second. They leave on the right and come back on the left */
+const CLOUD=[[.05,.40,1,2.2],[.48,.24,1.3,3],[.76,.50,1,2.4],[.20,.68,.8,1.5],[.62,.72,.7,1.2],[.90,.14,.9,2.7]];let puffs=[],gone=0,tick=0;
+const clouds=(W,hz,P2)=>{const n=CLOUD.slice(0,W>300?6:4);puffs=n.map(([x,y,s,v])=>{const c=ART.cloud(P2,s);c.style.width=c.width*S+'px';c.style.height=c.height*S+'px';return{c,x:x*W,y:Math.round(hz*y)-4,v,w:c.width}});$('#clouds').replaceChildren(...puffs.map(p=>p.c));drift()};
+const drift=()=>{const W=G.clientWidth/S;puffs.forEach(p=>{const span=W+p.w+12;p.c.style.transform=`translate(${Math.round((((p.x+p.w+6+p.v*gone)%span)-p.w-6)*S)}px,${p.y*S}px)`})};
+setInterval(()=>{const now=performance.now(),d=Math.min(300,now-tick);tick=now;if(still||document.hidden||bookD.open||pop.open)return;gone+=d/1000;drift()},100);
+
 /* ---------- Flying past ----------
-   A crow, then Thor, then a hero in a cape, each on its own way across the sky, then again from the start. Nothing flies with motion off */
-const FLY=[{art:ART.crow,w:34,h:30,t:11,wait:5,dir:1,y:.55,up:-.25,ms:130,say:'A crow. It must be on its way home too.'},
- {art:ART.thor,w:56,h:30,t:8,wait:9,dir:-1,y:.1,up:.3,ms:170,say:'Was that Thor? I hope he keeps the thunder away.'},
- {art:ART.hero,w:56,h:30,t:6,wait:9,dir:1,y:.6,up:-.6,ms:110,say:'A flying hero in a cape. This is a busy sky tonight.'}];
-let turn=0,from=0,frame=-1;const sky=$('#fly'),idleNow=()=>!document.hidden&&!bookD.open&&!pop.open;
-const fly=now=>{const o=FLY[turn%FLY.length];if(still)return stopFly();if(!from)from=now;const p=(now-from)/1000/o.t;
+   A crow, then Thor, who meets an armoured villain on the way, then a hero in a cape, then again from the start. Nothing flies with motion off.
+   say: [second, words]. fight: the scene is drawn on the whole sky by ART.fight */
+const FLY=[{art:ART.crow,w:34,h:30,t:11,wait:5,dir:1,y:.55,up:-.25,ms:130,say:[[0,'A crow. It must be on its way home too.']]},
+ {fight:1,t:ART.FIGHT,wait:9,ms:83,say:[[0,'Is that Thor? He looks like he is in a hurry.'],[3.3,'Who is that in the iron mask? This does not look friendly.'],[8.6,'Careful, you two. I am trying to study down here.'],[13.2,'He is calling the lightning. Cover your ears, cat.'],[16.4,'Thor wins. And the cat slept through all of it.']]},
+ {art:ART.hero,w:56,h:30,t:6,wait:9,dir:1,y:.6,up:-.6,ms:110,say:[[0,'A flying hero in a cape. This is a busy sky tonight.']]}];
+let turn=0,went=0,prev=0,said=0,frame=-1,run=0,soon=0;const sky=$('#fly'),idleNow=()=>!document.hidden&&!bookD.open&&!pop.open;
+const fly=now=>{const o=FLY[turn%FLY.length];if(still)return stopFly();run=requestAnimationFrame(fly);
+ /* waits while a book or a window is open */
+ const d=Math.min(100,now-(prev||now));prev=now;if(!idleNow())return;went+=d/1000;const p=went/o.t;
  if(p>=1){turn++;stopFly();later();return}
- const W=G.clientWidth/S+o.w*2,hz=G.clientHeight/S*(G.clientWidth/G.clientHeight>1.2?.40:.24),room=Math.max(0,hz-48),x=o.dir>0?p*W-o.w:W-o.w*2-p*W+o.w,y=16+room*Math.min(1,Math.max(0,o.y+o.up*p))+Math.sin(p*9)*2,n=Math.floor((now-from)/o.ms);
- if(n!==frame){frame=n;sky.width=o.w;sky.height=o.h;const c=sky.getContext('2d');if(o.dir<0){c.translate(o.w,0);c.scale(-1,1)}o.art(c,n);if(root.dataset.mode==='dim'){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';ART.box(c,0,0,o.w,o.h,'#19143a33')}}
- sky.style.width=o.w*S+'px';sky.style.height=o.h*S+'px';sky.style.transform=`translate(${Math.round(x)*S}px,${Math.round(y)*S}px)`;sky.hidden=false;run=requestAnimationFrame(fly)};
-let run=0,soon=0;const stopFly=()=>{cancelAnimationFrame(run);clearTimeout(soon);sky.hidden=true;from=0;frame=-1};
-const later=()=>{clearTimeout(soon);if(still)return;soon=setTimeout(()=>{if(!idleNow())return later();const o=FLY[turn%FLY.length];if(!G.querySelector('[data-say]:hover,[data-say]:focus-visible')){speak(o.say);rest()}run=requestAnimationFrame(fly)},FLY[turn%FLY.length].wait*1000)};
+ if(said<o.say.length&&went>=o.say[said][0]){if(!G.querySelector('[data-say]:hover,[data-say]:focus-visible')){speak(o.say[said][1]);rest()}said++}
+ const wide=G.clientWidth/G.clientHeight>1.2,hz=G.clientHeight/S*(wide?.40:.24),n=Math.floor(went*1000/o.ms);let w=o.w,h=o.h,x=0,y=0;
+ if(o.fight){w=Math.ceil(G.clientWidth/S);h=Math.ceil(hz)+8}
+ else{const W=w*2+G.clientWidth/S,room=Math.max(0,hz-48);x=o.dir>0?p*W-w:W-w-p*W;y=16+room*Math.min(1,Math.max(0,o.y+o.up*p))+Math.sin(p*9)*2}
+ if(n!==frame||sky.width!==w){frame=n;sky.width=w;sky.height=h;const c=sky.getContext('2d');if(o.fight)ART.fight(c,w,h,Math.round(Math.max(56,L.lap.y-3)),went);else{if(o.dir<0){c.translate(w,0);c.scale(-1,1)}o.art(c,n)}
+  if(root.dataset.mode==='dim'){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';ART.box(c,0,0,w,h,'#19143a33')}}
+ sky.style.width=w*S+'px';sky.style.height=h*S+'px';sky.style.transform=`translate(${Math.round(x)*S}px,${Math.round(y)*S}px)`;sky.hidden=false};
+const stopFly=()=>{cancelAnimationFrame(run);clearTimeout(soon);sky.hidden=true;went=prev=said=run=0;frame=-1};
+const later=()=>{clearTimeout(soon);if(still)return;soon=setTimeout(()=>{if(!idleNow())return later();run=requestAnimationFrame(fly)},FLY[turn%FLY.length].wait*1000)};
 const setStill=()=>{root.toggleAttribute('data-still',still);$('#still').textContent=still?'Motion off':'Motion on';$('#still').setAttribute('aria-pressed',still);if(still){look(0,0);drawCat();stopFly()}else if(!run||sky.hidden)later()};
 $('#still').onclick=()=>{still=!still;save('nl2-still',still?1:0);setStill()};
 const modeText=()=>$('#mode').textContent=root.dataset.mode==='dim'?'Dusk':'Sunset';$('#mode').setAttribute('aria-label','Change between sunset and dusk');
