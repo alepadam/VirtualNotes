@@ -93,4 +93,8 @@ quiz('#q2',[
  {q:'Which one ignores a normal dimension filter?',a:['INCLUDE','EXCLUDE','FIXED'],ok:2,why:'FIXED is worked out before dimension filters.',no:{0:'INCLUDE runs after them.',1:'EXCLUDE runs after them.'}},
  {q:'You want Region to be In or Out of a chosen list. What do you create?',a:['A set','A bin','A hierarchy'],ok:0,why:'A set has two sides: in and out.',no:{1:'Bins cut numbers into ranges.',2:'A hierarchy has levels to drill into.'}},
  {q:'Which file should you hand in?',a:['.twb','.twbx','.png'],ok:1,why:'It packs the data with the workbook, so it opens on any computer with Tableau.',no:{0:'It needs your data file beside it.',2:'A picture cannot be checked or clicked.'}}]);
+// ---- copy the population table
+{const c=$('#pop-copy');c.onclick=async()=>{const v=$$('.t-data .t-grid>span').map(d=>{const t=d.textContent.trim();return /^[\d,]+$/.test(t)?t.replace(/,/g,''):t}),x=v.map((t,i)=>t+(i%5===4?(i<v.length-1?'\n':''):'\t')).join('');
+ let ok=true;try{await navigator.clipboard.writeText(x)}catch(e){ok=false}
+ $('#pop-msg').textContent=ok?'Copied. Paste it into cell A1, name the sheet Population_Data and save the file.':'Your browser blocked the copy. Select the table and copy it by hand.'}}
 }

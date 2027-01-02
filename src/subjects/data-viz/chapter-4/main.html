@@ -158,6 +158,47 @@
 <div class="n-play" id="mq"><h3>Which one is it?</h3><p>Six quick situations, one for each pair.</p></div>
 <div class="n-sum"><h3>Summary of 4.9</h3><ul><li>Ask what the reader will do: search, watch, analyse or act.</li><li>A goal turns a metric into a KPI.</li><li>Less on the screen usually means more understood.</li></ul><details><summary>Recall: a screen shows "412 customers" with no target. Metric or KPI?</summary><p>A metric. It becomes a KPI when it is measured against a goal, such as 450.</p></details></div></section>
 
+<section class="n-sheet" id="lab-studio" data-name="Build a live dashboard" data-no="4.10"><h2><span>4.10</span>Put it to work: an interactive dashboard in Data Studio</h2>
+<p class="n-lead">Four zones, three kinds of chart and three filters are enough for a dashboard that answers real questions. Try the finished idea here, then build your own.</p>
+<div class="n-two"><div class="n-txt">
+<p><b>Data Studio</b> is Google's free tool for dashboards in the browser. You connect a table, draw charts on a page, add filters, and share a link. It was called Looker Studio from 2022 to April 2026, so many videos and books still use that name. It is the same tool.</p>
+<p>A dashboard made with it is usually a <b>faceted analytical display</b> (section 4.2): several views of one data set, all changed by the same filters. So plan the page before you open the tool. Each zone has one job.</p>
+</div><dl class="n-words"><dt>Control</dt><dd>A filter on the page that the reader can change, such as a drop-down list.</dd><dt>Scorecard</dt><dd>A card with one number, such as "364 orders".</dd><dt>Cross-filter</dt><dd>A click on one chart filters the others.</dd></dl></div>
+<table class="n-stack"><thead><tr><th>Zone</th><th>What goes in</th><th>The reader asks</th></tr></thead><tbody>
+<tr><td class="name">1. Control bar</td><td>A date range and at least two drop-down lists, such as country and category</td><td>"What am I looking at?"</td></tr>
+<tr><td class="name">2. Key numbers</td><td>Four scorecards: how many orders, places, products, customers</td><td>"How big is it?"</td></tr>
+<tr><td class="name">3. Chart grid</td><td>At least three kinds of chart: a map for places, sorted bars for categories, a line for time</td><td>"Where, what and when?"</td></tr>
+<tr><td class="name">4. Detail table</td><td>A ranked list of the top names with their measures</td><td>"Who exactly, and by how much?"</td></tr></tbody></table>
+<div class="n-play"><h3>Use a working dashboard</h3><p>It holds the 364 orders of the fictional store. Press a zone to see its job. Then change the filters, or press a state, and watch every part follow.</p>
+<div class="n-pick" id="x-zone" role="group" aria-label="Show a zone"></div><p class="d4-say" id="x-zsay" aria-live="polite"></p>
+<div class="x-dash" id="x-dash"><div data-z="1" class="x-ctl" id="x-ctl"></div><div data-z="2" class="x-kpi" id="x-kpi"></div><div data-z="3" class="x-grid"><div><b id="x-st">Sales by state</b><div id="x-states"></div></div><div><b>Sales by category</b><div id="x-cat"></div><b class="x-gap">Sales by month</b><div id="x-time"></div></div></div><div data-z="4"><b>Top five sub-categories by sales</b><div id="x-tab"></div></div></div>
+<p class="d4-say" id="x-say" aria-live="polite"></p></div>
+<div class="n-play" id="x-q"><h3>Ask the dashboard</h3><p>You cannot answer these from memory. Set the filters above, then choose.</p></div>
+<h3>Count rows or count different things?</h3>
+<p class="d4-w">A table of sales has one row for each order line, so the same customer appears many times. <b>Count</b> counts rows. <b>Count distinct</b> counts different values. A card that says "customers" must use count distinct, or it is wrong.</p>
+<figure><div class="n-cmp"><div><b>Six rows in the table</b><table class="x-mini"><thead><tr><th>Order</th><th>Customer</th><th>Country</th></tr></thead><tbody><tr><td>1</td><td>Aina</td><td>Malaysia</td></tr><tr><td>2</td><td>Ben</td><td>Japan</td></tr><tr><td>3</td><td>Aina</td><td>Malaysia</td></tr><tr><td>4</td><td>Chen</td><td>Japan</td></tr><tr><td>5</td><td>Aina</td><td>Malaysia</td></tr><tr><td>6</td><td>Ben</td><td>Japan</td></tr></tbody></table></div><div><b>Two ways to count</b><table class="x-mini"><thead><tr><th>Field</th><th>Count</th><th>Count distinct</th></tr></thead><tbody><tr><td>Order</td><td>6</td><td>6</td></tr><tr><td>Customer</td><td>6</td><td><b>3</b></td></tr><tr><td>Country</td><td>6</td><td><b>2</b></td></tr></tbody></table><small>Only three people bought something. A card with "6 customers" would double the truth. The rows are invented.</small></div></div></figure>
+<h3>Build it, step by step</h3>
+<ol class="n-check x-steps">
+<li><b>Clean the table first.</b> One header row, one kind of value in each column, real dates, and the same spelling for the same place. Remove total rows, or they are counted twice.</li>
+<li><b>Connect it.</b> On the home page choose <b>Create</b>, then <b>Data source</b>, then <b>Microsoft Excel</b>. Upload the file, pick one worksheet, and keep the first row as headers. Press <b>Connect</b>.</li>
+<li><b>Check the type of every field.</b> The date must be a date and the country must be a geographic field, or the time chart and the map will not work. Then press <b>Create report</b>.</li>
+<li><b>Add the key numbers.</b> <b>Add a chart</b>, then <b>Scorecard</b>. Choose the field and count distinct values. You can also create a field such as <code>COUNT_DISTINCT(Customer ID)</code>. Turn on compact numbers if they are long.</li>
+<li><b>Add the charts.</b> A geo chart for places, a bar chart sorted from largest to smallest, and a time series. Put each title in words that state a finding.</li>
+<li><b>Add the table.</b> Sort it by the main measure and show ten rows or fewer.</li>
+<li><b>Add the controls.</b> <b>Add a control</b>, then <b>Drop-down list</b>, twice, and choose a field for each. Then add a <b>Date range control</b>. It changes only charts that have a date range dimension.</li>
+<li><b>Turn on cross-filtering.</b> Select a chart. In its setup panel, under <b>Chart interactions</b>, choose <b>Cross-filtering</b>. Scorecards follow the filters, but cannot be used as one.</li>
+<li><b>Test it.</b> Choose one country. Every number should change, and the parts should still add up to the cards.</li>
+<li><b>Share it.</b> Press <b>Share</b> and allow anyone with the link to view, not edit. Open the link in a private window to check it. For a PDF, set the filters first, then use <b>Share</b> and <b>Download</b>.</li></ol>
+<p class="d4-w"><small>Menu names follow Google's help pages, read in January 2027, and may move. A shared link shows the data to everyone who has it, so remove names and other private details first.</small></p>
+<h3>When something does not work</h3>
+<table class="n-stack"><thead><tr><th>What you see</th><th>Likely reason</th><th>Fix</th></tr></thead><tbody>
+<tr><td class="name">A chart ignores a filter</td><td>It uses another data source</td><td>Use one source for the whole page. A control works on fields of its own source.</td></tr>
+<tr><td class="name">The date control does nothing</td><td>The date is stored as text, or the chart has no date range dimension</td><td>Change the field's type to Date, and set the dimension in the chart.</td></tr>
+<tr><td class="name">The map is empty</td><td>The place is plain text</td><td>Change its type to Geo, then Country or Region.</td></tr>
+<tr><td class="name">"Customers" is far too high</td><td>It counts rows</td><td>Use count distinct.</td></tr>
+<tr><td class="name">Your friend cannot open the link</td><td>The report is still private</td><td>Change the link setting under Share.</td></tr></tbody></table>
+<div class="n-sum"><h3>Summary of 4.10</h3><ul><li>Plan four zones: controls, key numbers, charts, detail table.</li><li>Use a map for where, sorted bars for what, and a line for when.</li><li>Count distinct for people, places and products. Count is for rows.</li><li>Test every filter, then test the shared link.</li></ul><details><summary>Recall: a date range control changes two charts but not the third. What do you check first?</summary><p>Whether the third chart uses the same data source and has a date range dimension that is stored as a date.</p></details></div></section>
+
 <section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 4 summary, section by section</h2>
 <p class="n-lead">Read this the night before. If a line does not make sense, press its number to go back to that section.</p>
 <table class="n-stack"><thead><tr><th>Section</th><th>Main idea</th><th>Be able to</th></tr></thead><tbody>
@@ -169,7 +210,8 @@
 <tr><td class="name"><a href="#s6">4.6 Maturity</a></td><td>Eight steps, from reports to optimization</td><td>Put questions in order</td></tr>
 <tr><td class="name"><a href="#s7">4.7 KPIs</a></td><td>A measure against a goal</td><td>Turn a metric into a KPI and read a bullet graph</td></tr>
 <tr><td class="name"><a href="#s8">4.8 Duell rules</a></td><td>Question, data, person, story, action</td><td>Evaluate a dashboard with the five rules</td></tr>
-<tr><td class="name"><a href="#s9">4.9 Mix-ups</a></td><td>One question separates each pair</td><td>Tell a dashboard from an analytical display</td></tr></tbody></table></section>
+<tr><td class="name"><a href="#s9">4.9 Mix-ups</a></td><td>One question separates each pair</td><td>Tell a dashboard from an analytical display</td></tr>
+<tr><td class="name"><a href="#lab-studio">4.10 Live dashboard</a></td><td>Four zones, three chart types, filters that change everything</td><td>Plan and build a dashboard in Data Studio, and use count distinct</td></tr></tbody></table></section>
 
 <section class="n-sheet" id="prac" data-name="Practice"><h2>Practice questions</h2>
 <p class="n-lead">Write your answer on paper first. Then open the outline and check what you missed.</p>
@@ -178,9 +220,10 @@
 <details><summary>2. Define a dashboard. Discuss how Few's definition differs from the one in <i>The Big Book of Dashboards</i>.</summary><p>Quote both. Few adds limits: the most important information, a single screen, at a glance. The 2017 definition keeps only the purpose, to monitor conditions and/or facilitate understanding, so a scrolling or interactive display can count. End with your own view of when the stricter one helps.</p></details>
 <details><summary>3. Evaluate a given dashboard using the Duell rules.</summary><p>Write one line for each rule, with evidence from the screen, then the most important improvement. For example: "Rule 5: no action is clear, because the overdue item looks like the others. Mark it and add the next step."</p></details>
 <details><summary>4. A manager wants eight gauges. Write a short reply that proposes something better.</summary><p>Points to include: gauges take too much space, need the reader to judge an angle, show no history and lead to little action. Propose a table of eight bullet graphs with sparklines, and a red dot only where attention is needed.</p></details>
-<details><summary>5. Arrange these in order of maturity: alerts, optimization, ad hoc reports, forecasting.</summary><p>Ad hoc reports, alerts, forecasting, optimization.</p></details></div>
-<div class="n-play" id="bank"><h3>Ten quick questions</h3><p>Drawn from a bank of 27 on this chapter. Load the page again for a different ten.</p></div>
-<h3>Sources</h3><p class="d4-w">Jeffrey A. Shaffer, course module "Exploratory vs. Explanatory and Dashboard Design". Stephen Few, "Dashboard Confusion" (2004), "Dashboard Confusion Revisited" (2007) and <i>Information Dashboard Design</i> (2013). Steve Wexler, Jeffrey Shaffer and Andy Cotgreave, <i>The Big Book of Dashboards</i> (2017). Eric Duell, rules for actionable visualizations. Maturity steps: LÛCRUM Incorporated. <a href="https://www.tableau.com/blog/eye-tracking-study-5-key-learnings-data-designers-everywhere-72395">Tableau eye-tracking study</a> (2017).</p></section>
+<details><summary>5. Arrange these in order of maturity: alerts, optimization, ad hoc reports, forecasting.</summary><p>Ad hoc reports, alerts, forecasting, optimization.</p></details>
+<details><summary>6. Plan an interactive dashboard for a shop with branches in several countries.</summary><p>Name the four zones and fill each one. Controls: date range, country, category. Key numbers: distinct orders, customers, products and countries. Charts: a map for where, sorted bars for what, a line for when. Detail: the top ten products with sales and profit. End with how you would test the filters. See <a href="#lab-studio">4.10</a>.</p></details></div>
+<div class="n-play" id="bank"><h3>Ten quick questions</h3><p>Drawn from a bank of 30 on this chapter. Load the page again for a different ten.</p></div>
+<h3>Sources</h3><p class="d4-w">Jeffrey A. Shaffer, course module "Exploratory vs. Explanatory and Dashboard Design". Stephen Few, "Dashboard Confusion" (2004), "Dashboard Confusion Revisited" (2007) and <i>Information Dashboard Design</i> (2013). Steve Wexler, Jeffrey Shaffer and Andy Cotgreave, <i>The Big Book of Dashboards</i> (2017). Eric Duell, rules for actionable visualizations. Maturity steps: LÛCRUM Incorporated. <a href="https://www.tableau.com/blog/eye-tracking-study-5-key-learnings-data-designers-everywhere-72395">Tableau eye-tracking study</a> (2017). Google, <a href="https://docs.cloud.google.com/data-studio/welcome">Data Studio help</a> and <a href="https://cloud.google.com/blog/products/data-analytics/looker-studio-is-data-studio">"Looker Studio is Data Studio"</a> (2026).</p></section>
 
 {{NEXT}}
 </main></div></div>

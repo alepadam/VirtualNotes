@@ -3,6 +3,7 @@
    BD.sort(sel,{bins:[..],items:[[text,bin,why]]})                    one item at a time: which group is it?
    BD.order(sel,[..])                                                 press the items in the right order
    BD.steps(sel,[[title,text]],on)                                    Back, Next and Play all; on(i) may return a promise
+   BD.flow(sel,{rows,labels,start,routes:[[name,[[from,to,title,text,label]]]]})   a map of parts, and routes to step through
    BD.fly(host,from,to,text)                                          a small label that travels between two elements */
 (function(){
 const {$,$$,esc,press}=NL2,calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -43,9 +44,16 @@ function steps(sel,list,on,first=0){const el=$(sel);el.insertAdjacentHTML('befor
 
 async function fly(host,a,b,text,tone){if(!a||!b||calm.matches)return;const H=host.getBoundingClientRect(),A=a.getBoundingClientRect(),B=b.getBoundingClientRect();if(!H.width)return;const c=document.createElement('span');c.className='bd-fly';c.textContent=text;if(tone)c.style.background=`var(--${tone})`;host.append(c);const at=r=>`translate(${Math.max(0,Math.min(H.width-c.offsetWidth,r.left-H.left+r.width/2-c.offsetWidth/2))}px,${r.top-H.top+r.height/2-14}px)`;try{await c.animate([{transform:at(A)},{transform:at(B)}],{duration:750,easing:'ease-in-out',fill:'forwards'}).finished;await sleep(120)}catch{}c.remove()}
 
+/* A map of parts on a grid of six columns (each cell gives its span in css) and one or more routes through it */
+function flow(sel,{rows,labels,start=0,routes}){const el=$(sel);el.classList.add('bd-map');const all=rows.flat(),bl=blocks(sel,{start,rows:rows.map(r=>({cells:r.map(c=>({...c,css:'grid-column:span '+(c.w||2)}))})),layout:r=>`<div class="bd-grid">${r.map((c,i)=>`${labels&&labels[i]?`<div class="b3-lab">${labels[i]}</div>`:''}${c.join('')}`).join('')}</div>`});
+ if(routes.length>1)el.insertAdjacentHTML('beforeend',`<div class="n-pick" style="margin-top:22px" role="group" aria-label="Route">${routes.map(r=>`<button type="button">${esc(r[0])}</button>`).join('')}</div>`);
+ const B=$$('.n-pick button',el),list=k=>routes[k][1].map(s=>[s[2],s[3]]);let k=0,first=true;
+ const st=steps(sel,list(0),async(i,f)=>{const s=routes[k][1][i];if(f)await fly(el,bl.find(s[0]),bl.find(s[1]),s[4]||'request');if(first){first=false;return}bl.pick(bl.index(s[1]))});
+ B.forEach((b,i)=>b.onclick=()=>{k=i;press(B,b);st.reset(list(i))});if(B.length)press(B,B[0]);return{bl,st}}
+
 /* Horizontal bars with a direct label; the first bar is the point, so it has the colour */
 const bars=(sel,rows,unit='%')=>NL2.plot(sel,w=>{const L=Math.min(250,w*.46),m=Math.max(...rows.map(r=>r[1])),k=(w-L-52)/m;return NL2.svg(w,rows.length*36,rows.map(([t,v],i)=>{const s=t.length*7.1>L-8?t.slice(0,t.lastIndexOf(' ',Math.floor((L-8)/7.1))):t,r=t.slice(s.length).trim();return`<text x="0" y="${i*36+(r?14:22)}">${esc(s)}</text>${r?`<text x="0" y="${i*36+30}">${esc(r)}</text>`:''}<rect x="${L}" y="${i*36+6}" width="${v*k}" height="22" rx="3" fill="var(--${i?'grey':'blue'})"/><text class="k" x="${L+v*k+8}" y="${i*36+22}">${v}${unit}</text>`}).join(''),rows.map(r=>r[0]+' '+r[1]+unit).join(', '))});
 /* Keeps what somebody typed, so a reload does not lose it */
 const keep=(el,k)=>{const v=store.get('nl2-'+k);if(typeof v==='string')el.value=v;el.addEventListener('input',()=>store.set('nl2-'+k,el.value));return el};
-window.BD={keep,blocks,sort,order,steps,fly,bars,btn,sleep,shuffle,store,panel,calm};
+window.BD={keep,flow,blocks,sort,order,steps,fly,bars,btn,sleep,shuffle,store,panel,calm};
 })();

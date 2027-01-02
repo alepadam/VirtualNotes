@@ -17,9 +17,10 @@
 <section class="n-sheet" id="dq-why" data-name="Why it matters" data-no="6.2"><h2><span>6.2</span>Bad data costs money, trust and once a spacecraft</h2>
 <p class="n-lead">Nobody sees good data. Everybody sees the wrong invoice.</p>
 <div class="n-two"><div class="n-txt"><p>Five reasons to care about quality:</p><ul><li><b>Decisions</b>: managers act on what the report says, right or wrong.</li><li><b>Efficiency</b>: people spend hours searching, correcting and asking again.</li><li><b>Trust</b>: a customer who gets three letters under three names wonders what else is wrong.</li><li><b>Compliance and risk</b>: privacy laws expect personal data to be correct and protected.</li><li><b>Money</b>: every wrong delivery and every fine costs something.</li></ul></div><dl class="n-words"><dt>Veracity </dt><dd> How far you can trust the data.</dd><dt>Schema drift </dt><dd> The structure of the source changes without warning.</dd><dt>Compliance </dt><dd> Following laws and rules.</dd></dl></div>
-<div class="n-play lab"><h3>Three expensive mistakes</h3><p>Read the front, and guess which dimension failed. Then turn the card.</p><div class="dm-cases" id="dq-cases"></div></div>
+<div class="n-play lab"><h3>Four expensive mistakes</h3><p>Read the front, and guess which dimension failed. Then turn the card.</p><div class="dm-cases" id="dq-cases"></div></div>
 <h3>Numbers people quote</h3>
 <p>Three numbers appear in many presentations: poor data costs the US economy <b>USD 3.1 trillion</b> a year (IBM), <b>40%</b> of business initiatives fail because of poor data (Gartner), and <b>1 in 3</b> leaders do not trust their own data (Experian). They are estimates and surveys. Use them with the source, and never as exact measurements.</p>
+<p>Costs are often hidden. Analysts repeat work, two letters go to the same customer, and parcels come back because the page showed the wrong size.</p>
 <h3>The later you find it, the more it costs</h3>
 <p>A wrong postcode is corrected in seconds while the customer is still on the phone. A week later somebody must call back. After delivery you pay for the parcel twice. A well-known rule of thumb says <b>1, 10, 100</b>: prevent it, correct it, or live with it.</p>
 <figure><div id="f-cost"></div><figcaption>The 1-10-100 rule of thumb. It shows the direction, and it is not a measurement.</figcaption></figure>
@@ -61,7 +62,29 @@ check = context.validation_definitions.add(gx.ValidationDefinition(
 result = check.run(batch_parameters={"dataframe": df})
 print(result.success)</pre><p>Older lessons use a different spelling, such as <code>context.add_expectation_suite</code> and <code>validator.expect_…</code>. That belongs to the versions before 1.0. The ideas and the names of the expectations are the same.</p></div></details>
 <h3>GX is not the only tool</h3>
-<table class="n-stack"><thead><tr><th>Tool</th><th>Its question</th><th>Best moment</th></tr></thead><tbody><tr><td class="name">ydata-profiling</td><td>What is in this data?</td><td>The first look</td></tr><tr><td class="name">Great Expectations</td><td>Does the new batch follow our rules?</td><td>In the pipeline, every day</td></tr><tr><td class="name">Pandera</td><td>Does this DataFrame have the right columns and types?</td><td>Inside Python code</td></tr><tr><td class="name">Deepchecks</td><td>Is this data safe for machine learning?</td><td>Before and after training</td></tr><tr><td class="name">Deequ</td><td>Do billions of rows follow the rules?</td><td>On Spark</td></tr></tbody></table>
+<table class="n-stack"><thead><tr><th>Tool</th><th>Its question</th><th>Best moment</th></tr></thead><tbody><tr><td class="name">ydata-profiling</td><td>What is in this data?</td><td>The first look</td></tr><tr><td class="name">Great Expectations</td><td>Does the new batch follow our rules?</td><td>In the pipeline, every day</td></tr><tr><td class="name">Pandera</td><td>Does this DataFrame have the right columns and types?</td><td>Inside Python code</td></tr><tr><td class="name">Pydantic</td><td>Does this <b>one record</b> have the right fields and types?</td><td>When an API or a form sends it</td></tr><tr><td class="name">Deepchecks</td><td>Is this data safe for machine learning?</td><td>Before and after training</td></tr><tr><td class="name">Deequ</td><td>Do billions of rows follow the rules?</td><td>On Spark</td></tr></tbody></table>
+<p><b>Pandera and Pydantic work side by side.</b> Pydantic checks one object at a time, such as one loan request that arrives through a web API (FastAPI uses it). Pandera checks a whole table. It can read a Pydantic model as its schema, so you write the rules only once. Pandera can also run statistical tests, for example whether two columns have the same distribution.</p>
+<details class="m-more"><summary>The same rule twice: one record and one table</summary><div><pre class="dm-sql">from pydantic import BaseModel, Field, ValidationError
+import pandas as pd, pandera.pandas as pa
+
+class Loan(BaseModel):                         # one record
+    ic: str = Field(pattern=r"^\d{6}-\d{2}-\d{4}$")
+    age: int = Field(ge=18, le=120)
+    amount: float = Field(gt=0)
+
+try:
+    Loan(ic="900101-14-5678", age=17, amount=5000)
+except ValidationError as e:
+    print(e.errors()[0]["msg"])                # Input should be greater than or equal to 18
+
+schema = pa.DataFrameSchema({                  # a whole table
+    "age": pa.Column(int, pa.Check.between(18, 120)),
+    "amount": pa.Column(float, pa.Check.gt(0))})
+bad = pd.DataFrame({"age": [30, 17], "amount": [5000.0, -1.0]})
+try:
+    schema.validate(bad, lazy=True)            # lazy: collect all mistakes
+except pa.errors.SchemaErrors as e:
+    print(len(e.failure_cases))                # 2</pre><p>The IC number is invented.</p></div></details>
 <div class="n-play lab"><h3>Which tool for the job?</h3><p>Match each job with a tool.</p><div class="pf-sort" id="dq-toolgame"></div></div>
 <div class="n-play"><h3>Quick check</h3><div id="qc-dq-gx"></div></div>
 <div class="n-sum"><h3>Summary of 6.4</h3><ul><li>An expectation is a rule. A suite is a set of rules. A checkpoint runs them. Data Docs show the result.</li><li>Workflow: data source, expectation suite, batch request, checkpoint, Data Docs.</li><li>Profile with ydata, validate with GX, check schemas with Pandera, ML data with Deepchecks, Spark data with Deequ.</li></ul><details><summary>Recall: What should happen when the checkpoint fails at 3 in the morning?</summary><p>The pipeline stops before the bad data reaches the warehouse, an alert goes out, and the report shows which rule failed and for which rows.</p></details></div></section>
@@ -93,6 +116,10 @@ print(result.success)</pre><p>Older lessons use a different spelling, such as <c
 <p><b>Monitoring</b> watches four things: <b>volume</b> (how many rows?), <b>freshness</b> (how old?), <b>schema</b> (same columns?) and <b>distribution</b> (same pattern?). When an alert comes, follow the loop: <b>investigate, repair, update the rule, verify</b>.</p>
 <figure><div id="f-mon"></div><figcaption>Rows loaded each day. On day 9, no error appeared and every row was valid, but half of the data was missing. Only the volume check saw it. The numbers are invented.</figcaption></figure>
 <details class="m-more"><summary>Names of tools and sources</summary><div><p><b>Enrichment</b>: Google Maps for addresses, Clearbit and ZoomInfo for companies, OpenWeatherMap for weather, Experian and Equifax for credit, the World Bank for economic data, and social media.</p><p><b>Monitoring</b>: Monte Carlo, Bigeye and GX. A dashboard shows a scorecard, trends, alerts and lineage, which means the path the data has taken.</p></div></details>
+<h3>A case: joining the records of many hospitals</h3>
+<p>A health ministry brings the patient records of all public hospitals together (the numbers are invented). Diagnoses are written as <b>ICD-10</b> codes, the international list of diseases. In it, E11 means type 2 diabetes.</p>
+<table class="n-stack"><thead><tr><th>Problem found</th><th>Dimension</th><th>Repair</th></tr></thead><tbody><tr><td class="name">22% of the reports use old or wrong diagnosis codes</td><td>Validity</td><td>Translate old codes with an official table. Send the rest to a specialist</td></tr><tr><td class="name">8% of patients have two records, with their name written in two ways</td><td>Uniqueness</td><td>Fuzzy matching on name, IC number and date of birth. A person checks the doubtful pairs</td></tr><tr><td class="name">31% of hospital stays have no blood test</td><td>Completeness</td><td>Ask first if a test was done at all. If not, a flag is right, and not a filled value</td></tr><tr><td class="name">3% leave the hospital before they arrive</td><td>Consistency</td><td>Rule: discharge ≥ admission. Broken rows go back to the hospital</td></tr></tbody></table>
+<div class="n-play lab"><h3>Clean the patient records</h3><p>Four rows, four decisions.</p><div id="g-icd"></div></div>
 <div class="n-play"><h3>Quick check</h3><div id="qc-dq-clean"></div></div>
 <div class="n-sum"><h3>Summary of 6.6</h3><ul><li>Four kinds of duplicates: exact, near, partial, cross-system.</li><li>Levenshtein counts letter changes, Soundex compares sounds, blocking saves comparisons.</li><li>Five checks: syntax, semantic, referential, cross-field, statistical.</li><li>Monitor volume, freshness, schema and distribution.</li></ul><details><summary>Recall: The delivery date is 3 May and the order date is 7 May. Both are correct dates. Which check finds the problem?</summary><p>A cross-field check, because the mistake lies between two fields. Each field alone looks fine.</p></details></div></section>
 
@@ -126,7 +153,7 @@ print(result.success)</pre><p>Older lessons use a different spelling, such as <c
 <div class="n-two"><div class="n-txt"><ul><li>The <b>Chief Data Officer</b> answers for the data strategy at the top of the company.</li><li>The <b>data steward</b> is the <b>business</b> owner. They decide what "active customer" means, and which quality is good enough.</li><li>The <b>data custodian</b> is the <b>technical</b> owner. They look after storage, security, backups and access.</li><li>The <b>data consumer</b> uses the data, and follows the agreement.</li></ul></div><dl class="n-words"><dt>Governance </dt><dd> Who decides what about data, and by which rules.</dd><dt>Steward </dt><dd> The business owner of meaning and quality.</dd><dt>Custodian </dt><dd> The technical keeper.</dd><dt>Golden record </dt><dd> The one trusted version of a customer or product.</dd><dt>RACI </dt><dd> A table of who is Responsible, Accountable, Consulted and Informed.</dd></dl></div>
 <div class="n-play lab"><h3>Who does it?</h3><p>Give each task to the right person.</p><div class="pf-sort" id="dq-rolegame"></div></div>
 <h3>What the law asks for</h3>
-<p>The <b>GDPR</b> of the European Union says that personal data must be accurate (Article 5(1)(d)) and must not be kept longer than needed (Article 5(1)(e)). People can ask you to delete it (Article 17). The highest fine is EUR 20 million or 4% of the worldwide turnover, whichever is higher.</p>
+<p>The <b>GDPR</b> of the European Union says that personal data must be accurate (Article 5(1)(d)) and must not be kept longer than needed (Article 5(1)(e)). People can ask you to delete it (Article 17, the "right to be forgotten"). California has a similar law, the <b>CCPA</b>. The highest fine is EUR 20 million or 4% of the worldwide turnover, whichever is higher.</p>
 <p>Malaysia's <b>PDPA</b> has seven principles. Three of them concern quality directly: <b>security</b>, <b>retention</b> and <b>data integrity</b>. The other four are general, notice and choice, disclosure, and access.</p>
 <h3>One trusted record</h3>
 <p><b>Master data management</b>, or MDM, creates the <b>golden record</b>. There are four styles. A <b>registry</b> only keeps links to the sources. <b>Consolidation</b> collects copies for reports. In the <b>centralised</b> style, all changes are made in one place. The <b>hybrid</b> style mixes them.</p>

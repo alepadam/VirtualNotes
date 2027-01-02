@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" data-subject="big" data-ch="6">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("nl2-mode")==="dim")document.documentElement.dataset.mode="dim"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introduction to cloud computing: notewithliqi</title>
+<meta name="description" content="Renting computers over the internet: service models, types of cloud, security, cost and recovery.">
+<meta name="theme-color" content="#fdfcfe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Introduction to cloud computing · notewithliqi">
+<meta property="og:description" content="Renting computers over the internet: service models, types of cloud, security, cost and recovery.">
+<link rel="icon" href="../../icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="notewithliqi">
+<link rel="preload" href="../../vendor/three-r128.min.js" as="script">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,500;7..72,600&amp;display=swap">
+<link rel="stylesheet" href="../../shared/notes/notes.css">
+<link rel="stylesheet" href="../../shared/notes/site.css">
+<link rel="stylesheet" href="../common/big-data.css">
+</head>
+<body>
+<a class="s-skip" href="#main">Skip to the notes</a>
+<noscript><p style="padding:16px">The notes below work without JavaScript. The pictures, games and quizzes need it.</p></noscript>
+<header class="n-top"><div><a class="s-brand" href="../../" title="All subjects"><strong>notewithliqi</strong></a><span class="where"><a href="../../big-data/">Big Data Applications and Analytics</a>Chapter 6 of 6</span><span class="s-off" hidden>Offline</span><button class="n-btn s-find" type="button" title="Ctrl+K"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Find a topic</button><span id="n-tools"></span></div></header>
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 6</p><h1>Introduction to cloud computing</h1><p>Big data needs many machines, but few people want to own them. This chapter explains how computing is rented over the internet: what you can rent, who shares it, what it costs, how to keep it safe, and how to put your own website online.</p><details class="bd-goals"><summary>After this chapter you can</summary><ul><li>explain cloud computing and its five characteristics</li><li>compare IaaS, PaaS and SaaS, and the four deployment models</li><li>explain how virtualisation makes the cloud possible</li><li>discuss benefits, risks, security, laws and cost</li><li>plan a migration, a backup and a recovery</li><li>name the main providers and explain real cases</li><li>publish a portfolio website with GitHub Pages</li></ul></details></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main id="main" class="n-main">
+
+<section class="n-sheet" id="s1" data-name="What the cloud is" data-no="6.1"><h2><span>6.1</span>What cloud computing is, and where it came from</h2>
+<p class="n-lead">Cloud computing means renting computing power, storage and software over the internet, and paying for what you use.</p>
+<div class="n-two"><div class="n-txt">
+<p>In the past, a company that needed a server had to buy one, wait for it, find a room for it and look after it. With <b>cloud computing</b>, it opens a web page, chooses a server and has it in minutes. The machine stands in a provider's data centre, and the company reaches it over the internet.</p>
+<p>So there is less need for equipment <b>on premises</b>. The word "cloud" comes from network drawings, where a cloud stands for the parts that you do not have to think about. The machines are quite real. They simply belong to someone else.</p>
+<ul><li><b>Remote access</b> over the internet, from a laptop or a phone.</li><li><b>Pay as you go:</b> the bill follows your use.</li><li><b>Many kinds of resource:</b> servers, storage, databases, networks and finished software.</li><li><b>Scaling and automation</b> on demand.</li><li><b>Multi-tenancy:</b> many customers share the same machines, kept apart by software.</li></ul>
+
+</div><dl class="n-words"><dt>On premises</dt><dd>in your own building, on your own machines.</dd><dt>Provider</dt><dd>the company that owns the data centres, such as AWS.</dd><dt>Provision</dt><dd>to set up a resource so that it is ready for use.</dd><dt>Tenant</dt><dd>one customer among many who share the same system.</dd></dl></div>
+<p><b>A comparison.</b> Few people build a power station at home. They plug in, and a meter counts. The cloud does the same with computing.</p>
+<h3>From shared mainframes to the cloud</h3>
+<div class="n-play"><h3>Sixty years in seven steps</h3><p>Press a step. Each one solved a problem of the one before.</p><div id="hist"></div></div>
+<h3>Why this matters for big data</h3>
+<p>Hadoop, Hive, Spark and HBase all need many machines. Few companies want to buy a hundred servers for one job that runs for two hours each night. In the cloud they can rent the hundred servers for two hours, and then give them back.</p>
+<div class="n-play"><h3>Cloud or not?</h3><p>Decide for each situation.</p><div id="iscloud"></div></div>
+<div class="n-sum"><h3>Summary of 6.1</h3><ul><li>Computing services over the internet, on demand, with payment for use.</li><li>Time-sharing in the 1960s, virtualisation in the 1990s, SaaS around 2000, and AWS in 2006.</li><li>Many customers share the same machines: multi-tenancy.</li></ul><details><summary>Recall: Where does a file in the cloud really lie?</summary><p>On disks in a provider's data centre, usually with copies on several disks or in several buildings.</p></details></div></section>
+
+<section class="n-sheet" id="s2" data-name="Five characteristics" data-no="6.2"><h2><span>6.2</span>The five key characteristics</h2>
+<p class="n-lead">The US standards institute NIST names five features. If one is missing, it is not really a cloud.</p>
+<table class="n-stack"><thead><tr><th>Characteristic</th><th>What it means</th><th>Example</th></tr></thead><tbody>
+<tr><td class="name">On-demand self-service</td><td>You get resources yourself, automatically, without calling anyone</td><td>A student starts a server at 2 a.m.</td></tr>
+<tr><td class="name">Broad network access</td><td>It works over the network, from many kinds of device</td><td>The same files on a phone and a laptop</td></tr>
+<tr><td class="name">Resource pooling</td><td>The provider's machines serve many customers, and are given out as needed</td><td>You know the region, but not the exact machine</td></tr>
+<tr><td class="name">Rapid elasticity</td><td>Resources grow and shrink quickly with demand</td><td>10 servers on a normal day, 200 on sale day</td></tr>
+<tr><td class="name">Measured service</td><td>Use is measured, shown and billed</td><td>3 hours of a server and 40 GB of storage</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Which characteristic is it?</h3><p>Match each story.</p><div id="five"></div></div>
+<h3>Elasticity, seen over one day</h3>
+<p>A web shop is quiet at night and busy in the evening. With your own servers, you choose one number and keep it. In the cloud, the number follows the demand.</p>
+<div class="n-play"><h3>Servers for one day</h3><p>Choose your own number of servers, then let the cloud follow the demand. The numbers are invented.</p><div id="elastic"></div></div>
+<p><b>Scalability and elasticity are not the same.</b> Scalability means that a system <i>can</i> grow. Elasticity means that it grows <i>and shrinks</i> quickly, by itself.</p>
+<div class="n-sum"><h3>Summary of 6.2</h3><ul><li>Self-service, network access, pooling, elasticity and measurement.</li><li>A fixed number of servers is either too many or too few for most of the day.</li><li>Scalable means it can grow. Elastic means it follows demand both ways.</li></ul><details><summary>Recall: Name the five characteristics without looking.</summary><p>On-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.</p></details></div></section>
+
+<section class="n-sheet" id="s3" data-name="IaaS, PaaS, SaaS" data-no="6.3"><h2><span>6.3</span>Service models: IaaS, PaaS and SaaS</h2>
+<p class="n-lead">The three models differ in one thing: how much the provider does, and how much is left to you.</p>
+<div class="n-two"><div class="n-txt">
+<ul><li><b>IaaS, Infrastructure as a Service:</b> you rent virtual servers, storage and networks. You install and look after the operating system and everything above it. Examples: Amazon EC2, Google Compute Engine.</li><li><b>PaaS, Platform as a Service:</b> you bring your code. The provider runs the servers, the operating system and the runtime. Examples: Google App Engine, Heroku.</li><li><b>SaaS, Software as a Service:</b> you use a finished application in a browser or an app, often by subscription. Examples: Google Workspace, Salesforce.</li></ul>
+
+</div><dl class="n-words"><dt>Runtime</dt><dd>the software that runs your program, such as Python or Java.</dd><dt>Virtual server</dt><dd>a server made by software on a shared physical machine.</dd><dt>Subscription</dt><dd>a fixed payment each month or year.</dd></dl></div>
+<p><b>A comparison with pizza.</b> IaaS is a rented kitchen: you bring the ingredients and cook. PaaS is a kitchen with a cook: you bring only the recipe. SaaS is a restaurant: you sit down and eat.</p>
+<div class="n-play"><h3>Who looks after what?</h3><p>Change the model and watch the line move.</p><div id="resp"></div></div>
+<p>One row never changes sides. <b>Your data and your accounts stay your responsibility in every model.</b> The provider cannot protect you from a weak password or a folder that you made public. This is called <b>shared responsibility</b>.</p>
+<table class="n-stack"><thead><tr><th></th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead><tbody>
+<tr><td class="name">You get</td><td>Virtual servers, storage and networks</td><td>A place to run your code</td><td>A finished application</td></tr>
+<tr><td class="name">You look after</td><td>Operating system, runtime, application, data</td><td>Application and data</td><td>Data, accounts and settings</td></tr>
+<tr><td class="name">Typical user</td><td>System administrators</td><td>Developers</td><td>Everyone</td></tr>
+<tr><td class="name">Freedom</td><td>Most</td><td>Less: only the languages and versions on offer</td><td>Least</td></tr>
+<tr><td class="name">Work for you</td><td>Most</td><td>Less</td><td>Least</td></tr>
+<tr><td class="name">Payment</td><td>For each hour or second, and each GB</td><td>For what the application uses</td><td>For each user and month</td></tr>
+<tr><td class="name">Good when</td><td>You need control, or move an old system</td><td>You want to publish an app quickly</td><td>A standard tool does the job</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Name the model</h3><p>Which model is each one?</p><div id="model3"></div></div>
+<p>You will also meet <b>serverless</b>, or Function as a Service. You upload one small function, it runs when something happens, and you pay only while it runs. AWS Lambda is an example. It goes one step further than PaaS.</p>
+<div class="n-sum"><h3>Summary of 6.3</h3><ul><li>IaaS: you rent machines. PaaS: you bring code. SaaS: you use software.</li><li>More service means less work, but also less control.</li><li>Your data and accounts are always your responsibility.</li></ul><details><summary>Recall: A hole is found in the operating system. Who installs the repair in IaaS, and who in PaaS?</summary><p>In IaaS you do. In PaaS the provider does.</p></details></div></section>
+
+<section class="n-sheet" id="s4" data-name="Deployment models" data-no="6.4"><h2><span>6.4</span>Public, private, hybrid and community clouds</h2>
+<p class="n-lead">The service model says what you rent. The deployment model says who shares the machines.</p>
+<div class="n-play"><h3>Four kinds of cloud</h3><p>Press one to see who uses it, who runs it, and what it suits.</p><div id="dep"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>Public</th><th>Private</th><th>Hybrid</th><th>Community</th></tr></thead><tbody>
+<tr><td class="name">Used by</td><td>Anyone who pays</td><td>One organisation</td><td>One organisation, on both sides</td><td>Several organisations with the same needs</td></tr>
+<tr><td class="name">Where</td><td>At the provider</td><td>On premises or at a provider</td><td>Both</td><td>At one member or a provider</td></tr>
+<tr><td class="name">Cost</td><td>Low to start</td><td>High, because one organisation pays for everything</td><td>In between</td><td>Shared by the members</td></tr>
+<tr><td class="name">Control</td><td>Less</td><td>Most</td><td>High for the private part</td><td>Shared rules</td></tr>
+<tr><td class="name">Suits</td><td>Start-ups, small firms, changing demand</td><td>Banks, health, government</td><td>Sensitive data and seasonal peaks</td><td>Universities or hospitals that work together</td></tr>
+</tbody></table>
+<p>Private does not simply mean safe, and public does not mean open to everyone. In a public cloud, customers share machines but cannot see each other's data. Safety depends on how well each system is set up.</p>
+<div class="n-play"><h3>Which cloud fits?</h3><p>Choose the best one for each organisation.</p><div id="depq"></div></div>
+<h3>Hybrid or multi-cloud?</h3>
+<div class="n-two"><div class="n-txt">
+<p><b>Hybrid cloud</b> joins a private part, or your own servers, with a public cloud, so that data and work can move between them. A shop can keep customer records at home and use the public cloud for a sale. This use of the public cloud for a peak is called <b>cloud bursting</b>.</p>
+<p><b>Multi-cloud</b> means using two or more public providers, such as AWS and Google Cloud.</p>
+<ul><li>Both give more freedom of choice and depend less on one provider.</li><li>Work can go where it is cheapest or fastest.</li><li>The price is more complexity: more tools, more skills, and a bill for data that moves between clouds.</li></ul>
+
+</div><dl class="n-words"><dt>Hybrid</dt><dd>private and public, joined.</dd><dt>Multi-cloud</dt><dd>several public providers.</dd><dt>Workload</dt><dd>a piece of work, such as a website or a nightly report.</dd></dl></div>
+<div class="n-sum"><h3>Summary of 6.4</h3><ul><li>Public: shared. Private: for one organisation. Hybrid: both, joined. Community: shared by similar organisations.</li><li>Hybrid mixes kinds of cloud. Multi-cloud mixes providers.</li><li>More choice brings more complexity.</li></ul><details><summary>Recall: A firm uses AWS for its website and Google Cloud for analysis. Is that hybrid?</summary><p>No. Both are public clouds, so it is multi-cloud.</p></details></div></section>
+
+<section class="n-sheet" id="s5" data-name="Virtualisation and storage" data-no="6.5"><h2><span>6.5</span>Virtualisation, and storage in the cloud</h2>
+<p class="n-lead">Virtualisation lets one physical server act as many. It is the technology that makes the cloud pay.</p>
+<div class="n-two"><div class="n-txt">
+<p>A server that runs one application is often idle for most of the day. <b>Virtualisation</b> puts a thin layer of software, the <b>hypervisor</b>, on the machine. It divides the machine into several <b>virtual machines</b> (VMs), and each one behaves like a separate computer.</p>
+<ul><li><b>Better use</b> of the hardware, and lower cost.</li><li><b>Different operating systems</b> side by side, such as Linux and Windows.</li><li><b>Isolation:</b> if one VM crashes, the others go on.</li><li><b>Movable:</b> a VM can be copied or moved to another machine.</li></ul>
+
+</div><dl class="n-words"><dt>Hypervisor</dt><dd>the software that creates and runs virtual machines.</dd><dt>Host</dt><dd>the physical machine.</dd><dt>Guest</dt><dd>a virtual machine on it.</dd><dt>Isolation</dt><dd>one cannot see or disturb the other.</dd></dl></div>
+<div class="n-play"><h3>Pack the servers</h3><p>Six applications need some processor power each. Compare three ways to run them.</p><div id="pack"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>Virtual machine</th><th>Container</th></tr></thead><tbody>
+<tr><td class="name">Contains</td><td>A whole operating system and the application</td><td>The application and what it needs</td></tr>
+<tr><td class="name">Shares</td><td>The hardware</td><td>The operating system of the host</td></tr>
+<tr><td class="name">Size</td><td>Gigabytes</td><td>Often megabytes</td></tr>
+<tr><td class="name">Start</td><td>About a minute</td><td>About a second</td></tr>
+<tr><td class="name">Isolation</td><td>Stronger</td><td>Lighter</td></tr>
+<tr><td class="name">Example</td><td>A Linux VM on Amazon EC2</td><td>Docker, managed by Kubernetes</td></tr>
+</tbody></table>
+<h3>Cloud storage</h3>
+<p>Cloud storage keeps your files on a provider's disks. You reach them from any device with internet, share them, and add space without buying a disk. Google Drive is made for people. Amazon S3 is made for programs.</p>
+<table class="n-stack"><thead><tr><th>Kind</th><th>How it looks</th><th>Use it for</th><th>Example</th></tr></thead><tbody>
+<tr><td class="name">Object storage</td><td>Objects in buckets, each with a name and a web address</td><td>Pictures, backups, big data files</td><td>Amazon S3, Google Cloud Storage</td></tr>
+<tr><td class="name">Block storage</td><td>A disk that is attached to a virtual server</td><td>Operating systems and databases</td><td>Amazon EBS</td></tr>
+<tr><td class="name">File storage</td><td>Folders that many people or servers share</td><td>Shared documents</td><td>Google Drive for people, Amazon EFS for servers</td></tr>
+</tbody></table>
+<p>For big data, object storage often takes the place of HDFS. Spark and Hive can read from it directly, and the files stay when the rented cluster is switched off.</p>
+<div class="n-play"><h3>Where would you store it?</h3><p>Choose the kind of storage.</p><div id="stor"></div></div>
+<div class="n-sum"><h3>Summary of 6.5</h3><ul><li>A hypervisor divides one host into several isolated virtual machines.</li><li>Containers share the operating system, so they are smaller and start faster.</li><li>Object storage for big files, block storage for disks, file storage for shared folders.</li></ul><details><summary>Recall: Why does virtualisation make the cloud cheaper?</summary><p>Several customers share one machine that would otherwise stand idle for much of the time.</p></details></div></section>
+
+<section class="n-sheet" id="s6" data-name="Security and the law" data-no="6.6"><h2><span>6.6</span>Security and compliance</h2>
+<p class="n-lead">The provider protects the building and the machines. You decide who may enter your part, and the law says how to treat personal data.</p>
+<h3>Five protections</h3>
+<table class="n-stack"><thead><tr><th>Protection</th><th>What it does</th><th>What it stops</th></tr></thead><tbody>
+<tr><td class="name">Encryption in storage and in transfer</td><td>Makes data unreadable without the key</td><td>Reading a stolen disk, or listening on the network</td></tr>
+<tr><td class="name">Multi-factor authentication</td><td>Asks for a second proof, such as a code on your phone</td><td>Logging in with a stolen password</td></tr>
+<tr><td class="name">Audits and compliance checks</td><td>Look for weak points at regular times</td><td>Old accounts and folders that are open by mistake</td></tr>
+<tr><td class="name">Threat detection and response</td><td>Watches for strange behaviour and reacts</td><td>An attack that is already in progress</td></tr>
+<tr><td class="name">Firewalls and VPNs</td><td>Let only permitted traffic through, in a protected tunnel</td><td>Visitors from outside who have no business there</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Stop the attack</h3><p>Choose the protection that helps most.</p><div id="sec"></div></div>
+<h3>Rules and regulations</h3>
+<div class="n-two"><div class="n-txt">
+<ul><li><b>GDPR:</b> the European Union's law on personal data. It can also apply to companies outside the EU that serve people there.</li><li><b>HIPAA:</b> a United States law that protects health information.</li><li><b>PDPA:</b> Malaysia's Personal Data Protection Act 2010, for personal data in commercial business.</li><li><b>Data residency:</b> some data must stay in a certain country or region. With most providers, you choose the region where data is stored.</li></ul>
+<p>To comply, know which laws apply, choose the region, keep records, have regular audits, and choose a provider that can show certificates. <b>The provider's certificate does not make your own application legal.</b></p>
+
+</div><dl class="n-words"><dt>Compliance</dt><dd>following the laws and standards that apply to you.</dd><dt>Audit</dt><dd>an official check, with written results.</dd><dt>Encryption</dt><dd>turning data into a code that only a key can open.</dd><dt>VPN</dt><dd>virtual private network: a protected tunnel through the internet.</dd></dl></div>
+<div class="n-play"><h3>Who is responsible?</h3><p>The provider or the customer? Think of a virtual server (IaaS).</p><div id="shared"></div></div>
+<div class="n-sum"><h3>Summary of 6.6</h3><ul><li>Encrypt, use two proofs, check regularly, watch for attacks, and filter traffic.</li><li>Know your laws: GDPR, HIPAA, PDPA and data residency.</li><li>Security is shared: the provider secures the cloud, and you secure what you put in it.</li></ul><details><summary>Recall: A company leaves a storage bucket open to the public, and data leaks. Whose fault is it?</summary><p>The company's. Access settings belong to the customer.</p></details></div></section>
+
+<section class="n-sheet" id="s7" data-name="Good and bad sides" data-no="6.7"><h2><span>6.7</span>Benefits, disadvantages and risks</h2>
+<p class="n-lead">The cloud removes some problems and brings others. A good answer names both, and says for whom.</p>
+<table class="n-stack"><thead><tr><th>Benefit</th><th>Why</th></tr></thead><tbody>
+<tr><td class="name">Lower cost at the start</td><td>No hardware to buy. You rent what you need</td></tr>
+<tr><td class="name">Scalability</td><td>Resources grow with the business</td></tr>
+<tr><td class="name">Work from anywhere</td><td>Teams in different countries use the same systems</td></tr>
+<tr><td class="name">Better backup and recovery</td><td>Copies in other places are easy to make</td></tr>
+<tr><td class="name">Quick new ideas</td><td>A test server is ready in minutes, and can be thrown away</td></tr>
+</tbody></table>
+<table class="n-stack"><thead><tr><th>Disadvantage</th><th>What to do about it</th></tr></thead><tbody>
+<tr><td class="name">Worries about security and privacy</td><td>Encrypt, control access, choose the region</td></tr>
+<tr><td class="name">No internet, no service. Providers also have failures</td><td>Plan for a failure, and use more than one zone</td></tr>
+<tr><td class="name">Limited control of the infrastructure</td><td>Choose IaaS or a private cloud where control matters</td></tr>
+<tr><td class="name">Laws and rules are harder to follow</td><td>Check them before you move data</td></tr>
+<tr><td class="name">The cost can grow in the long run</td><td>Watch the bill, and compare again each year</td></tr>
+</tbody></table>
+<h3>Five challenges and risks</h3>
+<div class="n-play"><h3>Press a risk</h3><p>See an example and a way to reduce it.</p><div id="risk"></div></div>
+<div class="n-play"><h3>Benefit or drawback?</h3><p>Sort each statement.</p><div id="proscons"></div></div>
+<div class="n-sum"><h3>Summary of 6.7</h3><ul><li>Benefits: low start-up cost, scaling, access, backup, speed.</li><li>Disadvantages: privacy, dependence on the internet, less control, rules, growing cost.</li><li>Risks: lock-in, latency, compatibility, attacks, missing skills.</li></ul><details><summary>Recall: What is vendor lock-in?</summary><p>You depend so much on the special services of one provider that it is slow and expensive to leave.</p></details></div></section>
+
+<section class="n-sheet" id="s8" data-name="Cost" data-no="6.8"><h2><span>6.8</span>What it costs, and how to control it</h2>
+<p class="n-lead">You pay for what you switch on, even if nobody uses it. So the bill needs attention.</p>
+<div class="n-two"><div class="n-txt">
+<p>Buying servers is a large payment at the start: <b>capital expenditure</b>. Renting is a running cost: <b>operating expenditure</b>. Renting wins when demand changes. Buying, or a long contract, can win when machines are busy day and night.</p>
+<ul><li><b>On demand:</b> full price, stop at any time.</li><li><b>Reserved:</b> you commit for one or three years and pay much less.</li><li><b>Spot:</b> spare machines at a low price, which the provider can take back at short notice. This suits batch jobs that can start again.</li></ul>
+
+</div><dl class="n-words"><dt>CapEx</dt><dd>a large payment for something you own.</dd><dt>OpEx</dt><dd>regular payments for something you use.</dd><dt>Auto-scaling</dt><dd>adding and removing servers automatically.</dd><dt>Egress</dt><dd>data that leaves the cloud. Providers usually charge for it.</dd></dl></div>
+<div class="n-play"><h3>Compare three ways to pay</h3><p>Two servers are always needed. More are needed in busy hours. All prices are invented.</p><div id="cost"></div></div>
+<h3>Five habits that save money</h3>
+<ol><li><b>Monitor use</b>, and set an alarm for the budget.</li><li><b>Use auto-scaling</b>, so that idle servers stop.</li><li><b>Use reserved instances</b> for work that never stops.</li><li><b>Review the service plans</b> regularly, and choose smaller machines where you can.</li><li><b>Use cost tools</b>, such as AWS Cost Explorer, and label each resource with its project.</li></ol>
+<div class="n-play"><h3>Find the waste</h3><p>What would you do first?</p><div id="waste"></div></div>
+<div class="n-sum"><h3>Summary of 6.8</h3><ul><li>Renting suits changing demand. Reserved or owned machines suit constant demand.</li><li>On demand, reserved and spot are three prices for the same kind of machine.</li><li>Monitor, scale, reserve, review, and use cost tools.</li></ul><details><summary>Recall: A test server is used from 9 to 5 on weekdays but runs all week. How much of its cost is wasted?</summary><p>It is needed for 40 of 168 hours. So about 76% is wasted.</p></details></div></section>
+
+<section class="n-sheet" id="s9" data-name="Migration" data-no="6.9"><h2><span>6.9</span>Moving to the cloud</h2>
+<p class="n-lead">A move is a project in five steps. Most failures come from skipping the first or the last one.</p>
+<div class="n-play"><h3>Five steps</h3><p>Press the steps from first to last.</p><div id="mig"></div></div>
+<table class="n-stack"><thead><tr><th>Step</th><th>Questions to answer</th></tr></thead><tbody>
+<tr><td class="name">1. Assess</td><td>What do we have? What depends on what? Which data is sensitive?</td></tr>
+<tr><td class="name">2. Plan</td><td>What do we want to gain? Who does what, by when, and at what cost?</td></tr>
+<tr><td class="name">3. Choose the way</td><td>Phased, one part after another? Or everything at once?</td></tr>
+<tr><td class="name">4. Protect</td><td>Is there a fresh backup? Is the data encrypted on the way? Who has access?</td></tr>
+<tr><td class="name">5. Test</td><td>Is it as fast as before? Is all the data there? Can we go back?</td></tr>
+</tbody></table>
+<div class="n-two"><div class="n-txt">
+<p>A <b>phased migration</b> moves one system at a time. It is slower, and two systems run side by side for a while, but a mistake hurts only one part. A <b>full migration</b>, also called a big bang, is quicker and simpler to plan, but a mistake hurts everything.</p>
+<p>Each system can also move in its own way. You can move it as it is (<b>rehost</b>, or "lift and shift"), change small parts of it (<b>replatform</b>), or build it again for the cloud (<b>refactor</b>). Some systems are better replaced by a SaaS product, or left where they are.</p>
+
+</div><dl class="n-words"><dt>Migration</dt><dd>moving systems and data to another place.</dd><dt>Downtime</dt><dd>the time when a system cannot be used.</dd><dt>Lift and shift</dt><dd>moving a system without changing it.</dd></dl></div>
+<div class="n-play"><h3>Phased or full?</h3><p>Which way fits better?</p><div id="phase"></div></div>
+<h3>Best practices for adopting the cloud</h3>
+<ul><li>Put <b>data security and compliance</b> first.</li><li><b>Use resources carefully</b>, so that the cost stays low.</li><li><b>Train the staff</b>. New tools without new skills cause mistakes.</li><li><b>Plan for growth</b> from the beginning.</li><li><b>Review and update the strategy</b> regularly, because prices and services change.</li></ul>
+<div class="n-sum"><h3>Summary of 6.9</h3><ul><li>Assess, plan, choose phased or full, protect, test.</li><li>Phased is slower and safer. Full is faster and riskier.</li><li>Security, cost, training, growth and review are the five best practices.</li></ul><details><summary>Recall: Why must you test after the move, when everything worked before?</summary><p>The network, the machines and the settings are different. Only a test shows whether speed, data and access are still right.</p></details></div></section>
+
+<section class="n-sheet" id="s10" data-name="Speed and recovery" data-no="6.10"><h2><span>6.10</span>Performance, backup and disaster recovery</h2>
+<p class="n-lead">Put data close to users, share the load, and assume that something will fail one day.</p>
+<h3>Five ways to make it faster</h3>
+<div class="n-play"><h3>Speed up a web shop</h3><p>Switch the techniques on and watch the time for one page. The times are invented, but the order of size is realistic.</p><div id="perf"></div></div>
+<h3>Backup</h3>
+<ul><li><b>Keep copies off-site</b>, in the cloud or in another region.</li><li><b>Schedule backups</b>, so that nobody has to remember them.</li><li><b>Use incremental backups.</b> After one full copy, save only what has changed.</li><li><b>Encrypt backups.</b> A stolen backup is as bad as a stolen database.</li><li><b>Practise restoring.</b> A backup that you cannot restore is worth nothing.</li></ul>
+<div class="n-play"><h3>How much would you lose?</h3><p>The database fails at 17:30. Choose how often it is backed up.</p><div id="bak"></div></div>
+<h3>Disaster recovery</h3>
+<div class="n-two"><div class="n-txt">
+<p>A backup brings back the data. <b>Disaster recovery</b> brings back the whole service, after a fire, a flood, an attack or a failed data centre.</p>
+<ul><li>Copy data to the cloud regularly.</li><li>Set up <b>automatic failover</b>, so that a second system takes over by itself.</li><li>Use data centres in <b>different places</b>.</li><li><b>Test the plan</b> from time to time.</li><li>Have a <b>business continuity</b> plan: who does what, and how work goes on meanwhile.</li></ul>
+
+</div><dl class="n-words"><dt>RPO</dt><dd>recovery point objective: how much recent data you can afford to lose, measured in time.</dd><dt>RTO</dt><dd>recovery time objective: how long the service may be down.</dd><dt>Failover</dt><dd>switching to a second system.</dd><dt>Region and zone</dt><dd>a region is an area such as Singapore. A zone is a separate data centre, or a few of them, inside it.</dd></dl></div>
+<div class="n-play"><h3>Backup or disaster recovery?</h3><p>Which one is described?</p><div id="drq"></div></div>
+<div class="n-sum"><h3>Summary of 6.10</h3><ul><li>CDN, load balancing, monitoring, compression and caching make a service faster.</li><li>Backups: off-site, scheduled, incremental, encrypted, and tested.</li><li>RPO is about lost data. RTO is about lost time.</li></ul><details><summary>Recall: Backups run every 6 hours, and restoring takes 2 hours. What are the worst RPO and RTO?</summary><p>Up to 6 hours of data are lost, and the service is down for about 2 hours.</p></details></div></section>
+
+<section class="n-sheet" id="s11" data-name="Providers and uses" data-no="6.11"><h2><span>6.11</span>Tools, providers and real companies</h2>
+<p class="n-lead">You meet the same names again and again. Learn what each one is best known for.</p>
+<h3>Five groups of tools</h3>
+<table class="n-stack"><thead><tr><th>Group</th><th>What it is for</th><th>Examples</th></tr></thead><tbody>
+<tr><td class="name">Collaboration</td><td>Working together on documents, calls and messages</td><td>Google Workspace, Microsoft Teams</td></tr>
+<tr><td class="name">DevOps</td><td>Building, testing and publishing software automatically</td><td>Jenkins, GitHub Actions</td></tr>
+<tr><td class="name">Data analytics</td><td>SQL questions over huge tables</td><td>Amazon Redshift, Google BigQuery</td></tr>
+<tr><td class="name">Application management</td><td>Packing applications in containers and running them</td><td>Docker, Kubernetes</td></tr>
+<tr><td class="name">Monitoring</td><td>Watching speed, errors and load</td><td>Datadog, New Relic</td></tr>
+</tbody></table>
+<h3>Ten providers</h3>
+<div class="n-play"><h3>Who is known for what?</h3><p>Press a provider.</p><div id="prov"></div></div>
+<div class="n-play"><h3>Match the provider</h3><p>Who fits the description?</p><div id="provq"></div></div>
+<h3>What people use it for</h3>
+<ul><li><b>E-commerce</b> shops that sell to many countries.</li><li><b>Storage</b> for media companies with large video files.</li><li><b>Disaster recovery</b> for large companies.</li><li><b>Development and testing</b>, with servers that exist for a day.</li><li><b>Real-time data processing</b> for analysis.</li></ul>
+<p>In practice this includes <b>start-ups</b> that grow without buying servers, <b>mobile apps</b> that call cloud services, <b>health data and telemedicine</b>, <b>streaming</b> such as Netflix, and <b>chatbots and assistants</b> that use AI.</p>
+<h3>Ten companies</h3>
+<div class="n-play"><h3>Case studies</h3><p>Press a company. The lesson is more useful than the name.</p><div id="cases"></div></div>
+<p>Companies change providers and mix them, so take these as examples, not as fixed facts.</p>
+<div class="n-sum"><h3>Summary of 6.11</h3><ul><li>AWS, Microsoft Azure and Google Cloud are the three largest providers.</li><li>Salesforce for CRM, SAP for business software, Oracle for databases, VMware for virtualisation.</li><li>A case study is a reason plus a result, for example: traffic that changes, so servers that scale.</li></ul><details><summary>Recall: Which two companies in the list show that the cloud is not always the answer?</summary><p>Dropbox, which moved most of its files to its own data centres, and eBay, which runs largely on its own.</p></details></div></section>
+
+<section class="n-sheet" id="s12" data-name="Business and trends" data-no="6.12"><h2><span>6.12</span>The cloud in business, and what comes next</h2>
+<p class="n-lead">The cloud lowers running costs and speeds up new products. The next steps are AI, serverless, edge and sustainability.</p>
+<h3>What it changes in a business</h3>
+<ul><li><b>Running costs</b> can fall, if somebody watches them.</li><li><b>Teams all over the world</b> work with the same systems.</li><li><b>Data is analysed in real time</b>, not at the end of the month.</li><li><b>New products appear faster.</b></li><li><b>Systems grow</b> together with the business.</li></ul>
+<h3>Where it is going</h3>
+<div class="n-play"><h3>Trends</h3><p>Press one for an example.</p><div id="trend"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>Cloud</th><th>Edge</th></tr></thead><tbody>
+<tr><td class="name">Where the work is done</td><td>In a large data centre</td><td>Close to the device, such as in a shop, a car or a factory</td></tr>
+<tr><td class="name">Reaction time</td><td>Tens of milliseconds or more</td><td>A few milliseconds</td></tr>
+<tr><td class="name">Power</td><td>Almost no limit</td><td>Limited</td></tr>
+<tr><td class="name">Good for</td><td>Training models, storing history</td><td>Quick decisions, and work when the network fails</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Cloud or edge?</h3><p>Where should the work be done?</p><div id="edge"></div></div>
+<p>New methods also need <b>new security</b>. More small parts and more devices mean more doors to guard.</p>
+<div class="n-sum"><h3>Summary of 6.12</h3><ul><li>Business: lower cost, global teams, real-time insight, faster launches, easy growth.</li><li>Trends: AI, serverless and edge, sustainability, cloud-native, automation.</li><li>Edge works close to the device. The cloud works with everything together.</li></ul><details><summary>Recall: Does "serverless" mean that there are no servers?</summary><p>No. There are servers, but the provider looks after them, and you do not see them.</p></details></div></section>
+
+<section class="n-sheet" id="s13" data-name="Your own site" data-no="6.13"><h2><span>6.13</span>Put your own portfolio in the cloud</h2>
+<p class="n-lead">The best way to understand hosting is to do it. GitHub Pages publishes a website without charge.</p>
+<div class="n-two"><div class="n-txt">
+<p>Imagine that you are preparing for your first job, and you want a <b>portfolio website</b> for employers. You do not buy a server. You put your files in a GitHub repository, and <b>GitHub Pages</b> publishes them.</p>
+<p><b>Which model is this?</b> You bring only your files. The provider runs the servers, the software and the network, so for you it works like PaaS. It is a public cloud service.</p>
+
+</div><dl class="n-words"><dt>Repository</dt><dd>a project folder on GitHub that keeps every version.</dd><dt>Commit</dt><dd>a saved set of changes with a message.</dd><dt>Branch</dt><dd>a line of versions. The usual one is called main.</dd><dt>Deploy</dt><dd>to put a site or program where people can use it.</dd><dt>Static site</dt><dd>pages that are the same for everyone, with no program on the server.</dd></dl></div>
+<h3>What the site needs</h3>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to put in it</th></tr></thead><tbody>
+<tr><td class="name">1. Home</td><td>Your name, a photo, and a short professional introduction</td></tr>
+<tr><td class="name">2. About me</td><td>Your studies and interests</td></tr>
+<tr><td class="name">3. Technical skills</td><td>Programming languages, tools and other skills</td></tr>
+<tr><td class="name">4. Projects</td><td>At least two projects: the problem, your part, and the result</td></tr>
+<tr><td class="name">5. Education</td><td>Your qualifications and institutions</td></tr>
+<tr><td class="name">6. Contact</td><td>A professional email address and links</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Make a first version</h3><p>Fill in the form and watch the page grow. Then copy the code, or save it as index.html, and change the design. What you type stays in this browser.</p><div id="pages"></div></div>
+<h3>Publish it</h3>
+<ol><li><b>Create an account</b> at github.com and log in.</li><li><b>Create a repository</b> called <code>yourusername.github.io</code>, with your real username in small letters. Set it to <b>Public</b>.</li><li><b>Write the site.</b> The first page must be called <code>index.html</code>. Check that it is easy to use and fits a phone.</li><li><b>Upload</b> the HTML, CSS and picture files with "Add file", then "Upload files". Write a short message and commit.</li><li><b>Switch on Pages.</b> Open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", then <code>main</code> and <code>/ (root)</code>, and save.</li><li><b>Test it.</b> Open <code>https://yourusername.github.io</code>. It can take a few minutes. Check every section, also on a phone and on another computer.</li></ol>
+<div class="n-play"><h3>Order of the steps</h3><p>Press them from first to last.</p><div id="gho"></div></div>
+<div class="n-play"><h3>Something is wrong</h3><p>What is the most likely cause?</p><div id="ghfix"></div></div>
+<p><b>Everything in a public repository can be read by everyone</b>, also old versions. Leave out your home address, phone number, identity card number, student number and all passwords.</p>
+<div class="n-sum"><h3>Summary of 6.13</h3><ul><li>Six sections: home, about, skills, projects, education, contact.</li><li>Account, repository, files, upload, Pages settings, test.</li><li>The repository is called <code>yourusername.github.io</code>, and the first page is <code>index.html</code>.</li></ul><details><summary>Recall: Why must the file be called index.html?</summary><p>When someone opens the address of a folder, the web server looks for a file with exactly this name.</p></details></div></section>
+
+<section class="n-sheet" id="s14" data-name="Easy to mix up" data-no="6.14"><h2><span>6.14</span>Easy to mix up</h2>
+<p class="n-lead">Many exam answers lose marks because two similar words are exchanged.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">Service model or deployment model</td><td>IaaS, PaaS, SaaS</td><td>Public, private, hybrid, community</td><td>What do I rent, or who shares it?</td></tr>
+<tr><td class="name">IaaS or PaaS</td><td>You look after the operating system</td><td>The provider does</td><td>Who installs updates?</td></tr>
+<tr><td class="name">Scalability or elasticity</td><td>It can grow</td><td>It grows and shrinks by itself</td><td>Does it also get smaller?</td></tr>
+<tr><td class="name">Hybrid or multi-cloud</td><td>Private with public</td><td>Several public providers</td><td>Is there a private part?</td></tr>
+<tr><td class="name">Virtual machine or container</td><td>Its own operating system</td><td>Shares the host's</td><td>How large is it?</td></tr>
+<tr><td class="name">Backup or disaster recovery</td><td>Brings back data</td><td>Brings back the service</td><td>Files or the whole system?</td></tr>
+<tr><td class="name">RPO or RTO</td><td>Data that is lost</td><td>Time that is lost</td><td>Backwards or forwards from the failure?</td></tr>
+<tr><td class="name">Load balancer or auto-scaling</td><td>Shares requests among servers</td><td>Changes the number of servers</td><td>Divide or add?</td></tr>
+<tr><td class="name">CDN or cache</td><td>Copies close to users all over the world</td><td>Copies of recent answers, in quick memory</td><td>Where is the copy?</td></tr>
+</tbody></table>
+<h3>Common beliefs that are wrong</h3>
+<ul><li><b>"The cloud is always cheaper."</b> For machines that are busy all the time, it is often not.</li><li><b>"The provider takes care of all security."</b> Access and data are yours to protect.</li><li><b>"A private cloud must be in our own building."</b> A provider can also host it.</li><li><b>"Data in the cloud has a backup automatically."</b> Copies protect against a broken disk. They do not help if you delete a file by mistake.</li><li><b>"Google Drive is IaaS, because it is storage."</b> It is a finished application, so it is SaaS. Amazon S3 is a building block for programs.</li></ul>
+<div class="n-play"><h3>Check yourself</h3><p>Ten questions from the whole chapter.</p><div id="check"></div></div>
+<div class="n-sum"><h3>Summary of 6.14</h3><ul><li>Service model: what you rent. Deployment model: who shares.</li><li>RPO looks back at lost data. RTO looks forward to the repair.</li><li>Cheap, safe and backed up only if you make it so.</li></ul><details><summary>Recall: In one sentence: what is the difference between a service model and a deployment model?</summary><p>The service model says how much the provider manages, and the deployment model says who uses the cloud and where it stands.</p></details></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 6 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to remember</th><th>Example to quote</th></tr></thead><tbody>
+<tr><td class="name">6.1 What the cloud is</td><td>Computing over the internet, paid by use</td><td>AWS began in 2006</td></tr>
+<tr><td class="name">6.2 Five characteristics</td><td>Self-service, network, pooling, elasticity, measurement</td><td>10 servers today, 200 on sale day</td></tr>
+<tr><td class="name">6.3 IaaS, PaaS, SaaS</td><td>How much the provider does</td><td>EC2, App Engine, Google Workspace</td></tr>
+<tr><td class="name">6.4 Deployment models</td><td>Public, private, hybrid, community</td><td>A bank with a private part</td></tr>
+<tr><td class="name">6.5 Virtualisation and storage</td><td>One host, many isolated VMs</td><td>S3 for big files</td></tr>
+<tr><td class="name">6.6 Security and the law</td><td>Shared responsibility</td><td>GDPR, HIPAA, PDPA</td></tr>
+<tr><td class="name">6.7 Good and bad sides</td><td>Name both, and say for whom</td><td>Vendor lock-in</td></tr>
+<tr><td class="name">6.8 Cost</td><td>Rent for changing demand, reserve for constant demand</td><td>A test server that runs all night</td></tr>
+<tr><td class="name">6.9 Migration</td><td>Assess, plan, choose, protect, test</td><td>Phased or full</td></tr>
+<tr><td class="name">6.10 Speed and recovery</td><td>CDN, load balancing, caching, backups, failover</td><td>RPO 6 hours, RTO 2 hours</td></tr>
+<tr><td class="name">6.11 Providers and uses</td><td>What each one is known for</td><td>Netflix on AWS</td></tr>
+<tr><td class="name">6.12 Business and trends</td><td>AI, serverless, edge, sustainability</td><td>A camera that decides on the spot</td></tr>
+<tr><td class="name">6.13 Your own site</td><td>GitHub Pages in six steps</td><td><code>yourusername.github.io</code></td></tr>
+<tr><td class="name">6.14 Easy to mix up</td><td>Service model or deployment model</td><td>Scalable or elastic</td></tr>
+</tbody></table>
+<h3>Can you do this?</h3>
+<ul class="n-check"><li>Name the five characteristics with an example for each.</li><li>Say who looks after the operating system in IaaS, PaaS and SaaS.</li><li>Choose a deployment model for a hospital, a start-up and a shop with a yearly sale.</li><li>Explain what a hypervisor does, and how a container differs from a VM.</li><li>Name five protections and say what each one stops.</li><li>Put the five steps of a migration in order.</li><li>Work out RPO and RTO from a short story.</li><li>List the six steps from a GitHub account to a working website.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>Define cloud computing and explain its five key characteristics. (10 marks)</summary><p>One sentence for the definition, then a name, a meaning and an example for each characteristic.</p></details>
+<details><summary>Compare IaaS, PaaS and SaaS. Give two examples of each. (9 marks)</summary><p>Say what you get and what you still look after. Use the operating system as the test case, and end with who each one suits.</p></details>
+<details><summary>A hospital wants to use the cloud. Recommend a deployment model and give reasons. (8 marks)</summary><p>Hybrid or private for patient data, because of privacy laws and control. Public for the website or telemedicine. Mention encryption, residency and audits.</p></details>
+<details><summary>Discuss the benefits and risks of cloud computing for a small company. (10 marks)</summary><p>Low start-up cost, scaling and access from anywhere, against lock-in, dependence on the internet, security and a growing bill. Give a way to reduce each risk.</p></details>
+<details><summary>Explain how a company should plan backup and disaster recovery in the cloud. (8 marks)</summary><p>Scheduled, incremental, encrypted and off-site backups, failover to another region, RPO and RTO, and regular tests.</p></details>
+<p><a class="n-btn bd-link" href="../practice/">Glossary, flashcards, quiz and timed exam</a></p>
+<h3>Sources</h3>
+<p>Course topics: WIH3003 Big Data Applications and Analytics, introduction to cloud computing and the cloud tutorial, taught by Ts. Dr. Tarak Nandy, FSKTM, Universiti Malaya. Definition and characteristics: <a href="https://csrc.nist.gov/pubs/sp/800/145/final">NIST SP 800-145</a>. Companies: <a href="https://about.netflix.com/en/news/completing-the-netflix-cloud-migration">Netflix on its move to the cloud</a>. Publishing: <a href="https://docs.github.com/en/pages">GitHub Pages documentation</a>. Prices, times and demand figures in the labs are invented.</p></section>
+
+<nav class="s-next" aria-label="More pages"><a class="back" href="../chapter-5/"><small>Previous</small><b>Chapter 5: HBase</b></a><a class="fwd" href="../practice/"><small>Next</small><b>Practice</b></a><a class="quiz" href="../practice/?ch=6#quiz"><small>Ready to test yourself?</small><b>Take the Chapter 6 quiz</b></a></nav>
+</main></div></div>
+<script>window.NLSITE={"id": "big-data", "title": "Big Data Applications and Analytics", "prefix": "bdl-", "kit": "big", "index": "", "cards": 181, "find": "heartbeat, column family or IaaS", "old": {"ch1": "chapter-1/", "ch2": "chapter-2/", "ch3": "chapter-3/", "practice": "practice/", "glossary": "practice/#cards", "quiz": "practice/#quiz", "exam-box": "practice/#exam", "gaps": "practice/", "cmap": "practice/#map", "drill": "practice/#drill", "dr-mcq": "practice/#drill", "dr-desc": "practice/#written", "dr-facts": "practice/#facts", "mr-lab": "chapter-2/#s6", "hdfs-lab": "chapter-2/#s9", "hdfs-write": "chapter-2/#s10", "hive-arch": "chapter-3/#s3", "part-lab": "chapter-3/", "bucket-lab": "chapter-3/#s7", "hql-lab": "chapter-3/#s10", "t-1-1": "chapter-1/#s1", "t-1-2": "chapter-1/#s2", "t-1-3": "chapter-1/#s3", "t-1-4": "chapter-1/#s4", "t-1-5": "chapter-1/#s5", "t-1-6": "chapter-1/#s6", "t-1-7": "chapter-1/#s7", "t-1-8": "chapter-1/#s8", "t-1-9": "chapter-1/#s9", "t-1-10": "chapter-1/#s10", "t-2-1": "chapter-2/#s1", "t-2-2": "chapter-2/#s2", "t-2-3": "chapter-2/#s3", "t-2-4": "chapter-2/#s4", "t-2-5": "chapter-2/#s5", "t-2-7": "chapter-2/#s7", "t-2-8": "chapter-2/#s8", "t-2-11": "chapter-2/#s11", "t-2-12": "chapter-2/#s12", "t-2-13": "chapter-2/#s13", "t-3-1": "chapter-3/#s1", "t-3-2": "chapter-3/#s2", "t-3-4": "chapter-3/#s4", "t-3-5": "chapter-3/#s5", "t-3-6": "chapter-3/#s6", "t-3-8": "chapter-3/#s8", "t-3-9": "chapter-3/#s9", "t-3-11": "chapter-3/#s11"}, "pages": [{"d": "chapter-1", "ch": 1, "name": "Big data, the overview", "about": "What makes data big, where it comes from, and the layers of tools that turn it into decisions.", "s": [["s1", "1.1", "Size and meaning"], ["s2", "1.2", "Analytics and uses"], ["s3", "1.3", "Hadoop's growth"], ["s4", "1.4", "The pipeline"], ["s5", "1.5", "The V's"], ["s6", "1.6", "3 V's to 6 V's"], ["s7", "1.7", "Analytics stack"], ["s8", "1.8", "Key terms, NoSQL"], ["s9", "1.9", "V's to M's"], ["s10", "1.10", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-2", "ch": 2, "name": "Hadoop", "about": "How many ordinary machines store and process one huge data set: HDFS, MapReduce and YARN.", "s": [["s1", "2.1", "One internet minute"], ["s2", "2.2", "Data structures"], ["s3", "2.3", "What Hadoop is"], ["s4", "2.4", "Five pillars"], ["s5", "2.5", "Mapper and reducer"], ["s6", "2.6", "Five-step lab"], ["s7", "2.7", "MRv1's limits"], ["s8", "2.8", "YARN"], ["s9", "2.9", "HDFS"], ["s10", "2.10", "Writing a file"], ["s11", "2.11", "The tools"], ["s12", "2.12", "Where it is used"], ["s13", "2.13", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-3", "ch": 3, "name": "Hive", "about": "How Hive turns a query into jobs, and why partitions and buckets make it faster.", "s": [["s1", "3.1", "Why Hive"], ["s2", "3.2", "Uses, Facebook"], ["s3", "3.3", "Architecture"], ["s4", "3.4", "Components, stages"], ["s5", "3.5", "Data model, types"], ["s6", "3.6", "Partitions"], ["s7", "3.7", "Buckets"], ["s8", "3.8", "HiveQL, schema on read"], ["s9", "3.9", "Limits"], ["s10", "3.10", "HiveQL practice"], ["s11", "3.11", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-4", "ch": 4, "name": "Spark", "about": "How Spark keeps data in memory, and how to write a word count in a few lines of Python.", "s": [["s1", "4.1", "What Spark is"], ["s2", "4.2", "How Spark runs"], ["s3", "4.3", "Set up PySpark"], ["s4", "4.4", "First application"], ["s5", "4.5", "RDDs"], ["s6", "4.6", "Lazy evaluation"], ["s7", "4.7", "Pairs and shuffles"], ["s8", "4.8", "Word count"], ["s9", "4.9", "Choosing a tool"], ["s10", "4.10", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-5", "ch": 5, "name": "HBase", "about": "How HBase finds one row among billions: column families, versions, regions and the shell.", "s": [["s1", "5.1", "What HBase is"], ["s2", "5.2", "HBase and HDFS"], ["s3", "5.3", "Column families"], ["s4", "5.4", "The data model"], ["s5", "5.5", "Versions and sorting"], ["s6", "5.6", "On disk"], ["s7", "5.7", "Regions"], ["s8", "5.8", "Architecture"], ["s9", "5.9", "Write and read path"], ["s10", "5.10", "When to use it"], ["s11", "5.11", "The HBase shell"], ["s12", "5.12", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-6", "ch": 6, "name": "Cloud computing", "about": "Renting computers over the internet: service models, types of cloud, security, cost and recovery.", "s": [["s1", "6.1", "What the cloud is"], ["s2", "6.2", "Five characteristics"], ["s3", "6.3", "IaaS, PaaS, SaaS"], ["s4", "6.4", "Deployment models"], ["s5", "6.5", "Virtualisation and storage"], ["s6", "6.6", "Security and the law"], ["s7", "6.7", "Good and bad sides"], ["s8", "6.8", "Cost"], ["s9", "6.9", "Migration"], ["s10", "6.10", "Speed and recovery"], ["s11", "6.11", "Providers and uses"], ["s12", "6.12", "Business and trends"], ["s13", "6.13", "Your own site"], ["s14", "6.14", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "practice", "ch": 0, "name": "Practice", "about": "Flashcards, a quiz, a timed exam, the test drill, written questions and the glossary.", "s": [["revise", "", "How to revise"], ["map", "", "Concept map"], ["cards", "", "Flashcards"], ["quiz", "", "Quiz"], ["exam", "", "Timed exam"], ["drill", "", "Test drill"], ["written", "", "Written questions"], ["facts", "", "Facts sheet"], ["glossary", "", "Glossary"]]}], "page": "chapter-6", "root": "../", "hub": "../../"}</script>
+<script src="../../vendor/three-r128.min.js"></script>
+<script src="../../shared/notes/scenes.js"></script>
+<script src="../../shared/notes/notes.js"></script>
+<script src="../../shared/notes/site.js"></script>
+<script src="../common/big-data.js"></script>
+<script src="chapter.js"></script>
+<script>
+(function(){if(!("serviceWorker" in navigator))return;var h=location.hostname;if(location.protocol!=="https:"&&h!=="localhost"&&h!=="127.0.0.1")return;
+ window.addEventListener("load",function(){var first=!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("../../sw.js").then(function(reg){
+   reg.addEventListener("updatefound",function(){var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){
+    if(w.state==="activated"&&first){first=false;window.bdlToast&&bdlToast("Saved for offline use. This site now works without internet.")}})});
+   setInterval(function(){reg.update().catch(function(){})},60*60*1000);
+  }).catch(function(){});
+ });
+})();
+</script>
+</body>
+</html>

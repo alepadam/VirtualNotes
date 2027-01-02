@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const S=SUBJ,{$,store,K,reduced}=NL,esc=t=>NL.esc(t).replace(/&lt;(\/?su[bp])&gt;/g,'<$1>'),words=t=>String(t).replace(/r<sub>f<\/sub>/g,'risk-free rate').replace(/r<sub>m<\/sub>/g,'market return').replace(/<[^>]+>/g,'');
-const CH=["Planning", "Financial health", "Time value", "Tax", "Stocks & bonds", "Unit trusts"].map((name,i)=>({n:i+1,name}));
+const CH=["Planning", "Financial health", "Time value", "Tax", "Stocks & bonds", "Unit trusts", "Life & health insurance", "Property insurance", "Consumer credit", "Retirement", "Estate planning"].map((name,i)=>({n:i+1,name}));
 const chName=n=>(CH.find(x=>String(x.n)===String(n))||{}).name||"";
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 if($("#quiz-box")){
@@ -61,9 +61,9 @@ if($("#exam-box")){
 /* ---------- timed exam: equal questions per chapter, no feedback until submit ---------- */
 const EXB=$("#exam-box");let EXS=null;
 function examHome(){clearInterval(EXS&&EXS.tm);EXS=null;const last=store.get(K("exam-last"));
- EXB.innerHTML=`<p class="sub">Mixed questions from every chapter, the same number from each, against the clock. You get no feedback until you submit, like the real exam. Then you see a score for each chapter, so you know what to revise next.</p>${last?`<p class="sub">Last attempt: <b style="color:var(--fg)">${last.pct}%</b> · ${esc(last.when)} · weakest: ${esc(last.weak)}</p>`:""}<div class="exam-modes"><button type="button" data-n="${CH.length*5}" data-m="15"><b>Short exam</b><small>${CH.length*5} questions · 15 minutes</small></button><button type="button" data-n="${CH.length*10}" data-m="30"><b>Full exam</b><small>${CH.length*10} questions · 30 minutes</small></button></div>`;
- EXB.querySelectorAll(".exam-modes button").forEach(b=>b.onclick=()=>examStart(+b.dataset.n,+b.dataset.m))}
-function examStart(n,min){const per=Math.max(1,Math.round(n/CH.length));let ids=[];CH.forEach(c=>{ids=ids.concat(shuffle(QZ.map((q,i)=>i).filter(i=>QCH[i]===c.n)).slice(0,per))});
+ EXB.innerHTML=`<p class="sub">Mixed questions, the same number from each chapter, against the clock. Take all chapters or only one half of the course. You get no feedback until you submit, like the real exam. Then you see a score for each chapter, so you know what to revise next.</p>${last?`<p class="sub">Last attempt: <b style="color:var(--fg)">${last.pct}%</b> · ${esc(last.when)} · weakest: ${esc(last.weak)}</p>`:""}<div class="exam-modes">${[["Short exam",3,1,11],["Full exam",6,1,11],["First half",5,1,6],["Second half",6,7,11]].map(([t,p,a,b])=>{const n=p*(b-a+1);return`<button type="button" data-p="${p}" data-a="${a}" data-b="${b}"><b>${t}</b><small>Chapters ${a} to ${b} · ${n} questions · ${Math.round(n/2)} minutes</small></button>`}).join("")}</div>`;
+ EXB.querySelectorAll(".exam-modes button").forEach(b=>b.onclick=()=>examStart(+b.dataset.p,+b.dataset.a,+b.dataset.b))}
+function examStart(per,a,b){const min=Math.round(per*(b-a+1)/2);let ids=[];CH.filter(c=>c.n>=a&&c.n<=b).forEach(c=>{ids=ids.concat(shuffle(QZ.map((q,i)=>i).filter(i=>QCH[i]===c.n)).slice(0,per))});
  const qs=shuffle(ids).map(i=>{const q=QZ[i],o=shuffle(q[1].map((t,j)=>[t,j===q[2]]));return{i,ch:QCH[i],q:q[0],opts:o.map(x=>x[0]),ans:o.findIndex(x=>x[1]),exp:q[3]}});
  EXS={qs,pick:qs.map(()=>-1),cur:0,end:Date.now()+min*60000,confirm:false};EXS.tm=setInterval(examTick,1000);examDraw()}
 function examTick(){if(!EXS)return;const left=Math.max(0,EXS.end-Date.now()),c=EXB.querySelector(".exam-clock");if(c){c.textContent=`${String(Math.floor(left/60000)).padStart(2,"0")}:${String(Math.floor(left/1000)%60).padStart(2,"0")}`;c.classList.toggle("low",left<60000)}if(!left)examSubmit()}
@@ -79,7 +79,7 @@ EXB.addEventListener("click",e=>{if(!EXS)return;const E=EXS,o=e.target.closest("
  if(act==="prev"&&E.cur){E.cur--;examDraw()}else if(act==="next"&&E.cur<E.qs.length-1){E.cur++;examDraw()}
  else if(act==="submit"){if(E.pick.some(p=>p<0)&&!E.confirm){E.confirm=true;examDraw()}else examSubmit()}else if(act==="quit")examHome()});
 function examSubmit(){const E=EXS;if(!E)return;clearInterval(E.tm);EXS=null;const ok=E.qs.filter((q,i)=>E.pick[i]===q.ans).length,pct=Math.round(ok/E.qs.length*100);
- const per=CH.map(c=>{const qs=E.qs.map((q,i)=>[q,i]).filter(([q])=>q.ch===c.n),r=qs.filter(([q,i])=>E.pick[i]===q.ans).length;return{c,r,t:qs.length,p:qs.length?Math.round(r/qs.length*100):0}});
+ const per=CH.map(c=>{const qs=E.qs.map((q,i)=>[q,i]).filter(([q])=>q.ch===c.n),r=qs.filter(([q,i])=>E.pick[i]===q.ans).length;return{c,r,t:qs.length,p:qs.length?Math.round(r/qs.length*100):0}}).filter(x=>x.t);
  const weak=[...per].sort((a,b)=>a.p-b.p)[0],wrong=E.qs.map((q,i)=>[q,i]).filter(([q,i])=>E.pick[i]!==q.ans);
  store.set(K("exam-last"),{pct,when:new Date().toLocaleDateString(undefined,{day:"numeric",month:"short"}),weak:`Chapter ${weak.c.n} · ${weak.c.name}`});
  EXB.innerHTML=`<div class="exam-top"><div><div class="exam-score">${pct}%</div><span style="color:var(--muted)">${ok} of ${E.qs.length} correct</span></div><a class="btn primary" href="../chapter-${weak.c.n}/" style="text-decoration:none">Revise Chapter ${weak.c.n} · ${esc(weak.c.name)} →</a></div>

@@ -1,0 +1,223 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 12</p><h1>DBSCAN, clusters of any shape</h1><p>Look at a city from above at night. Nobody tells you how many towns there are. You see bright crowds, dark gaps, and a few lonely lights. DBSCAN groups data in the same way: it looks for crowds and leaves the lonely points alone.</p></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main class="n-main">
+
+<section class="n-sheet" id="db-why" data-name="Crowds, not centres" data-no="12.1"><h2><span>12.1</span>Why density?</h2>
+<p class="n-lead">K-means asks: where are the centres? DBSCAN asks: where are the crowds?</p>
+<div class="n-two"><div class="n-txt"><p>K-means makes three demands. You must know the number of groups K. The groups should be round and of similar size. And every point must join a group, even the strange ones. Real data often breaks all three:</p><ul><li>Roads, rivers and coasts are long and curved.</li><li>The number of traffic jams is different each hour.</li><li>One wrong GPS position pulls a centre away from the real group.</li></ul><p><b>DBSCAN</b> (Ester, Kriegel, Sander and Xu, 1996) uses another idea. <b>A cluster is a crowded area, separated from other crowded areas by empty space.</b> Points in the empty space belong to nobody. They are <b>noise</b>. The full name is <i>Density-Based Spatial Clustering of Applications with Noise</i>.</p></div><dl class="n-words"><dt>Density </dt><dd> How many points lie within a certain distance.</dd><dt>Noise </dt><dd> A point that belongs to no cluster. Label −1.</dd><dt>Partition method </dt><dd> Every point gets exactly one group, as in K-means.</dd><dt>Convex </dt><dd> Without dents, such as a circle or a square.</dd><dt>Spatial data </dt><dd> Data with a place, such as GPS points.</dd></dl></div>
+<div class="n-play lab"><h3>Two moons</h3><p>300 points in two curved groups, a classic test. Compare the two methods.</p><div id="g-moons"></div></div>
+<p>K-means with K = 2 cuts through both moons, whatever you do. The line between two centres is always straight. DBSCAN walks from neighbour to neighbour along each moon.</p>
+<h3>Ask your data three questions</h3>
+<ol><li>Do I know how many groups there are?</li><li>Are the groups round and of similar size?</li><li>Is every point allowed to belong to a group?</li></ol>
+<p>Three times <b>no</b>? Then a density method is a good choice. In 2014 the DBSCAN paper received a "test of time" award, and the method is still in daily use.</p>
+<div class="n-play lab"><h3>K-means or DBSCAN?</h3><p>Five projects.</p><div id="g-which"></div></div>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-why"></div></div>
+<div class="n-sum"><h3>Summary of 12.1</h3><ul><li>A cluster is a crowd with empty space around it.</li><li>You do not choose K. Noise is a result, not an accident.</li><li>DBSCAN follows curves. K-means cuts straight.</li></ul><details><summary>Recall: A bank needs exactly four customer levels for its app. Is DBSCAN a good choice?</summary><p>No. Here K is fixed by the business, so K-means fits better. DBSCAN finds as many groups as the data shows.</p></details></div></section>
+
+<section class="n-sheet" id="db-core" data-name="Two numbers, three kinds" data-no="12.2"><h2><span>12.2</span>eps and MinPts</h2>
+<p class="n-lead">How near is near? How many make a crowd?</p>
+<div class="n-two"><div class="n-txt"><p>DBSCAN has only two settings:</p><ul><li><b>eps</b> (ε) is the radius of a circle around each point. Everything inside, or exactly on the line, is a neighbour.</li><li><b>MinPts</b> is the number of points that the circle must contain. <b>The point itself counts too.</b></li></ul><p>From these two numbers, each point gets one of three kinds:</p><ol><li>A <b>core point</b> has at least MinPts points in its circle. It can start a cluster and make it grow.</li><li>A <b>border point</b> has too few, but it lies in the circle of a core point. It joins the cluster, but it does not bring anybody with it.</li><li>A <b>noise point</b> is neither. It gets the label −1.</li></ol></div><dl class="n-words"><dt>eps-neighbourhood N(p) </dt><dd> All points within eps of p, including p.</dd><dt>Core point </dt><dd> N(p) has at least MinPts points.</dd><dt>Border point </dt><dd> Not core, but inside the circle of a core point.</dd><dt>Noise point </dt><dd> Neither core nor border.</dd><dt>MinPts </dt><dd> In scikit-learn it is called min_samples.</dd></dl></div>
+<div class="n-play lab"><h3>Move the circle</h3><p>Tap a point to see its circle. Change eps and MinPts.</p><div id="g-kinds"></div></div>
+<p>Think of a town. Core points live in the centre. Border points live in the last house of the town: they belong to it, but they are not the centre of anything. Noise points live alone on a mountain.</p>
+<h3>What the settings do</h3>
+<table class="n-stack"><thead><tr><th></th><th>Too small</th><th>Too large</th></tr></thead><tbody><tr><td class="name"><b>eps</b></td><td>Clusters break into pieces, much noise</td><td>Different clusters melt together, hardly any noise</td></tr><tr><td class="name"><b>MinPts</b></td><td>Two or three chance points become a cluster</td><td>Small real clusters disappear into the noise</td></tr></tbody></table>
+<p>With MinPts = 1, each point is core and nothing is ever noise. With MinPts = 2, any two close points make a cluster, and border points cannot exist. Both are poor choices for real data.</p>
+<p><b>Noise is a judgement, not a property.</b> Change eps, and the same point may become border or core.</p>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-core"></div></div>
+<div class="n-sum"><h3>Summary of 12.2</h3><ul><li>eps is the radius, MinPts is the size of a crowd. Count the point itself.</li><li>Core points grow a cluster, border points only join, noise stays out.</li><li>Larger eps: fewer and larger clusters. Larger MinPts: more noise.</li></ul><details><summary>Recall: MinPts is 4. A point has three other points in its circle. Is it core?</summary><p>Yes. With itself there are four.</p></details></div></section>
+
+<section class="n-sheet" id="db-algo" data-name="The algorithm" data-no="12.3"><h2><span>12.3</span>Visit, count, grow</h2>
+<p class="n-lead">Take a point. Is it crowded here? Then invite the neighbours.</p>
+<div class="n-two"><div class="n-txt"><ol><li>Take a point that you have not visited yet.</li><li>Find all points within eps.</li><li>Fewer than MinPts? Call it noise <b>for now</b>, and take the next point.</li><li>Enough? It is a core point. Start a new cluster and put all its neighbours on a list.</li><li>Go through the list. Each neighbour joins the cluster. If a neighbour is core too, add <i>its</i> neighbours to the list.</li><li>When the list is empty, the cluster is complete. Go back to step 1.</li></ol><p>Why only "for now"? A point that was called noise may later lie in the circle of a core point. Then it becomes a border point.</p></div><dl class="n-words"><dt>Region query </dt><dd> The question "who is within eps of this point?"</dd><dt>Seed list </dt><dd> The neighbours that still wait for a visit.</dd><dt>Expand </dt><dd> Let the cluster grow through its core points.</dd><dt>Index </dt><dd> A structure that finds neighbours without checking everybody.</dd><dt>k-d tree, ball tree </dt><dd> Two such structures.</dd></dl></div>
+<div class="n-play lab"><h3>Watch it work</h3><p>Six points, eps = 2, MinPts = 2. Press for the next step.</p><div id="g-trace"></div></div>
+<h3>The distances behind it</h3>
+<table class="n-stack"><thead><tr><th>Pair</th><th>Calculation</th><th>Distance</th><th>Within 2?</th></tr></thead><tbody><tr><td class="name">A (1, 2) and B (2, 2)</td><td>√(1² + 0²)</td><td>1.00</td><td>Yes</td></tr><tr><td class="name">A and C (2, 3)</td><td>√(1² + 1²)</td><td>1.41</td><td>Yes</td></tr><tr><td class="name">B and C</td><td>√(0² + 1²)</td><td>1.00</td><td>Yes</td></tr><tr><td class="name">D (8, 8) and E (8, 9)</td><td>√(0² + 1²)</td><td>1.00</td><td>Yes</td></tr><tr><td class="name">C and D</td><td>√(6² + 5²)</td><td>7.81</td><td>No</td></tr><tr><td class="name">E and F (25, 25)</td><td>√(17² + 16²)</td><td>23.35</td><td>No</td></tr></tbody></table>
+<p>DBSCAN found two clusters without being told "2". And F did not pull any centre away. With MinPts = 3, D and E would have only two points each. Both would become noise.</p>
+<details class="m-more"><summary>The algorithm as pseudocode</summary><div><pre class="dm-sql">C = 0
+for each point P:
+    if P is visited: continue
+    mark P as visited
+    N = all points within eps of P        # including P
+    if size(N) &lt; MinPts:
+        label P as NOISE                  # for now
+    else:
+        C = C + 1
+        put P in cluster C
+        for each Q in N:                  # N can grow during the loop
+            if Q is not visited:
+                mark Q as visited
+                M = all points within eps of Q
+                if size(M) &gt;= MinPts: N = N + M
+            if Q has no cluster: put Q in cluster C</pre></div></details>
+<h3>What does it cost?</h3>
+<p>Almost all the time goes into the neighbour searches. Without help, each of the n points is compared with all others: <b>n²</b> steps. With an index and few dimensions it is usually close to <b>n × log n</b>. In many dimensions the index stops helping, and the cost goes back towards n².</p>
+<p>A full table of distances for 100,000 points has 10 billion numbers. With 8 bytes each, that is <b>80 GB</b>. So do not build it. Let scikit-learn search for the neighbours.</p>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-algo"></div></div>
+<div class="n-sum"><h3>Summary of 12.3</h3><ul><li>Visit, count, and grow through core points.</li><li>Noise is provisional until the end.</li><li>The neighbour search is the expensive part. An index helps in few dimensions.</li></ul><details><summary>Recall: The number of points becomes ten times larger. How much longer does the simple version take?</summary><p>About 100 times, because n² grows with the square.</p></details></div></section>
+
+<section class="n-sheet" id="db-hand" data-name="By hand" data-no="12.4"><h2><span>12.4</span>Seven points on paper</h2>
+<p class="n-lead">Make a table of neighbours first. Everything else follows from it.</p>
+<p>The points: P1 (1, 1), P2 (1, 2), P3 (2, 1), P4 (2, 2), P5 (6, 6), P6 (6, 7), P7 (10, 1). Take <b>eps = 1.5</b> and <b>MinPts = 3</b>.</p>
+<p><b>1. Neighbours.</b> P1 to P4 form a square with sides of 1. The diagonal is √2 = 1.41, still below 1.5. So each of the four sees all four.</p>
+<table class="n-stack"><thead><tr><th>Point</th><th>Others within 1.5</th><th>Count with itself</th><th>Kind</th></tr></thead><tbody><tr><td class="name">P1, P2, P3, P4</td><td>the other three of the square</td><td>4</td><td>Core</td></tr><tr><td class="name">P5</td><td>P6 (1.00)</td><td>2</td><td>Noise</td></tr><tr><td class="name">P6</td><td>P5 (1.00)</td><td>2</td><td>Noise</td></tr><tr><td class="name">P7</td><td>none</td><td>1</td><td>Noise</td></tr></tbody></table>
+<p><b>2. Kinds.</b> P5 and P6 are neighbours of each other. But neither is core, so neither can be a border point. Both are noise.</p>
+<p><b>3. Result.</b> One cluster {P1, P2, P3, P4}, and three noise points. There is no border point here.</p>
+<div class="n-play lab"><h3>Change eps and MinPts</h3><p>The same seven points. Try eps = 0.9, 1.0, 6.0 and 6.5.</p><div id="g-hand"></div></div>
+<div class="n-two"><div class="n-txt"><h3>Three surprises</h3><ul><li><b>eps = 1.0 changes nothing.</b> The diagonals fall out, but the sides of the square are <i>exactly</i> 1. A distance equal to eps counts. Each point of the square still has three. With eps = 0.9, all seven points are noise.</li><li><b>eps = 6.0 joins the groups.</b> From P4 to P5 it is √32 = 5.66. P5 now sees P4, P6 and itself, so it is core and builds a bridge. P6 sees only P5 and itself, so it is a <b>border</b> point. P7 is √41 = 6.40 away from P5 and stays noise.</li><li><b>MinPts = 2 makes {P5, P6} a cluster.</b> But two points side by side are no crowd.</li></ul></div><dl class="n-words"><dt>Neighbour table </dt><dd> For each point: who is within eps, and how many.</dd><dt>Bridge </dt><dd> A core point that connects two groups.</dd><dt>Chaining </dt><dd> A thin row of points joins groups that should be apart.</dd></dl></div>
+<div class="m-tip"><p><b>In the exam:</b> First draw the points. Write the count next to each one. Mark the core points. Then ask only one question for the others: does it lie in the circle of a core point?</p></div>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-hand"></div></div>
+<div class="n-sum"><h3>Summary of 12.4</h3><ul><li>Table first, then kinds, then clusters.</li><li>A distance equal to eps counts as near.</li><li>Two noise points may be neighbours of each other.</li></ul><details><summary>Recall: Why can P5 not be a border point with eps = 1.5?</summary><p>Its only neighbour is P6, and P6 is not core. A border point needs a core point nearby.</p></details></div></section>
+
+<section class="n-sheet" id="db-reach" data-name="Reach and connect" data-no="12.5"><h2><span>12.5</span>The exact definitions</h2>
+<p class="n-lead">A border point can be reached, but it cannot reach.</p>
+<div class="n-two"><div class="n-txt"><p>Three relations make the idea exact:</p><ol><li><b>Directly reachable</b>: q lies in the circle of p, and p is <b>core</b>.</li><li><b>Reachable</b>: there is a chain of such steps from p to q. Every point on the way, except perhaps the last one, is core.</li><li><b>Connected</b>: there is a point o from which both p and q can be reached.</li></ol><p>"Reachable" works in one direction only. You can go from a core point to a border point, but not back, because the border point has no crowd of its own. "Connected" works in both directions. That is why it can define a group:</p><p><b>A cluster is the largest possible set of connected points. Noise is everything else.</b></p></div><dl class="n-words"><dt>Directly reachable </dt><dd> One step from a core point.</dd><dt>Reachable </dt><dd> Many steps, each from a core point. One way.</dd><dt>Connected </dt><dd> Both can be reached from one common point. Two ways.</dd><dt>Symmetric </dt><dd> If it is true for p and q, it is also true for q and p.</dd></dl></div>
+<div class="n-play lab"><h3>Who can reach whom?</h3><p>A chain of five points, MinPts = 3. Each circle reaches the next point on both sides.</p><div id="g-chain"></div></div>
+<h3>Who gets the point in the middle?</h3>
+<p>Sometimes one border point lies between two clusters and near a core point of each. Then the order decides: the cluster that comes first takes it.</p>
+<div class="n-play lab"><h3>Change the order of the visit</h3><p>MinPts = 4. The point in the middle has only three points in its circle.</p><div id="g-order"></div></div>
+<p>Everything else is fixed. With the same eps and MinPts, the <b>core points and their groups are always the same</b>, in whatever order you visit. K-means is different: another random start can give other groups.</p>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-reach"></div></div>
+<div class="n-sum"><h3>Summary of 12.5</h3><ul><li>Reachable is one way, connected is two ways.</li><li>A cluster is a maximal set of connected points.</li><li>Only border points between two clusters depend on the order.</li></ul><details><summary>Recall: p is core, q is a border point of p. Is p reachable from q?</summary><p>No. The first step would start at q, and q is not core.</p></details></div></section>
+
+<section class="n-sheet" id="db-tune" data-name="Choose eps and MinPts" data-no="12.6"><h2><span>12.6</span>The bend in the curve</h2>
+<p class="n-lead">Do not guess. Ask each point how far away its friends are.</p>
+<div class="n-two"><div class="n-txt"><h3>First: scale</h3><p>Income goes from 1,000 to 20,000 and age from 18 to 90. Without scaling, a difference of RM 500 is "far" and 50 years is "near". The income decides everything. So standardise first (<code>StandardScaler</code>). After that, eps = 1 means one standard deviation, not one ringgit.</p><p>Exception: if all features have the same unit, such as metres on a map, do not scale them one by one. There eps has a real meaning.</p><h3>Second: MinPts</h3><ul><li>At least <b>dimensions + 1</b>.</li><li>In two dimensions, start with <b>4</b>. The original paper used this value.</li><li>In more dimensions, start with <b>2 × dimensions</b>.</li><li>Much noise or very much data? Go higher.</li></ul><h3>Third: eps from the k-distance graph</h3><ol><li>For each point, measure the distance to its k-th nearest <i>other</i> point, with <b>k = MinPts − 1</b>.</li><li>Sort these distances and draw them.</li><li>Look for the <b>bend</b>. Left of it are points in crowds. Right of it the distances rise quickly: lonely points.</li><li>Take eps at the height of the bend.</li></ol><p>The logic is simple. If the distance to the third other point is at most eps, then the circle contains at least four points, and the point is core for MinPts = 4.</p></div><dl class="n-words"><dt>k-distance </dt><dd> The distance to the k-th nearest other point.</dd><dt>Bend, elbow </dt><dd> The place where the curve turns upwards.</dd><dt>Grid search </dt><dd> Try every combination of some values.</dd><dt>Bayesian optimisation </dt><dd> Use earlier tries to choose the next one.</dd><dt>Stability </dt><dd> A small change of eps gives almost the same clusters.</dd></dl></div>
+<div class="n-play lab"><h3>Choose the height</h3><p>The two moons, standardised. MinPts = 5, so k = 4. Move the line.</p><div id="g-kdist"></div></div>
+<p>The moons are generous: every value from about 0.2 to 0.6 finds both groups. In real data the good range is often narrow, and there may be two bends, or none.</p>
+<h3>If there is no clear bend</h3>
+<ul><li>Try a grid of eps and MinPts. Score each result <b>without the noise</b>, and write the share of noise next to it.</li><li>With many settings, use Bayesian optimisation (for example Optuna). It needs fewer tries.</li><li>Check the <b>stability</b>: change eps by 10%. If the clusters flip, do not trust them.</li><li>Or take HDBSCAN (12.8), which needs no eps.</li></ul>
+<table class="n-stack"><thead><tr><th>What you see</th><th>What it can mean</th></tr></thead><tbody><tr><td class="name">More than 30% noise</td><td>eps too small, or MinPts too high</td></tr><tr><td class="name">Less than 1% noise and one giant cluster</td><td>eps too large</td></tr><tr><td class="name">About 2 to 15% noise</td><td>Often reasonable</td></tr><tr><td class="name">Many clusters with a few points each</td><td>eps too small, or MinPts too low</td></tr></tbody></table>
+<p>These are rules of thumb. In fraud data, 0.1% noise can be right.</p>
+<details class="m-more"><summary>The graph and a small grid in Python</summary><div><pre class="dm-sql">import numpy as np
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import NearestNeighbors
+from sklearn.cluster import DBSCAN
+from sklearn.metrics import silhouette_score
+
+Xs = StandardScaler().fit_transform(X)
+min_pts = 5
+d, _ = NearestNeighbors(n_neighbors=min_pts).fit(Xs).kneighbors(Xs)
+k_dist = np.sort(d[:, min_pts - 1])        # column 0 is the point itself, distance 0
+
+for eps in (0.1, 0.2, 0.3, 0.5):
+    lab = DBSCAN(eps=eps, min_samples=min_pts).fit_predict(Xs)
+    ok = lab != -1
+    k = len(set(lab[ok]))
+    s = silhouette_score(Xs[ok], lab[ok]) if k &gt; 1 else None
+    print(eps, k, f"{(~ok).mean():.1%} noise", s)</pre></div></details>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-tune"></div></div>
+<div class="n-sum"><h3>Summary of 12.6</h3><ul><li>Scale, choose MinPts, then read eps from the graph.</li><li>k = MinPts − 1 other points.</li><li>Check the share of noise and the stability.</li></ul><details><summary>Recall: You have six features. Which MinPts do you try first?</summary><p>2 × 6 = 12. At least 7 would be needed.</p></details></div></section>
+
+<section class="n-sheet" id="db-limits" data-name="Where it fails" data-no="12.7"><h2><span>12.7</span>Density, dimensions and size</h2>
+<p class="n-lead">One eps for the whole world. That is the weak point.</p>
+<h3>Different densities</h3>
+<p>In a town, the houses are a few metres apart. In the countryside, the next farm is 300 metres away. With a small eps, the farms become noise. With a large one, the farms survive, but two neighbouring towns melt together.</p>
+<div class="n-play lab"><h3>Find one eps for both</h3><p>Two towns on the left and a group of farms on the right (invented). MinPts = 5.</p><div id="g-dens"></div></div>
+<p>For this picture <b>no eps is right</b>. It is either the farms or the two towns that go wrong. This is the moment to change the method, not the number: use <b>HDBSCAN</b> or <b>OPTICS</b>.</p>
+<h3>Many dimensions</h3>
+<p>In high dimensions all distances become similar. Here is a real test: 500 random points in a box. How far away is the nearest point, compared with the farthest?</p>
+<figure><div id="f-curse"></div><figcaption>The nearest distance as a share of the farthest one, average over 500 random points. In 100 dimensions, "near" is already 71% of "far".</figcaption></figure>
+<div class="n-two"><div class="n-txt"><p>Then no eps makes sense. Either everything is noise, or everything is one cluster. As a rough guide, DBSCAN is very good in 2 or 3 dimensions and usually fine up to about 10. Above that, <b>reduce the dimensions first</b>:</p><ul><li><b>PCA</b> keeps the main directions. It is fast, and keeps the large picture.</li><li><b>UMAP</b> keeps neighbours together. It is popular before density clustering. Use 2 to 10 dimensions and <code>min_dist=0</code>. But it can also create islands that are not real, so run it again with other seeds.</li><li><b>t-SNE</b> makes nice pictures. But sizes and gaps in the picture mean little, so do not cluster on it.</li></ul><p>After the clustering, describe the groups with the <i>original</i> features.</p></div><dl class="n-words"><dt>Global eps </dt><dd> One radius for all places.</dd><dt>Curse of dimensionality </dt><dd> In many dimensions, all distances look alike.</dd><dt>PCA </dt><dd> New axes along the largest spread.</dd><dt>UMAP </dt><dd> A curved map that keeps neighbours close.</dd><dt>GPU </dt><dd> A graphics card. It calculates many things at once.</dd></dl></div>
+<h3>Too much data</h3>
+<table class="n-stack"><thead><tr><th>Size</th><th>What to use</th></tr></thead><tbody><tr><td class="name">Up to about 100,000 points</td><td>scikit-learn with a tree index</td></tr><tr><td class="name">Millions, one computer with a good graphics card</td><td>cuML, almost the same commands</td></tr><tr><td class="name">More than one computer can hold</td><td>Split the area into tiles, cluster each tile, join clusters across the borders (Spark)</td></tr></tbody></table>
+<p>Do not just take 10,000 random points from 5 million. The crowds become thinner, and the old eps no longer fits.</p>
+<div class="n-play lab"><h3>What would you do?</h3><p>Five failures.</p><div id="g-fix"></div></div>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-limits"></div></div>
+<div class="n-sum"><h3>Summary of 12.7</h3><ul><li>One eps cannot fit both dense and loose groups.</li><li>Above about 10 dimensions, reduce first.</li><li>For millions of points, use an index, a graphics card or tiles.</li></ul><details><summary>Recall: The k-distance graph of 300 features has no bend at all. Why?</summary><p>In so many dimensions all distances are alike. Reduce the dimensions first.</p></details></div></section>
+
+<section class="n-sheet" id="db-family" data-name="The family" data-no="12.8"><h2><span>12.8</span>OPTICS, HDBSCAN and DENCLUE</h2>
+<p class="n-lead">Every relative asks the same question and changes one word: near, enough, or now.</p>
+<div class="n-two"><div class="n-txt"><h3>OPTICS: a picture of all densities (1999)</h3><p><b>OPTICS</b> does not choose an eps. It puts the points into an order: always next the one that is easiest to reach from the crowd so far. For each point it writes down how hard that step was, the <b>reachability distance</b>:</p><p><b>reach(q from p) = the larger of: core distance of p, distance from p to q</b></p><p>The <b>core distance</b> is the radius that p needs to be core. In the plot, <b>valleys are clusters</b> and peaks are gaps. A deep valley is a dense cluster, and a flat one is a loose cluster.</p></div><dl class="n-words"><dt>Core distance </dt><dd> The smallest radius that makes a point core.</dd><dt>Reachability distance </dt><dd> How hard it is to reach a point from the crowd.</dd><dt>Valley </dt><dd> A group of points that are easy to reach: a cluster.</dd><dt>min_cluster_size </dt><dd> The smallest group that HDBSCAN accepts.</dd><dt>Soft membership </dt><dd> A number from 0 to 1 that says how strongly a point belongs.</dd></dl></div>
+<div class="n-play lab"><h3>Cut the landscape</h3><p>The same towns and farms as before. The line is eps.</p><div id="g-optics"></div></div>
+<h3>HDBSCAN: all values of eps at once (2013)</h3>
+<ol><li>Push lonely points away: the <b>mutual reachability distance</b> is the largest of the two core distances and the real distance.</li><li>Connect all points with the shortest possible net (a minimum spanning tree).</li><li>Cut the longest connections first. This gives a tree of clusters.</li><li>Ignore small pieces. They are only points that fall off.</li><li>Keep the clusters that <b>survive over the widest range</b> of densities.</li></ol>
+<p>You choose only <code>min_cluster_size</code> (and, if you like, <code>min_samples</code>). You also get the strength of membership for each point. It has been part of scikit-learn since version 1.3. For a new project it is often the best first try.</p>
+<h3>DENCLUE: hills instead of circles (1998)</h3>
+<p>Each point spreads a small, soft hill around itself. Add up all hills. Crowds become mountains. Each point climbs up to a peak, and points with the same peak belong together. Peaks below a limit ξ are noise. The width of the hills (σ) replaces eps.</p>
+<h3>Relatives for special data</h3>
+<table class="n-stack"><thead><tr><th>Problem</th><th>Method</th><th>What it changes</th></tr></thead><tbody><tr><td class="name">Areas instead of points</td><td>GDBSCAN (1998)</td><td>Any test for "neighbour", any rule for "enough"</td></tr><tr><td class="name">Place <b>and</b> time</td><td>ST-DBSCAN (2007)</td><td>Two radii: one in metres, one in minutes</td></tr><tr><td class="name">Categories such as colour or brand</td><td>ROCK (1999)</td><td>Counts common neighbours instead of distance</td></tr><tr><td class="name">Data that never ends</td><td>DenStream (2006), D-Stream (2007)</td><td>Small summaries, and old data fades away</td></tr><tr><td class="name">Networks of friends</td><td>SCAN (2007)</td><td>"Near" means: many common contacts</td></tr></tbody></table>
+<div class="n-play lab"><h3>Which relative helps?</h3><p>Five problems.</p><div id="g-fam"></div></div>
+<details class="m-more"><summary>OPTICS and HDBSCAN in Python</summary><div><pre class="dm-sql">from sklearn.cluster import HDBSCAN, OPTICS          # scikit-learn 1.3 or newer
+h = HDBSCAN(min_cluster_size=10, min_samples=5).fit(Xs)
+print(set(h.labels_), h.probabilities_[:5])          # -1 is noise, strength from 0 to 1
+o = OPTICS(min_samples=5).fit(Xs)
+reach = o.reachability_[o.ordering_]                 # plot this: valleys are clusters</pre></div></details>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-family"></div></div>
+<div class="n-sum"><h3>Summary of 12.8</h3><ul><li>OPTICS draws a landscape, HDBSCAN chooses the stable clusters, DENCLUE builds hills.</li><li>HDBSCAN needs a smallest size instead of eps.</li><li>ST-DBSCAN adds a radius for time.</li></ul><details><summary>Recall: Two valleys in the OPTICS plot, one deep and one flat. What does this tell you?</summary><p>There are two clusters with different densities. One fixed eps may miss the loose one.</p></details></div></section>
+
+<section class="n-sheet" id="db-vs" data-name="Compare and combine" data-no="12.9"><h2><span>12.9</span>Which method when?</h2>
+<p class="n-lead">No method wins everywhere. The questions decide.</p>
+<table class="n-stack"><thead><tr><th></th><th>DBSCAN</th><th>K-means</th><th>Hierarchical</th><th>HDBSCAN</th><th>Gaussian mixture</th></tr></thead><tbody><tr><td class="name">Shape</td><td>Any</td><td>Round</td><td>Depends on linkage</td><td>Any</td><td>Ellipse</td></tr><tr><td class="name">Need K?</td><td>No</td><td>Yes</td><td>When you cut</td><td>No</td><td>Yes</td></tr><tr><td class="name">Noise</td><td>Yes, −1</td><td>No</td><td>No</td><td>Yes, −1</td><td>Low probability</td></tr><tr><td class="name">Different densities</td><td>Weak</td><td>Weak</td><td>Medium</td><td>Good</td><td>Good</td></tr><tr><td class="name">Many dimensions</td><td>Weak</td><td>Medium</td><td>Medium</td><td>Weak</td><td>Medium</td></tr><tr><td class="name">Large data</td><td>Medium</td><td>Very good</td><td>Weak</td><td>Medium</td><td>Medium</td></tr><tr><td class="name">Same result each time</td><td>Yes, except some border points</td><td>Depends on the start</td><td>Yes</td><td>Almost always</td><td>Depends on the start</td></tr></tbody></table>
+<div class="n-play lab"><h3>Find your method</h3><p>Answer the questions.</p><div id="g-choose"></div></div>
+<div class="n-two"><div class="n-txt"><h3>Work in a team</h3><ul><li><b>DBSCAN, then K-means.</b> Take out the noise, then run K-means with a known K. The centres are no longer pulled away.</li><li><b>K-means, then DBSCAN.</b> Cut a very large data set into coarse parts, and run DBSCAN in each part. Join clusters that touch across a border.</li><li><b>DBSCAN, then a tree.</b> Remove the noise and build a dendrogram of the rest.</li><li><b>DBSCAN before a prediction model.</b> Take lonely records out of the training data. But <b>do not delete them</b>. Put them aside and look at them: the strange ones may be the fraud you are looking for. And never clean the test data to get a better score.</li></ul></div><dl class="n-words"><dt>Gaussian mixture </dt><dd> Soft groups in the form of ellipses.</dd><dt>Dendrogram </dt><dd> The tree of hierarchical clustering.</dd><dt>Quarantine </dt><dd> A separate place for records that must be checked.</dd><dt>Ensemble </dt><dd> Several clusterings, combined into one.</dd></dl></div>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-vs"></div></div>
+<div class="n-sum"><h3>Summary of 12.9</h3><ul><li>Round and K known: K-means. Want the tree: hierarchical. Any shape and noise: DBSCAN. Different densities: HDBSCAN.</li><li>DBSCAN can clean the data for another method.</li><li>Put noise aside. Do not throw it away.</li></ul><details><summary>Recall: Why is DBSCAN more repeatable than K-means?</summary><p>It has no random start. Only a border point between two clusters can change with the order.</p></details></div></section>
+
+<section class="n-sheet" id="db-code" data-name="Python and quality" data-no="12.10"><h2><span>12.10</span>Run it, then doubt it</h2>
+<p class="n-lead">A high score can hide that most of the data was thrown away.</p>
+<h3>The whole programme</h3>
+<pre class="dm-sql">import numpy as np
+from sklearn.datasets import make_moons
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import DBSCAN
+from sklearn.metrics import silhouette_score
+
+X, y = make_moons(n_samples=300, noise=0.05, random_state=42)
+Xs = StandardScaler().fit_transform(X)
+db = DBSCAN(eps=0.3, min_samples=5).fit(Xs)
+labels = db.labels_
+n_clusters = len(set(labels)) - (1 if -1 in labels else 0)
+ok = labels != -1
+print(n_clusters, (~ok).sum(), round(silhouette_score(Xs[ok], labels[ok]), 2))
+# 2 0 0.39</pre>
+<ul><li><code>labels_</code> is the cluster of each point, and −1 is noise.</li><li><code>core_sample_indices_</code> lists the core points. Draw them large, border points small, and noise in black.</li><li>There is no <code>predict</code> for new points. Fit again, or give a new point the cluster of a core point within eps.</li></ul>
+<h3>Scores</h3>
+<table class="n-stack"><thead><tr><th>Score</th><th>Range</th><th>Good</th><th>Needs labels?</th></tr></thead><tbody><tr><td class="name">Silhouette</td><td>−1 to 1</td><td>Near 1</td><td>No</td></tr><tr><td class="name">Davies-Bouldin</td><td>From 0</td><td>Near 0</td><td>No</td></tr><tr><td class="name">Calinski-Harabasz</td><td>From 0</td><td>High, likes round groups</td><td>No</td></tr><tr><td class="name">ARI, adjusted Rand index</td><td>Up to 1</td><td>1, and about 0 for chance</td><td>Yes</td></tr><tr><td class="name">NMI</td><td>0 to 1</td><td>1</td><td>Yes</td></tr><tr><td class="name">Fowlkes-Mallows</td><td>0 to 1</td><td>1</td><td>Yes</td></tr></tbody></table>
+<div class="n-two"><div class="n-txt"><p>The <b>silhouette</b> of one point is <b>(b − a) ÷ max(a, b)</b>. Here a is the average distance to its own group, and b to the nearest other group. With a = 1.2 and b = 3.6 it is 2.4 ÷ 3.6 = <b>0.67</b>.</p><p>Two rules: leave the noise out of the score, and always write the share of noise next to it.</p></div><dl class="n-words"><dt>Silhouette </dt><dd> Is a point closer to its own group than to the next one?</dd><dt>ARI </dt><dd> Agreement with the true groups, corrected for chance.</dd><dt>Haversine </dt><dd> The distance along the surface of a ball.</dd><dt>Radian </dt><dd> A unit for angles. 180° is π radians.</dd></dl></div>
+<div class="n-play lab"><h3>Which result is the best one?</h3><p>Four real results for the two moons. Choose by the silhouette first, then look at the truth.</p><div id="g-score"></div></div>
+<p>This is a real surprise: <b>the perfect answer has the lowest silhouette of the four</b>. The silhouette likes round, compact groups. Two moons are neither. So for curved clusters, use it only as a hint. Look at a picture, and ask somebody who knows the data.</p>
+<h3>Places on the Earth</h3>
+<p>Latitude and longitude are angles, not metres. One degree of longitude is about 111 km at the equator and 0 at the poles. So:</p>
+<pre class="dm-sql">coords = np.radians(df[["lat", "lon"]])              # angles in radians, latitude first
+eps = 500 / 6_371_000                                # 500 m divided by the radius of the Earth
+db = DBSCAN(eps=eps, min_samples=10, metric="haversine", algorithm="ball_tree").fit(coords)</pre>
+<div class="n-play lab"><h3>Find the mistake</h3><p>Five lines from real-looking projects.</p><div id="g-bugs"></div></div>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-code"></div></div>
+<div class="n-sum"><h3>Summary of 12.10</h3><ul><li>Scale, graph, fit, look, score without noise.</li><li>The silhouette prefers round groups, so it can punish a perfect DBSCAN result.</li><li>For GPS use radians, haversine, and metres ÷ 6,371,000.</li></ul><details><summary>Recall: A report says "silhouette 0.85". What do you ask?</summary><p>How much was noise? With 60% noise, only the easy points were scored.</p></details></div></section>
+
+<section class="n-sheet" id="db-use" data-name="In real life" data-no="12.11"><h2><span>12.11</span>Cities, cars, cells and cards</h2>
+<p class="n-lead">Ask which strength does the work: the shape, the missing K, or the noise.</p>
+<table class="n-stack"><thead><tr><th>Field</th><th>A point is…</th><th>A cluster is…</th><th>Noise is…</th></tr></thead><tbody><tr><td class="name">Traffic</td><td>A GPS position</td><td>A traffic jam along a road</td><td>A GPS error, or a broken-down car</td></tr><tr><td class="name">Self-driving car</td><td>One laser reflection</td><td>An object: car, person, post</td><td>Rain and dust</td></tr><tr><td class="name">Card payments</td><td>One payment with several features</td><td>A normal habit</td><td>A payment to check</td></tr><tr><td class="name">Network security</td><td>One connection</td><td>Normal traffic</td><td>A possible attack</td></tr><tr><td class="name">Cells in biology</td><td>One cell with its genes, after PCA</td><td>A type of cell</td><td>A damaged or double cell</td></tr><tr><td class="name">Images</td><td>One pixel: colour and place</td><td>A region</td><td>A wrong pixel</td></tr><tr><td class="name">Hospital</td><td>One patient</td><td>Patients with a similar risk</td><td>A rare case for a doctor</td></tr></tbody></table>
+<h3>Taxi hotspots</h3>
+<p>A company looks for places where many people order a ride. Positions are collected along roads and around stations, so the groups are long and uneven. Their number changes during the day, and some orders come from lonely places. All three strengths are useful here. With <code>eps</code> = 200 m and <code>min_samples</code> = 20, the settings even have a meaning for the boss: "at least 20 orders within 200 metres".</p>
+<p>Two points from 8:00 and 20:00 can lie at the same corner. If that matters, cluster each hour alone, or use ST-DBSCAN with a second radius for time.</p>
+<div class="n-play lab"><h3>From laser to object</h3><p>A car scans its surroundings. Put the steps in order.</p><div id="g-lidar"></div></div>
+<h3>An alarm without examples of failure</h3>
+<p>A factory has sensors, but no list of old failures. So it watches the <b>share of noise</b> in the last hour. Normal work is dense. Strange readings become noise. One strange hour can be chance, so the alarm waits for several in a row.</p>
+<div class="n-play lab"><h3>Set the alarm</h3><p>Share of noise in 24 time windows (invented). The machine failed in window 22.</p><div id="g-alarm"></div></div>
+<div class="n-two"><div class="n-txt"><p>Watch out: if you scale each window on its own, a slow drift of the whole machine stays invisible. Scale with values from a healthy time.</p><p><b>Groups of thieves.</b> Fraud that is organised can form its own small crowd. Then it is a cluster, not noise. So look at very small clusters too.</p></div><dl class="n-words"><dt>LiDAR </dt><dd> Measuring distances with laser light.</dd><dt>Ground removal </dt><dd> Delete the road first, or it joins all objects.</dd><dt>ETL </dt><dd> Extract, transform, load: the way into a data warehouse.</dd><dt>Federated </dt><dd> Each place calculates at home and shares only summaries.</dd></dl></div>
+<h3>In a data warehouse</h3>
+<p>DBSCAN can work in two places. As a <b>guard</b> at the door (ETL): strange rows of a new delivery go to a quarantine table, not into the warehouse. And as a <b>label maker</b>: each customer gets a cluster number, which is saved in the customer dimension. Then a report can show sales for each cluster and month.</p>
+<h3>With care for people</h3>
+<ul><li>Noise is a reason to look, never a proof. A person decides.</li><li>A cluster of home positions shows where people live. Share only areas with enough people.</li><li>Hospitals may not simply pool patient records. In <b>federated</b> clustering each one works at home and shares only summaries of its core points. Summaries can still reveal something, so check them too.</li><li>Write down eps and MinPts. They decide who is called "unusual".</li></ul>
+<div class="n-play lab"><h3>Which strength does the work?</h3><p>Five cases.</p><div id="g-power"></div></div>
+<div class="n-play"><h3>Quick check</h3><div id="qc-db-use"></div></div>
+<div class="n-sum"><h3>Summary of 12.11</h3><ul><li>Jams, objects, cell types: shape and no K. Fraud, failures: noise.</li><li>Use units that people understand, such as metres.</li><li>Small clusters can be as interesting as noise.</li></ul><details><summary>Recall: Why must the road be removed before clustering a laser scan?</summary><p>The road is one dense sheet that touches every object. Everything would become one cluster.</p></details></div></section>
+
+<section class="n-sheet" id="s-mix" data-name="Easy to mix up" data-no="12.12"><h2><span>12.12</span>Pairs that are easy to mix up</h2>
+<p class="n-lead">Cover the last column and try to explain the difference aloud.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody><tr><td class="name">eps and MinPts</td><td>A distance</td><td>A number of points</td><td>Which one has a unit?</td></tr><tr><td class="name">Core and border</td><td>Crowd of its own</td><td>Near a crowd</td><td>Count the circle</td></tr><tr><td class="name">Border and noise</td><td>A core point is near</td><td>No core point is near</td><td>Is any neighbour core?</td></tr><tr><td class="name">Reachable and connected</td><td>One way</td><td>Two ways</td><td>Can you go back?</td></tr><tr><td class="name">k and MinPts</td><td>Other points</td><td>With the point itself</td><td>k = MinPts − 1</td></tr><tr><td class="name">DBSCAN and K-means</td><td>No K, any shape</td><td>K, round</td><td>Who chooses the number?</td></tr><tr><td class="name">DBSCAN and HDBSCAN</td><td>One eps</td><td>All eps values</td><td>Different densities?</td></tr><tr><td class="name">OPTICS and HDBSCAN</td><td>A plot to read</td><td>Finished clusters</td><td>Do you cut by yourself?</td></tr><tr><td class="name">Core distance and reachability</td><td>About one point</td><td>From one point to another</td><td>One or two points?</td></tr><tr><td class="name">Silhouette and ARI</td><td>Without the truth</td><td>With the truth</td><td>Are labels known?</td></tr></tbody></table>
+<div class="n-play lab"><h3>One minute mix-up test</h3><p>Match each term with its description.</p><div id="g-mix"></div></div>
+<div class="n-sum"><h3>Summary of 12.12</h3><ul><li>eps is a distance, MinPts is a count with the point itself.</li><li>Border needs a core point nearby. Otherwise it is noise.</li><li>Different densities: HDBSCAN.</li></ul></div></section>
+
+<section class="n-sheet" id="quiz" data-name="Test yourself"><h2>Chapter 12 quiz: 20 questions</h2>
+<p class="n-lead">The order changes each time. You can try again after a wrong answer, and only first tries count for your score.</p>
+<div class="n-play"><div id="ch-quiz"></div></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 12 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to remember</th><th>Example to quote</th></tr></thead><tbody><tr><td class="name">12.1 Crowds, not centres</td><td>A cluster is a crowd with space around it</td><td>Two moons</td></tr><tr><td class="name">12.2 Two numbers, three kinds</td><td>Core, border, noise</td><td>The last house of the town</td></tr><tr><td class="name">12.3 The algorithm</td><td>Visit, count, grow</td><td>A, B, C and D, E and lonely F</td></tr><tr><td class="name">12.4 By hand</td><td>Neighbour table first</td><td>P4 to P5 is 5.66</td></tr><tr><td class="name">12.5 Reach and connect</td><td>One way and two ways</td><td>The point between two clusters</td></tr><tr><td class="name">12.6 Choose eps and MinPts</td><td>Bend of the k-distance graph</td><td>MinPts = 2 × dimensions</td></tr><tr><td class="name">12.7 Where it fails</td><td>Density, dimensions, size</td><td>Two towns and the farms</td></tr><tr><td class="name">12.8 The family</td><td>OPTICS, HDBSCAN, DENCLUE</td><td>Valleys are clusters</td></tr><tr><td class="name">12.9 Compare and combine</td><td>The questions choose the method</td><td>Noise out, then K-means</td></tr><tr><td class="name">12.10 Python and quality</td><td>Score without noise, and say how much</td><td>Perfect result, silhouette 0.39</td></tr><tr><td class="name">12.11 In real life</td><td>Shape, no K, or noise</td><td>20 orders within 200 m</td></tr></tbody></table>
+<h3>Can you do this?</h3>
+<ul class="n-check"><li>Define core, border and noise points with eps and MinPts.</li><li>Run DBSCAN by hand on seven points and write the neighbour table.</li><li>Explain what happens if eps or MinPts is too small or too large.</li><li>Say why two noise points can be neighbours.</li><li>Explain the difference between reachable and connected.</li><li>Draw a k-distance graph and read eps from it.</li><li>Name three weak points of DBSCAN and the repair for each.</li><li>Choose between K-means, hierarchical clustering, DBSCAN and HDBSCAN for a story.</li></ul></section>
+
+{{NEXT}}
+</main></div></div>

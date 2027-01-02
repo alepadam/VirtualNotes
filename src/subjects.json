@@ -7,7 +7,7 @@
   "short": "Big Data",
   "prefix": "bdl-",
   "drill": true,
-  "description": "Interactive notes for WIH3003 Big Data Applications and Analytics: the V's of big data, the analytics stack, Hadoop, HDFS, MapReduce and YARN labs, Hive partitions and buckets, and HiveQL practice. With flashcards, a quiz, a test drill and timed exams. Works offline.",
+  "description": "Interactive notes for WIH3003 Big Data Applications and Analytics: the V's of big data, the analytics stack, Hadoop, HDFS, MapReduce and YARN labs, Hive and HiveQL practice, Spark with PySpark, HBase with a practice shell, and cloud computing. With flashcards, a quiz, a test drill and timed exams. Works offline.",
   "shortcuts": [
    [
     "Big Data flashcards",
@@ -66,6 +66,49 @@
      "../common/big-data.js",
      "chapter.js",
      "hiveql.js"
+    ]
+   },
+   {
+    "dir": "chapter-4",
+    "ch": 4,
+    "name": "Spark",
+    "title": "Spark with PySpark",
+    "about": "How Spark keeps data in memory, and how to write a word count in a few lines of Python.",
+    "css": [
+     "../common/big-data.css"
+    ],
+    "scripts": [
+     "../common/big-data.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-5",
+    "ch": 5,
+    "name": "HBase",
+    "title": "Introduction to HBase",
+    "about": "How HBase finds one row among billions: column families, versions, regions and the shell.",
+    "css": [
+     "../common/big-data.css"
+    ],
+    "scripts": [
+     "../common/big-data.js",
+     "chapter.js",
+     "hbase-shell.js"
+    ]
+   },
+   {
+    "dir": "chapter-6",
+    "ch": 6,
+    "name": "Cloud computing",
+    "title": "Introduction to cloud computing",
+    "about": "Renting computers over the internet: service models, types of cloud, security, cost and recovery.",
+    "css": [
+     "../common/big-data.css"
+    ],
+    "scripts": [
+     "../common/big-data.js",
+     "chapter.js"
     ]
    },
    {
@@ -134,7 +177,7 @@
    "t-3-9": "chapter-3/#s9",
    "t-3-11": "chapter-3/#s11"
   },
-  "find": "heartbeat, partition or veracity",
+  "find": "heartbeat, column family or IaaS",
   "book": {
    "name": "Big Data",
    "spine": [
@@ -146,11 +189,11 @@
     "#7c4512",
     "#e9b777"
    ],
-   "about": "What makes data big, how Hadoop stores and processes it across many machines, and how to query it with Hive.",
+   "about": "What makes data big, how Hadoop, Hive, Spark and HBase store and process it, and how the cloud rents out the machines.",
    "remember": [
     "HDFS cuts a file into blocks and keeps three copies of each by default, on different machines.",
-    "MapReduce works in steps: map, then shuffle and sort, then reduce.",
-    "Hive lets you query files in Hadoop with HiveQL, a language close to SQL."
+    "Hive lets you query files in Hadoop with SQL. Spark keeps data in memory between steps.",
+    "HBase finds one row by its key. The cloud rents you the machines."
    ]
   }
  },
@@ -437,7 +480,7 @@
   "short": "Personal Finance",
   "prefix": "pfl-",
   "drill": true,
-  "description": "Interactive notes for GBC0004 Personal Finance: the planning process, balance sheet and income statement, financial ratios, Belanjawanku, time value of money, annuities and loans, Malaysian income tax for YA 2025 with reliefs and a full tax calculator, stocks, bonds and unit trusts. With a Problem Gym, flashcards, a quiz, a test drill and timed exams. Works offline.",
+  "description": "Interactive notes for GBC0004 Personal Finance: the planning process, balance sheet and income statement, financial ratios, Belanjawanku, time value of money, annuities and loans, Malaysian income tax for YA 2025 with reliefs and a full tax calculator, stocks, bonds and unit trusts, life and health insurance, property insurance, consumer credit, retirement and estate planning. With a Problem Gym, flashcards, a quiz, a test drill and timed exams. Works offline.",
   "shortcuts": [
    [
     "Problem Gym",
@@ -450,9 +493,13 @@
    [
     "Tax calculator",
     "chapter-4/#tx-calc"
+   ],
+   [
+    "Faraid calculator",
+    "chapter-11/#es-faraid"
    ]
   ],
-  "find": "net worth, annuity or NAV",
+  "find": "net worth, annuity, NAV or faraid",
   "kind": "notes",
   "kit": "fin",
   "pages": [
@@ -571,6 +618,106 @@
      "../common/viz.js",
      "../common/labs-1-3.js",
      "../common/labs-4-6.js",
+     "chapter.js",
+     "../practice/data.js",
+     "../common/practice.js"
+    ]
+   },
+   {
+    "dir": "chapter-7",
+    "ch": 7,
+    "name": "Life and health insurance",
+    "title": "Life and health insurance",
+    "about": "Who needs life insurance, how much, six kinds of policies, medical cards, critical illness and disability cover.",
+    "css": [
+     "../common/fin.css"
+    ],
+    "scripts": [
+     "../common/games.js",
+     "../common/compat.js",
+     "../common/viz.js",
+     "../common/labs-7-11.js",
+     "../common/scenes.js",
+     "chapter.js",
+     "../practice/data.js",
+     "../common/practice.js"
+    ]
+   },
+   {
+    "dir": "chapter-8",
+    "ch": 8,
+    "name": "Property insurance",
+    "title": "Property and liability insurance",
+    "about": "Four ways to handle risk, fire and home cover, how a claim is calculated, motor, travel, accident and liability cover.",
+    "css": [
+     "../common/fin.css"
+    ],
+    "scripts": [
+     "../common/games.js",
+     "../common/compat.js",
+     "../common/viz.js",
+     "../common/labs-7-11.js",
+     "../common/scenes.js",
+     "chapter.js",
+     "../practice/data.js",
+     "../common/practice.js"
+    ]
+   },
+   {
+    "dir": "chapter-9",
+    "ch": 9,
+    "name": "Consumer credit",
+    "title": "Consumer credit",
+    "about": "Credit cards, car and personal loans, study loans, credit scores, warning signs and ways out of debt.",
+    "css": [
+     "../common/fin.css"
+    ],
+    "scripts": [
+     "../common/games.js",
+     "../common/compat.js",
+     "../common/viz.js",
+     "../common/labs-7-11.js",
+     "../common/scenes.js",
+     "chapter.js",
+     "../practice/data.js",
+     "../common/practice.js"
+    ]
+   },
+   {
+    "dir": "chapter-10",
+    "ch": 10,
+    "name": "Retirement planning",
+    "title": "Retirement planning",
+    "about": "EPF, PRS and pensions, how much you will need, the shortfall and the savings that close it.",
+    "css": [
+     "../common/fin.css"
+    ],
+    "scripts": [
+     "../common/games.js",
+     "../common/compat.js",
+     "../common/viz.js",
+     "../common/labs-7-11.js",
+     "../common/scenes.js",
+     "chapter.js",
+     "../practice/data.js",
+     "../common/practice.js"
+    ]
+   },
+   {
+    "dir": "chapter-11",
+    "ch": 11,
+    "name": "Estate planning",
+    "title": "Estate planning",
+    "about": "Wills, wasiyyah, trusts, hibah and nomination, faraid, the Distribution Act and what happens after a death.",
+    "css": [
+     "../common/fin.css"
+    ],
+    "scripts": [
+     "../common/games.js",
+     "../common/compat.js",
+     "../common/viz.js",
+     "../common/labs-7-11.js",
+     "../common/scenes.js",
      "chapter.js",
      "../practice/data.js",
      "../common/practice.js"
@@ -728,7 +875,7 @@
   "short": "Data Mining",
   "prefix": "dmw-",
   "drill": true,
-  "description": "Interactive notes for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and planning, ETL and ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, data quality, governance and missing data. With flashcards, a quiz, a timed exam, a midterm drill with negative marking, situational questions, Google Colab coding and calculations. Works offline.",
+  "description": "Interactive notes for WIE3007 Data Mining and Data Warehousing: warehouse characteristics and planning, ETL and ELT, layered cloud architecture, star schema and OLAP, KDD, classification, clustering, association rules, SEMMA, data quality, governance, missing data, decision trees and ensembles, Apriori and FP-Growth, sequence analysis, time-series clustering and DBSCAN. With flashcards, a quiz, a timed exam, a midterm drill with negative marking, situational questions, Google Colab coding and calculations. Works offline.",
   "shortcuts": [
    [
     "Colab coding",
@@ -743,7 +890,7 @@
     "calculations/"
    ]
   ],
-  "find": "star schema, lift or MCAR",
+  "find": "star schema, lift or DBSCAN",
   "kind": "notes",
   "kit": "mine",
   "pages": [
@@ -853,6 +1000,86 @@
     ]
    },
    {
+    "dir": "chapter-8",
+    "ch": 8,
+    "name": "Decision trees and ensembles",
+    "title": "Decision trees and ensembles",
+    "about": "Entropy and Gini, pruning, random forests, boosting, a loan case, and how to explain a decision.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-9",
+    "ch": 9,
+    "name": "Association rules",
+    "title": "Association rules, what goes together",
+    "about": "Support, confidence and lift, Apriori, FP-Growth and ECLAT, and when a rule is worth anything.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-10",
+    "ch": 10,
+    "name": "Sequence analysis",
+    "title": "Sequence analysis, when order matters",
+    "about": "Patterns in order, LSTM, attention and Transformers, language tasks and recommendations.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-11",
+    "ch": 11,
+    "name": "Time-series clustering",
+    "title": "Time-series clustering, groups of curves",
+    "about": "SAX, dynamic time warping, k-Shape, motifs, and how to judge a grouping.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
+    "dir": "chapter-12",
+    "ch": 12,
+    "name": "DBSCAN",
+    "title": "DBSCAN, clusters of any shape",
+    "about": "Core, border and noise, how to choose eps, HDBSCAN, and a case with taxi GPS points.",
+    "css": [
+     "../common/labs.css",
+     "chapter.css"
+    ],
+    "scripts": [
+     "../common/scenes.js",
+     "../common/labkit.js",
+     "chapter.js"
+    ]
+   },
+   {
     "dir": "practice",
     "name": "Practice",
     "title": "Practice for Data Mining",
@@ -888,7 +1115,7 @@
     "dir": "situations",
     "name": "Situations",
     "title": "Situations for Data Mining",
-    "about": "35 workplace stories with questions and full written answers.",
+    "about": "50 workplace stories with questions and full written answers.",
     "css": [
      "../common/labs.css",
      "page.css"
@@ -903,7 +1130,7 @@
     "dir": "coding",
     "name": "Coding",
     "title": "Coding for Data Mining",
-    "about": "Google Colab: set-up, 7 demo notebooks and 24 exercises.",
+    "about": "Google Colab: set-up, 10 demo notebooks and 32 exercises.",
     "css": [
      "../common/labs.css",
      "page.css"
@@ -919,7 +1146,7 @@
     "dir": "calculations",
     "name": "Calculations",
     "title": "Calculations for Data Mining",
-    "about": "14 kinds of problems with full working, and the formula sheet.",
+    "about": "23 kinds of problems with full working, and the formula sheet.",
     "css": [
      "../common/labs.css",
      "page.css"
@@ -1029,7 +1256,7 @@
     "#0c5a56",
     "#8fd6cf"
    ],
-   "about": "Build a warehouse that people can trust, then find the patterns in it, from star schemas to missing data.",
+   "about": "Build a warehouse that people can trust, then find the patterns in it, from star schemas to decision trees and DBSCAN.",
    "remember": [
     "A star schema has one fact table in the centre and dimension tables around it.",
     "SEMMA stands for sample, explore, modify, model and assess.",

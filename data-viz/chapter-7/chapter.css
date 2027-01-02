@@ -24,3 +24,12 @@
 .twoc{max-width:560px;margin-bottom:14px}
 @media(max-width:1080px){.voice,.build{grid-template-columns:1fr}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 24px}.opts .lab{margin-top:0}}
 @media(max-width:700px){.three,.brain,.ticks,.myth{grid-template-columns:1fr}.three{gap:26px}.run{grid-template-columns:1fr 1fr;gap:12px}.run label{grid-column:1/-1;grid-row:1}.run button{min-width:0}.slide{padding:16px 14px}.opts{gap:14px}}
+
+/* 7.8 story page */
+.x-page{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;margin-top:18px;border:1px solid var(--rule);border-radius:12px;padding:14px;font-size:.92rem;line-height:1.45}.x-page>div{border-radius:8px}.x-page .h{grid-column:1/-1;font-weight:600;min-height:2.6em;display:flex;align-items:center}.x-page .h.big{font:600 1.45rem/1.25 var(--n-head)}
+.x-page .k{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.x-page .k div{background:var(--soft);border-radius:8px;padding:10px 12px;line-height:1.35}.x-page .k b{display:block;font:600 1.6rem/1.15 var(--n-head);color:var(--accent)}.x-page .k .x-no{grid-column:1/-1}
+.x-page .s small{display:block;color:var(--muted);margin-bottom:10px;font-size:.86rem}.x-page .c{grid-column:1/-1}.x-page .c p:not(.x-no){margin:0;padding:3px 14px;background:var(--soft)}.x-page .c p:first-child{padding-top:11px;border-radius:8px 8px 0 0}.x-page .c p:last-child:not(.x-no){padding-bottom:11px;border-radius:0 0 8px 8px}
+.x-no{margin:0;height:100%;min-height:58px;display:grid;place-items:center;text-align:center;border:2px dashed var(--rule);border-radius:8px;color:var(--muted);padding:8px}
+.x-sb{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}.x-sb div{display:flex;align-items:center;gap:7px}.x-sb i{height:18px;border-radius:2px;width:calc((100% - 34px)*var(--w))}.x-sb em{font-style:normal;font-weight:600}
+.msg{min-height:3.4em;margin:14px 0 0;max-width:66ch}
+@media(max-width:700px){.x-page{grid-template-columns:minmax(0,1fr);padding:10px}.x-page .k{grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:.82rem}.x-page .k div{padding:8px}.x-page .k b{font-size:1.3rem}}

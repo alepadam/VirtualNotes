@@ -894,3 +894,4 @@ pre.dm-sql,.cb-out pre,pre.cb-code,.gym-steps,.cb-res pre{font-size:.82rem}
 @media print{.l-pages{display:none}}
 /* five practice links need the room: the Light and Dim buttons show only their pictures */
 @media(max-width:1500px){.n-top:has(.l-pages) [data-m]{font-size:0;padding:0 13px}.n-top:has(.l-pages) [data-m] svg{margin:0}.n-top:has(.l-pages) #n-tools{gap:8px}}
+@media (min-width:600px){.dm-flips[style*="--cols:2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

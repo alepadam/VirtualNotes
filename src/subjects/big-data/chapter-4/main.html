@@ -1,0 +1,308 @@
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 4</p><h1>Spark with PySpark</h1><p>MapReduce writes to disk after every step. Spark keeps its data in memory and lets you write the whole job in a few lines of Python. This chapter takes you from the installation to a working word count, and shows what happens on the machines behind each line.</p><details class="bd-goals"><summary>After this chapter you can</summary><ul><li>say what Spark is, and how it differs from MapReduce</li><li>describe the driver, the executors, partitions and tasks</li><li>set up PySpark and run a first application</li><li>create RDDs and use transformations and actions</li><li>explain lazy evaluation and the shuffle</li><li>write a word count and read its output files</li></ul></details></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main class="n-main">
+
+<section class="n-sheet" id="s1" data-name="What Spark is" data-no="4.1"><h2><span>4.1</span>What Spark is, and why it is fast</h2>
+<p class="n-lead">Apache Spark is a fast, general engine for processing big data. It keeps working data in memory between steps, where MapReduce writes to disk.</p>
+<div class="n-two"><div class="n-txt">
+<p><b>Apache Spark</b> runs one program on many machines at once. You describe what you want to do with a large data set, and Spark splits the work, sends it out and brings the answer back.</p>
+<p>MapReduce allows only a map and a reduce. A job with more steps becomes a chain of MapReduce jobs, and each one writes its result to HDFS for the next one to read. Spark plans the whole chain as one graph of steps, a <b>DAG</b>, and passes data from step to step in memory where it can. It can also <b>cache</b> a data set and use it again.</p>
+<p>This matters most when a program reads the same data many times. Machine learning does this, and so does a person who explores data with one question after another.</p>
+<h3>PySpark</h3>
+<p>Spark itself is written in Scala and runs on the Java Virtual Machine. You can use it from Scala, Java, Python, R and SQL. <b>PySpark</b> is the Python interface. You write Python, and Spark does the heavy work.</p>
+
+</div><dl class="n-words"><dt>Engine</dt><dd>software that runs the work, and does not store the data itself.</dd><dt>In memory</dt><dd>kept in RAM, which is much faster to read than a disk.</dd><dt>Cache</dt><dd>to keep a result so that it need not be worked out again.</dd><dt>API</dt><dd>the set of commands that a program offers to other programs.</dd></dl></div>
+<div class="n-play"><h3>Count the trips to disk</h3><p>A program goes over the same data several times. Guess how the two engines compare, then change the number of passes.</p><div id="race"></div></div>
+<p>The chart shows the principle, not a speed test. How much faster Spark is depends on the job. If the data does not fit in memory, Spark also uses the disk.</p>
+<h3>One engine, several libraries</h3>
+<div class="n-play"><h3>What is in Spark?</h3><p>Press a part. All the libraries stand on the same core.</p><div id="parts"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>Hadoop MapReduce</th><th>Spark</th></tr></thead><tbody>
+<tr><td class="name">Between steps</td><td>Writes to disk</td><td>Keeps in memory where it can</td></tr>
+<tr><td class="name">Steps you can use</td><td>Map and reduce</td><td>Dozens, such as filter, join and groupBy</td></tr>
+<tr><td class="name">Kinds of work</td><td>Batch</td><td>Batch, SQL, streaming, machine learning and graphs</td></tr>
+<tr><td class="name">If a machine fails</td><td>Runs the task again from data on disk</td><td>Works out the lost part again from the recorded steps</td></tr>
+<tr><td class="name">Main need</td><td>Disk</td><td>Memory</td></tr>
+<tr><td class="name">Storage</td><td>HDFS</td><td>None of its own. It reads HDFS, Hive, HBase, cloud storage or local files</td></tr>
+</tbody></table>
+<div class="n-play"><h3>MapReduce or Spark?</h3><p>Which one does each sentence describe?</p><div id="vs"></div></div>
+<div class="n-sum"><h3>Summary of 4.1</h3><ul><li>Spark is an engine for batch, SQL, streaming, machine learning and graph work.</li><li>It is fast because it keeps data in memory between steps and plans all the steps together.</li><li>PySpark is the Python interface to Spark. Spark does not store data itself.</li></ul><details><summary>Recall: Why does a program that repeats itself gain the most from Spark?</summary><p>Each pass can read the data from memory. With MapReduce, each pass is a new job that reads from disk and writes to disk again.</p></details></div></section>
+
+<section class="n-sheet" id="s2" data-name="How Spark runs" data-no="4.2"><h2><span>4.2</span>How Spark runs your program</h2>
+<p class="n-lead">One driver makes the plan. Many executors do the work. A cluster manager gives them machines.</p>
+<div class="n-two"><div class="n-txt">
+<ul><li><b>Driver:</b> the program you wrote. It holds the <b>SparkSession</b>, turns your code into a plan and collects the answer.</li><li><b>Cluster manager:</b> gives machines to Spark. It can be YARN, Kubernetes or Spark's own standalone manager.</li><li><b>Executors:</b> processes on the worker machines. They run tasks and keep cached data.</li><li><b>Partition:</b> one piece of the data. Spark runs <b>one task for each partition</b>, so the number of partitions decides how much can happen at the same time.</li></ul>
+<p>When you write <code>local[*]</code> as the master, there is no cluster. Spark runs on your own computer and uses all its processor cores. The same code can later run on hundreds of machines.</p>
+
+</div><dl class="n-words"><dt>SparkSession</dt><dd>the way in to Spark. Every program starts by creating one.</dd><dt>SparkContext</dt><dd>the older way in, still used for RDDs. You find it at <code>spark.sparkContext</code>.</dd><dt>Task</dt><dd>the work on one partition.</dd><dt>Core</dt><dd>the part of a processor that runs one task at a time.</dd></dl></div>
+<div class="n-play"><h3>Follow a job</h3><p>Press a part to read about it, or step through the job.</p><div id="run"></div></div>
+<h3>Job, stage, task</h3>
+<p>Calling an action such as <code>count()</code> starts a <b>job</b>. Spark divides the job into <b>stages</b>. A new stage begins wherever data has to move between machines. Each stage has one <b>task</b> for each partition.</p>
+<table class="n-stack"><thead><tr><th>Level</th><th>What starts it</th><th>Example</th></tr></thead><tbody>
+<tr><td class="name">Job</td><td>An action</td><td><code>counts.collect()</code></td></tr>
+<tr><td class="name">Stage</td><td>A shuffle divides the job</td><td>Count inside each partition, then combine</td></tr>
+<tr><td class="name">Task</td><td>One for each partition in the stage</td><td>2 partitions give 2 tasks</td></tr>
+</tbody></table>
+<div class="n-play"><h3>How many tasks?</h3><p>Work out each answer before you press.</p><div id="tasks"></div></div>
+<div class="n-sum"><h3>Summary of 4.2</h3><ul><li>The driver plans, the cluster manager gives machines, and the executors run tasks.</li><li>One partition means one task.</li><li><code>local[*]</code> runs Spark on one computer with all its cores.</li></ul><details><summary>Recall: A data set has 8 partitions and the cluster has 4 free cores. How many tasks are there, and how many run at once?</summary><p>There are 8 tasks, one for each partition. Four run at once, and the other four follow.</p></details></div></section>
+
+<section class="n-sheet" id="s3" data-name="Set up PySpark" data-no="4.3"><h2><span>4.3</span>Set up PySpark and check that it works</h2>
+<p class="n-lead">Spark needs Java as well as Python. Most first-day errors come from one of the two.</p>
+<div class="n-two"><div class="n-txt">
+<p>A <b>virtual environment</b> is a folder with its own copy of Python packages. It keeps PySpark apart from your other projects, so nothing clashes.</p>
+<h3>Install</h3>
+<pre class="bd-code" tabindex="0">python -m venv pyspark-env          # make the environment
+pyspark-env\Scripts\activate        # Windows
+source pyspark-env/bin/activate     # macOS or Linux
+pip install pyspark</pre>
+
+</div><dl class="n-words"><dt>pip</dt><dd>the tool that installs Python packages.</dd><dt>JVM</dt><dd>Java Virtual Machine, which runs Spark itself.</dd><dt>Shell</dt><dd>a window where each line runs as soon as you press Enter.</dd></dl></div>
+<p>PySpark 4.3 needs <b>Python 3.11 or newer</b> and <b>Java 17, 21 or 25</b>. Other versions have other needs, so check the page for yours.</p>
+<h3>Check it</h3>
+<p>This short program answers three questions. Which Python is running? Is PySpark there? Is Java there?</p>
+<pre class="bd-code" tabindex="0">import sys, shutil
+print("Python version :", sys.version.split()[0])
+print("Python location:", sys.executable)    # should be inside pyspark-env
+
+import pyspark                               # fails here if it is missing
+print("PySpark version:", pyspark.__version__)
+print("Java location  :", shutil.which("java"))</pre>
+<h3>The PySpark shell</h3>
+<p>Type <code>pyspark</code> to open a shell where Spark is ready. It makes two objects for you: <code>spark</code>, a SparkSession, and <code>sc</code>, a SparkContext. Type <code>exit()</code> to leave.</p>
+<pre class="bd-code" tabindex="0">$ pyspark
+&gt;&gt;&gt; spark.version
+'4.3.0'
+&gt;&gt;&gt; sc.master
+'local[*]'
+&gt;&gt;&gt; sc.parallelize([1, 2, 3]).count()
+3
+&gt;&gt;&gt; exit()</pre>
+<table class="n-stack"><thead><tr><th>Way to run</th><th>Command</th><th>Best for</th></tr></thead><tbody>
+<tr><td class="name">Shell</td><td><code>pyspark</code></td><td>Trying one line at a time</td></tr>
+<tr><td class="name">Python script</td><td><code>python app.py</code></td><td>Learning and small tests on your computer</td></tr>
+<tr><td class="name">Submit to Spark</td><td><code>spark-submit app.py</code></td><td>Real jobs, above all on a cluster</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Put the set-up in order</h3><p>Press the steps from first to last.</p><div id="setup"></div></div>
+<div class="n-play"><h3>What went wrong?</h3><p>Match each message with its cause.</p><div id="fix"></div></div>
+<div class="n-sum"><h3>Summary of 4.3</h3><ul><li>Spark needs Python and Java, and PySpark is installed with pip.</li><li>In the shell, <code>spark</code> and <code>sc</code> are already made. In a script, you create them.</li><li>Use <code>python</code> for a local script and <code>spark-submit</code> for a cluster.</li></ul><details><summary>Recall: Why does PySpark need Java, when you write only Python?</summary><p>Spark runs on the Java Virtual Machine. Your Python code sends instructions to it.</p></details></div></section>
+
+<section class="n-sheet" id="s4" data-name="First application" data-no="4.4"><h2><span>4.4</span>Your first application: a DataFrame</h2>
+<p class="n-lead">A DataFrame is a table with named columns. Start a session, make the table, ask questions, then stop.</p>
+<div class="n-two"><div class="n-txt">
+<p>Almost every PySpark program has the same five parts: start a session, load or create data, look at it, work on it, and stop the session.</p>
+<pre class="bd-code" tabindex="0">from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
+
+# 1. start Spark
+spark = (SparkSession.builder
+         .appName("FirstSparkApp")
+         .master("local[*]")
+         .getOrCreate())
+spark.sparkContext.setLogLevel("ERROR")
+
+# 2. make a DataFrame from a Python list
+data = [("Ali", "Data Science", 3.75),
+        ("Siti", "Software Engineering", 3.60),
+        ("Kumar", "Data Science", 3.40),
+        ("Mei Ling", "Artificial Intelligence", 3.85),
+        ("Farah", "Software Engineering", 3.20)]
+df = spark.createDataFrame(data, ["name", "programme", "cgpa"])
+
+# 3. look at it
+df.show()
+df.printSchema()
+
+# 4. filter, group and count
+df.filter(df.cgpa &gt;= 3.5).show()
+df.groupBy("programme").agg(
+    F.round(F.avg("cgpa"), 2).alias("avg_cgpa")).show()
+print("Total rows:", df.count())
+
+# 5. always stop Spark at the end
+spark.stop()</pre>
+
+</div><dl class="n-words"><dt>DataFrame</dt><dd>a table of rows with named, typed columns, spread over partitions.</dd><dt>Schema</dt><dd>the names and types of the columns.</dd><dt>getOrCreate</dt><dd>uses the running session if there is one, or starts a new one.</dd><dt>alias</dt><dd>gives a column a new name.</dd></dl></div>
+<div class="n-play"><h3>Run each line</h3><p>Press a line to see what Spark prints. These are real results from PySpark 4.3. The students are invented.</p><div id="app"></div></div>
+<h3>Three things to notice</h3>
+<ul><li>Spark worked out the types by itself: <code>name</code> is a string and <code>cgpa</code> is a double.</li><li><code>show()</code> cuts text after 20 characters. Use <code>show(truncate=False)</code> to see all of it.</li><li><code>filter</code> changes nothing in <code>df</code>. It makes a new DataFrame.</li></ul>
+<div class="n-play"><h3>Filter it yourself</h3><p>Choose the lowest CGPA to keep and what to do next. Say the answer first.</p><div id="dflab"></div></div>
+<h3>The same question in SQL</h3>
+<p>Give the DataFrame a name, and you can use SQL. Both forms go through the same optimiser, called Catalyst.</p>
+<pre class="bd-code" tabindex="0">df.createOrReplaceTempView("students")
+spark.sql("""
+    SELECT programme, ROUND(AVG(cgpa), 2) AS avg_cgpa
+    FROM students
+    GROUP BY programme
+""").show()</pre>
+<div class="n-sum"><h3>Summary of 4.4</h3><ul><li>Five parts: session, data, look, work, stop.</li><li>A DataFrame has named and typed columns. <code>printSchema()</code> shows them.</li><li><code>filter</code> keeps rows, <code>groupBy</code> with <code>agg</code> summarises them, and <code>count()</code> returns the number of rows.</li></ul><details><summary>Recall: What does <code>getOrCreate()</code> do when a session is already running?</summary><p>It returns that session. It does not start a second one.</p></details></div></section>
+
+<section class="n-sheet" id="s5" data-name="RDDs" data-no="4.5"><h2><span>4.5</span>RDDs: the data structure under everything</h2>
+<p class="n-lead">An RDD is a list that is cut into partitions and spread over machines. You cannot change it. You can only make a new one from it.</p>
+<div class="n-two"><div class="n-txt">
+<ul><li><b>Resilient:</b> if a partition is lost, Spark can make it again. It remembers the steps that built it. This record is called the <b>lineage</b>.</li><li><b>Distributed:</b> its partitions are on different machines.</li><li><b>Dataset:</b> a collection of items of any kind, such as numbers, lines or pairs.</li></ul>
+<p>An RDD is <b>immutable</b>. Each operation leaves the old RDD as it is and describes a new one.</p>
+<h3>Two ways to make one</h3>
+<pre class="bd-code" tabindex="0">sc = spark.sparkContext
+numbers = sc.parallelize([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2)
+lines   = sc.textFile("sample.txt")
+
+numbers.getNumPartitions()    # 2</pre>
+
+</div><dl class="n-words"><dt>RDD</dt><dd>Resilient Distributed Dataset.</dd><dt>Lineage</dt><dd>the recorded steps from the source to this RDD.</dd><dt>Immutable</dt><dd>cannot be changed after it is made.</dd><dt>lambda</dt><dd>a small Python function without a name: <code>lambda x: x * x</code>.</dd></dl></div>
+<div class="n-play"><h3>Work on two partitions</h3><p>Choose an operation. Each partition is worked on separately, so two machines could do this at the same time.</p><div id="rdd"></div></div>
+<table class="n-stack"><thead><tr><th>Operation</th><th>What it does</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td class="name"><code>map</code></td><td>Turns each item into one new item</td><td><code>numbers.map(lambda x: x * x)</code></td><td>1, 4, 9 … 100</td></tr>
+<tr><td class="name"><code>filter</code></td><td>Keeps the items that pass a test</td><td><code>numbers.filter(lambda x: x % 2 == 0)</code></td><td>2, 4, 6, 8, 10</td></tr>
+<tr><td class="name"><code>flatMap</code></td><td>Turns each item into zero or more items, in one flat list</td><td><code>sentences.flatMap(lambda s: s.split(" "))</code></td><td>big, data, is, big …</td></tr>
+<tr><td class="name"><code>distinct</code></td><td>Removes repeats</td><td><code>words.distinct()</code></td><td>each word once</td></tr>
+</tbody></table>
+<h3>map or flatMap?</h3>
+<p>This is the most common mix-up. Take two sentences and split each one into words. With <code>map</code> you get two lists. With <code>flatMap</code> you get one list of words.</p>
+<div class="n-play"><h3>See the difference</h3><p>Press each one.</p><div id="flat"></div></div>
+<div class="n-sum"><h3>Summary of 4.5</h3><ul><li>RDD means Resilient Distributed Dataset.</li><li><code>parallelize</code> makes one from a Python list, and <code>textFile</code> makes one from a file.</li><li><code>map</code> gives one item for each item. <code>flatMap</code> can give many, in one flat list.</li></ul><details><summary>Recall: A worker fails and one partition is lost. Does Spark need a second copy of it?</summary><p>No. It follows the lineage and works out that partition again from the source.</p></details></div></section>
+
+<section class="n-sheet" id="s6" data-name="Lazy evaluation" data-no="4.6"><h2><span>4.6</span>Transformations wait, actions run</h2>
+<p class="n-lead">A transformation only adds a step to the plan. Nothing is calculated until an action asks for a result.</p>
+<div class="n-two"><div class="n-txt">
+<p>There are two kinds of operation.</p>
+<ul><li>A <b>transformation</b> describes a new RDD or DataFrame. Spark writes it down and returns at once.</li><li>An <b>action</b> needs a real answer. Spark looks at all the steps, makes a plan and runs the job.</li></ul>
+<p>This is called <b>lazy evaluation</b>. Because Spark sees the whole plan first, it can do several steps in one pass and read only what it needs.</p>
+
+</div><dl class="n-words"><dt>Transformation</dt><dd>returns a new RDD or DataFrame. It is lazy.</dd><dt>Action</dt><dd>returns a value to the driver, or writes a file.</dd><dt>Lazy</dt><dd>waits until the result is needed.</dd></dl></div>
+<table class="n-stack"><thead><tr><th>Transformations</th><th>Actions</th></tr></thead><tbody>
+<tr><td class="name"><code>map</code>, <code>flatMap</code>, <code>filter</code></td><td><code>collect()</code>: bring every item to the driver</td></tr>
+<tr><td class="name"><code>distinct</code></td><td><code>count()</code>: how many items</td></tr>
+<tr><td class="name"><code>reduceByKey</code>, <code>groupByKey</code></td><td><code>take(n)</code>: the first n items</td></tr>
+<tr><td class="name"><code>sortBy</code></td><td><code>reduce(f)</code>: combine everything into one value</td></tr>
+<tr><td class="name"><code>select</code>, <code>groupBy</code> (DataFrame)</td><td><code>max()</code>, <code>min()</code>, <code>show()</code></td></tr>
+<tr><td class="name"><code>join</code></td><td><code>saveAsTextFile(path)</code>: write to a folder</td></tr>
+</tbody></table>
+<div class="n-play"><h3>Build a plan, then run it</h3><p>Add as many steps as you like and watch the counter. It moves only when you press an action.</p><div id="lazy"></div></div>
+<h3>Why a second action repeats the work</h3>
+<p>Spark does not keep results unless you ask. Each action goes back to the source and runs all the steps again. If you will use a data set several times, call <code>cache()</code> on it. The first action then fills the memory, and the next ones read from there.</p>
+<h3>An error that appears late</h3>
+<p>Laziness has a surprise. This code has a mistake, but the first line gives no error. The error comes from the second line, when the work really happens.</p>
+<pre class="bd-code" tabindex="0">bad = sc.parallelize([1, 0]).map(lambda x: 1 / x)   # no error yet
+bad.collect()                                       # division by zero</pre>
+<p><b>Be careful with <code>collect()</code>.</b> It brings everything to the driver. With a large data set, the driver runs out of memory. Use <code>take(10)</code> to look at a few items.</p>
+<div class="n-play"><h3>Transformation or action?</h3><p>Decide for each operation.</p><div id="ta"></div></div>
+<div class="n-sum"><h3>Summary of 4.6</h3><ul><li>Transformations are lazy and return a new data set.</li><li>Actions start a job and return a value or write a file.</li><li>Use <code>cache()</code> for data that you use again, and <code>take()</code> in place of <code>collect()</code> for a quick look.</li></ul><details><summary>Recall: You write five transformations and no action. How much data has Spark read?</summary><p>None. It has only a plan.</p></details></div></section>
+
+<section class="n-sheet" id="s7" data-name="Pairs and shuffles" data-no="4.7"><h2><span>4.7</span>Key-value pairs and the shuffle</h2>
+<p class="n-lead">To count by key, equal keys must meet on one machine. That move is called a shuffle, and it is the slowest part of a job.</p>
+<div class="n-two"><div class="n-txt">
+<p>A <b>pair RDD</b> holds items with a key and a value, such as <code>("spark", 1)</code>. Operations whose names end in <code>ByKey</code> work on each key separately.</p>
+<pre class="bd-code" tabindex="0">words = sc.parallelize(["spark", "hive", "hadoop",
+                        "spark", "pyspark", "hive"])
+pairs = words.map(lambda w: (w, 1))
+pairs.reduceByKey(lambda a, b: a + b).collect()
+# [('hadoop', 1), ('hive', 2), ('pyspark', 1), ('spark', 2)]
+# the order can be different</pre>
+<p><code>reduceByKey</code> takes two values of the same key and makes one. It repeats this until each key has a single value.</p>
+
+</div><dl class="n-words"><dt>Pair RDD</dt><dd>an RDD of (key, value) items.</dd><dt>Shuffle</dt><dd>moving data between machines so that equal keys meet.</dd><dt>Narrow</dt><dd>each partition can be worked on alone.</dd><dt>Wide</dt><dd>needs data from several partitions, so it needs a shuffle.</dd></dl></div>
+<div class="n-play"><h3>Two ways to count</h3><p>Both give the same totals. Guess which one sends less over the network, then step through each.</p><div id="shuf"></div></div>
+<h3>Narrow and wide</h3>
+<p>A <b>narrow</b> transformation needs only its own partition, so it is fast. A <b>wide</b> one needs data from other partitions, so Spark must shuffle and start a new stage.</p>
+<div class="n-play"><h3>Narrow or wide?</h3><p>Does data have to move between machines?</p><div id="nw"></div></div>
+<div class="n-sum"><h3>Summary of 4.7</h3><ul><li>Pairs have a key and a value. <code>reduceByKey</code> combines the values of each key.</li><li><code>reduceByKey</code> adds up inside each partition first, so it moves less data than <code>groupByKey</code>.</li><li>A wide transformation causes a shuffle and a new stage.</li></ul><details><summary>Recall: Which is the better choice for a sum by key, <code>groupByKey</code> or <code>reduceByKey</code>? Why?</summary><p><code>reduceByKey</code>. It combines values inside each partition before the shuffle, so fewer pairs cross the network.</p></details></div></section>
+
+<section class="n-sheet" id="s8" data-name="Word count" data-no="4.8"><h2><span>4.8</span>Word count from a text file</h2>
+<p class="n-lead">The classic first program uses almost everything so far: read, split, pair, add, sort and save.</p>
+<pre class="bd-code" tabindex="0">import re
+
+lines  = sc.textFile("sample.txt")                                    # 1. one item for each line
+words  = lines.flatMap(lambda l: re.findall(r"[a-z0-9']+", l.lower())) # 2. small letters, no punctuation
+pairs  = words.map(lambda w: (w, 1))                                  # 3. a pair for each word
+counts = pairs.reduceByKey(lambda a, b: a + b)                        # 4. add up the ones
+result = counts.sortBy(lambda wc: (-wc[1], wc[0]))                    # 5. most frequent first, then A to Z
+
+for word, n in result.take(10):
+    print(f"{word:&lt;12} {n}")
+result.saveAsTextFile("wordcount_output")                             # 6. one file for each partition</pre>
+<div class="n-play"><h3>Run it on your own text</h3><p>Change the text, then step through the program. Your text stays in this browser.</p><div id="wc"></div></div>
+<h3>A real run</h3>
+<p>A file about Spark has 6 lines, 69 words and 47 different words. These are its ten most frequent words.</p>
+<figure><div id="top"></div><figcaption>The result of <code>result.take(10)</code>. Words with the same count are in A to Z order, because the second part of the sort key is the word.</figcaption></figure>
+<h3>What Spark saves</h3>
+<p><code>saveAsTextFile</code> makes a <b>folder</b>, not a file. Each partition writes its own part, so no machine has to wait for another.</p>
+<table class="n-stack"><thead><tr><th>In the folder</th><th>What it is</th></tr></thead><tbody>
+<tr><td class="name"><code>part-00000</code></td><td>The first partition: the most frequent words</td></tr>
+<tr><td class="name"><code>part-00001</code></td><td>The second partition: the rest</td></tr>
+<tr><td class="name"><code>_SUCCESS</code></td><td>An empty file. It means that the job finished</td></tr>
+</tbody></table>
+<ul><li>Spark refuses to write into a folder that already exists, so that old results are not lost. Delete the folder first or choose a new name.</li><li>On Windows, saving can fail with a message about <code>winutils.exe</code> or <code>HADOOP_HOME</code>. Hadoop's file tools for Windows are missing. The counting itself still works.</li></ul>
+<h3>Spark and MapReduce side by side</h3>
+<table class="n-stack"><thead><tr><th>Step</th><th>MapReduce</th><th>Spark</th></tr></thead><tbody>
+<tr><td class="name">Read and split</td><td>Input splits</td><td><code>textFile</code>, partitions</td></tr>
+<tr><td class="name">Make pairs</td><td>Mapper</td><td><code>flatMap</code>, then <code>map</code></td></tr>
+<tr><td class="name">Bring equal keys together</td><td>Shuffle and sort</td><td>Shuffle inside <code>reduceByKey</code></td></tr>
+<tr><td class="name">Add up</td><td>Reducer</td><td><code>reduceByKey</code></td></tr>
+<tr><td class="name">Write</td><td>Output files in HDFS</td><td><code>saveAsTextFile</code></td></tr>
+</tbody></table>
+<div class="n-play"><h3>Rebuild the program</h3><p>Put the steps in order.</p><div id="wco"></div></div>
+<div class="n-sum"><h3>Summary of 4.8</h3><ul><li><code>textFile</code>, <code>flatMap</code>, <code>map</code>, <code>reduceByKey</code>, <code>sortBy</code>, <code>saveAsTextFile</code>.</li><li>The output is a folder with one part file for each partition.</li><li>The output folder must not exist before you save.</li></ul><details><summary>Recall: Why does the sort key use <code>-wc[1]</code>?</summary><p><code>sortBy</code> goes from small to large. The minus sign turns the order round, so the largest count comes first.</p></details></div></section>
+
+<section class="n-sheet" id="s9" data-name="Choosing a tool" data-no="4.9"><h2><span>4.9</span>RDD or DataFrame, and when to use Spark</h2>
+<p class="n-lead">Start with DataFrames. Use RDDs when the data has no columns or you need full control.</p>
+<table class="n-stack"><thead><tr><th></th><th>RDD</th><th>DataFrame</th></tr></thead><tbody>
+<tr><td class="name">Looks like</td><td>A list of any items</td><td>A table with named columns</td></tr>
+<tr><td class="name">You say</td><td>How to do each step</td><td>What you want</td></tr>
+<tr><td class="name">Optimiser</td><td>None. Steps run as you wrote them</td><td>Catalyst improves the plan</td></tr>
+<tr><td class="name">Speed in Python</td><td>Slower, because each item goes through Python</td><td>Faster, because the work stays inside the JVM</td></tr>
+<tr><td class="name">Good for</td><td>Raw text, unusual formats, learning how Spark works</td><td>Almost all analysis, and SQL</td></tr>
+</tbody></table>
+<p>Each tool in the Hadoop family has one job that it does best. Start from what you need.</p>
+<table class="n-stack"><thead><tr><th>Need</th><th>Tool</th><th>Why</th></tr></thead><tbody>
+<tr><td class="name">SQL reports on huge tables, and minutes are fine</td><td>Hive</td><td>A warehouse with SQL and stored table descriptions</td></tr>
+<tr><td class="name">Many steps, repeated passes, machine learning</td><td>Spark</td><td>Memory and one engine for all steps</td></tr>
+<tr><td class="name">Find or change one row in milliseconds</td><td>HBase</td><td>Built for access by row key</td></tr>
+<tr><td class="name">Keep very large files safely and cheaply</td><td>HDFS</td><td>Storage only</td></tr>
+</tbody></table>
+<p>They also work together. Spark can read Hive tables and HBase tables, run on YARN, and keep its files in HDFS.</p>
+<h3>When Spark is not the answer</h3>
+<ul><li>The data fits easily in one computer's memory. Plain Python with pandas is simpler and often faster.</li><li>An app needs to look up one record at a time. Use a database.</li><li>The cluster has little memory and the job is one simple pass. MapReduce or Hive can do it.</li></ul>
+<div class="n-play"><h3>Choose the tool</h3><p>One tool fits best each time.</p><div id="tool"></div></div>
+<div class="n-sum"><h3>Summary of 4.9</h3><ul><li>DataFrames are faster in Python and easier to read. RDDs give more control.</li><li>Spark processes. HDFS stores. Hive holds tables for SQL. HBase serves single rows.</li><li>Small data does not need Spark.</li></ul><details><summary>Recall: Why is a DataFrame often faster than an RDD in PySpark?</summary><p>The Catalyst optimiser improves the plan, and the work stays inside the JVM. An RDD sends each item to Python and back.</p></details></div></section>
+
+<section class="n-sheet" id="s10" data-name="Easy to mix up" data-no="4.10"><h2><span>4.10</span>Easy to mix up</h2>
+<p class="n-lead">Most mistakes come from forgetting that Spark waits, and that data is in pieces.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">Transformation or action</td><td>Returns a new data set and waits</td><td>Returns a value or writes a file</td><td>Do you get a result now?</td></tr>
+<tr><td class="name">map or flatMap</td><td>One item out for each item in</td><td>Zero or more out, in one list</td><td>Are there lists inside the list?</td></tr>
+<tr><td class="name">reduce or reduceByKey</td><td>An action: one value for everything</td><td>A transformation: one value for each key</td><td>Are there keys?</td></tr>
+<tr><td class="name">SparkSession or SparkContext</td><td>The way in, for DataFrames and SQL</td><td>The older way in, for RDDs</td><td>Table or list?</td></tr>
+<tr><td class="name">Driver or executor</td><td>Plans and collects</td><td>Works on partitions</td><td>One or many?</td></tr>
+<tr><td class="name">Partition in Spark or in Hive</td><td>A piece of data in a job</td><td>A folder chosen by a column's value</td><td>In memory or on disk?</td></tr>
+</tbody></table>
+<h3>Common beliefs that are wrong</h3>
+<ul><li><b>"Spark replaces Hadoop."</b> Spark replaces MapReduce for most work. It has no storage of its own, so it is often used with HDFS and YARN.</li><li><b>"Spark needs all the data to fit in memory."</b> What does not fit can be written to disk or worked out again. It is slower, but it works.</li><li><b>"My map has run, because there was no error."</b> Nothing has run until an action is called.</li><li><b>"filter changes my data."</b> RDDs and DataFrames never change. Keep the new one in a variable.</li><li><b>"saveAsTextFile makes one file."</b> It makes a folder with one file for each partition.</li></ul>
+<div class="n-play"><h3>Check yourself</h3><p>Ten questions from the whole chapter.</p><div id="check"></div></div>
+<div class="n-sum"><h3>Summary of 4.10</h3><ul><li>Plan first, run later.</li><li>Data is in partitions, and each one is a task.</li><li>Moving data between machines is the expensive part.</li></ul><details><summary>Recall: <code>reduce</code> and <code>reduceByKey</code> sound alike. Which one is an action?</summary><p><code>reduce</code>. It returns one value to the driver. <code>reduceByKey</code> returns a new RDD and waits.</p></details></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 4 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to remember</th><th>Example to quote</th></tr></thead><tbody>
+<tr><td class="name">4.1 What Spark is</td><td>A fast engine that keeps data in memory between steps</td><td>Core, SQL, Structured Streaming, MLlib, GraphX</td></tr>
+<tr><td class="name">4.2 How Spark runs</td><td>Driver, cluster manager, executors</td><td>8 partitions, 8 tasks</td></tr>
+<tr><td class="name">4.3 Set up PySpark</td><td>Python and Java are both needed</td><td><code>pip install pyspark</code></td></tr>
+<tr><td class="name">4.4 First application</td><td>Session, data, look, work, stop</td><td><code>df.filter(df.cgpa >= 3.5)</code></td></tr>
+<tr><td class="name">4.5 RDDs</td><td>Resilient, distributed, immutable</td><td><code>sc.parallelize(list, 2)</code></td></tr>
+<tr><td class="name">4.6 Lazy evaluation</td><td>Transformations wait, actions run</td><td><code>map</code> waits, <code>count</code> runs</td></tr>
+<tr><td class="name">4.7 Pairs and shuffles</td><td>Equal keys must meet</td><td><code>reduceByKey</code> sends less than <code>groupByKey</code></td></tr>
+<tr><td class="name">4.8 Word count</td><td>Read, split, pair, add, sort, save</td><td>69 words, 47 different, spark 6 times</td></tr>
+<tr><td class="name">4.9 Choosing a tool</td><td>DataFrames first</td><td>Hive for SQL reports, HBase for single rows</td></tr>
+<tr><td class="name">4.10 Easy to mix up</td><td><code>reduce</code> is an action, <code>reduceByKey</code> is not</td><td><code>_SUCCESS</code> is an empty file</td></tr>
+</tbody></table>
+<h3>Can you do this?</h3>
+<ul class="n-check"><li>Explain in two sentences why Spark is faster than MapReduce for repeated work.</li><li>Draw the driver, the cluster manager and three executors, and trace one job.</li><li>Write the five parts of a first application without looking.</li><li>Sort ten operations into transformations and actions.</li><li>Explain why <code>reduceByKey</code> is better than <code>groupByKey</code> for a sum.</li><li>Write the word count from memory and name the files it makes.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>What is Apache Spark? Compare it with Hadoop MapReduce. (6 to 8 marks)</summary><p>A general engine for big data. Compare the storage between steps, the operations, the kinds of work, recovery after a failure, and the main need.</p></details>
+<details><summary>Explain transformations and actions, with three examples of each. (6 marks)</summary><p>Lazy or immediate, what each one returns, then three examples each. Finish with why laziness helps.</p></details>
+<details><summary>What is an RDD? Explain each word of its name. (4 marks)</summary><p>Resilient: lineage. Distributed: partitions on many machines. Dataset: a collection of any items. Add that it is immutable.</p></details>
+<details><summary>Write a PySpark program that counts the words in a file, and explain each step. (8 to 10 marks)</summary><p>Session, <code>textFile</code>, <code>flatMap</code>, <code>map</code>, <code>reduceByKey</code>, <code>sortBy</code>, output, <code>stop</code>. One sentence for each line.</p></details>
+<details><summary>Describe the roles of the driver, the cluster manager and the executors. (6 marks)</summary><p>Plan and collect, give machines, run tasks and keep cached data. Add partitions and tasks.</p></details>
+<p><a class="n-btn bd-link" href="../practice/">Glossary, flashcards, quiz and timed exam</a></p>
+<h3>Sources</h3>
+<p>Course topics: WIH3003 Big Data Applications and Analytics, the laboratory on Spark programming with PySpark, taught by Ts. Dr. Tarak Nandy, FSKTM, Universiti Malaya. <a href="https://spark.apache.org/docs/latest/">Apache Spark documentation</a>, including the <a href="https://spark.apache.org/docs/latest/rdd-programming-guide.html">RDD programming guide</a>, the <a href="https://spark.apache.org/docs/latest/cluster-overview.html">cluster overview</a> and <a href="https://spark.apache.org/docs/latest/api/python/getting_started/install.html">installing PySpark</a>. The printed results come from PySpark 4.3.0. The students are invented.</p></section>
+
+{{NEXT}}
+</main></div></div>

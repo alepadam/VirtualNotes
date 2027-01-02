@@ -84,7 +84,10 @@ const QADD={1:[
  ["\"Reasons why I hate pie charts: because I am colour blind\" shows a pie that is:",["Rainbow","All one grey","Exploded","3D"],1,"To a colour blind viewer the slices can look the same."],
  ["Which palette type suits \"profit by state\" with losses and gains?",["Sequential","Diverging","Categorical","Alert"],1,"Zero is a meaningful midpoint, so diverge from it."],
  ["Rainbow palettes are a poor choice for ordered data because:",["They are too dark","Hues have no natural order and lightness changes unevenly","They print in black","They need a legend"],1,"Use a sequential (or diverging) palette for ordered values."],
- ["\"What meaning does colour bring to the presentation?\" asks you to choose colour:",["Last, for decoration","On purpose, for what it should signal","Randomly","Only from the brand guide"],1,"Colour carries meaning before any number is read."]
+ ["\"What meaning does colour bring to the presentation?\" asks you to choose colour:",["Last, for decoration","On purpose, for what it should signal","Randomly","Only from the brand guide"],1,"Colour carries meaning before any number is read."],
+ ["You want to test what a palette does to a chart. What must stay the same in both versions?", ["The background and the line colours", "The data, the scale and the shapes", "Only the title", "Nothing, each version is a new design"], 1, "If the scale or the shapes change too, you cannot say that colour made the difference."],
+ ["Which palette fits a calm yearly report?", ["Crimson and amber on a dark page", "Navy, steel blue and slate on a near-white page", "Neon pink and lime on black", "Five bright hues of equal strength"], 1, "Cool, greyed colours of similar strength let readers compare without feeling alarm."],
+ ["Why write a palette down as hex codes, each with its job?", ["It makes the file smaller", "Anyone can repeat the chart exactly", "It removes the need for labels", "It makes colours safe for everybody"], 1, "A hex code such as #1F3A5F names one exact colour. The job says why it is there."]
 ],4:[
  ["\"Give users tools to find the answer\" describes:",["Directed discovery","Exploratory discovery","A KPI","A gauge"],1,"Exploratory: for analysts and power users to find new patterns and relationships."],
  ["\"Show the answer to a pre-known question\" describes:",["Exploratory discovery","Directed discovery","Data mining","EDA"],1,"Directed discovery: options to change basic parameters, suitable for a wide variety of users."],
@@ -112,7 +115,11 @@ const QADD={1:[
  ["Duell rule 1 is:",["The data needed must be available","The question to answer must be identifiable","The action required should be clear","The story should be evident"],1,"Articulate and write out the question (different from EDA)."],
  ["Duell rule 3 is:",["The visualization should be tailored to the person who will use the information","Use bullet graphs","Data must be big","Remove all colour"],0,"The audience may be the general public or the VP of Finance."],
  ["\"19 days is too long. I should do something.\" illustrates which Duell rule?",["Rule 2: data available","Rule 5: the action required should be clear","Rule 1: question identifiable","Rule 3: tailored"],1,"Framed by the original question, the chart answers \"what do I need to do?\"."],
- ["Duell rule 4 says the story should be evident, meaning the viewer:",["Needs a statistics degree","Should not need an advanced degree or leaps of logic to understand it","Should read the raw data","Must explore freely"],1,"The chart should make its point without special training."]
+ ["Duell rule 4 says the story should be evident, meaning the viewer:",["Needs a statistics degree","Should not need an advanced degree or leaps of logic to understand it","Should read the raw data","Must explore freely"],1,"The chart should make its point without special training."],
+ ["A sales table has 900 rows. Aina appears in 12 of them. How should a “Customers” card count her?", ["12 times, with count", "Once, with count distinct", "Not at all", "900 times"], 1, "Count distinct counts different values, so each customer is counted once."],
+ ["In a dashboard with four zones, what belongs in the control bar?", ["The ranked table", "The date range and the drop-down filters", "The sources", "The largest chart"], 1, "They apply to everything below, so they sit together at the top."],
+ ["A date range control does nothing to one chart. What is the most likely reason?", ["The chart has too few colours", "Its date is stored as text, or it has no date range dimension", "The chart is a bar chart", "The page has more than one scorecard"], 1, "The control works only on charts whose data source has a real date to filter."],
+ ["Which tool was called Looker Studio from 2022 to April 2026?", ["Tableau Public", "Data Studio", "Power BI", "Excel Online"], 1, "Google gave it back its first name. Many videos and books still say Looker Studio."]
 ],5:[
  ["Why are two similar slices hard to compare in a pie?", ["Slices show amounts, but never show percentages at all", "We judge angle and area, from a different start each time", "Slices always need more than six different colours", "Slices must be drawn in alphabetical order of name"], 1, "A pie has a moving baseline: each slice starts where the last one ended. Bars all start from the same line, so we only compare lengths."],
  ["Which three shares are easy to recognise in a pie?",["10%, 20% and 30%","25%, 50% and 75%","33%, 66% and 99%","5%, 15% and 95%"],1,"They make a right angle or a straight line, which the eye knows well."],
@@ -168,7 +175,11 @@ const QADD={1:[
  ["How should numbers in a column be lined up?", ["In the centre, so that both sides are even", "To the left, so that the first digits line up", "To the right, with digits of equal width", "In any way, if every row has its own colour"], 2, "Then units stand under units, and long numbers look long."],
  ["Which is a real weakness of word clouds?", ["They can’t show more than about ten words", "Long words look more important than short ones", "They can only be made with special fonts", "They only work for texts written in English"], 1, "Position, direction and colour also carry no meaning, and the context is lost."],
  ["Customers wrote 500 comments. Which display answers “Are they happy?”", ["A word cloud of everything that they wrote", "Counts of positive, neutral and negative comments", "A list of the fifty longest words they used", "A pie with one slice for each common word"], 1, "A cloud can turn “not good” into “good”. It can’t show praise or complaint."],
- ["You need to know which words are most common in a report. What is the best choice?", ["A word cloud in one colour", "A sorted bar chart of counts", "A Sankey diagram of words", "A slopegraph of two words"], 1, "Length can be compared exactly. Keep clouds for decoration."]
+ ["You need to know which words are most common in a report. What is the best choice?", ["A word cloud in one colour", "A sorted bar chart of counts", "A Sankey diagram of words", "A slopegraph of two words"], 1, "Length can be compared exactly. Keep clouds for decoration."],
+ ["Which contrast ratio does WCAG level AA ask for with normal text?", ["1.5 : 1", "3 : 1", "4.5 : 1", "21 : 1"], 2, "Large text needs only 3 : 1. Black on white reaches 21 : 1."],
+ ["Why is Arial a risky choice for a code such as “Il0O”?", ["It is too wide", "Its capital I and small l look almost the same", "It has no digits", "It is a serif font"], 1, "For codes and for readers with low vision, choose a font in which I, l and 1 differ."],
+ ["A public report shows food prices. Which chart title helps non-experts the most?", ["Consumer price index, 2020 to 2025", "Food costs more than it did in 2020", "CPI: food and non-alcoholic beverages", "Figure 4"], 1, "It states the finding, so readers get the point before they read the axes."],
+ ["A disease map shows the number of cases in each region. What is the main problem?", ["Maps may not use numbers", "Regions with more people nearly always look worse", "Cases cannot be counted", "The map needs 3D"], 1, "Show a rate, such as cases per 100,000 people, and put sorted bars beside the map."]
 ],7:[
  ["“There is no such thing as information overload. There is only bad design.” What does Tufte mean?", ["Good charts should always show as little data as possible", "People can handle a lot of detail when it is well organised", "A beautiful design matters more than correct numbers", "Most readers are too busy to look at any chart closely"], 1, "A good map holds a huge amount of detail, and nobody complains."],
  ["What does a data story have that numbers alone lack?", ["It is more precise, with more decimals", "It is complete, with every value shown", "It is accurate and also remembered", "It is faster to make and to check"], 2, "Numbers alone are accurate but soon forgotten. A story alone may be a rare case."],
@@ -194,7 +205,11 @@ const QADD={1:[
  ["When does emphasis become distortion?", ["When you use one strong colour and leave the rest grey", "When you hide or bend data, so that nobody can check it", "When you write the title as a question and an answer", "When you put a short note beside the most important value"], 1, "Highlighting is fair. Hiding is not."],
  ["A 1 GB plan costs $20 and a 40 GB plan costs $100. Averaged plan by plan, the price per GB is $11.25. Total dollars divided by total gigabytes gives:",["$2.93","$11.25","$2.50","$20.00"],0,"$120 ÷ 41 GB = $2.93. Small plans pull the first average up, so always say how an average was made."],
  ["A chart proves that one phone company is the cheapest. What is still missing from the decision?", ["Each company’s brand colour", "Coverage, speed and quality", "A title that is a little longer", "The same prices as a pie chart"], 1, "A cheap plan is no use where there is no signal. Also check the date of the prices."],
- ["“The data speaks for itself.” What is wrong with this belief?", ["Data is nearly always wrong, so nobody should trust it", "Data needs a clear title, order and emphasis", "Data should be read aloud, with a pause after each number", "Nothing is wrong, because a neutral chart is always clear"], 1, "Stephen Few says that numbers rely on you to give them a clear and convincing voice."]
+ ["“The data speaks for itself.” What is wrong with this belief?", ["Data is nearly always wrong, so nobody should trust it", "Data needs a clear title, order and emphasis", "Data should be read aloud, with a pause after each number", "Nothing is wrong, because a neutral chart is always clear"], 1, "Stephen Few says that numbers rely on you to give them a clear and convincing voice."],
+ ["“Complaints rose to 42 a month, mostly about waiting.” Which part of the summary is this?", ["Situation", "Complication", "Resolution", "Header"], 1, "The complication says what changed and why it matters."],
+ ["Which order does a short management summary follow?", ["Resolution, situation, complication", "Situation, complication, resolution", "Complication, resolution, situation", "Attract, resolution, engage"], 1, "First what was normal, then what changed, then what to do."],
+ ["Which zone of a one-page data story delivers the punchline?", ["The header", "The key numbers", "The supporting view", "The callout box"], 3, "The header attracts, the charts and numbers engage, and the callout box closes."],
+ ["What is the best annotation for a peak of 42?", ["“Peak: 42”", "“Only one till was open at lunch”", "“Very high!”", "“See the table”"], 1, "The reader can already see the peak. A note should explain it, and only with a cause that was checked."]
 ],8:[
  ["What are the two halves of Alberto Cairo’s description of an infographic?", ["A work of art to admire, and a poster to sell", "A tool to communicate, and a tool to analyse", "A chart to read, and a table to look things up", "A story to enjoy, and a brand to remember"], 1, "Many weak infographics communicate something and forget to let the reader check it."],
  ["What usually separates an infographic from a dashboard?", ["It tells a fixed story, while a dashboard is updated", "It has no charts, while a dashboard has several", "It is always printed, while a dashboard is on a screen", "It needs no sources, while a dashboard must list them"], 0, "Ask whether the data will update."],
@@ -221,7 +236,11 @@ const QADD={1:[
  ["Why is a donut wrong for “mobile research increases by 47% a year”?", ["A share of 47% is too large to fit in a donut", "A growth rate is not a part of a whole", "A donut can’t show any kind of percentage", "A donut needs at least three slices"], 1, "Growth could even be more than 100%."],
  ["Five donuts each show one percentage. What is the better choice, if the numbers can be compared?", ["Five gauges in a row, each with its own scale", "One bar chart, with the group in each label", "One word cloud, with the largest value in front", "Five pies, because they show the angle at the centre"], 1, "First check that the percentages describe the same kind of group."],
  ["What belongs at the bottom of an infographic?", ["The question it answers", "The sources, with the year", "The most surprising number", "A second, shorter story"], 1, "The question goes at the top, and one clear path leads down to the sources."],
- ["A graphic shows income, age, region and year in flat shapes. It is:", ["Three-dimensional", "Multidimensional", "Unidimensional", "Figurative"], 1, "Multidimensional means many aspects of the data. 3D only means drawn with depth."]
+ ["A graphic shows income, age, region and year in flat shapes. It is:", ["Three-dimensional", "Multidimensional", "Unidimensional", "Figurative"], 1, "Multidimensional means many aspects of the data. 3D only means drawn with depth."],
+ ["“Five steps to a strong password.” Which infographic format fits?", ["Statistical", "Timeline", "Process", "Comparison"], 2, "The steps lead the reader down the page."],
+ ["On a phone, what does “above the fold” mean?", ["The footer", "The part you see before you scroll", "The largest chart", "The back of the page"], 1, "It needs the headline and one or two sentences on why the topic matters."],
+ ["A pictogram has 5 icons and must show 37%. What is the problem?", ["Icons may not show percentages", "It must round to 2 icons, which shows 40%", "The icons have to be stretched", "Five icons always add up to more than 100%"], 1, "Use more icons or print the number. Never stretch an icon to fix it."],
+ ["Which three lines describe a project in a portfolio?", ["Title, colour, font", "Problem, tool and approach, key insight", "Name, address, phone number", "Data, chart, table"], 1, "They show how you think, and the insight should contain a number."]
 ]};
 Object.entries(QADD).forEach(([c,qs])=>qs.forEach(q=>{QZ.push(q);QCH.push(+c)}));
 
@@ -399,7 +418,24 @@ const GL=[
  ["Lie factor",8,"Tufte: the size of the effect in the graphic divided by the size of the effect in the data. Near 1 is honest."],
  ["Percentage point",8,"The difference between two percentages. From 38% to 40% is 2 points, or about 5%."],
  ["Customer decision journey",8,"A loop of six stages: consider, evaluate, buy, enjoy, advocate, bond."],
- ["Function limits form",8,"The task rules out some shapes, but several good ones usually remain."]
+ ["Function limits form",8,"The task rules out some shapes, but several good ones usually remain."],
+ ["Hex code", 3, "Six characters after a # that name one exact screen colour, such as #1F3A5F."],
+ ["Geometry (of a chart)", 3, "The shapes and positions of the marks. Keep it fixed when you compare two palettes."],
+ ["Data Studio", 4, "Google's free tool for dashboards in the browser; called Looker Studio from 2022 to April 2026."],
+ ["Control bar", 4, "The row of filters at the top of a dashboard, such as a date range and drop-down lists."],
+ ["Scorecard (chart)", 4, "In Data Studio, a card that shows one number, such as the count of different customers."],
+ ["Count distinct", 4, "Counts different values, so a customer with three orders counts once. Count would give three."],
+ ["Cross-filtering", 4, "A click on one chart filters the other charts on the page."],
+ ["Contrast ratio", 6, "How far apart two colours are in brightness, from 1:1 to 21:1. WCAG level AA asks for 4.5:1, or 3:1 for large text."],
+ ["WCAG", 6, "Web Content Accessibility Guidelines, the usual standard for pages that everyone can use."],
+ ["Situation, Complication, Resolution", 7, "A three-sentence summary: what was normal, what changed, and what to do."],
+ ["Takeaway title", 7, "A title that states the finding, not only the topic."],
+ ["Annotation", 7, "A short note on a chart, beside the point it explains."],
+ ["Callout box", 7, "A framed box that holds the message of the page in a few words."],
+ ["Pictogram", 8, "A chart of repeated equal pictures, each worth the same amount."],
+ ["Above the fold", 8, "What people see first, before they scroll. It should give the message in 5 to 10 seconds."],
+ ["Infographic formats", 8, "Statistical (numbers), timeline (dates), process (steps) and comparison (two or three choices)."],
+ ["Portfolio case study", 8, "Three short lines about a project: problem, tool and approach, key insight."]
 ];
 
 /* ---------- true or not quite: [chapter, statement, is it true, what to remember] ---------- */
@@ -437,7 +473,12 @@ const TF=[
  [8,"“90% of what the brain receives is visual” is a well-proven fact.",false,"It is quoted everywhere, but no reliable source has been found. Look for the source before you repeat a number."],
  [8,"A graphic with a lot of data is always cluttered.",false,"Density is a lot of data, well organised. Clutter has no order. Ask whether you can find the path."],
  [8,"To show a value that is 4 times larger, a circle should be 2 times as wide.",true,"The area grows with the square of the width, and the square root of 4 is 2."],
- [8,"The lower half of Cairo’s wheel is for bad graphics.",false,"It means easier and lighter. A road sign should be shallow. Match the wheel to the audience."]
+ [8,"The lower half of Cairo’s wheel is for bad graphics.",false,"It means easier and lighter. A road sign should be shallow. Match the wheel to the audience."],
+ [3, "An alert palette is honest whenever the data is correct.", false, "The colour itself says “danger”. It needs a real limit behind it, or it spreads worry that the data does not support."],
+ [4, "On a dashboard, “900 rows” and “900 customers” mean the same thing.", false, "One customer can appear in many rows. Use count distinct for people, places and products."],
+ [6, "Pale grey labels are fine if the font is large.", false, "Large text still needs a contrast of 3:1. Normal text needs 4.5:1."],
+ [7, "A note on a chart should explain the peak and not repeat its value.", true, "The reader can see the value. Give the reason, if you have checked it."],
+ [8, "A good portfolio shows every chart you have made.", false, "Two strong projects with a problem, an approach and an insight say more than ten average ones."]
 ];
 
 /* Curly quotes in everything the reader sees. The terms themselves stay as they are, because saved cards are stored under them. */

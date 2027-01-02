@@ -19,9 +19,10 @@ const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="im
 
 /* ---------- Background: a few large, soft shapes, lit from above. Drawn once. ---------- */
 const BACK={viz1:'disc sunk disc',viz2:'lantern step lantern',viz3:'lens lens ball',viz4:'tile tile slab',viz5:'pie post pie',viz6:'A g R',viz7:'hill hill book',viz8:'brick brick tower',
- big1:'cube ball drum',big2:'rack rack cube',big3:'folder folder slab',
- mine1:'drum slab cube',mine2:'pipe cube pipe',mine3:'star slab star',mine4:'ball ball ball',mine5:'step cube step',mine6:'tile sunk tile',mine7:'gap gap cube',
- fin1:'step disc step',fin2:'slab tower slab',fin3:'coins coins coin',fin4:'post step post',fin5:'cube coin tower',fin6:'coin ball coins'};
+ big1:'cube ball drum',big2:'rack rack cube',big3:'folder folder slab',big4:'cube slab cube',big5:'brick slab cube',big6:'rack ball drum',
+ mine1:'drum slab cube',mine2:'pipe cube pipe',mine3:'star slab star',mine4:'ball ball ball',mine5:'step cube step',mine6:'tile sunk tile',mine7:'gap gap cube',mine8:'tower step tower',mine9:'brick slab cube',mine10:'pipe tile pipe',mine11:'hill sunk hill',mine12:'ball coin ball',
+ fin1:'step disc step',fin2:'slab tower slab',fin3:'coins coins coin',fin4:'post step post',fin5:'cube coin tower',fin6:'coin ball coins',
+ fin7:'coin ball drum',fin8:'cube slab cube',fin9:'tile coins tile',fin10:'coins step coin',fin11:'book slab book'};
 const rnd=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)};
 const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),rgb=c=>{probe.fillStyle=c;probe.fillRect(0,0,1,1);return[...probe.getImageData(0,0,1,1).data].slice(0,3)};
 let back;const paint=()=>{if(!back)return;const cx=back.getContext('2d'),w=innerWidth,h=innerHeight*1.15,d=Math.min(devicePixelRatio||1,2);back.width=w*d;back.height=h*d;cx.setTransform(d,0,0,d,0,0);

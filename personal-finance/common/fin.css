@@ -630,3 +630,6 @@ code{font-family:var(--n-read)}
 /* links between the practice pages, in the top bar */
 .n-top .l-pages{display:flex;flex-wrap:wrap;gap:0 4px}.l-pages a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;text-decoration:none}.l-pages a:hover{background:var(--soft)}.l-pages a[aria-current]{font-weight:600;color:var(--ink);box-shadow:inset 0 -3px var(--accent);border-radius:0}
 @media print{.l-pages{display:none}}
+/* Calculators of Chapters 7 to 11 */
+.fc-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:4px 28px}.fc-f label span{display:flex;justify-content:space-between;gap:12px;font-size:.94rem}.fc-f label b{white-space:nowrap}
+.fc-p{margin-bottom:12px}.fc-p>span{display:block;font-size:.94rem;margin-bottom:6px}.fc-o{margin:10px 0 14px;max-width:68ch}.fc-o table{margin:8px 0 12px}@media(max-width:700px){.fc-o table{font-size:.8rem;line-height:1.35}.fc-o td,.fc-o th{padding:8px 8px 8px 0}.fc-o td:last-child,.fc-o th:last-child{padding-right:0}}.fc-big{display:block;font-family:var(--n-head);font-size:1.5rem;font-weight:600;color:var(--accent);line-height:1.3}

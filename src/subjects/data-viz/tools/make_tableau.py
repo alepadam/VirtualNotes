@@ -515,7 +515,7 @@ b = R('dashboard', 'Build a dashboard and hand it in', '"Create a dashboard with
  ('Drag the sheets in. Main number at the **top left**, details below.', win('Dashboard', '<div class="t-dash"><span class="k">RM 405,709<small>Total sales</small></span><span class="ti">North sells the most, but South earns more from every ringgit</span><span class="m">Sales by month</span><span>Sales by region</span><span>Profit ratio by region</span></div>')),
  'Click one chart > funnel icon (**Use as Filter**). Click a bar to test that the others change.', 'Tick **Show dashboard title** and write the finding, not only the topic: "North sells the most, but South earns more from every ringgit".', 'Write the answer in a **Text** object if they ask for an insight.', '**File > Save As > .twbx**. Open the file again to make sure it works before you submit.'])
 b += R('layout', 'Arrange with containers and floating objects', '"Everything moves when I drag one chart."', [
- 'Drag a **Horizontal** or **Vertical** container in first, then drop the sheets inside. They share the space.', 'Same width for all: container menu > **Distribute Contents Evenly**.', '**Tiled** objects fit side by side. **Floating** objects can lie on top. Hold Shift while you drag to make a sheet float.', 'Set exact sizes, borders and inner space on the **Layout** tab. The **Item hierarchy** there shows what is inside what.', 'A sheet does not fill its space? On the sheet choose **Entire View** in the toolbar.'], new=True)
+ 'Drag a **Horizontal** or **Vertical** container in first, then drop the sheets inside. They share the space.', 'Same width for all: container menu > **Distribute Evenly**.', '**Tiled** objects fit side by side. **Floating** objects can lie on top. Hold Shift while you drag to make a sheet float.', 'Set exact sizes, borders and inner space on the **Layout** tab. The **Item hierarchy** there shows what is inside what.', 'A sheet does not fill its space? On the sheet choose **Entire View** in the toolbar.'], new=True)
 b += R('objects', 'Text, pictures, buttons and more', 'What else you can drag from Objects.', [
  '**Text, Image, Web Page, Blank:** drag them in from the Objects list.', '**Navigation:** a button to another sheet or dashboard.', '**Download:** a button that saves the dashboard, for example as PDF or an image.', 'Hide a group of filters behind a button: select the object > menu > **Add Show/Hide Button**.', 'While you are building, press a button with [[Option|Alt]]-click. In a published dashboard, a normal click works.'], new=True)
 b += R('actions', 'Actions: click one chart, change another', '"Click a region to filter." "Go to the detail page."', [
@@ -534,6 +534,66 @@ b += R('export', 'Export or publish', '"Put the chart in a report." "Submit a li
 S.append(section('finish', 'Finish', 'Finish: dashboard, story and export', 'Put the pieces together, test the clicks, then hand in a file that opens anywhere.', b
  + summary(['Name the sheets, set the size, put the main number at the top left.', 'Use as Filter is the fastest action. Test it before you submit.', 'Save as .twbx, close it, and open it again.'], 'what makes a good dashboard title?', 'It says the finding: "North sells the most, but South earns more from every ringgit". "Sales dashboard" says only the topic.')))
 
+# ================= A whole task: population =================
+group = 'Whole task'
+AGE = ['Aged 4 years and under'] + [f'Aged {a} to {a+4} years' for a in range(5, 85, 5)] + ['Aged 85 years and over']
+POP = [(145200,138900,132400,126800),(152600,146100,148900,142300),(160300,153700,155200,149500),(172800,166400,161000,154200),(188500,183200,176400,171900),(194100,191800,198300,195600),(186700,188400,204500,208100),(179200,181900,192800,196400),(171500,174600,181200,184700),(162900,166300,173600,177800),(148400,152700,164900,169200),(131800,136500,151300,156800),(112600,118900,134700,141200),(89300,97400,114200,122600),(68500,78200,91800,102400),(47200,58900,64500,76300),(29400,41600,42100,54800),(18600,32400,28900,44500)]
+n0 = lambda v: f'{v:,}'
+SUM = [sum(r[i] for r in POP) for i in range(4)]; P11, P21 = SUM[0]+SUM[1], SUM[2]+SUM[3]
+BRA = [(n, sum(r[0]+r[1] for r in POP[a:b]), sum(r[2]+r[3] for r in POP[a:b])) for n, a, b in [('Children (0 to 14)', 0, 3), ('Working age (15 to 64)', 3, 13), ('Older (65 and over)', 13, 18)]]
+BIN = [sum(1 for r in POP for v in r if v//50000 == k) for k in range(5)]; chg = lambda a, b: f'{"+" if b > a else "−"}{abs(b/a-1)*100:.1f}%'
+assert sum(BIN) == 72 and sum(b[1] for b in BRA) == P11 and sum(b[2] for b in BRA) == P21
+pds = lambda canvas, **k: ds(canvas, sheets=['Population_Data', 'Summary'], **k).replace('Tableau Practice Data', 'Population_Age_Gender')
+b = R('pop-connect', 'Step 1. Connect, and take out the total row', 'The first trap: the last row is a sum of all the others.', [
+ ('Connect to the Excel file and drag **Population_Data** to the canvas. Leave **Summary** alone: it is a small report, not data.', pds(box('Population_Data', 'a'), active=['Population_Data'], tables=grid(['Age', 'Males_2011', 'Females_2011', 'Males_2021', 'Females_2021'], [[AGE[0]] + [n0(v) for v in POP[0]], ['…', '…', '…', '…', '…'], [AGE[-1]] + [n0(v) for v in POP[-1]], ['Total'] + [n0(v) for v in SUM]], [(3, i) for i in range(5)]))),
+ 'Look at the last row. **Total** is the sum of the 18 age rows. If it stays, every number you make is twice as large as it should be.',
+ 'At the top right of the Data Source page, under **Filters**, click **Add**, then **Add** again, choose **Age**, tick **Total**, then tick **Exclude**. Click OK.',
+ 'Write down two check numbers: 18 age rows, and 4 columns of numbers.'],
+ ans=f'Without the total row: {n0(P11)} people in 2011 and {n0(P21)} in 2021.', watch=f'If you see {n0(P11*2)} for 2011 later, the Total row is still there.', new=True)
+b += R('pop-pivot', 'Step 2. Pivot, split and check the types', 'Each heading holds two facts: who, and when.', [
+ 'In the data grid, click **Males_2011**, hold Shift and click **Females_2021**. All four number columns turn blue.',
+ ('Arrow on any of the four headers > **Pivot**. The four columns become two, and the table grows from 18 rows to 72.', menu('Column menu', ['Rename', 'Hide', 'Create Calculated Field…', 'Pivot', 'Merge Mismatched Fields'], ['Pivot'])),
+ 'Rename **Pivot Field Values** to **Population**.',
+ ('Arrow on **Pivot Field Names** > **Split**. Tableau cuts at the underscore. If nothing happens, use **Custom Split** with the separator `_` and choose All.', grid(['Pivot Field Names', 'Gender', 'Year', 'Population'], [['Males_2011', 'Males', '2011', '145,200'], ['Females_2011', 'Females', '2011', '138,900'], ['Males_2021', 'Males', '2021', '132,400']], [(0, 1), (0, 2), (1, 1), (1, 2), (2, 1), (2, 2)])),
+ 'Rename the two new fields to **Gender** and **Year**, and hide Pivot Field Names.',
+ 'Check the small symbol above each name: **Abc** (text) for Age and Gender, **#** (number) for Population. For Year, click the symbol and choose **Number (whole)**. In the sheet, drag Year above the line, so that it is a dimension.'],
+ ans=f'72 rows. Year on Rows and Population on Text gives {n0(P11)} and {n0(P21)}, a rise of {(P21/P11-1)*100:.1f}%.', watch='If Year stays a measure, Tableau adds the years up and shows 145,152. Each table row should be one age, one gender and one year.', new=True)
+b += R('pop-calc', 'Step 3. Scale, group and build the hierarchy', 'Smaller numbers, fewer groups, and a way to drill down.', [
+ ('Large numbers are hard to read. Right-click in the Data pane > **Create Calculated Field**.', calc('Population (thousands)', '[Population] / 1000')),
+ 'Right-click **Age > Create > Group**. [[Command|Ctrl]]-click the first three ages > **Group**, and name it Children (0 to 14).',
+ ('Do the same for the ten rows from 15 to 64, **Working age (15 to 64)**, and the last five, **Older (65 and over)**. Name the field **Age group**.', menu('Edit Group: Age group', ['Children (0 to 14)', 'Working age (15 to 64)', 'Older (65 and over)'], ['Older (65 and over)'])),
+ 'Drag **Age** on top of **Age group** in the Data pane. Name the hierarchy **Age levels**. Age group must be the upper level.',
+ 'Fix the order. Text sorts by letters, so "Aged 10 to 14" comes before "Aged 5 to 9". Right-click **Age > Default Properties > Sort**, choose **Manual**, and put the ages in order. Do the same for Age group.'],
+ ans=f'Three groups made of 3, 10 and 5 ages. Older people: {n0(BRA[2][1])} in 2011 and {n0(BRA[2][2])} in 2021.', watch='The unit belongs in the axis title: "Population, thousands". Without it, readers see 742 older people.', new=True)
+b += R('pop-hist', 'Step 4. Bins and a histogram', 'How large are most of the groups?', [
+ 'Right-click **Population (thousands) > Create > Bins**. Set **Size of bins** to 50.',
+ ('Drag the bin field to Columns. Drag **Population (thousands)** to Rows, then pill > **Measure > Count**.', ws(['b:Population (thousands) (bin)'], ['g:CNT(Population (thousands))'], columns([(f'{k*50}', v, str(v)) for k, v in enumerate(BIN)], (3,), True), 'Bar')),
+ 'Title: "Half of the groups have 150,000 to 200,000 people". Write the unit on the axis.',
+ 'Try sizes 25 and 100 as well. A very small size gives a broken picture, and a very large one hides the shape.'],
+ ans=f'{BIN[0]}, {BIN[1]}, {BIN[2]}, {BIN[3]} and {BIN[4]} rows, which add up to 72.', watch='A bar here counts **table rows**, not people. One row is one age, one gender and one year. Say that in the caption.', new=True)
+b += R('pop-bar', 'Step 5. Compare the two years', 'The chart that carries the message.', [
+ 'New sheet. Drag the hierarchy **Age levels** to Rows, then **Year** to the right of it. Drag **Population (thousands)** to Columns.',
+ ('Drag **Year** to Colour as well. Grey for 2011, blue for 2021. Drag Population (thousands) to Label.', ws(['g:SUM(Population (thousands))'], ['b:+ Age group', 'b:Year'], bars([(f'{n.split(" (")[0]} {y}', v, f'{v/1000:,.0f}') for n, a, c in BRA for y, v in ((2011, a), (2021, c))], (1, 3, 5)), 'Bar', ['b:Colour: Year', 'g:Label: SUM(Population (thousands))'])),
+ 'Click the **+** on Age group to see all 18 ages, and **−** to go back.',
+ 'Put the growth in the title, because bars show size better than growth: "Older people grew by 32%, children fell by 5%".'],
+ ans='; '.join(f'{n}: {n0(a)} to {n0(c)}, {chg(a, c)}' for n, a, c in BRA) + '.', watch='Working age has the longest bars in both years, so the eye goes there first. The news is in the change, so use the title or a label to point at it.', new=True)
+b += R('pop-dash', 'Step 6. Put it on one page with containers', 'Header, two charts side by side, one sentence of insight.', [
+ 'New dashboard. Under **Size**, choose **Fixed size** and **Laptop Browser**. Check that **Tiled** is selected under Objects.',
+ 'Drag a **Vertical** container onto the page. It will hold three things, from top to bottom.',
+ ('Drop a **Text** object in it for the header. Under it, drop a **Horizontal** container with the two sheets. At the bottom, drop another **Text** object for the insight.', win('Dashboard', f'<div class="t-dash t-pop"><span class="ti">This population is getting older</span><span>Older people: {chg(BRA[2][1], BRA[2][2])}<small>Bar chart, 2011 and 2021</small></span><span>Most groups: 150,000 to 200,000<small>Histogram</small></span><span class="ti">Insight: the whole population grew by {(P21/P11-1)*100:.1f}%, people aged 65 and over by {(BRA[2][2]/BRA[2][1]-1)*100:.0f}%.</span></div>')),
+ 'Select the horizontal container > menu > **Distribute Evenly**, so that both charts have the same width. Set each sheet to **Entire View**.',
+ 'Open the **Layout** tab and read the **Item hierarchy**. You should see Tiled, then Vertical, then Text, Horizontal (with two sheets) and Text. If a chart sits outside, drag it in.',
+ 'Write the insight as one sentence with a number, and delete any legend you no longer need.'],
+ ans=f'People aged 65 and over went from {BRA[2][1]/P11*100:.1f}% to {BRA[2][2]/P21*100:.1f}% of the population.', watch='A blue line shows where an object will land while you drag. Wait for it before you let go, or the chart lands outside the container.', new=True)
+b += R('pop-share', 'Step 7. Publish it and make the PDF', 'A link that works, and a file you can hand in.', [
+ 'Save to Tableau Public (see **Export or publish**). Your browser opens the page.', 'Copy the link from the **Share** button. Open it in a private window to see what others see.',
+ 'PDF: **File > Print to PDF**, landscape, **Fit to** one page. Open the file and read the smallest label.', 'Check that the filters and the + button still work online.'],
+ watch='Never publish a file with names, marks or student numbers in it. Everyone can download the data.', new=True)
+S.append(section('project', 'A whole task', 'A whole task: is this population getting older?', 'Seven steps, from a messy table to a published dashboard. They use pivot, split, groups, a hierarchy, bins and containers together, in the order you need them.',
+ '<details class="t-data"><summary>See the whole table (18 rows)</summary>' + grid(['Age', 'Males_2011', 'Females_2011', 'Males_2021', 'Females_2021'], [[a] + [n0(v) for v in r] for a, r in zip(AGE, POP)] + [['Total'] + [n0(v) for v in SUM]]) + '<p><button class="n-btn" type="button" id="pop-copy">Copy the table for Excel</button> <span id="pop-msg" role="status"></span></p></details>\n<p class="l-sub">This is a practice table. It does not name a country or a source, so do not quote its numbers as facts.</p>\n'
+ + '<h3>What changes at each step</h3>\n' + table(['Step', 'Before', 'After'], [['Filter', '19 rows, one of them a total', '18 rows'], ['Pivot', '4 columns of numbers', '1 column of numbers, 72 rows'], ['Split', '"Males_2011"', 'Gender: Males. Year: 2011'], ['Group', '18 ages', '3 age groups'], ['Bins', '72 different numbers', '5 ranges of 50,000']]) + '<h3>The steps</h3>\n' + b
+ + summary(['Exclude total rows before you do anything else.', 'Pivot turns headings into data. Split takes a heading with two facts apart.', 'A group makes larger categories, and the hierarchy lets readers open them again.', 'Vertical container for the page, horizontal container for charts side by side.'], 'why does a heading such as Males_2011 need two steps, and not one?', 'It is a column heading, so pivot first makes it a value in a row. Only then can split separate the gender from the year.')))
+
 # ================= Question bank =================
 BANK = [('Join and look up', [
  ['Total sales by category', 'Join Products. Category + SUM(Sales)', 'Technology 218,735.88'], ['Which category has the best profit ratio?', 'Join Products. SUM(Profit)/SUM(Sales)', 'Office Supplies 16.70%'], ['Sales by manager', 'Join States. Manager + SUM(Sales)', 'Mei Ling 146,107.32'],
@@ -548,9 +608,22 @@ BANK = [('Join and look up', [
  ['Which year had the highest profit?', 'YEAR(Order Date) + SUM(Profit)', '2025, 17,890.23'], ['Which year had the lowest profit?', 'Same view', '2024, 9,340.07, although sales grew'], ['Sales in December 2025', 'Lower Month option, hover', '23,347.21'], ['Which sub-category grew fastest in 2025?', 'Percent Difference by year', 'Copiers, 570%'], ['Average days to ship', 'DATEDIFF, change to Average', '4.14 days']]),
  ('Spot the problem', [
  ['Which sub-category loses the most money?', 'Sub-Category + Profit, sort ascending', 'Tables −4,684.91'], ['Is a high discount bad for profit?', 'Discount band + SUM(Profit)', 'Above 20%: −5,748.85'], ['How many order lines made a loss?', 'IF [Profit] < 0, then COUNT', '101 of 654'], ['Suggest one action', 'Name the number, then the action', 'Limit discounts to 20% and review Tables']])]
-S.append(section('bank', 'Question bank', 'If they ask this, do this', 'Thirty-two questions with the method and the answer. Say your answer first, then press the cover. Amounts are in RM unless stated.',
+SUPER = [
+ ['Which state has the highest sales?', 'State to Rows, SUM(Sales) to Columns, sort', 'California, $457,687.63. Then New York 310,876.27 and Texas 170,188.05'],
+ ['Which category has the highest sales?', 'Category + SUM(Sales), sort', 'Technology, $836,154.03. Furniture 741,999.80, Office Supplies 719,047.03'],
+ ['Which product has the lowest profit?', 'Product Name + SUM(Profit), sort ascending', 'Cubify CubeX 3D Printer Double Head Print, −$8,879.97'],
+ ['List the customers from California. How many are there?', 'Filter State, Customer Name to Rows. COUNTD(Customer Name) for the number', '577 customers'],
+ ['What is the total profit of Newell 322?', 'Filter Product Name to exactly that name, SUM(Profit)', '$6.66, from 6 order lines'],
+ ['How many binders were sold?', 'Filter Sub-Category, SUM(Quantity)', '5,974 units'],
+ ['Which ship mode was used most in 2016?', 'Filter YEAR(Order Date), Ship Mode + row count', 'Standard Class, 1,552 of 2,587 order lines (60%)'],
+ ['Which products did Emily Burns buy?', 'Filter Customer Name, Product Name to Rows', '11 products'],
+ ['Which product sells best in California?', 'Filter State, Product Name + SUM(Sales), sort', 'High Speed Automatic Electric Letter Opener, $13,100.24'],
+ ['Which category should New York focus on, judging by 2017?', 'Filter State and year. Compare sales, profit and profit ratio', 'Technology: sales 43,621.87, profit 13,598.97, ratio 31.2%. Office Supplies has 30.0%, Furniture 11.7%'],
+ ['Tell a story with two dashboards', 'First what happened (map, category, ship mode), then what to do (profit by product, trend in New York)', 'A finding in each title, and one recommendation at the end']]
+S.append(section('bank', 'Question bank', 'If they ask this, do this', 'Forty-three questions with the method and the answer. Say your answer first, then press the cover. Amounts are in RM unless stated.',
  '<div class="l-row t-bank-bar"><button class="n-btn" type="button" id="bk-method" aria-pressed="false">Cover the method too</button><button class="n-btn" type="button" id="bk-all">Show all answers</button><span id="bk-say" role="status"></span></div>\n'
- + ''.join(f'<h3>{n}</h3>\n' + table(['Question', 'What to do', 'Answer'], rows, 'n-stack t-bank') for n, rows in BANK)
+ + ''.join(f'<h3>{n}</h3>\n' + table(['Question', 'What to do', 'Answer'], rows, 'n-stack t-bank')  for n, rows in BANK)
+ + '<h3>Sample - Superstore</h3>\n<p class="t-sup">' + t('These use **Sample - Superstore**, the practice file that comes with Tableau, so you can try them without any other file. Amounts are in dollars. Check first: total sales should be $2,297,200.86. If yours differ, you have another edition of the file, and the answers will differ too.') + '</p>\n' + table(['Question', 'What to do', 'Answer'], SUPER, 'n-stack t-bank')
  + '<div class="n-play"><h3>Final check</h3><p>Ten questions from the whole page.</p><div id="q2"></div></div>\n'))
 
 # ================= Fix =================
@@ -571,10 +644,10 @@ KEYS = [
  ['Undo, redo', 'Command + Z, Shift + Command + Z', 'Ctrl + Z, Ctrl + Y'], ['Save', 'Command + S', 'Ctrl + S'], ['New worksheet', 'Command + T', 'Ctrl + M'], ['Swap rows and columns', 'Control + Command + W', 'Ctrl + W'], ['Show Me', 'Command + 1', 'Ctrl + 1'],
  ['Copy a pill to another shelf', 'Command + drag', 'Ctrl + drag'], ['Choose the aggregation while dropping', 'Option + drag', 'Right-click + drag'], ['Clear the sheet', 'Option + Shift + Delete', 'Alt + Shift + Backspace'], ['Find a field', 'Command + F', 'Ctrl + F'], ['Refresh the data', 'Command + R', 'F5'],
  ['Presentation mode', 'Option + Return', 'F7'], ['Select several marks', 'Command + click', 'Ctrl + click'], ['Clear the selection', 'Esc', 'Esc']]
-SRC = [('Order of operations', 'order_of_operations.htm'), ('Filters', 'filtering.htm'), ('Blending', 'multiple_connections.htm'), ('Union', 'union.htm'), ('Split', 'split.htm'), ('Sets', 'sortgroup_sets_create.htm'), ('Table calculations', 'calculations_tablecalculations_quick.htm'), ('Table calculation functions', 'functions_functions_tablecalculation.htm'), ('Reference lines', 'reference_lines.htm'), ('Forecast', 'forecast_create.htm'), ('Clusters', 'clustering.htm'), ('Mark types', 'viewparts_marks_marktypes.htm'), ('Dashboards', 'dashboards_create.htm'), ('Actions', 'actions.htm'), ('Export', 'save_export_image.htm'), ('Shortcuts', 'shortcut.htm')]
+SRC = [('Order of operations', 'order_of_operations.htm'), ('Filters', 'filtering.htm'), ('Blending', 'multiple_connections.htm'), ('Union', 'union.htm'), ('Pivot', 'pivot.htm'), ('Bins', 'calculations_bins.htm'), ('Split', 'split.htm'), ('Sets', 'sortgroup_sets_create.htm'), ('Table calculations', 'calculations_tablecalculations_quick.htm'), ('Table calculation functions', 'functions_functions_tablecalculation.htm'), ('Reference lines', 'reference_lines.htm'), ('Forecast', 'forecast_create.htm'), ('Clusters', 'clustering.htm'), ('Mark types', 'viewparts_marks_marktypes.htm'), ('Dashboards', 'dashboards_create.htm'), ('Actions', 'actions.htm'), ('Export', 'save_export_image.htm'), ('Shortcuts', 'shortcut.htm')]
 S.append(section('fix', 'Fix and shortcuts', 'When something looks wrong', 'Find what you see on the left. The cause is nearly always one of these.', table(['What you see', 'Why', 'Fix'], FIX)
  + '<h3>Shortcuts</h3>\n' + table(['To do this', 'Mac', 'Windows'], KEYS)
- + '<p class="l-sub t-src">Tableau Help pages used for the added recipes, read in December 2026: ' + ', '.join(f'<a href="https://help.tableau.com/current/pro/desktop/en-us/{u}">{n}</a>' for n, u in SRC) + '. Menu names can differ a little between versions. The shop, its orders and its customers are practice data.</p>'))
+ + '<p class="l-sub t-src">Tableau Help pages used for the added recipes, read in December 2026 and January 2027: ' + ', '.join(f'<a href="https://help.tableau.com/current/pro/desktop/en-us/{u}">{n}</a>' for n, u in SRC) + '. Menu names can differ a little between versions. The shop, its orders and its customers are practice data.</p>'))
 
 # ---------- finder: every recipe by group ----------
 groups = list(dict.fromkeys(g for g, *_ in recipes)); own = sum(not r[3] for r in recipes)

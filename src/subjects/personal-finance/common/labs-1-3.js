@@ -63,7 +63,13 @@ const LINKS={
  hasil:{ch:4,t:"LHDN (Hasil): tax reliefs for resident individuals",u:"https://www.hasil.gov.my/en/individual/individual-life-cycle/how-to-declare-income/tax-reliefs/",d:"The official list, from the Inland Revenue Board."},
  lpplaw:{ch:5,t:"Ordinary vs preference shares (Edwin Lee & Partners)",u:"https://lpplaw.my/insights/e-articles/ordinary-vs-preference-share/",d:"Voting, dividends, winding up and the types of preference share. Summarised in 5.3."},
  bix:{ch:5,t:"BIX Malaysia: Bond + Sukuk Information Exchange",u:"https://www.bixmalaysia.com/",d:"Live Malaysian bond and sukuk prices, yields, RAM and MARC ratings, and a price/yield calculator."},
- "wb-bond":{ch:5,t:"Bond Info Hub (Bank Negara Malaysia)",u:"https://www.bondinfo.bnm.gov.my/",d:"Government and corporate bond data, for section 5.11."}};
+ "wb-bond":{ch:5,t:"Bond Info Hub (Bank Negara Malaysia)",u:"https://www.bondinfo.bnm.gov.my/",d:"Government and corporate bond data, for section 5.11."},
+ fmos:{ch:7,t:"Financial Markets Ombudsman Service (FMOS)",u:"https://www.fmos.org.my/",d:"Free help when an insurer or a bank refuses your complaint. See 7.10."},
+ bnm:{ch:9,t:"Financial consumers (Bank Negara Malaysia)",u:"https://www.bnm.gov.my/en/financial-consumers/",d:"Your rights with banks and insurers, and where to complain."},
+ akpk:{ch:9,t:"AKPK",u:"https://www.akpk.org.my/",d:"Free advice and a debt management programme. See 9.9."},
+ ptptn:{ch:9,t:"PTPTN",u:"https://www.ptptn.gov.my/",d:"Study loans, repayment and SSPN savings. See 9.6."},
+ kwsp:{ch:10,t:"EPF (KWSP)",u:"https://www.kwsp.gov.my/en/",d:"Contribution rates, accounts, dividends and nomination. See 10.5."},
+ ppa:{ch:10,t:"Private Pension Administrator (PPA)",u:"https://www.ppa.my/",d:"The list of PRS providers and funds. See 10.6."}};
 const VIDEOS=[
  {t:"YouTube video (awL-cwclVjY)",u:"https://youtu.be/awL-cwclVjY",ch:0,d:"Shared with the first set of course files."},
  {t:"Spectrum lesson 720381",u:"https://spectrum.um.edu.my/mod/lesson/view.php?id=720381",ch:0,d:"UM Spectrum lesson page (log in to view)."},
@@ -74,8 +80,8 @@ const VIDEOS=[
  {t:"Spectrum link 1136567",u:"https://spectrum.um.edu.my/mod/url/view.php?id=1136567",ch:0,d:"UM Spectrum link (log in to view)."}];
 function linkCard(L){return`<a class="pf-link" href="${esc(L.u)}" target="_blank" rel="noopener"><b>${esc(L.t)}</b><small>${esc(L.d)}</small><span>${esc(new URL(L.u).hostname.replace(/^www\./,""))} ↗</span></a>`}
 $$(".pf-links[data-links]").forEach(el=>{el.innerHTML=`<span class="kicker">Useful links</span>`+el.dataset.links.split(",").map(k=>LINKS[k]?linkCard(LINKS[k]):"").join("")});
-if($("#pf-alllinks")){const names=["","Ch 1 · Planning","Ch 2 · Financial health","Ch 3 · Time value","Ch 4 · Tax","Ch 5 · Stocks & bonds","Ch 6 · Unit trusts"];
- $("#pf-alllinks").innerHTML=[1,2,3,4,5,6].map(c=>{const ls=Object.values(LINKS).filter(l=>l.ch===c);return ls.length?`<div class="pf-lgroup"><h3>${names[c]}</h3>${ls.map(linkCard).join("")}</div>`:""}).join("")+
+if($("#pf-alllinks")){const names=["","Ch 1 · Planning","Ch 2 · Financial health","Ch 3 · Time value","Ch 4 · Tax","Ch 5 · Stocks & bonds","Ch 6 · Unit trusts","Ch 7 · Life & health insurance","Ch 8 · Property insurance","Ch 9 · Consumer credit","Ch 10 · Retirement","Ch 11 · Estate planning"];
+ $("#pf-alllinks").innerHTML=names.map((_,c)=>c).slice(1).map(c=>{const ls=Object.values(LINKS).filter(l=>l.ch===c);return ls.length?`<div class="pf-lgroup"><h3>${names[c]}</h3>${ls.map(linkCard).join("")}</div>`:""}).join("")+
  `<div class="pf-lgroup"><h3>More videos and Spectrum pages</h3><p class="sub">These support the whole course. They are not sorted by chapter yet.</p>${VIDEOS.map(linkCard).join("")}</div>`}
 
 /* ---------- home: formula strip ---------- */

@@ -1,5 +1,23 @@
-/* 3D openings for the Data Mining practice pages. The home page has its own in home.js. */
+/* 3D openings for Chapters 8 to 12 and the practice pages of Data Mining. Chapters 1 to 7 have theirs in shared/notes/scenes.js, and the home page in home.js. */
 {const S=NL_SCENES,B='#3f78b5',O='#e08a35',G='#5f9a57',P='#8a73b8',L='#a5c3e0',N='neutral',hide=p=>({p,s:[.01,.01,.01],c:N,o:0});
+S.mine8={title:'One tree, then a forest',shape:i=>i<35?'box':'cyl',n:40,
+ states:[['One tree','Each level asks a question. The bottom blocks hold the answers.'],['A forest','Five trees, each grown from a different sample of the data.'],['They vote','Four trees say “will repay” and one disagrees. The majority wins.']],
+ at(i,s){const V=[B,B,O,B,B];if(i>34){const t=i-35,o=t===2,k=[0,1,0,2,3][t];return s<2?hide([(t-2)*3,0,0]):{p:[o?2.6:-2.6,k*.8,0],s:[1.3,.72,1.3],c:V[t],l:t===4?'4 votes: repay':o?'1 vote: default':'',sub:1}}
+  const t=i/7|0,k=i%7,lv=k?k<3?1:2:0,x=[0,-1,1,-1.5,-.5,.5,1.5][k];if(!s)return t!==2?hide([(t-2)*3.4,0,0]):{p:[x*3,(2-lv)*1.9,0],s:[lv===2?2.1:2.6,.9,1.6],c:lv<2?L:k%2?B:O,l:['Income?','Score?','Job?','Yes','Ask','Ask','No'][k]};
+  if(s===2)return{p:[(t-2)*3.4+x*.85,(2-lv)*.9,-4],s:[.62,.45,.62],c:N,o:.7};return{p:[(t-2)*3.4+x*.9,(2-lv)*1.3,t%2?1.3:-1.3],s:[.78,.6,.9],c:lv<2?L:(k+t)%3?B:O,l:k===0?'Tree '+(t+1):''}}};
+S.mine9={title:'What lands in the same basket?',shape:i=>i<8?'box':['cyl','box','cyl'][(i-8)%3],n:32,
+ states:[['Eight baskets','Bread is blue, butter is orange and milk is green.'],['Support','Bread and butter lie together in 4 of 8 baskets. The support is 50%.'],['Confidence','Six baskets have bread, and 4 of them also have butter. The confidence is 67%.']],
+ at(i,s){const g=i<8?i:(i-8)/3|0,k=i<8?-1:(i-8)%3,X=((g%4)-1.5)*3,Z=((g/4|0)-.5)*3.4,br=g<6,bu=g<4||g===6,both=g<4,on=!s||(s===1?both:br),y=s&&on?.9:0;if(k<0)return{p:[X,y,Z],s:[2.5,.28,2.3],c:s&&on?L:N,o:on?1:.5,l:s===1&&g===1?'Both':s===2&&g===5?'Bread only':''};
+  const has=[br,bu,g%2===0][k];return has?{p:[X+(k-1)*.72,y+.28,Z+(k===1?.35:-.25)],s:k===1?[.6,.5,.9]:[.3,k?1:.7,.3],c:on?[B,O,G][k]:N,o:on?1:.5}:hide([X,y+.3,Z])}};
+S.mine10={title:'Which words belong together?',shape:'box',n:7,
+ states:[['In order','A sentence is a sequence. If you mix the blocks, the meaning is gone.'],['A fading memory','A simple recurrent network reads from left to right. The early words slowly fade.'],['Attention','The word “it” looks back at every word and finds “cat”.']],
+ at(i,s){const W=['The','cat','slept','because','it','was','tired'],h=s===1?[.3,.45,.65,.9,1.25,1.7,2.3][i]:s===2?[.3,3,.7,.35,1.1,.3,.8][i]:1;return{p:[(i-3)*1.75,0,0],s:[1.5,h,1.7],c:s===2?i===4?O:i===1?B:N:s===1?i>4?B:i>2?L:N:B,l:W[i]}}};
+S.mine11={title:'The same day, two hours later',shape:'box',n:26,
+ states:[['Two homes','Both use power in the same way. The second family gets up two hours later.'],['Hour by hour','If you compare the same hours, most of them differ. Orange shows the differences.'],['Stretch time','Dynamic time warping lets the hours slide. Now the two shapes fit.']],
+ at(i,s){const H=[.4,.4,.6,2.6,2.2,.9,.7,.7,1.2,3.1,2.5,1,.5],b=i>12,k=i%13,v=b?H[Math.max(0,k-2)]:H[k],d=Math.abs(H[k]-H[Math.max(0,k-2)])>.6,x=(k-6)*.95-(s===2&&b?1.9:0);return{p:[x,0,b?1.6:-1.6],s:[.78,v,1.3],c:s===1&&d?O:s===1?N:b?L:B,l:k===(b?5:3)?b?'Home 2':'Home 1':''}}};
+S.mine12={title:'Groups of any shape',shape:'ball',n:40,
+ states:[['Points on a map','Forty taxi stops. Nobody says how many groups there are.'],['Count the neighbours','A blue point has enough neighbours close by. It is a core point. Light points are on the border.'],['Two clusters','Groups grow from neighbour to neighbour, so they can be curved. Orange points belong to nobody: noise.']],
+ at(i,s){const q=[[-5,2.9],[4.9,-3.1],[5.3,3],[.1,-.1]];if(i>35){const z=q[i-36];return{p:[z[0],0,z[1]],s:[.72,.72,.72],c:s===2?O:N,l:s===2&&i===36?'Noise':''}}const up=i<18,k=i%18,a=Math.PI*(k/17),j=(Math.sin(i*12.9)*.5),x=up?-1.6+Math.cos(a)*3+j*.5:1.6-Math.cos(a)*3+j*.5,z=up?-.9-Math.sin(a)*2.6-j*.4:.9+Math.sin(a)*2.6+j*.4,e=k===0||k===17;return{p:[x,0,z],s:[.72,.72,.72],c:!s?N:s===1?e?L:B:up?B:G,l:s===2&&k===9?up?'Cluster 1':'Cluster 2':s===1&&i===0?'Border':''}}};
 S.minemidterm={title:'Twenty answers with negative marking',shape:'box',n:20,
  states:[['Before','Twenty questions. A right answer gives 1 mark, and a wrong one costs a quarter.'],['After','14 right in blue, 4 wrong in orange, 2 skipped and flat.'],['The score','14 minus 4 × 0.25 gives 13. The two skipped questions cost nothing.']],
  at(i,s){const bad=[3,8,12,17],sk=[6,15],x=((i%5)-2)*1.6,z=((i/5|0)-1.5)*1.6,k=bad.includes(i)?1:sk.includes(i)?2:0;if(!s)return{p:[x,0,z],s:[1.25,.35,1.25],c:N};if(s===1)return{p:[x,0,z],s:[1.25,k===2?.1:k?.6:1,1.25],c:k===2?N:k?O:B,l:i===8?'Wrong':i===6?'Skipped':i===4?'Right':''};

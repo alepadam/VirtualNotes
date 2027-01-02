@@ -4,7 +4,7 @@
 /* ---------- 3D opening: the same 20 coins in every state ---------- */
 {const Y='#e0b32e',B='#3f78b5',O='#e08a35',G='#4f9d78',sum=ch.reduce((a,c)=>a+c.done,0),all=ch.reduce((a,c)=>a+c.total,0);
  const gone={p:[0,.1,0],s:[.01,.01,.01],c:'neutral',o:0},pile=(i,sizes,gap,f)=>{let k=0,n=i;while(k<sizes.length&&n>=sizes[k])n-=sizes[k++];return k<sizes.length?f(k,n,(k-(sizes.length-1)/2)*gap):gone};
- NL_SCENES.finhome={title:'Twenty coins, one plan',shape:'cyl',n:20,turn:-.4,tilt:.46,
+ NL_SCENES.finhome={title:'Twenty coins, one plan',shape:'cyl',n:22,turn:-.4,tilt:.46,
   states:[['Your pay','Twenty coins stand for one month of take-home pay. Without a plan, it is just a pile.'],
    ['Give each a job','The 50/30/20 rule: ten coins for needs, six for wants and four for savings and debt.'],
    ['Let it grow','At 7.2% a year, money doubles about every ten years. One coin becomes eight in thirty years.'],
@@ -13,8 +13,8 @@
    if(s===0)return pile(i,[7,6,7],2.1,(k,n,x)=>({p:[x,n*.44,k===1?-.9:.5],s:[.95,.38,.95],c:Y}));
    if(s===1)return pile(i,[10,6,4],3,(k,n,x)=>({p:[x,n*.44,0],s:[1.05,.38,1.05],c:[B,O,G][k],l:n===[9,5,3][k]?['Needs 50%','Wants 30%','Savings 20%'][k]:''}));
    if(s===2)return pile(i,[1,2,4,8],2.7,(k,n,x)=>({p:[x,n*.44,0],s:[1.05,.38,1.05],c:n<2**(k-1)||!k?Y:G,l:n===2**k-1?['Today','10 years','20 years','30 years'][k]:''}));
-   const k=i%6,c=ch[k],x=(k-2.5)*2.2,H=3.4,f=c.total?c.done/c.total:0;if(i>11)return gone;
-   return i<6?(f?{p:[x,0,0],s:[.85,H*f,.85],c:G}:gone):{p:[x,H*f,0],s:f<1?[.85,H*(1-f),.85]:[.01,.01,.01],c:'neutral',o:f<1?.38:0,l:`Chapter ${k+1}`}}}}
+   const k=i%11,c=ch[k],x=(k-5)*1.15,H=3.4,f=c.total?c.done/c.total:0;
+   return i<11?(f?{p:[x,0,0],s:[.46,H*f,.46],c:G}:gone):{p:[x,H*f,0],s:f<1?[.46,H*(1-f),.46]:[.01,.01,.01],c:'neutral',o:f<1?.38:0,l:String(k+1)}}}}
 NL2.page({subject:'fin',ch:'home'});NL2.stage('#open','finhome');
 
 /* ---------- Continue ---------- */
@@ -33,7 +33,12 @@ const PIC=[
  shade(104,88,76,13)+[1,2,4,7].map((n,i)=>coins(38+i*44,88,17,n,i===3?A:T)).join(''),
  shade(104,88,76,13)+[10,20,32,46].map((z,i)=>box(46+i*42,92-i*2,17,17,z,T)+box(46+i*42,92-i*2-z,17,17,3+i*5,A,D,A)).join(''),
  shade(104,88,74,14)+box(70,92,24,24,20)+box(70,72,24,24,20)+box(70,52,24,24,20,A)+coins(148,88,24,4,T),
- shade(104,90,70,12)+[[74,84],[134,84],[104,94]].map(([x,y],i)=>coins(x,y,20,2+i,T)).join('')+coins(104,50,24,2,A)];
+ shade(104,90,70,12)+[[74,84],[134,84],[104,94]].map(([x,y],i)=>coins(x,y,20,2+i,T)).join('')+coins(104,50,24,2,A),
+ shade(104,90,74,13)+box(66,96,13,13,22)+box(98,98,11,11,30)+box(126,96,9,9,16)+box(150,94,7,7,10)+box(104,68,60,60,7,A),
+ shade(104,90,76,13)+box(84,94,34,34,24)+P('M50 53L84 70L67 43.5z',M)+P('M84 70L118 53L101 26.5L67 43.5z',A)+P('M95 88.5V74L105 69V83.5z',T)+box(160,94,22,14,9)+box(160,85,12,10,8,A),
+ shade(104,88,74,14)+[0,1,2].map(i=>box(90+i*7,94-i*15,46,30,5,i===2?A:T)).join('')+coins(166,90,17,3),
+ shade(104,90,78,13)+[1,2,3,4,5].map((n,i)=>coins(30+i*32,90,14,n,T)).join('')+box(186,94,11,11,58,A),
+ shade(104,90,76,13)+box(104,62,26,26,20,A)+[44,104,164].map((x,i)=>box(x,98,15,15,[12,16,12][i])).join('')+P('M70 66L52 78M104 64V74M138 66L156 78','none',' stroke="var(--accent)" stroke-width="2.5"')];
 const LAB=[shade(104,88,66,13)+coins(70,86,20,3)+coins(114,92,20,5,A)+box(168,90,12,12,34),
  shade(104,88,62,13)+[0,1,2,3].map(i=>box(98+[0,4,-3,2][i],94-i*9,36,54,4,i===3?A:T)).join(''),
  shade(104,88,60,12)+coin(104,82,46,T,14)+P('M104 68L104 46A46 23 0 0 1 148 61z',A)+box(172,90,9,9,34),
@@ -41,7 +46,7 @@ const LAB=[shade(104,88,66,13)+coins(70,86,20,3)+coins(114,92,20,5,A)+box(168,90
 const pic=s=>`<svg viewBox="0 0 208 104" aria-hidden="true">${s}</svg>`;
 $('#h-cards').innerHTML=site.pages.filter(p=>p.ch).map((p,i)=>{const c=ch[i];return`<a class="h-card" href="${S.url(p.d)}">${pic(PIC[i])}<span class="no">Chapter ${p.ch}</span><b>${esc(p.name)}</b><p>${esc(p.about)}</p><span class="bar"><i style="--w:${c.done/c.total*100}%"></i>${c.done===c.total?'Finished':c.done?`${c.done} of ${c.total} sections done`:`${c.total} sections`}</span></a>`}).join('');
 const srs=S.store.get(S.K('srs'))||{},due=Object.values(srs).filter(r=>r&&r.due<=Date.now()).length,ex=S.store.get(S.K('exam-last')),dr=S.store.get(S.K('drill'));
-const PR=[['problem-gym/','Problem Gym','A new calculation every time, on 15 topics, with every step shown.',''],
+const PR=[['problem-gym/','Problem Gym','A new calculation every time, on 24 topics, with every step shown.',''],
  ['practice/#glossary','Flashcards','Every term of the course. A card you know comes back later.',due?`${due} ${due>1?'cards are':'card is'} due today`:''],
  ['practice/#quiz','Quiz and timed exam','Twenty questions with reasons, or an exam against the clock.',ex?`Last exam: ${ex.pct}%`:''],
  ['practice/#drill','Test drill','Multiple choice with negative marking, written answers and last-minute facts.',dr&&dr.c+dr.w?`${dr.c+dr.w} of ${dr.total} answered, ${Math.round(dr.c/(dr.c+dr.w)*100)}% right`:'']];
@@ -60,18 +65,23 @@ const CM=[
  {k:"tax",t:"Tax planning",c:4,x:760,y:70,href:"chapter-4/#tx-rates",d:"Reliefs lower chargeable income, rebates lower tax. What you save in tax becomes take-home pay on the income statement."},
  {k:"stock",t:"Stocks",c:5,x:760,y:260,href:"chapter-5/#sk-value",d:"P/E, the dividend growth model (with CAPM for rₑ) and DCF all discount future cash using time value of money."},
  {k:"bond",t:"Bonds",c:5,x:760,y:450,href:"chapter-5/#bd-price",d:"Price = PV of coupons (an annuity) + PV of par. Rates up → price down."},
- {k:"ut",t:"Unit trusts",c:6,x:930,y:260,href:"chapter-6/#ut-nav",d:"Pooled stocks and bonds run by professionals. NAV, total return and fees decide what you actually earn."}];
-const CE=[["plan","goals","step 2"],["plan","risk","step 3"],["plan","bs","step 1: evaluate"],["bs","ratio","debt ratio, current ratio"],["is","ratio","savings ratio"],["goals","is","20% for goals"],["goals","ann","sinking fund"],["tvm","ann","series of payments"],["tax","is","lower tax, more take-home"],["tvm","stock","discount dividends"],["ann","bond","coupons are an annuity"],["risk","stock","higher risk, higher return"],["stock","ut","fund holds stocks"],["bond","ut","and bonds"]];
-const CMC={1:"var(--accent)",2:"var(--blue)",3:"var(--orange)",4:"var(--red)",5:"var(--teal)",6:"var(--purple)"};
+ {k:"ut",t:"Unit trusts",c:6,x:930,y:260,href:"chapter-6/#ut-nav",d:"Pooled stocks and bonds run by professionals. NAV, total return and fees decide what you actually earn."},
+ {k:"life",t:"Life & health cover",c:7,x:110,y:610,href:"chapter-7/#in-much",d:"Replaces your income for the people who need it, and pays the hospital. The human life value is the present value of your future pay."},
+ {k:"prop",t:"Property & liability cover",c:8,x:330,y:700,href:"chapter-8/#pr-claim",d:"Avoid, reduce, accept or shift. Insure what is rare and large: your home, your car, and harm you cause to others."},
+ {k:"credit",t:"Credit & debt",c:9,x:330,y:575,href:"chapter-9/#cc-car",d:"Borrowing uses future income today. Compare effective rates, and keep the payments inside the limits."},
+ {k:"ret",t:"Retirement",c:10,x:830,y:610,href:"chapter-10/#rt-gap",d:"EPF, PRS and your own savings must pay for 20 years or more. The gap tells you how much more to save each year."},
+ {k:"est",t:"Estate planning",c:11,x:570,y:690,href:"chapter-11/#es-faraid",d:"What you own minus what you owe passes on by will, nomination, faraid or the Distribution Act."}];
+const CE=[["plan","goals","step 2"],["plan","risk","step 3"],["plan","bs","step 1: evaluate"],["bs","ratio","debt ratio, current ratio"],["is","ratio","savings ratio"],["goals","is","20% for goals"],["goals","ann","sinking fund"],["tvm","ann","series of payments"],["tax","is","lower tax, more take-home"],["tvm","stock","discount dividends"],["ann","bond","coupons are an annuity"],["risk","stock","higher risk, higher return"],["stock","ut","fund holds stocks"],["bond","ut","and bonds"],["risk","life","risks you cannot carry"],["life","prop","shift large losses"],["ratio","credit","debt limits"],["ann","credit","instalments"],["ann","ret","how much to save"],["ut","ret","PRS funds"],["bs","est","estate = net worth"],["ret","est","EPF nomination"]];
+const CMC={1:"var(--accent)",2:"var(--blue)",3:"var(--orange)",4:"var(--red)",5:"var(--teal)",6:"var(--purple)",7:"var(--accent)",8:"var(--blue)",9:"var(--orange)",10:"var(--red)",11:"var(--teal)"};
 {const go=h=>{const [d,x]=h.split('/');return S.url(d,x)},at=k=>CM.find(n=>n.k===k),m=$('#cmap');
- m.innerHTML=`<svg viewBox="0 0 1000 540" aria-hidden="true">${CE.map(([a,b],i)=>`<line data-e="${i}" x1="${at(a).x}" y1="${at(a).y}" x2="${at(b).x}" y2="${at(b).y}"/>`).join('')}</svg>`+CM.map(n=>`<button type="button" data-k="${n.k}" style="left:${n.x/10}%;top:${n.y/5.4}%;--c:${CMC[n.c]}"><small>Chapter ${n.c}</small>${esc(n.t)}</button>`).join('');
+ m.innerHTML=`<svg viewBox="0 0 1000 760" aria-hidden="true">${CE.map(([a,b],i)=>`<line data-e="${i}" x1="${at(a).x}" y1="${at(a).y}" x2="${at(b).x}" y2="${at(b).y}"/>`).join('')}</svg>`+CM.map(n=>`<button type="button" data-k="${n.k}" style="left:${n.x/10}%;top:${n.y/7.6}%;--c:${CMC[n.c]}"><small>Chapter ${n.c}</small>${esc(n.t)}</button>`).join('');
  const pick=k=>{const n=at(k),L=CE.map((e,i)=>[e,i]).filter(([e])=>e[0]===k||e[1]===k),near=new Set([k,...L.map(([e])=>e[0]===k?e[1]:e[0])]);
   m.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-pressed',b.dataset.k===k);b.classList.toggle('dim',!near.has(b.dataset.k))});
   m.querySelectorAll('line').forEach(x=>x.classList.toggle('on',L.some(([,i])=>i===+x.dataset.e)));
   $('#cmap-info').innerHTML=`<p class="no">Chapter ${n.c}</p><h3>${esc(n.t)}</h3><p>${esc(n.d)}</p><p>Connects to:</p><ul>${L.map(([e])=>`<li><b>${esc(at(e[0]===k?e[1]:e[0]).t)}</b>: ${esc(e[2])}</li>`).join('')}</ul><a class="n-btn" href="${go(n.href)}">Open this topic</a>`};
  m.onclick=e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.k)};pick('tvm');
  /* ---------- Formulas ---------- */
- $('#h-forms').innerHTML=[['Net worth','Assets − debts','chapter-2/#ms-bs'],['Savings','Take-home pay − living expenses','chapter-2/#ms-is'],['Future value','PV(1 + i)ⁿ','chapter-3/#tv-fv'],['Present value','FV ÷ (1 + i)ⁿ','chapter-3/#tv-pv'],['Annuity','Payment × FVIFA or PVIFA','chapter-3/#tv-annuity'],['Tax','Tax on the band’s base + rate × the rest','chapter-4/#tx-rates'],['Share value','D₁ ÷ (rₑ − g)','chapter-5/#sk-value'],['Bond price','Coupon × PVIFA + par × PVIF','chapter-5/#bd-price'],['NAV per unit','(Assets − liabilities) ÷ units','chapter-6/#ut-nav']].map(([n,f,h])=>`<a href="${go(h)}"><b>${n}</b><span>${f}</span></a>`).join('')}
+ $('#h-forms').innerHTML=[['Net worth','Assets − debts','chapter-2/#ms-bs'],['Savings','Take-home pay − living expenses','chapter-2/#ms-is'],['Future value','PV(1 + i)ⁿ','chapter-3/#tv-fv'],['Present value','FV ÷ (1 + i)ⁿ','chapter-3/#tv-pv'],['Annuity','Payment × FVIFA or PVIFA','chapter-3/#tv-annuity'],['Tax','Tax on the band’s base + rate × the rest','chapter-4/#tx-rates'],['Share value','D₁ ÷ (rₑ − g)','chapter-5/#sk-value'],['Bond price','Coupon × PVIFA + par × PVIF','chapter-5/#bd-price'],['NAV per unit','(Assets − liabilities) ÷ units','chapter-6/#ut-nav'],['Human life value','Income for the family × PVIFA','chapter-7/#in-much'],['Insurance payment','Sum insured ÷ value × loss','chapter-8/#pr-claim'],['Finance charge','Amount × days × rate ÷ 365','chapter-9/#cc-min'],['Retirement gap','Money needed − money you will have','chapter-10/#rt-gap'],['Faraid','Fixed shares first, then the residue 2 : 1','chapter-11/#es-faraid']].map(([n,f,h])=>`<a href="${go(h)}"><b>${n}</b><span>${f}</span></a>`).join('')}
 
 /* ---------- Reset: press twice ---------- */
 let sure=0;$('#h-reset').onclick=e=>{if(!sure){sure=setTimeout(()=>{sure=0;e.target.textContent='Reset chapter progress'},5000);e.target.textContent='Press again to reset';return}

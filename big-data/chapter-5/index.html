@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" data-subject="big" data-ch="5">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem("nl2-mode")==="dim")document.documentElement.dataset.mode="dim"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introduction to HBase: notewithliqi</title>
+<meta name="description" content="How HBase finds one row among billions: column families, versions, regions and the shell.">
+<meta name="theme-color" content="#fdfcfe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Introduction to HBase · notewithliqi">
+<meta property="og:description" content="How HBase finds one row among billions: column families, versions, regions and the shell.">
+<link rel="icon" href="../../icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="notewithliqi">
+<link rel="preload" href="../../vendor/three-r128.min.js" as="script">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Literata:opsz,wght@7..72,500;7..72,600&amp;display=swap">
+<link rel="stylesheet" href="../../shared/notes/notes.css">
+<link rel="stylesheet" href="../../shared/notes/site.css">
+<link rel="stylesheet" href="../common/big-data.css">
+</head>
+<body>
+<a class="s-skip" href="#main">Skip to the notes</a>
+<noscript><p style="padding:16px">The notes below work without JavaScript. The pictures, games and quizzes need it.</p></noscript>
+<header class="n-top"><div><a class="s-brand" href="../../" title="All subjects"><strong>notewithliqi</strong></a><span class="where"><a href="../../big-data/">Big Data Applications and Analytics</a>Chapter 5 of 6</span><span class="s-off" hidden>Offline</span><button class="n-btn s-find" type="button" title="Ctrl+K"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>Find a topic</button><span id="n-tools"></span></div></header>
+<div class="n-wrap">
+<div class="n-open"><div><p class="ch">Chapter 5</p><h1>Introduction to HBase</h1><p>HDFS stores huge files but cannot find one record quickly. HBase adds that. This chapter explains how it organises rows, columns and versions, how it cuts a table into regions, what happens inside a server, and how to use the shell.</p><details class="bd-goals"><summary>After this chapter you can</summary><ul><li>explain what HBase is, and how it differs from HDFS and Hive</li><li>describe row keys, column families, columns, versions and cells</li><li>explain how a table is stored and cut into regions</li><li>name the parts of the architecture, and follow a write and a read</li><li>decide whether HBase fits a problem</li><li>use the shell to manage tables and data</li></ul></details></div><div id="open"></div></div>
+<div class="n-read"><aside class="n-rail"><nav id="n-nav" aria-label="Sections in this chapter"></nav></aside><main id="main" class="n-main">
+
+<section class="n-sheet" id="s1" data-name="What HBase is" data-no="5.1"><h2><span>5.1</span>What HBase is, and where it stands</h2>
+<p class="n-lead">HBase is a database on top of HDFS. It finds or changes one row among billions in milliseconds, which HDFS alone cannot do.</p>
+<div class="n-two"><div class="n-txt">
+<p><b>Apache HBase</b> is a distributed database that stores very large tables over many ordinary machines. The project describes it as the Hadoop database: a distributed, scalable, big data store for random, real-time reading and writing.</p>
+<p>It follows the design of Google's <b>Bigtable</b>, which Google described in a paper in 2006. HBase does for HDFS what Bigtable does for Google's own file system.</p>
+<ul><li>It is an open-source project of the Apache Software Foundation.</li><li>Its data is organised into tables, rows and columns.</li><li>It can grow to thousands of machines and petabytes of data. You add machines, not a bigger machine.</li><li>It relies on HDFS to keep the files safe. HDFS keeps copies of every block, so a lost disk does not mean lost data.</li></ul>
+
+</div><dl class="n-words"><dt>Random access</dt><dd>going straight to one item, in any order.</dd><dt>Bigtable</dt><dd>Google's database for very large tables.</dd><dt>NoSQL</dt><dd>databases that do not use the fixed tables and joins of a relational database.</dd><dt>Scale out</dt><dd>to add more machines.</dd></dl></div>
+<h3>Its place in the Hadoop family</h3>
+<div class="n-play"><h3>The Hadoop ecosystem</h3><p>Press a part. Notice what stands directly on HDFS.</p><div id="eco"></div></div>
+<p>HBase stands beside the processing tools, not above them. Its files are stored in HDFS, and MapReduce, Hive and Spark can read its tables.</p>
+<div class="n-play"><h3>What is true of HBase?</h3><p>Sort each sentence.</p><div id="is"></div></div>
+<div class="n-sum"><h3>Summary of 5.1</h3><ul><li>HBase is a distributed NoSQL database on top of HDFS.</li><li>It follows the design of Google's Bigtable.</li><li>It gives random, real-time access to single rows of very large tables.</li></ul><details><summary>Recall: Who keeps HBase's files safe when a disk fails?</summary><p>HDFS. It stores copies of each block on other machines.</p></details></div></section>
+
+<section class="n-sheet" id="s2" data-name="HBase and HDFS" data-no="5.2"><h2><span>5.2</span>HBase and HDFS: two different jobs</h2>
+<p class="n-lead">HDFS is good at reading whole files. HBase is good at finding, adding and changing single records.</p>
+<div class="n-two"><div class="n-txt">
+<p>Both are distributed, and both can grow to hundreds or thousands of nodes. The difference is how you reach the data.</p>
+<p><b>HDFS suits batch work</b>, which reads large files from beginning to end. It is not good for:</p>
+<ul><li>looking up one record</li><li>adding small amounts of data again and again</li><li>changing data that is already written</li></ul>
+<p><b>HBase was made for exactly these three.</b> It offers fast lookup, insertion of single records, and updates.</p>
+<p>An HBase update does not change the old value in its place. It <b>writes a new version</b> of the value with a newer time. This fits HDFS, where a finished file cannot be edited.</p>
+
+</div><dl class="n-words"><dt>Batch</dt><dd>one large job over a lot of data, with no one waiting.</dd><dt>Latency</dt><dd>the time between asking and receiving the answer.</dd><dt>Sequential</dt><dd>read in order, from beginning to end.</dd></dl></div>
+<div class="n-play"><h3>Find customer 17</h3><p>The same 24 records, stored in two ways. Guess how many each one has to read.</p><div id="look"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>HDFS</th><th>HBase</th></tr></thead><tbody>
+<tr><td class="name">What it is</td><td>A distributed file system for large files</td><td>A database built on HDFS</td></tr>
+<tr><td class="name">Finding one record</td><td>Slow. It reads the file until it finds the record</td><td>Fast, even in very large tables</td></tr>
+<tr><td class="name">Latency</td><td>High. It is made for batch jobs</td><td>Low: single rows from billions of records</td></tr>
+<tr><td class="name">Access</td><td>Sequential. Files are written once and read in order</td><td>Random, by row key</td></tr>
+<tr><td class="name">How it finds data</td><td>By file name and block</td><td>Rows are sorted by key and kept in indexed files</td></tr>
+<tr><td class="name">Changing data</td><td>You can add to the end of a file, but not edit it</td><td>A new version is written for the cell</td></tr>
+</tbody></table>
+<div class="n-play"><h3>HDFS or HBase?</h3><p>Where would you put each one?</p><div id="hv"></div></div>
+<div class="n-sum"><h3>Summary of 5.2</h3><ul><li>HDFS: whole files, batch, high latency.</li><li>HBase: single rows, real time, low latency.</li><li>HBase updates by writing new versions, not by editing in place.</li></ul><details><summary>Recall: HBase keeps its data in HDFS, and HDFS files cannot be edited. How can HBase change a value?</summary><p>It writes the new value as a new version in a new file. When you read, the newest version wins.</p></details></div></section>
+
+<section class="n-sheet" id="s3" data-name="Column families" data-no="5.3"><h2><span>5.3</span>Row store, column store and column family</h2>
+<p class="n-lead">How a database puts a table on disk decides which questions are fast. HBase keeps the columns of a family together.</p>
+<div class="n-two"><div class="n-txt">
+<p>A disk is one long line, so a table must be flattened to fit on it.</p>
+<ul><li>A <b>row-oriented</b> database writes one whole row after another. This suits <b>OLTP</b>: many small transactions that each touch a few whole rows.</li><li>A <b>column-oriented</b> database writes one whole column after another. This suits <b>OLAP</b>: analysis that reads a few columns of a huge table.</li><li><b>HBase</b> is called column-oriented, but it is a special kind: a <b>wide-column</b> or column-family store. It keeps each family of columns separately, and inside a family the rows are in order of their key.</li></ul>
+<p>So HBase is made for reading and writing by row key. For large sums over one column, a true column format such as Parquet, used with Hive or Spark, is faster.</p>
+
+</div><dl class="n-words"><dt>OLTP</dt><dd>online transaction processing, with many small reads and writes.</dd><dt>OLAP</dt><dd>online analytical processing, with few but very large questions.</dd><dt>Column family</dt><dd>a group of columns that are stored together.</dd></dl></div>
+<div class="n-play"><h3>See it on disk</h3><p>One small table, flattened in three ways. Change the layout, then the question.</p><div id="orient"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>Row-oriented</th><th>Column-oriented</th><th>HBase (column family)</th></tr></thead><tbody>
+<tr><td class="name">Stored together</td><td>A whole row</td><td>A whole column</td><td>One family of a row</td></tr>
+<tr><td class="name">Best for</td><td>OLTP</td><td>OLAP</td><td>Random access by key to very large tables</td></tr>
+<tr><td class="name">Size</td><td>Usually one server, with smaller tables</td><td>Huge tables</td><td>Huge tables over many servers</td></tr>
+<tr><td class="name">Example</td><td>MySQL, PostgreSQL</td><td>Parquet files, Amazon Redshift</td><td>HBase, Google Bigtable</td></tr>
+</tbody></table>
+<h3>Five features of HBase</h3>
+<div class="n-play"><h3>Features</h3><p>Press one to see what it means in practice.</p><div id="feat"></div></div>
+<div class="n-sum"><h3>Summary of 5.3</h3><ul><li>Row store for OLTP, column store for OLAP, HBase for access by key at large scale.</li><li>HBase stores each column family separately.</li><li>Five features: scalable storage, fast reads and writes, automatic sharding, strong consistency, and Hadoop integration.</li></ul><details><summary>Recall: HBase is called column-oriented. Is it a good choice for the average of one column over a billion rows?</summary><p>Not by itself. It is made for access by row key. A column format such as Parquet with Hive or Spark suits that question better.</p></details></div></section>
+
+<section class="n-sheet" id="s4" data-name="The data model" data-no="5.4"><h2><span>5.4</span>Tables, row keys, families and columns</h2>
+<p class="n-lead">You decide the column families when you make the table. Columns can be invented later, and each row can have its own.</p>
+<div class="n-two"><div class="n-txt">
+<ul><li><b>Table:</b> a collection of rows, kept in order of the row key.</li><li><b>Row:</b> a row key and a collection of column families.</li><li><b>Column family:</b> a collection of columns that belong together, such as <code>personal</code>. Families are part of the schema.</li><li><b>Column</b>, also called a <b>qualifier</b>: a name inside a family, written <code>personal:name</code>. Columns are not part of the schema.</li><li><b>Cell:</b> the value at one row and one column, with a timestamp.</li></ul>
+<p>The <b>row key</b> is like the primary key of a relational table. It is the only value that HBase can look up directly.</p>
+<p>Everything is stored as <b>bytes</b>. HBase has no numbers or dates. The program that reads a value must know what it means.</p>
+
+</div><dl class="n-words"><dt>Schema</dt><dd>the part of the design that is fixed in advance. In HBase, the families.</dd><dt>Qualifier</dt><dd>the column's name inside its family.</dd><dt>Sparse</dt><dd>with many empty places, which cost nothing.</dd><dt>Dynamic columns</dt><dd>columns that appear when you first write to them.</dd></dl></div>
+<div class="n-play"><h3>Read the address of a cell</h3><p>Press a cell. Empty cells can be pressed too.</p><div id="model"></div></div>
+<h3>Sparse, with columns that differ from row to row</h3>
+<p>In a relational table, every row has the same columns, and a missing value is a NULL. In HBase, a row has only the cells that were written. Here is the logical view of a table about people in open-source projects. The names are invented.</p>
+<table class="n-stack"><thead><tr><th>Row key</th><th>Family <code>info</code></th><th>Family <code>roles</code></th></tr></thead><tbody>
+<tr><td class="name">aina</td><td>height: 165, state: Johor</td><td>Docs: Editor, Hadoop: Tester</td></tr>
+<tr><td class="name">ben</td><td>height: 172</td><td>Hadoop: Committer (2024), Hadoop: Manager (2025), Hive: Contributor</td></tr>
+</tbody></table>
+<ul><li>The two rows have <b>different columns</b> in <code>roles</code>. No one had to change the table.</li><li>The column names themselves carry information, such as the name of the project. This suits one-to-many links: one person, many projects.</li><li>Ben's role in Hadoop has <b>two values with different times</b>. That is the next section.</li></ul>
+<div class="n-play"><h3>Family or column?</h3><p>Design a table for an online shop.</p><div id="fam"></div></div>
+<div class="n-sum"><h3>Summary of 5.4</h3><ul><li>Table, row, column family, column, cell.</li><li>Families are fixed in the schema. Columns are free.</li><li>A row stores only the cells that exist, and every value is bytes.</li></ul><details><summary>Recall: You want to store a student's second phone number, and no such column exists. What must you change in the table?</summary><p>Nothing. Write to a new column such as <code>contact:phone2</code>. Only a new family would need a change to the table.</p></details></div></section>
+
+<section class="n-sheet" id="s5" data-name="Versions and sorting" data-no="5.5"><h2><span>5.5</span>Versions, timestamps and sorted keys</h2>
+<p class="n-lead">A cell can keep several values, each with its time. Rows are kept in alphabetical order of their key, not in number order.</p>
+<div class="n-two"><div class="n-txt">
+<p>Each value has a <b>version</b>, which is normally the time of writing in milliseconds. A cell is found by its coordinates:</p>
+<pre class="bd-code" tabindex="0">row key  →  family:qualifier  →  timestamp  →  value</pre>
+<ul><li>A normal read returns the newest version.</li><li>You can ask for several versions, for one exact time, or for a range of times.</li><li>Each family has its own limit, called <code>VERSIONS</code>. It is <b>1</b> unless you change it. In principle it can go up to about 2 billion.</li><li>Versions beyond the limit are no longer returned, and they are removed later, when HBase tidies its files.</li></ul>
+
+</div><dl class="n-words"><dt>Timestamp</dt><dd>the time of a value, as milliseconds since 1970.</dd><dt>Coordinates</dt><dd>the row key, column and version that together lead to one value.</dd><dt>Lexicographic</dt><dd>ordered like words in a dictionary, character by character.</dd></dl></div>
+<div class="n-play"><h3>Write the same cell again</h3><p>Put a new CGPA for student S003, and see what a read returns.</p><div id="ver"></div></div>
+<h3>Why row-10 comes before row-2</h3>
+<p>Row keys are compared character by character, as words are. The character 1 comes before 2, so <code>row-10</code> comes before <code>row-2</code>. To get number order, give all numbers the same length: <code>row-02</code>, <code>row-10</code>.</p>
+<div class="n-play"><h3>Sort some keys</h3><p>Type keys with commas between them, and see the order that HBase uses.</p><div id="sortk"></div></div>
+<p>Columns are sorted by name in the same way, inside each family of a row. Versions are sorted from newest to oldest, so the latest value is found first.</p>
+<div class="n-sum"><h3>Summary of 5.5</h3><ul><li>Coordinates of a cell: row key, column, version.</li><li>Updates add a version. <code>VERSIONS</code> sets how many are kept, and the default is 1.</li><li>Keys are sorted character by character, so numbers need leading zeros.</li></ul><details><summary>Recall: A family has <code>VERSIONS => 3</code>, and a cell is written five times. How many values can you read?</summary><p>Three, the newest ones.</p></details></div></section>
+
+<section class="n-sheet" id="s6" data-name="On disk" data-no="5.6"><h2><span>5.6</span>From a table to files</h2>
+<p class="n-lead">The table you see is a drawing. On disk there is a sorted list of cells, and each one carries its full address.</p>
+<div class="n-two"><div class="n-txt">
+<p>The <b>logical view</b> is a table with rows and columns. The <b>physical view</b> is different:</p>
+<ul><li>Each column family is stored in <b>its own files</b>. A query that needs only one family never opens the others.</li><li>Each stored cell repeats the <b>row key, family, column and timestamp</b>.</li><li><b>Empty cells are not stored</b>, so a sparse table wastes no space.</li><li>The cells are sorted and indexed by row key, family, column and timestamp, so that HBase can jump to the right place.</li></ul>
+<p>Because the key is repeated in every cell, <b>keep row keys, family names and column names short</b>. In a table with billions of cells, each extra letter costs gigabytes.</p>
+
+</div><dl class="n-words"><dt>Logical view</dt><dd>how people think about the table.</dd><dt>Physical view</dt><dd>how the data lies on disk.</dd><dt>HFile</dt><dd>the file format that HBase uses in HDFS.</dd></dl></div>
+<div class="n-play"><h3>From drawing to disk</h3><p>A table of web pages, with the page itself in one family and the links to it in another. Change the view.</p><div id="phys"></div></div>
+<table class="n-stack"><thead><tr><th></th><th>Logical view</th><th>Physical view</th></tr></thead><tbody>
+<tr><td class="name">Shape</td><td>A table with empty places</td><td>A sorted list of cells</td></tr>
+<tr><td class="name">Families</td><td>Side by side</td><td>In separate files</td></tr>
+<tr><td class="name">Empty cell</td><td>An empty box</td><td>Not there at all</td></tr>
+<tr><td class="name">Row key</td><td>Written once</td><td>Repeated in every cell</td></tr>
+</tbody></table>
+<div class="n-sum"><h3>Summary of 5.6</h3><ul><li>One set of files for each column family.</li><li>A stored cell is key, family, column, timestamp and value.</li><li>Empty cells take no space. Short names save space.</li></ul><details><summary>Recall: A table has 1,000 possible columns, and each row uses about 10. How many cells are stored for each row?</summary><p>About 10. The other 990 do not exist on disk.</p></details></div></section>
+
+<section class="n-sheet" id="s7" data-name="Regions" data-no="5.7"><h2><span>5.7</span>Regions: cutting a table by row key</h2>
+<p class="n-lead">A large table is cut into ranges of row keys, called regions. Each region is served by one machine at a time.</p>
+<div class="n-two"><div class="n-txt">
+<p>A <b>region</b> holds all the rows from one key up to another. This is called horizontal partitioning, and HBase does it by itself.</p>
+<ul><li>A new table normally starts with one region.</li><li>When a region grows too large, it <b>splits</b> at a middle key into two regions. By default the limit is about 10 GB, and young tables split earlier.</li><li>Regions are spread over many machines, so the work is shared.</li><li>Inside a region, each column family has its own store. Every table needs at least one region and one family.</li></ul>
+<p>Regions have a similar role to blocks in HDFS: they are the pieces that are spread over the cluster. But a block is a piece of a file, cut by size. A region is a range of keys.</p>
+
+</div><dl class="n-words"><dt>Shard</dt><dd>a piece of a table on its own machine. In HBase it is called a region.</dd><dt>Split</dt><dd>dividing a region at a middle key.</dd><dt>Hot spot</dt><dd>one machine that receives almost all the work.</dd><dt>Salt</dt><dd>a short prefix that spreads keys over the table.</dd></dl></div>
+<div class="n-play"><h3>Fill a table and watch it split</h3><p>In this small model a region holds four rows. Compare the two kinds of key.</p><div id="reg"></div></div>
+<h3>Choosing a good row key</h3>
+<p>Rows that are close in key order are stored together. That is good for reading a range, but dangerous for writing.</p>
+<table class="n-stack"><thead><tr><th>Key</th><th>What happens</th><th>Better</th></tr></thead><tbody>
+<tr><td class="name">The time, such as <code>20270102-0915</code></td><td>All new rows go to the last region: a hot spot</td><td>Put something else first, such as the sensor: <code>s07-20270102-0915</code></td></tr>
+<tr><td class="name">A counter: 1, 2, 3</td><td>The same hot spot, and a surprising order</td><td>A salt or a hash in front</td></tr>
+<tr><td class="name">A long address or name</td><td>Repeated in every cell, which wastes space</td><td>A short code</td></tr>
+</tbody></table>
+<div class="n-sum"><h3>Summary of 5.7</h3><ul><li>A region is a range of row keys, served by one RegionServer at a time.</li><li>Regions split by themselves when they grow.</li><li>Keys that only increase send all writes to one machine.</li></ul><details><summary>Recall: Is a region a piece of a file or a range of rows?</summary><p>A range of rows, from one key to another.</p></details></div></section>
+
+<section class="n-sheet" id="s8" data-name="Architecture" data-no="5.8"><h2><span>5.8</span>The architecture: who does what</h2>
+<p class="n-lead">One master organises. Many RegionServers hold the data. Clients read and write without going through the master.</p>
+<div class="n-two"><div class="n-txt">
+<p>HBase has three major components, and it leans on two outside systems.</p>
+<ul><li><b>HMaster:</b> assigns regions to servers, notices failures, balances the load, and handles changes such as creating a table. One master is active, and others can wait as backups.</li><li><b>HRegionServer:</b> there are many. Each one serves reads and writes for its regions.</li><li><b>Client:</b> the program or shell that uses the table.</li><li><b>ZooKeeper:</b> a small, reliable service that knows which servers are alive. Each server keeps a session with it.</li><li><b>HDFS:</b> stores all the files.</li></ul>
+
+</div><dl class="n-words"><dt>HRegion</dt><dd>one region of a table, inside a RegionServer.</dd><dt>Session</dt><dd>a connection that stays open as long as the server sends signs of life.</dd><dt>hbase:meta</dt><dd>a small table that lists every region and its server.</dd><dt>Load balancing</dt><dd>moving regions so that no server is too busy.</dd></dl></div>
+<div class="n-play"><h3>Follow a request</h3><p>Press a part to read about it, or choose a story and step through it.</p><div id="arch"></div></div>
+<p><b>The master is not in the path of your data.</b> If it stops for a short time, reading and writing continue. But regions of a failed server cannot be moved, and tables cannot be created, until a master is back.</p>
+<table class="n-stack"><thead><tr><th>HBase</th><th>HDFS</th><th>What they share</th></tr></thead><tbody>
+<tr><td class="name">HMaster</td><td>NameNode</td><td>One active master that organises</td></tr>
+<tr><td class="name">RegionServer</td><td>DataNode</td><td>Many workers that hold the data</td></tr>
+<tr><td class="name">Region</td><td>Block</td><td>The piece that is spread out</td></tr>
+</tbody></table>
+<p>In many clusters a RegionServer runs on the same machine as a DataNode, so that its files are close.</p>
+<div class="n-play"><h3>Who is speaking?</h3><p>Each line is said by one part of HBase.</p><div id="who"></div></div>
+<div class="n-sum"><h3>Summary of 5.8</h3><ul><li>HMaster organises, RegionServers serve data, and ZooKeeper watches who is alive.</li><li>Clients find the region through ZooKeeper and the <code>hbase:meta</code> table, then talk to the RegionServer directly.</li><li>HMaster and RegionServers are similar to the NameNode and DataNodes.</li></ul><details><summary>Recall: Why does a client not ask the HMaster for each row?</summary><p>The master would become a bottleneck. The client remembers where the regions are and goes directly to the RegionServer.</p></details></div></section>
+
+<section class="n-sheet" id="s9" data-name="Write and read path" data-no="5.9"><h2><span>5.9</span>Inside a RegionServer: how writing and reading work</h2>
+<p class="n-lead">A write goes to a log and to memory. Later, memory is written to a file. A read puts the two together.</p>
+<div class="n-two"><div class="n-txt">
+<ul><li><b>HLog</b>, now called the <b>WAL</b> (write-ahead log): a file in HDFS where each change is written first. It is the safety net. A RegionServer normally has one for all its regions.</li><li><b>Store:</b> one column family in one region.</li><li><b>MemStore:</b> the part of a store in memory. New values are kept here in sorted order.</li><li><b>StoreFile</b>: a finished file of a store. Its format is called <b>HFile</b>, and it is saved in HDFS.</li></ul>
+<p>When a MemStore reaches 128 MB, which is the default, it is <b>flushed</b>: written to HDFS as a new HFile. Then it starts again empty.</p>
+<h3>Compaction</h3>
+<p>After many flushes there are many small files, and reading gets slower. <b>Compaction</b> joins them into fewer, larger files. A major compaction also removes deleted values and versions above the limit.</p>
+<h3>What delete really does</h3>
+<p>An HFile cannot be edited, so a delete writes a marker called a <b>tombstone</b>. It hides the value. The value leaves the disk only at a major compaction.</p>
+
+</div><dl class="n-words"><dt>WAL</dt><dd>write-ahead log: write down the change before you make it.</dd><dt>Flush</dt><dd>writing the MemStore to a new file.</dd><dt>BlockCache</dt><dd>a part of memory that keeps blocks that were read recently.</dd><dt>Bloom filter</dt><dd>a small test that says “this row is certainly not in this file”.</dd></dl></div>
+<div class="n-play"><h3>Write, read and recover</h3><p>Choose a story and step through it.</p><div id="path"></div></div>
+<div class="n-play"><h3>Order of a write</h3><p>Press the steps from first to last.</p><div id="wo"></div></div>
+<p><b>Why both the log and the MemStore?</b> Memory is fast but is lost when a server fails. The log is safe, and writing at the end of a file is quick. Together they make writes fast and safe.</p>
+<div class="n-sum"><h3>Summary of 5.9</h3><ul><li>Write: WAL, then MemStore, then an answer to the client. The flush to an HFile comes later.</li><li>Read: MemStore, BlockCache and HFiles together, and the newest version wins.</li><li>Compaction joins files. Deletes are markers until a major compaction.</li></ul><details><summary>Recall: A RegionServer fails before its MemStore is flushed. Is the data lost?</summary><p>No. The changes are in the WAL in HDFS, and the server that takes over the region repeats them.</p></details></div></section>
+
+<section class="n-sheet" id="s10" data-name="When to use it" data-no="5.10"><h2><span>5.10</span>Where HBase fits, and where it does not</h2>
+<p class="n-lead">Use HBase for very large tables that you reach by key. For a small table or a complex query, use something else.</p>
+<h3>Five common uses</h3>
+<div class="n-play"><h3>Where it is used</h3><p>Press one for the reason and a possible row key.</p><div id="uses"></div></div>
+<h3>Questions to ask first</h3>
+<table class="n-stack"><thead><tr><th>Question</th><th>HBase fits when</th></tr></thead><tbody>
+<tr><td class="name">How much data?</td><td>There are hundreds of millions of rows or more, up to petabytes. A few million rows fit in an ordinary database</td></tr>
+<tr><td class="name">What shape is it?</td><td>The columns differ from row to row</td></tr>
+<tr><td class="name">How do you reach it?</td><td>By key, or by a short range of keys, at random and in real time</td></tr>
+<tr><td class="name">Do you need relational features?</td><td>No. HBase has no joins of its own, and no transactions over several rows</td></tr>
+<tr><td class="name">Is there enough hardware?</td><td>Yes. HDFS alone works best with five or more DataNodes, and HBase needs memory on top</td></tr>
+</tbody></table>
+<h3>Which tool for which workload?</h3>
+<figure><div id="work"></div><figcaption>From left to right, a question reads more of the table. From bottom to top, the answer must come sooner. HBase covers fast access to single rows and short ranges.</figcaption></figure>
+<p>A <b>snapshot</b> is a picture of a table at one moment. It is quick to make, and Spark or MapReduce can read its files directly, without slowing down the live table.</p>
+<div class="n-play"><h3>Does HBase fit?</h3><p>Decide for each request.</p><div id="use"></div></div>
+<div class="n-sum"><h3>Summary of 5.10</h3><ul><li>Good for time series, real-time lookups, IoT, metadata, and catalogues.</li><li>Ask about size, shape, access, relational features and hardware.</li><li>Full scans belong to Hive or Spark over HDFS.</li></ul><details><summary>Recall: A shop has 40,000 customers and needs reports with five joins. HBase or a relational database?</summary><p>A relational database. The data is small, and HBase has no joins of its own.</p></details></div></section>
+
+<section class="n-sheet" id="s11" data-name="The HBase shell" data-no="5.11"><h2><span>5.11</span>Commands, and a shell to practise in</h2>
+<p class="n-lead">Ten commands manage tables, and seven work with data. Names go in single quotes.</p>
+<h3>DDL: commands for tables</h3>
+<table class="n-stack"><thead><tr><th>Command</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td class="name"><code>create</code></td><td>Makes a table with its families</td><td><code>create 'students', 'personal'</code></td></tr>
+<tr><td class="name"><code>list</code></td><td>Lists all tables</td><td><code>list</code></td></tr>
+<tr><td class="name"><code>describe</code></td><td>Shows the families and their settings</td><td><code>describe 'students'</code></td></tr>
+<tr><td class="name"><code>exists</code></td><td>Checks whether a table exists</td><td><code>exists 'students'</code></td></tr>
+<tr><td class="name"><code>alter</code></td><td>Changes the table</td><td><code>alter 'students', {NAME => 'personal', VERSIONS => 3}</code></td></tr>
+<tr><td class="name"><code>disable</code></td><td>Takes the table out of use</td><td><code>disable 'students'</code></td></tr>
+<tr><td class="name"><code>is_disabled</code></td><td>Is it disabled?</td><td><code>is_disabled 'students'</code></td></tr>
+<tr><td class="name"><code>enable</code></td><td>Puts it back into use</td><td><code>enable 'students'</code></td></tr>
+<tr><td class="name"><code>is_enabled</code></td><td>Is it enabled?</td><td><code>is_enabled 'students'</code></td></tr>
+<tr><td class="name"><code>drop</code></td><td>Deletes the table. It must be disabled first</td><td><code>drop 'students'</code></td></tr>
+</tbody></table>
+<h3>DML: commands for data</h3>
+<table class="n-stack"><thead><tr><th>Command</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td class="name"><code>put</code></td><td>Writes <b>one cell</b></td><td><code>put 'students', 'S001', 'personal:name', 'Ali'</code></td></tr>
+<tr><td class="name"><code>get</code></td><td>Reads one row, or part of it</td><td><code>get 'students', 'S001'</code></td></tr>
+<tr><td class="name"><code>scan</code></td><td>Reads many rows</td><td><code>scan 'students', {LIMIT => 10}</code></td></tr>
+<tr><td class="name"><code>count</code></td><td>Counts the rows</td><td><code>count 'students'</code></td></tr>
+<tr><td class="name"><code>delete</code></td><td>Deletes the newest version of one cell</td><td><code>delete 'students', 'S001', 'contact:email'</code></td></tr>
+<tr><td class="name"><code>deleteall</code></td><td>Deletes a whole row</td><td><code>deleteall 'students', 'S001'</code></td></tr>
+<tr><td class="name"><code>truncate</code></td><td>Disables, empties and recreates a table</td><td><code>truncate 'students'</code></td></tr>
+</tbody></table>
+<p>Some general commands help too: <code>version</code>, <code>status</code>, <code>list_namespace</code>, <code>create_namespace</code> and <code>list_namespace_tables</code>. A <b>namespace</b> is a group of tables, and a full name looks like <code>university:students</code>.</p>
+<div class="n-play"><h3>Case study: student records</h3><p>A university keeps its student records in HBase. Work through the thirteen tasks by typing real commands. The students and addresses are invented.</p><div id="sh"></div></div>
+<p>This practice shell runs in your browser and knows the commands above. It gives the same kind of answers as HBase 2.6, but the long <code>describe</code> output is shortened. Your work is saved in this browser.</p>
+<h3>Four things that surprise people</h3>
+<ul><li>There is <b>no update command</b>. You <code>put</code> the same cell again.</li><li><b>One put is one cell.</b> Five students with five values each need 25 puts.</li><li>A table must be <b>disabled before it is dropped</b>.</li><li>If a family keeps several versions, <code>delete</code> removes only the newest one, and <b>the older value appears again</b>. Use <code>deleteall</code> with the column to remove all versions.</li></ul>
+<div class="n-play"><h3>Which command?</h3><p>Choose the right one.</p><div id="cmd"></div></div>
+<div class="n-sum"><h3>Summary of 5.11</h3><ul><li>DDL: create, list, describe, exists, alter, disable, is_disabled, enable, is_enabled, drop.</li><li>DML: put, get, scan, count, delete, deleteall, truncate.</li><li>Update by putting again. Disable before you drop.</li></ul><details><summary>Recall: How do you read the last three CGPA values of student S003?</summary><p><code>get 'university:students', 'S003', {COLUMN => 'academic:cgpa', VERSIONS => 3}</code>, if the family keeps three versions.</p></details></div></section>
+
+<section class="n-sheet" id="s12" data-name="Easy to mix up" data-no="5.12"><h2><span>5.12</span>Easy to mix up</h2>
+<p class="n-lead">Most mistakes come from treating HBase as a relational database, or as a file system.</p>
+<table class="n-stack"><thead><tr><th>Pair</th><th>First one</th><th>Second one</th><th>How to tell</th></tr></thead><tbody>
+<tr><td class="name">HBase or Hive</td><td>Finds one row in milliseconds</td><td>Summarises a table in seconds or minutes</td><td>Lookup or report?</td></tr>
+<tr><td class="name">HBase or HDFS</td><td>A database with rows and cells</td><td>A file system with files and blocks</td><td>Record or file?</td></tr>
+<tr><td class="name">Column family or column</td><td>Fixed in the schema, with its own files</td><td>Free, and can differ in each row</td><td>Does adding it change the table?</td></tr>
+<tr><td class="name">Region or column family</td><td>Cuts the table by rows</td><td>Cuts the table by columns</td><td>Across or down?</td></tr>
+<tr><td class="name">HMaster or ZooKeeper</td><td>Assigns regions and manages tables</td><td>Knows which servers are alive</td><td>Who decides, or who watches?</td></tr>
+<tr><td class="name">MemStore or BlockCache</td><td>New writes that are not in a file yet</td><td>Copies of blocks that were read</td><td>Writing or reading?</td></tr>
+<tr><td class="name">get or scan</td><td>One row</td><td>Many rows</td><td>Do you know the key?</td></tr>
+<tr><td class="name">delete or deleteall</td><td>The newest version of one cell</td><td>A whole row, or all versions of a column</td><td>One value or all?</td></tr>
+</tbody></table>
+<h3>Common beliefs that are wrong</h3>
+<ul><li><b>"HBase is SQL for Hadoop."</b> That is Hive. HBase has its own commands and no joins. Apache Phoenix adds SQL on top.</li><li><b>"HBase gives full ACID transactions."</b> Changes to <b>one row</b> are atomic. Changes to several rows are not one transaction.</li><li><b>"A region holds one column family."</b> A region holds a range of rows, with all their families. Each family has its own store inside the region.</li><li><b>"Empty cells are stored as NULL."</b> They are not stored at all.</li><li><b>"All reads go through the master."</b> Clients talk directly to the RegionServers.</li><li><b>"Row 2 comes before row 10."</b> Only if the keys are 02 and 10.</li></ul>
+<div class="n-play"><h3>Check yourself</h3><p>Ten questions from the whole chapter.</p><div id="check"></div></div>
+<div class="n-sum"><h3>Summary of 5.12</h3><ul><li>HBase is for lookups, Hive is for reports, and HDFS is for files.</li><li>Rows are cut into regions, and columns into families.</li><li>One row is atomic. Several rows are not.</li></ul><details><summary>Recall: You move 100 dollars from account A to account B, and each account is a row. Does HBase make this one safe transaction?</summary><p>No. Each row change is atomic, but the two together are not.</p></details></div></section>
+
+<section class="n-sheet" id="sum" data-name="Chapter summary"><h2>Chapter 5 in one page</h2>
+<table class="n-stack"><thead><tr><th>Section</th><th>What to remember</th><th>Example to quote</th></tr></thead><tbody>
+<tr><td class="name">5.1 What HBase is</td><td>A NoSQL database on HDFS, designed like Bigtable</td><td>Random, real-time reads and writes</td></tr>
+<tr><td class="name">5.2 HBase and HDFS</td><td>Single records or whole files</td><td>Customer 17: one step, or 17 reads</td></tr>
+<tr><td class="name">5.3 Column families</td><td>Row, column and column-family stores</td><td>OLTP, OLAP, access by key</td></tr>
+<tr><td class="name">5.4 The data model</td><td>Families are fixed, columns are free</td><td><code>personal:name</code></td></tr>
+<tr><td class="name">5.5 Versions and sorting</td><td>Row key, column, timestamp</td><td>row-10 comes before row-2</td></tr>
+<tr><td class="name">5.6 On disk</td><td>One set of files for each family</td><td>Empty cells are not stored</td></tr>
+<tr><td class="name">5.7 Regions</td><td>A range of row keys, which splits when it grows</td><td>About 10 GB by default</td></tr>
+<tr><td class="name">5.8 Architecture</td><td>HMaster, RegionServers, client, ZooKeeper</td><td>Clients skip the master</td></tr>
+<tr><td class="name">5.9 Write and read path</td><td>WAL, MemStore, HFile</td><td>A flush at 128 MB</td></tr>
+<tr><td class="name">5.10 When to use it</td><td>Huge tables, reached by key</td><td>Sensor readings</td></tr>
+<tr><td class="name">5.11 The HBase shell</td><td>Ten DDL and seven DML commands</td><td><code>put 't', 'row', 'f:q', 'value'</code></td></tr>
+<tr><td class="name">5.12 Easy to mix up</td><td>One row is atomic</td><td>Hive for reports, HBase for lookups</td></tr>
+</tbody></table>
+<h3>Can you do this?</h3>
+<ul class="n-check"><li>Compare HBase and HDFS on five points.</li><li>Give the full address of a cell, and read one version of it.</li><li>Explain why a sparse table wastes no space.</li><li>Draw HMaster, ZooKeeper, RegionServers and HDFS, and trace a read.</li><li>Put the steps of a write in order, and say what the WAL is for.</li><li>Create a table, add a row, change it, read old versions and delete it in the shell.</li></ul>
+<h3>Practice questions</h3>
+<details><summary>What is HBase? How does it differ from HDFS? (6 to 8 marks)</summary><p>A distributed NoSQL database on HDFS, after Bigtable. Compare the type, lookup, latency, access and updates.</p></details>
+<details><summary>Explain the HBase data model with an example. (8 marks)</summary><p>Table, row key, column family, qualifier, cell and timestamp. Draw a small student table and give the address of one cell.</p></details>
+<details><summary>Describe the architecture of HBase. (10 marks)</summary><p>HMaster, HRegionServer, HRegion, ZooKeeper, client and HDFS, with one or two sentences for each, then the path of a request.</p></details>
+<details><summary>Explain the role of the HLog, MemStore and HFile in a write. (6 marks)</summary><p>Log first for safety, memory for speed, a flush to a file in HDFS. Add recovery and compaction.</p></details>
+<details><summary>When should HBase be used, and when not? (6 marks)</summary><p>Large volume, variable columns, access by key and enough hardware. Not for small data, joins, or transactions over several rows.</p></details>
+<p><a class="n-btn bd-link" href="../practice/">Glossary, flashcards, quiz and timed exam</a></p>
+<h3>Sources</h3>
+<p>Course topics: WIH3003 Big Data Applications and Analytics, introduction to HBase and the HBase tutorial, taught by Ts. Dr. Tarak Nandy, FSKTM, Universiti Malaya. <a href="https://hbase.apache.org/">hbase.apache.org</a>, including <a href="https://hbase.apache.org/acid-semantics/">ACID properties of HBase</a> and the <a href="https://hbase.apache.org/2.4/apache_hbase_reference_guide.pdf">reference guide</a>. Default sizes come from the settings file of HBase 2.6. Google's paper: <a href="https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/">Bigtable, 2006</a>. All table data is invented.</p></section>
+
+<nav class="s-next" aria-label="More pages"><a class="back" href="../chapter-4/"><small>Previous</small><b>Chapter 4: Spark</b></a><a class="fwd" href="../chapter-6/"><small>Next</small><b>Chapter 6: Cloud computing</b></a><a class="quiz" href="../practice/?ch=5#quiz"><small>Ready to test yourself?</small><b>Take the Chapter 5 quiz</b></a></nav>
+</main></div></div>
+<script>window.NLSITE={"id": "big-data", "title": "Big Data Applications and Analytics", "prefix": "bdl-", "kit": "big", "index": "", "cards": 181, "find": "heartbeat, column family or IaaS", "old": {"ch1": "chapter-1/", "ch2": "chapter-2/", "ch3": "chapter-3/", "practice": "practice/", "glossary": "practice/#cards", "quiz": "practice/#quiz", "exam-box": "practice/#exam", "gaps": "practice/", "cmap": "practice/#map", "drill": "practice/#drill", "dr-mcq": "practice/#drill", "dr-desc": "practice/#written", "dr-facts": "practice/#facts", "mr-lab": "chapter-2/#s6", "hdfs-lab": "chapter-2/#s9", "hdfs-write": "chapter-2/#s10", "hive-arch": "chapter-3/#s3", "part-lab": "chapter-3/", "bucket-lab": "chapter-3/#s7", "hql-lab": "chapter-3/#s10", "t-1-1": "chapter-1/#s1", "t-1-2": "chapter-1/#s2", "t-1-3": "chapter-1/#s3", "t-1-4": "chapter-1/#s4", "t-1-5": "chapter-1/#s5", "t-1-6": "chapter-1/#s6", "t-1-7": "chapter-1/#s7", "t-1-8": "chapter-1/#s8", "t-1-9": "chapter-1/#s9", "t-1-10": "chapter-1/#s10", "t-2-1": "chapter-2/#s1", "t-2-2": "chapter-2/#s2", "t-2-3": "chapter-2/#s3", "t-2-4": "chapter-2/#s4", "t-2-5": "chapter-2/#s5", "t-2-7": "chapter-2/#s7", "t-2-8": "chapter-2/#s8", "t-2-11": "chapter-2/#s11", "t-2-12": "chapter-2/#s12", "t-2-13": "chapter-2/#s13", "t-3-1": "chapter-3/#s1", "t-3-2": "chapter-3/#s2", "t-3-4": "chapter-3/#s4", "t-3-5": "chapter-3/#s5", "t-3-6": "chapter-3/#s6", "t-3-8": "chapter-3/#s8", "t-3-9": "chapter-3/#s9", "t-3-11": "chapter-3/#s11"}, "pages": [{"d": "chapter-1", "ch": 1, "name": "Big data, the overview", "about": "What makes data big, where it comes from, and the layers of tools that turn it into decisions.", "s": [["s1", "1.1", "Size and meaning"], ["s2", "1.2", "Analytics and uses"], ["s3", "1.3", "Hadoop's growth"], ["s4", "1.4", "The pipeline"], ["s5", "1.5", "The V's"], ["s6", "1.6", "3 V's to 6 V's"], ["s7", "1.7", "Analytics stack"], ["s8", "1.8", "Key terms, NoSQL"], ["s9", "1.9", "V's to M's"], ["s10", "1.10", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-2", "ch": 2, "name": "Hadoop", "about": "How many ordinary machines store and process one huge data set: HDFS, MapReduce and YARN.", "s": [["s1", "2.1", "One internet minute"], ["s2", "2.2", "Data structures"], ["s3", "2.3", "What Hadoop is"], ["s4", "2.4", "Five pillars"], ["s5", "2.5", "Mapper and reducer"], ["s6", "2.6", "Five-step lab"], ["s7", "2.7", "MRv1's limits"], ["s8", "2.8", "YARN"], ["s9", "2.9", "HDFS"], ["s10", "2.10", "Writing a file"], ["s11", "2.11", "The tools"], ["s12", "2.12", "Where it is used"], ["s13", "2.13", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-3", "ch": 3, "name": "Hive", "about": "How Hive turns a query into jobs, and why partitions and buckets make it faster.", "s": [["s1", "3.1", "Why Hive"], ["s2", "3.2", "Uses, Facebook"], ["s3", "3.3", "Architecture"], ["s4", "3.4", "Components, stages"], ["s5", "3.5", "Data model, types"], ["s6", "3.6", "Partitions"], ["s7", "3.7", "Buckets"], ["s8", "3.8", "HiveQL, schema on read"], ["s9", "3.9", "Limits"], ["s10", "3.10", "HiveQL practice"], ["s11", "3.11", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-4", "ch": 4, "name": "Spark", "about": "How Spark keeps data in memory, and how to write a word count in a few lines of Python.", "s": [["s1", "4.1", "What Spark is"], ["s2", "4.2", "How Spark runs"], ["s3", "4.3", "Set up PySpark"], ["s4", "4.4", "First application"], ["s5", "4.5", "RDDs"], ["s6", "4.6", "Lazy evaluation"], ["s7", "4.7", "Pairs and shuffles"], ["s8", "4.8", "Word count"], ["s9", "4.9", "Choosing a tool"], ["s10", "4.10", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-5", "ch": 5, "name": "HBase", "about": "How HBase finds one row among billions: column families, versions, regions and the shell.", "s": [["s1", "5.1", "What HBase is"], ["s2", "5.2", "HBase and HDFS"], ["s3", "5.3", "Column families"], ["s4", "5.4", "The data model"], ["s5", "5.5", "Versions and sorting"], ["s6", "5.6", "On disk"], ["s7", "5.7", "Regions"], ["s8", "5.8", "Architecture"], ["s9", "5.9", "Write and read path"], ["s10", "5.10", "When to use it"], ["s11", "5.11", "The HBase shell"], ["s12", "5.12", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "chapter-6", "ch": 6, "name": "Cloud computing", "about": "Renting computers over the internet: service models, types of cloud, security, cost and recovery.", "s": [["s1", "6.1", "What the cloud is"], ["s2", "6.2", "Five characteristics"], ["s3", "6.3", "IaaS, PaaS, SaaS"], ["s4", "6.4", "Deployment models"], ["s5", "6.5", "Virtualisation and storage"], ["s6", "6.6", "Security and the law"], ["s7", "6.7", "Good and bad sides"], ["s8", "6.8", "Cost"], ["s9", "6.9", "Migration"], ["s10", "6.10", "Speed and recovery"], ["s11", "6.11", "Providers and uses"], ["s12", "6.12", "Business and trends"], ["s13", "6.13", "Your own site"], ["s14", "6.14", "Easy to mix up"], ["sum", "", "Chapter summary"]]}, {"d": "practice", "ch": 0, "name": "Practice", "about": "Flashcards, a quiz, a timed exam, the test drill, written questions and the glossary.", "s": [["revise", "", "How to revise"], ["map", "", "Concept map"], ["cards", "", "Flashcards"], ["quiz", "", "Quiz"], ["exam", "", "Timed exam"], ["drill", "", "Test drill"], ["written", "", "Written questions"], ["facts", "", "Facts sheet"], ["glossary", "", "Glossary"]]}], "page": "chapter-5", "root": "../", "hub": "../../"}</script>
+<script src="../../vendor/three-r128.min.js"></script>
+<script src="../../shared/notes/scenes.js"></script>
+<script src="../../shared/notes/notes.js"></script>
+<script src="../../shared/notes/site.js"></script>
+<script src="../common/big-data.js"></script>
+<script src="chapter.js"></script>
+<script src="hbase-shell.js"></script>
+<script>
+(function(){if(!("serviceWorker" in navigator))return;var h=location.hostname;if(location.protocol!=="https:"&&h!=="localhost"&&h!=="127.0.0.1")return;
+ window.addEventListener("load",function(){var first=!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("../../sw.js").then(function(reg){
+   reg.addEventListener("updatefound",function(){var w=reg.installing;if(!w)return;w.addEventListener("statechange",function(){
+    if(w.state==="activated"&&first){first=false;window.bdlToast&&bdlToast("Saved for offline use. This site now works without internet.")}})});
+   setInterval(function(){reg.update().catch(function(){})},60*60*1000);
+  }).catch(function(){});
+ });
+})();
+</script>
+</body>
+</html>

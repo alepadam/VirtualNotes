@@ -60,7 +60,7 @@ function result(){const n=order.length,p=score/n;Q.innerHTML=`<p class="big">${s
 chapterPick('#quiz-f',c=>QCH.filter(x=>!c||x===c).length,c=>{qf=c;start()});start();
 
 /* ---------- Timed exam: the same number of questions from each chapter, no feedback until the end ---------- */
-const E=$('#exam-box');let X=null,part='all';const HALF=3,PARTS={all:CH,first:CH.slice(0,HALF),second:CH.slice(HALF)},span=a=>`Chapters ${a[0]} to ${a[a.length-1]}`;
+const E=$('#exam-box');let X=null,part='all';const PARTS={all:CH,first:CH.slice(0,3),second:CH.slice(3,7),third:CH.slice(7)},span=a=>`Chapters ${a[0]} to ${a[a.length-1]}`;
 /* short: about 20 questions, full: 40. The time is 45 seconds for each question. */
 const plan=()=>{const c=PARTS[part].length;return[['Short exam',Math.max(1,Math.round(20/c))],['Full exam',Math.max(1,Math.round(40/c))]].map(([t,per])=>({t,per,n:per*c,m:Math.round(per*c*.75)}))};
 const clock=ms=>`${String(Math.floor(ms/60000)).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}`;

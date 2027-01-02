@@ -41,3 +41,12 @@ blockquote{margin:26px 0;font:500 1.15rem/1.5 var(--n-head);max-width:36em;paddi
 .askg{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.askg .q{font-weight:600;margin:0 0 8px}
 .prac details{border-bottom:1px solid var(--rule)}.prac summary{padding:12px 0}
 @media(max-width:700px){.three,.sliders,.tree,.lead3,.ten,.pairs,.venn,.lvlg,.askg{grid-template-columns:minmax(0,1fr)}.fam{grid-template-columns:1fr 1fr}.love{gap:18px}.fam span{font-size:min(3.2rem,14vw)}.fam b{overflow-wrap:anywhere}#squint .paper{height:auto}.fixbox{height:330px}.paper{padding:16px}.num td{padding-right:18px}.lead3{gap:22px}}
+
+/* 6.10 type for real readers */
+.x-con{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.x-prev{border-radius:10px;padding:26px 22px;box-shadow:inset 0 0 0 1px var(--rule);line-height:1.4}.x-prev p{font-size:1rem;margin:0 0 .5em}.x-prev b{font:600 1.8rem/1.2 var(--n-head)}.x-ratio b{display:block;font:600 1.7rem/1.3 var(--n-head);font-variant-numeric:tabular-nums}.x-ratio span{display:block}
+.x-look{font-size:2.6rem;line-height:1.3;margin:0;padding:14px 18px;background:var(--soft);border-radius:10px}
+.x-rep{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;min-height:220px}.x-rep h4,.x-card h4{margin:0 0 .5em;font-family:var(--n-head);font-size:1.25rem;line-height:1.3}.x-rep p{margin:0 0 .6em}.x-rep.a h4{font:400 .82rem/1.25 Tinos,serif}.x-rep.a p{font:400 .82rem/1.15 Tinos,serif;text-align:justify}.x-rep .k{font:600 2.3rem/1.1 var(--n-head);color:var(--accent)}.x-rep .s{font-size:.86rem;color:var(--muted)}
+.x-card{margin-top:16px;border:1px solid var(--rule);border-radius:10px;padding:20px 22px;min-height:265px}.x-card p{margin:.8em 0 0}.x-six{width:250px;max-width:100%;display:block}.x-scroll{overflow-x:auto}.x-tb td,.x-tb th{padding:6px 14px 6px 0}.x-tb :is(td,th):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.x-bars{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center}.x-bars div{display:flex;gap:8px;align-items:center}.x-bars i{height:20px;border-radius:2px;width:calc((100% - 110px)*var(--w))}.x-bars em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.x-con{grid-template-columns:1fr}.x-rep,.x-card{min-height:0;padding:16px 14px}}
+.msg{min-height:5em;margin:14px 0 8px;max-width:66ch}
